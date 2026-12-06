@@ -1,0 +1,5 @@
+// module: HeroBullet
+// uuid: 6fe293Tn+9PVYpEJsuGf+AR
+// label: HeroBullet
+// deps: ../../../core/component/BaseUI":"BaseUI, ../../../core/utils/Utils":"Utils
+{cc._RF.push(t,"6fe293Tn+9PVYpEJsuGf+AR","HeroBullet"),Object.defineProperty(a,"__esModule",{value:!0});var n=e("../../../core/component/BaseUI"),o=e("../../../core/utils/Utils"),i=cc._decorator,c=i.ccclass,s=(i.property,function(e){function t(){var t=null!==e&&e.apply(this,arguments)||this;return t.targetPos=null,t.moveSpeed=1800,t}return __extends(t,e),t.prototype.start=function(){},t.prototype.flyTo=function(e,t,a){var n=this;o.default.loadRes("texture:bullets/"+e,cc.SpriteFrame,(function(e,t){e||(n.getComponent(cc.Sprite).spriteFrame=t)})),this.targetPos=t,this.callback=a},t.prototype.update=function(e){var t=this.targetPos,a=t.sub(this.node.position);if(a.mag()<this.moveSpeed*e)this.node.position=t,this.callback(),this.node.destroy();else{var n=a.normalize().mul(this.moveSpeed*e);this.node.position=this.node.position.add(n),this.node.angle=-cc.misc.radiansToDegrees(cc.v2(a.x,a.y).signAngle(cc.v2(1,0)))}},__decorate([c],t)}(n.default));a.default=s,cc._RF.pop()}

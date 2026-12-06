@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"d5eb03x6LpD+Y5ysp/pWT2n","single-flight"),Object.defineProperty(n,"__esModule",{value:!0}),n.default=class{run(e){if(this.current)return this.current;const t=Promise.resolve().then(e).finally(()=>{this.current===t&&(this.current=void 0)});return this.current=t,t}},cc._RF.pop()};

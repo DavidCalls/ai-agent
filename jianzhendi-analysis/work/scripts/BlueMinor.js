@@ -1,0 +1,5 @@
+// module: BlueMinor
+// uuid: 4a4e4SSzBRExKtdUJgN0MHz
+// label: BlueMinor
+// deps: ../../../core/component/BaseUI":"BaseUI
+{cc._RF.push(t,"4a4e4SSzBRExKtdUJgN0MHz","BlueMinor"),Object.defineProperty(a,"__esModule",{value:!0});var n=e("../../../core/component/BaseUI"),o=cc._decorator,i=o.ccclass,c=o.property,s=function(e){function t(){var t=null!==e&&e.apply(this,arguments)||this;return t.moveSpeed=1800,t.body=null,t.bol=!1,t}return __extends(t,e),t.prototype.start=function(){},t.prototype.moveTo=function(e,t){var a=this;this.body.setAnimation(0,"deloy",!1),this.target=e,this.callback=t,this.bol=!1,this.scheduleOnce((function(){a.bol=!0}),.6)},t.prototype.update=function(e){if(this.bol){var t=this.target.node.position,a=t.sub(this.node.position);if(a.mag()<this.moveSpeed*e)this.node.position=t,this.callback(),this.node.destroy();else{var n=a.normalize().mul(this.moveSpeed*e);this.node.position=this.node.position.add(n),this.node.angle=-cc.misc.radiansToDegrees(cc.v2(a.x,a.y).signAngle(cc.v2(1,0)))}}},__decorate([c(sp.Skeleton)],t.prototype,"body",void 0),__decorate([i],t)}(n.default);a.default=s,cc._RF.pop()}

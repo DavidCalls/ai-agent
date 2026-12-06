@@ -1,0 +1,97 @@
+
+coalbot.png
+size: 112,144
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+bag
+  rotate: false
+  xy: 38, 18
+  size: 31, 36
+  orig: 31, 36
+  offset: 0, 0
+  index: -1
+crown
+  rotate: true
+  xy: 38, 56
+  size: 46, 18
+  orig: 46, 18
+  offset: 0, 0
+  index: -1
+eye
+  rotate: false
+  xy: 58, 56
+  size: 8, 8
+  orig: 8, 8
+  offset: 0, 0
+  index: -1
+face
+  rotate: false
+  xy: 2, 104
+  size: 64, 37
+  orig: 64, 37
+  offset: 0, 0
+  index: -1
+guard
+  rotate: true
+  xy: 58, 66
+  size: 30, 41
+  orig: 30, 41
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 2, 13
+  size: 34, 43
+  orig: 34, 43
+  offset: 0, 0
+  index: -1
+hp
+  rotate: true
+  xy: 71, 29
+  size: 35, 20
+  orig: 35, 20
+  offset: 0, 0
+  index: -1
+lighhead
+  rotate: false
+  xy: 2, 58
+  size: 34, 44
+  orig: 35, 44
+  offset: 1, 0
+  index: -1
+light
+  rotate: true
+  xy: 68, 98
+  size: 43, 42
+  orig: 45, 44
+  offset: 1, 1
+  index: -1
+lightguard
+  rotate: true
+  xy: 71, 13
+  size: 14, 23
+  orig: 14, 24
+  offset: 0, 0
+  index: -1
+limb
+  rotate: false
+  xy: 93, 31
+  size: 14, 27
+  orig: 14, 27
+  offset: 0, 0
+  index: -1
+mouth1
+  rotate: false
+  xy: 2, 2
+  size: 22, 9
+  orig: 22, 9
+  offset: 0, 0
+  index: -1
+mouth2
+  rotate: true
+  xy: 101, 60
+  size: 36, 9
+  orig: 36, 9
+  offset: 0, 0
+  index: -1

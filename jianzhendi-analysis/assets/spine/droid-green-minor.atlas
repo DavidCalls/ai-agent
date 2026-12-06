@@ -1,0 +1,97 @@
+
+droid-green-minor.png
+size: 372,148
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+bodycover
+  rotate: true
+  xy: 205, 5
+  size: 63, 74
+  orig: 65, 76
+  offset: 1, 1
+  index: -1
+bodyinside
+  rotate: true
+  xy: 265, 76
+  size: 70, 54
+  orig: 72, 56
+  offset: 1, 1
+  index: -1
+eye
+  rotate: false
+  xy: 321, 108
+  size: 47, 38
+  orig: 49, 40
+  offset: 1, 1
+  index: -1
+eyebrow
+  rotate: false
+  xy: 134, 2
+  size: 69, 59
+  orig: 71, 61
+  offset: 1, 1
+  index: -1
+flare
+  rotate: false
+  xy: 325, 25
+  size: 17, 17
+  orig: 19, 19
+  offset: 1, 1
+  index: -1
+lightdot
+  rotate: false
+  xy: 325, 25
+  size: 17, 17
+  orig: 19, 19
+  offset: 1, 1
+  index: -1
+head
+  rotate: true
+  xy: 2, 4
+  size: 142, 130
+  orig: 144, 132
+  offset: 1, 1
+  index: -1
+headopen
+  rotate: true
+  xy: 281, 20
+  size: 54, 42
+  orig: 56, 44
+  offset: 1, 1
+  index: -1
+leg
+  rotate: false
+  xy: 321, 79
+  size: 44, 27
+  orig: 46, 30
+  offset: 1, 1
+  index: -1
+lightslide
+  rotate: false
+  xy: 197, 70
+  size: 66, 76
+  orig: 68, 78
+  offset: 1, 1
+  index: -1
+mouth
+  rotate: true
+  xy: 281, 7
+  size: 11, 41
+  orig: 13, 43
+  offset: 1, 1
+  index: -1
+stink
+  rotate: false
+  xy: 325, 44
+  size: 37, 33
+  orig: 39, 35
+  offset: 1, 1
+  index: -1
+wing
+  rotate: false
+  xy: 134, 63
+  size: 61, 83
+  orig: 63, 85
+  offset: 1, 1
+  index: -1

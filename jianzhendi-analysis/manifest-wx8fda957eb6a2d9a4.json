@@ -1,0 +1,205 @@
+{
+  "appid": "wx8fda957eb6a2d9a4",
+  "records": [
+    {
+      "file": "__WITHOUT_MULTI_PLUGINCODE__.wxapkg",
+      "source": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/packages/wx8fda957eb6a2d9a4/21/__WITHOUT_MULTI_PLUGINCODE__.wxapkg",
+      "source_sha256": "f69df53f2cde6055d36fcae55b415dfb4577222b2c44a0dc52a0620223344eae",
+      "entries": [
+        {
+          "name": "/assets/internal/config.9147e.json",
+          "offset": 551,
+          "size": 1303,
+          "sha256": "0ab71ba58c2930bac4cbf3a6282fd8162cf17dbdf1bc58a25655d205df4388cf"
+        },
+        {
+          "name": "/assets/internal/import/05/05464a930.3c4b0.json",
+          "offset": 1854,
+          "size": 52977,
+          "sha256": "3b3e2ca1d64a3e0ebbd6e14958827b73d7f6bf9199b1bd959c81707d8cad06f5"
+        },
+        {
+          "name": "/assets/internal/native/02/0275e94c-56a7-410f-bd1a-fc7483f7d14a.cea68.png",
+          "offset": 54831,
+          "size": 82,
+          "sha256": "83c9b8ce1937570a40bcedde29457a4ab7865ca1db23a46d2d68e6b1949f3c28"
+        },
+        {
+          "name": "/assets/main/config.c9694.json",
+          "offset": 54913,
+          "size": 464,
+          "sha256": "e86a3f469f987e964781ddb3da572eb555796b7fd685c5da0a28b84bdd2fa324"
+        },
+        {
+          "name": "/assets/main/import/07/07c1a998a.ae72c.json",
+          "offset": 55377,
+          "size": 2290,
+          "sha256": "5bf94f84be4f52dbb5a5032e1d948f4462589c6fe435162f6aa37fea79355f9a"
+        },
+        {
+          "name": "/assets/main/native/14/143e038b7.fef1a.png",
+          "offset": 57667,
+          "size": 8398,
+          "sha256": "032af568ddf517c42ad8121117873a911f3453659a86286e4f9ff3d5c6e87c0b"
+        },
+        {
+          "name": "/assets/main/native/e5/e5c45c6c-7612-4587-b379-561345a0a52d.b6ff0.jpg",
+          "offset": 66065,
+          "size": 124350,
+          "sha256": "17164ced15dfd1339b3ee8bea559d870b5ea17bb77fa4bbbe8b65b034f9b6862"
+        },
+        {
+          "name": "/cocos/plugin.json",
+          "offset": 190415,
+          "size": 34,
+          "sha256": "f015de246adb19287491ab0c4c88d14e96de23cbd2888996fd6ec04b339b9854"
+        },
+        {
+          "name": "/cocos/signature.json",
+          "offset": 190449,
+          "size": 181,
+          "sha256": "7ded40a3fc501578ce1901c17be2b0a022d919add628e97593fa5fc8ab41b2ac"
+        },
+        {
+          "name": "/game.js",
+          "offset": 190630,
+          "size": 850094,
+          "sha256": "18ad758a34e2b761c093c802c01e9e4aaced12fd6584bab0407b393b97375822"
+        },
+        {
+          "name": "/app-config.json",
+          "offset": 1040724,
+          "size": 282,
+          "sha256": "c44ca38e687ce345f117db93267bfd2c03114e32a5d40c5bd6ed4fb97e8bb473"
+        }
+      ]
+    },
+    {
+      "file": "_subpackages_sounds_.wxapkg",
+      "source": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/packages/wx8fda957eb6a2d9a4/21/_subpackages_sounds_.wxapkg",
+      "source_sha256": "356da11c54cfe256599b7f37b700a1680cfa2e5bc071a0061e0a263da42f3635",
+      "entries": [
+        {
+          "name": "/subpackages/sounds/config.725e4.json",
+          "offset": 1699,
+          "size": 865,
+          "sha256": "215de704b513f7f49921a9fce57b128cfea2cdec5a8bfbe21921fb8bad05eddb"
+        },
+        {
+          "name": "/subpackages/sounds/import/25/255316d6-50e9-4b37-a795-ddfef868bab6.161de.json",
+          "offset": 2564,
+          "size": 126,
+          "sha256": "26e9ec71ddbdd543085e79cad6c93dcefad8811a20a50b0635681f3128cb01eb"
+        },
+        {
+          "name": "/subpackages/sounds/import/3e/3e55d24d-f82e-457f-8c93-48dad9ef00de.2b935.json",
+          "offset": 2690,
+          "size": 121,
+          "sha256": "a2074cabe6dee5ef5b8337e06ce75fd3d5303ff8828e9918a481abe044518327"
+        },
+        {
+          "name": "/subpackages/sounds/import/55/5524f32e-7c69-41d8-bf0a-96bfe10caace.ee623.json",
+          "offset": 2811,
+          "size": 122,
+          "sha256": "c24e12a9df96729276619ebff2fb6b74b87f6ecd61014ec9e20b5e4fae467728"
+        },
+        {
+          "name": "/subpackages/sounds/import/69/6992614c-0a50-4c36-818a-5c37fe377b74.c5dc0.json",
+          "offset": 2933,
+          "size": 132,
+          "sha256": "7dd671a6ef3f460ca57d32979229fe8a0edcff055945903d0fb735afa41a396e"
+        },
+        {
+          "name": "/subpackages/sounds/import/a5/a5b40834-e9ba-48f4-bcf0-ff67f94f3b61.7e38c.json",
+          "offset": 3065,
+          "size": 121,
+          "sha256": "e90db1af0791c8a199ab6a2e3d1db79b2ac5ffa6ac5b7de7126c6c256337d47e"
+        },
+        {
+          "name": "/subpackages/sounds/import/bc/bc60ebeb-b5ba-44d0-8891-95fa55e16bf2.b36d4.json",
+          "offset": 3186,
+          "size": 121,
+          "sha256": "0f10a9d2aa2a21d93fdbfb99106d8489bef5dca21e45669e0090bbeec47fdcec"
+        },
+        {
+          "name": "/subpackages/sounds/import/c1/c119730a-3572-4d04-a7b7-4416be5370e3.c1917.json",
+          "offset": 3307,
+          "size": 121,
+          "sha256": "9c9fc6f9ddd7e8d866813d61222754c26491fda9fe2529498f725aa20ae40113"
+        },
+        {
+          "name": "/subpackages/sounds/import/d0/d085e2a0-e301-487b-8fd6-2332cc6e3a02.38a16.json",
+          "offset": 3428,
+          "size": 121,
+          "sha256": "5976a2b8febc885b6e90b35570ed5164fdf470cf9a5be26a2913406bfd353a7b"
+        },
+        {
+          "name": "/subpackages/sounds/import/fa/fae99889-f40b-42ca-8ca8-fad89836d64c.e9c20.json",
+          "offset": 3549,
+          "size": 119,
+          "sha256": "bc02157be3f38ac163b845af6e46bca8077c74291b1a4d83e8b5f6362a4ab3f9"
+        },
+        {
+          "name": "/subpackages/sounds/native/25/255316d6-50e9-4b37-a795-ddfef868bab6.6846f.mp3",
+          "offset": 3668,
+          "size": 299657,
+          "sha256": "77075a23967c6bbded2c18d74fb4ba752460d30c52901932c719db3c7815ecf7"
+        },
+        {
+          "name": "/subpackages/sounds/native/3e/3e55d24d-f82e-457f-8c93-48dad9ef00de.c2134.mp3",
+          "offset": 303325,
+          "size": 162767,
+          "sha256": "3f86c31d4b8b422b8edd2c269020275a701bb6f0d241a4bff74c9ce7cca47697"
+        },
+        {
+          "name": "/subpackages/sounds/native/55/5524f32e-7c69-41d8-bf0a-96bfe10caace.080ef.mp3",
+          "offset": 466092,
+          "size": 8717,
+          "sha256": "799567a8adee3a5d79aa9828603e6fbc70fc919be53c5360d00c379baabcf9c8"
+        },
+        {
+          "name": "/subpackages/sounds/native/69/6992614c-0a50-4c36-818a-5c37fe377b74.0d775.mp3",
+          "offset": 474809,
+          "size": 331637,
+          "sha256": "2410a0fe0a48208aeeec720c6d14abb398fb192fffa61f58c287f2c2755fe1ac"
+        },
+        {
+          "name": "/subpackages/sounds/native/a5/a5b40834-e9ba-48f4-bcf0-ff67f94f3b61.1edbf.mp3",
+          "offset": 806446,
+          "size": 141187,
+          "sha256": "3b30a069eca72da761b2c30f96171201cb2efa2a321c761311ab99b687bf86a2"
+        },
+        {
+          "name": "/subpackages/sounds/native/bc/bc60ebeb-b5ba-44d0-8891-95fa55e16bf2.0958f.mp3",
+          "offset": 947633,
+          "size": 177587,
+          "sha256": "98cf83435868aa52b3fbef7527754f642b588dcd9ae422cc764a52f33a276023"
+        },
+        {
+          "name": "/subpackages/sounds/native/c1/c119730a-3572-4d04-a7b7-4416be5370e3.6f695.mp3",
+          "offset": 1125220,
+          "size": 228417,
+          "sha256": "b6bd9a44f0fd402c703e4bf86235dd519cae3520a4c1ab4d9c1f2f1af4968a73"
+        },
+        {
+          "name": "/subpackages/sounds/native/d0/d085e2a0-e301-487b-8fd6-2332cc6e3a02.74c8a.mp3",
+          "offset": 1353637,
+          "size": 183177,
+          "sha256": "e1a941b9071c2cc11a6b2c8776b21afa1275add00cb1178ab7ebfdb5eef383f2"
+        },
+        {
+          "name": "/subpackages/sounds/native/fa/fae99889-f40b-42ca-8ca8-fad89836d64c.94729.wav",
+          "offset": 1536814,
+          "size": 33830,
+          "sha256": "b0b5480db4fe7b40d9a4da7f2d7b551ad292f74c580c612aa854553b96dc73de"
+        },
+        {
+          "name": "/subpackages/sounds/game.js",
+          "offset": 1570644,
+          "size": 1846,
+          "sha256": "2799bdb3e78d3618bea54dc0e4c486379d3395a2e4a2fa13bcf756eeef6e14da"
+        }
+      ]
+    }
+  ]
+}

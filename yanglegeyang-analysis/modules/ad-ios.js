@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"cc596uWDWJLL7j6F4DK4ZpN","ad-ios"),Object.defineProperty(n,"__esModule",{value:!0});const i=e("../ad"),o=e("../native/ios-sdk"),a=e("./ad-base");n.default=class extends a.AdBase{preloadVideoAd(e,t,n){}showAdVideo(e,t,n){o.default.showRewardVideoAd(e,t,e=>{this.reportAdError(e);let t=i.AdState.Error;1==e?t=i.AdState.Exit:6!=e&&1004!=e||(t=i.AdState.AdToShare),n&&n(t)})}},cc._RF.pop()};

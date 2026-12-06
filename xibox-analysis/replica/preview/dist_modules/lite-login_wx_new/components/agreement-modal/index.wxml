@@ -1,0 +1,12 @@
+<view class="agreement-modal" wx:if="{{show}}">
+    <view bindtap="onCancel" class="agreement-mask"></view>
+    <view class="agreement-content">
+        <view class="agreement-text">
+      我已阅读并同意 <text bindtap="onServiceClick" class="agreement-link">{{serviceText}}</text> 和 <text bindtap="onPrivacyClick" class="agreement-link">{{privacyText}}</text>
+        </view>
+        <view class="agreement-actions">
+            <view bindtap="onCancel" class="agreement-btn cancel-btn">{{cancelText}}</view>
+            <view bindtap="onConfirm" class="agreement-btn confirm-btn">{{confirmText}}</view>
+        </view>
+    </view>
+</view>

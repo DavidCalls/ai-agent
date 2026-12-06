@@ -1,0 +1,48 @@
+
+fan.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+fan
+  rotate: true
+  xy: 237, 17
+  size: 101, 119
+  orig: 106, 121
+  offset: 3, 1
+  index: -1
+fanx
+  rotate: false
+  xy: 435, 47
+  size: 71, 71
+  orig: 73, 73
+  offset: 1, 1
+  index: -1
+o
+  rotate: false
+  xy: 120, 3
+  size: 115, 115
+  orig: 117, 117
+  offset: 1, 1
+  index: -1
+oo
+  rotate: false
+  xy: 237, 5
+  size: 10, 10
+  orig: 10, 10
+  offset: 0, 0
+  index: -1
+x
+  rotate: false
+  xy: 2, 2
+  size: 116, 116
+  orig: 118, 118
+  offset: 1, 1
+  index: -1
+xx
+  rotate: false
+  xy: 358, 43
+  size: 75, 75
+  orig: 77, 77
+  offset: 1, 1
+  index: -1

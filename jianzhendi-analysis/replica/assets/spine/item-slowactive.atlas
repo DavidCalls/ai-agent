@@ -1,0 +1,41 @@
+
+item-slowactive.png
+size: 784,968
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+lightball1
+  rotate: true
+  xy: 518, 746
+  size: 219, 223
+  orig: 221, 225
+  offset: 1, 1
+  index: -1
+lightball2
+  rotate: false
+  xy: 518, 533
+  size: 211, 211
+  orig: 213, 213
+  offset: 1, 1
+  index: -1
+round
+  rotate: false
+  xy: 449, 120
+  size: 332, 331
+  orig: 334, 333
+  offset: 1, 1
+  index: -1
+roundbig
+  rotate: true
+  xy: 2, 2
+  size: 449, 445
+  orig: 451, 447
+  offset: 1, 1
+  index: -1
+roundbigx
+  rotate: true
+  xy: 2, 453
+  size: 512, 514
+  orig: 514, 516
+  offset: 1, 1
+  index: -1

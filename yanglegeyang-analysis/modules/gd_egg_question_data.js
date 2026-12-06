@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"71073D8vAZFUrd/uTWatWib","gd_egg_question_data"),Object.defineProperty(n,"__esModule",{value:!0}),n.GDEggQuestionData=void 0,n.GDEggQuestionData=class{constructor(e,t){this._store=e,this._idx=t}get id(){return this._store.getNumber(this._idx,"id")}get desc1(){return this._store.getString(this._idx,"desc1")}get desc2(){return this._store.getString(this._idx,"desc2")}},cc._RF.pop()};

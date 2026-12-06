@@ -1,0 +1,62 @@
+
+shieldbot.png
+size: 128,32
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+arm
+  rotate: true
+  xy: 34, 5
+  size: 7, 11
+  orig: 7, 13
+  offset: 0, 2
+  index: -1
+bot
+  rotate: true
+  xy: 2, 2
+  size: 28, 30
+  orig: 28, 31
+  offset: 0, 1
+  index: -1
+cap
+  rotate: true
+  xy: 70, 8
+  size: 22, 17
+  orig: 22, 20
+  offset: 0, 0
+  index: -1
+core
+  rotate: false
+  xy: 34, 14
+  size: 34, 16
+  orig: 34, 16
+  offset: 0, 0
+  index: -1
+eye
+  rotate: false
+  xy: 47, 5
+  size: 7, 7
+  orig: 9, 7
+  offset: 1, 0
+  index: -1
+led
+  rotate: true
+  xy: 56, 4
+  size: 8, 6
+  orig: 8, 6
+  offset: 0, 0
+  index: -1
+lightt
+  rotate: true
+  xy: 104, 14
+  size: 16, 17
+  orig: 16, 17
+  offset: 0, 0
+  index: -1
+top
+  rotate: true
+  xy: 89, 6
+  size: 24, 13
+  orig: 28, 14
+  offset: 2, 1
+  index: -1

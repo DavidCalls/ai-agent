@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# 嵌套仓库的历史备份（内容已并入本仓库，历史保留在各自远端）
+.git-*-backup/
+
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+.venv/
+douyin-live-official/target/
+
+# REA 证据大文件：单文件 187MB 超过 GitHub 100MB 硬限制，不入库
+rea-evidence.json
+**/rea-evidence.json
+
+# 微信小程序解压包（自带 git 仓库，整目录不入库）
+**/tools/wxappUnpacker/
+
+# 日志与临时文件
+*.log
+*.tmp

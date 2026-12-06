@@ -1,0 +1,305 @@
+[
+ [
+  "0x100099458",
+  "abnerworks.typora.plist",
+  [
+   "+[JSEventHelper triggerEvent:withArgs:forObject:forWebView:]",
+   "+[PathCommands ensureFolder:]",
+   "+[Setting buildTime]",
+   "+[TyporaUtils addDict]",
+   "+[TyporaUtils createWhenNonExist:error:]",
+   "+[TyporaUtils initSettings]",
+   "+[TyporaUtils initThemes:doBackup:]",
+   "+[TyporaUtils mergeContentsOfPath:intoPath:error:]",
+   "+[TyporaUtils setupFirstTime]",
+   "+[Utils jsonStringToObject:]",
+   "+[iPicUploadHelper delay:then:]",
+   "-[ClipboardCommands getHTMLFromRTFD]",
+   "-[CommandBridge callHandler:data:responseCallback:]",
+   "-[DocWebView .cxx_destruct]",
+   "-[DocWebView draggingEntered:]",
+   "-[DocWebView prepareForDragOperation:]",
+   "-[DocWebView(WK) evaluateJavaScriptImpl:]",
+   "-[DocWebView(WK) webView:decidePolicyForNavigationAction:decisionHandler:]",
+   "-[Document _presentedItemDidChange]",
+   "-[Document backupDocumentSnap:]",
+   "-[Document readFromURL:ofType:error:]",
+   "-[Document revertToContentsOfURL:ofType:error:]",
+   "-[DocumentCommands buildDocumentSnap:]",
+   "-[DocumentCommands setContent:]",
+   "-[DocumentController doNormalOpenDocumentInNewWindowWithContentsOfURL:display:completionHandler:]",
+   "-[DocumentController newDocument_:]",
+   "-[DocumentController openDocumentInNewWindowWithContentsOfURL:display:completionHandler:]",
+   "-[DocumentController reopenDocumentForURL:withContentsOfURL:display:completionHandler:]",
+   "-[IPicBridge doUpdateAllImagesByIPic:onProgress:onComplete:]",
+   "-[ImageCommands uploadByIpic:with:]",
+   "-[LicenseManager quickValidateLicense:]",
+   "-[Notifier initWithCallback:path:andInfo:]",
+   "-[PandocBridge detectPandocPath]",
+   "-[PandocBridge export:to:optArgs:cwd:onBefore:onAfter:]",
+   "-[PandocBridge runTask:input:onBefore:onAfter:]",
+   "-[QuickOpenCommands gatheredInitFiles:]",
+   "-[SpawnTask launch:]",
+   "-[TyApplicationDelegate applicationDidFinishLaunching:]",
+   "-[TyApplicationDelegate doSetTheme:]",
+   "-[TyApplicationDelegate prepSentry]",
+   "-[TyApplicationDelegate reopenClosedFile:]",
+   "-[TyPDFEngine redrawPDFContent:withOption:]",
+   "-[TyWindowController(Export) exportWithPandocFinishCallback:output:error:withOption:withArgs:]",
+   "-[TyWindowController(Export) printOperationDidRun:success:contextInfo:]",
+   "-[TyWindowController(Files) openInTypora:forceInNewWindow:]",
+   "-[TyWindowController(Files) postSetDocument:]",
+   "-[TyWindowController(Search) onClose:from:]",
+   "-[TyWindowController(Search) prepTask:]",
+   "-[TyWindowController(Search) search:args:caseSensitive:wholeWord:useRegexp:]",
+   "-[Updater updaterDidRelaunchApplication:]",
+   "-[WKWebViewJavascriptBridge WKFlushMessageQueue]",
+   "-[WVPResponse respondWithImage:mimeType:]",
+   "-[WebViewDelegate webView:addMessageToConsole:]",
+   "-[WebViewJavascriptBridgeBase _log:json:]",
+   "-[WebViewJavascriptBridgeBase flushMessageQueue:]",
+   "-[WebViewJavascriptBridgeBase handleMessage:]",
+   "-[WebViewJavascriptBridgeBase logUnkownMessage:]",
+   "-[WindowCommands setup]",
+   "-[YPObject initWithData:first:second:]",
+   "-[YPObjectReference initWithReferenceString:]",
+   "-[iPicPasteboardHelper parseUploadResult:]"
+  ]
+ ],
+ [
+  "0x100099470",
+  "userOp",
+  [
+   "+[JSEventHelper triggerEvent:withArgs:forObject:forWebView:]",
+   "+[PathCommands ensureFolder:]",
+   "+[Setting buildTime]",
+   "+[TyporaUtils addDict]",
+   "+[TyporaUtils createWhenNonExist:error:]",
+   "+[TyporaUtils initSettings]",
+   "+[TyporaUtils initThemes:doBackup:]",
+   "+[TyporaUtils mergeContentsOfPath:intoPath:error:]",
+   "+[TyporaUtils setupFirstTime]",
+   "+[Utils jsonStringToObject:]",
+   "+[iPicUploadHelper delay:then:]",
+   "-[ClipboardCommands getHTMLFromRTFD]",
+   "-[CommandBridge callHandler:data:responseCallback:]",
+   "-[DocWebView .cxx_destruct]",
+   "-[DocWebView draggingEntered:]",
+   "-[DocWebView prepareForDragOperation:]",
+   "-[DocWebView(WK) evaluateJavaScriptImpl:]",
+   "-[DocWebView(WK) webView:decidePolicyForNavigationAction:decisionHandler:]",
+   "-[Document _presentedItemDidChange]",
+   "-[Document backupDocumentSnap:]",
+   "-[Document readFromURL:ofType:error:]",
+   "-[Document revertToContentsOfURL:ofType:error:]",
+   "-[DocumentCommands buildDocumentSnap:]",
+   "-[DocumentCommands setContent:]",
+   "-[DocumentController doNormalOpenDocumentInNewWindowWithContentsOfURL:display:completionHandler:]",
+   "-[DocumentController newDocument_:]",
+   "-[DocumentController openDocumentInNewWindowWithContentsOfURL:display:completionHandler:]",
+   "-[DocumentController reopenDocumentForURL:withContentsOfURL:display:completionHandler:]",
+   "-[IPicBridge doUpdateAllImagesByIPic:onProgress:onComplete:]",
+   "-[ImageCommands uploadByIpic:with:]",
+   "-[LicenseManager quickValidateLicense:]",
+   "-[Notifier initWithCallback:path:andInfo:]",
+   "-[PandocBridge detectPandocPath]",
+   "-[PandocBridge export:to:optArgs:cwd:onBefore:onAfter:]",
+   "-[PandocBridge runTask:input:onBefore:onAfter:]",
+   "-[QuickOpenCommands gatheredInitFiles:]",
+   "-[SpawnTask launch:]",
+   "-[TyApplicationDelegate applicationDidFinishLaunching:]",
+   "-[TyApplicationDelegate doSetTheme:]",
+   "-[TyApplicationDelegate prepSentry]",
+   "-[TyApplicationDelegate reopenClosedFile:]",
+   "-[TyPDFEngine redrawPDFContent:withOption:]",
+   "-[TyWindowController(Export) exportWithPandocFinishCallback:output:error:withOption:withArgs:]",
+   "-[TyWindowController(Export) printOperationDidRun:success:contextInfo:]",
+   "-[TyWindowController(Files) openInTypora:forceInNewWindow:]",
+   "-[TyWindowController(Files) postSetDocument:]",
+   "-[TyWindowController(Search) onClose:from:]",
+   "-[TyWindowController(Search) prepTask:]",
+   "-[TyWindowController(Search) search:args:caseSensitive:wholeWord:useRegexp:]",
+   "-[Updater updaterDidRelaunchApplication:]",
+   "-[WKWebViewJavascriptBridge WKFlushMessageQueue]",
+   "-[WVPResponse respondWithImage:mimeType:]",
+   "-[WebViewDelegate webView:addMessageToConsole:]",
+   "-[WebViewJavascriptBridgeBase _log:json:]",
+   "-[WebViewJavascriptBridgeBase flushMessageQueue:]",
+   "-[WebViewJavascriptBridgeBase handleMessage:]",
+   "-[WebViewJavascriptBridgeBase logUnkownMessage:]",
+   "-[WindowCommands setup]",
+   "-[YPObject initWithData:first:second:]",
+   "-[YPObjectReference initWithReferenceString:]",
+   "-[iPicPasteboardHelper parseUploadResult:]"
+  ]
+ ],
+ [
+  "0x10009994c",
+  "CloseFD",
+  [
+   "-[FileCloseQueue close:]",
+   "-[FileCloseQueue close:and:and:and:]"
+  ]
+ ],
+ [
+  "0x100099c45",
+  "NSConcreteTextStorage",
+  [
+   "+[NSObject(PrivateSwizzleCategory) load]"
+  ]
+ ],
+ [
+  "0x10009ef44",
+  "Annots",
+  [
+   "-[TyPDFEngine repairURLForPage:on:withPageNo:]"
+  ]
+ ],
+ [
+  "0x10009ef4b",
+  "A",
+  [
+   "-[TyPDFEngine repairURLForPage:on:withPageNo:]"
+  ]
+ ],
+ [
+  "0x10009ef4d",
+  "URI",
+  [
+   "-[TyPDFEngine repairURLForPage:on:withPageNo:]"
+  ]
+ ],
+ [
+  "0x10009ef51",
+  "Rect",
+  [
+   "-[TyPDFEngine repairURLForPage:on:withPageNo:]"
+  ]
+ ],
+ [
+  "0x1000a1493",
+  "Dec 30 2025",
+  [
+   "+[Setting buildTime]"
+  ]
+ ],
+ [
+  "0x1000a14d8",
+  "1.2.12",
+  [
+   "-[IPicUploadWindowController .cxx_destruct]"
+  ]
+ ],
+ [
+  "0x1000a3693",
+  "SpawnTask",
+  [
+   "-[SpawnTask launch:]"
+  ]
+ ],
+ [
+  "0x1000a37a7",
+  "IOPlatformExpertDevice",
+  [
+   "+[LicenseManager rawMachineId]"
+  ]
+ ],
+ [
+  "0x1000a4653",
+  "kCFAllocatorNull",
+  [
+   "-[DocWebView .cxx_destruct]"
+  ]
+ ],
+ [
+  "0x1000a4664",
+  "CFDataCreateWithBytesNoCopy",
+  [
+   "-[DocWebView .cxx_destruct]"
+  ]
+ ],
+ [
+  "0x1000a4680",
+  "CFPropertyListCreateWithData",
+  [
+   "-[DocWebView .cxx_destruct]"
+  ]
+ ],
+ [
+  "0x1000a469d",
+  "CFPropertyListCreateFromXMLData",
+  [
+   "-[DocWebView .cxx_destruct]"
+  ]
+ ],
+ [
+  "0x1000a46bd",
+  "CFStringCreateWithCStringNoCopy",
+  [
+   "-[DocWebView .cxx_destruct]"
+  ]
+ ],
+ [
+  "0x1000a46dd",
+  "CFDictionaryGetValue",
+  [
+   "-[DocWebView .cxx_destruct]"
+  ]
+ ],
+ [
+  "0x1000a46f2",
+  "CFGetTypeID",
+  [
+   "-[DocWebView .cxx_destruct]"
+  ]
+ ],
+ [
+  "0x1000a46fe",
+  "CFStringGetTypeID",
+  [
+   "-[DocWebView .cxx_destruct]"
+  ]
+ ],
+ [
+  "0x1000a4710",
+  "CFStringGetCString",
+  [
+   "-[DocWebView .cxx_destruct]"
+  ]
+ ],
+ [
+  "0x1000a4723",
+  "CFRelease",
+  [
+   "-[DocWebView .cxx_destruct]"
+  ]
+ ],
+ [
+  "0x1000a472d",
+  "/System/Library/CoreServices/SystemVersion.plist",
+  [
+   "-[DocWebView .cxx_destruct]"
+  ]
+ ],
+ [
+  "0x1000a475e",
+  "r",
+  [
+   "-[DocWebView .cxx_destruct]"
+  ]
+ ],
+ [
+  "0x1000a4760",
+  "ProductVersion",
+  [
+   "-[DocWebView .cxx_destruct]"
+  ]
+ ],
+ [
+  "0x1000a476f",
+  "%d.%d.%d",
+  [
+   "-[DocWebView .cxx_destruct]"
+  ]
+ ]
+]

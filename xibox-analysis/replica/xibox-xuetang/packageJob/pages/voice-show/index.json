@@ -1,0 +1,9 @@
+{
+  "window": {
+    "navigationBarTitleText": "有声演播",
+    "enablePullDownRefresh": true,
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black"
+  }
+}

@@ -1,0 +1,7 @@
+,名称,普通攻击(未解锁技能),技能列表,,
+id:number,name:string,skillNormal:number,skills:inttable,spine:string,range:number
+1,大黄蜂,100,101:102:103:104,droid-yellow,1.15
+2,蓝鲸,200,201:202:203:204,droid-blue,1.15
+3,昆虫女王,300,301:302:303:304,droid-green,1.15
+4,战争机器,400,401:402:403:404,droid-red,1.15
+5,天网,500,501:502:503:504,droid-purple,1.15

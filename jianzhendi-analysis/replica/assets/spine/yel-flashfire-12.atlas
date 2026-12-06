@@ -1,0 +1,97 @@
+
+yel-flashfire-12.png
+size: 500,84
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+arm
+  rotate: true
+  xy: 296, 6
+  size: 32, 60
+  orig: 32, 60
+  offset: 0, 0
+  index: -1
+body1
+  rotate: true
+  xy: 287, 40
+  size: 41, 89
+  orig: 41, 91
+  offset: 0, 1
+  index: -1
+body1xbase
+  rotate: true
+  xy: 93, 29
+  size: 52, 98
+  orig: 52, 98
+  offset: 0, 0
+  index: -1
+body2
+  rotate: true
+  xy: 193, 36
+  size: 45, 92
+  orig: 45, 96
+  offset: 0, 0
+  index: -1
+deco1
+  rotate: false
+  xy: 467, 27
+  size: 31, 54
+  orig: 43, 54
+  offset: 7, 0
+  index: -1
+deco2
+  rotate: false
+  xy: 423, 6
+  size: 42, 75
+  orig: 42, 75
+  offset: 0, 0
+  index: -1
+eye1
+  rotate: true
+  xy: 399, 66
+  size: 15, 20
+  orig: 16, 21
+  offset: 1, 1
+  index: -1
+fire1
+  rotate: true
+  xy: 378, 54
+  size: 27, 19
+  orig: 33, 26
+  offset: 3, 2
+  index: -1
+firex1
+  rotate: true
+  xy: 93, 2
+  size: 25, 57
+  orig: 25, 57
+  offset: 0, 0
+  index: -1
+gun1
+  rotate: true
+  xy: 152, 4
+  size: 23, 59
+  orig: 37, 59
+  offset: 11, 0
+  index: -1
+guna1
+  rotate: true
+  xy: 358, 11
+  size: 27, 63
+  orig: 37, 69
+  offset: 9, 3
+  index: -1
+light1
+  rotate: false
+  xy: 213, 2
+  size: 81, 32
+  orig: 111, 58
+  offset: 15, 13
+  index: -1
+up1
+  rotate: false
+  xy: 2, 11
+  size: 89, 70
+  orig: 89, 70
+  offset: 0, 0
+  index: -1

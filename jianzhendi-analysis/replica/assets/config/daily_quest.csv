@@ -1,0 +1,14 @@
+,,,,电池 能量(当前等级x倍),钻石 能量,基地碎片 能量,,,,
+type:string,easy_value:number,med_value:number,hard_value:number,easy_reward:string,med_reward:string,hard_reward:string,easy_rate:number,normal_rate:number,hard_rate:number,desc:string
+KILL_ENEMY,250,500,750,100|12,5|24,2|24,40,9,11,击杀x个敌人
+KILL_BOSS,1,2,3,100|12,5|24,2|24,40,9,11,击杀x个首领
+BUY_TOWER,75,150,225,100|12,5|24,2|24,40,9,11,购买x个塔
+OPEN_BOX,2,3,4,100|12,5|24,2|24,39,9,12,开x次宝箱
+BOOST_SPEED,2,4,6,100|12,5|24,2|24,46,5,2,使用x次攻击加倍
+BOOST_ENERGY,2,4,6,100|12,5|24,2|24,46,5,2,使用x次能量助推
+EXTRA_SLOT,2,4,6,100|12,5|24,2|24,46,5,2,开启x次额外插槽
+USE_SKILL,10,15,20,100|12,5|24,2|24,40,10,10,使用x次炸弹
+GET_AIRCRAFT,3,5,7,100|12,5|24,2|24,37,13,13,领取无人机优惠x次
+GET_REACTOR,360,540,720,100|12,5|24,2|24,37,13,13,给反应堆充能x
+CLAIM_OFFLINE,120,240,360,100|12,5|24,2|24,37,13,13,从市民捐赠获得x能量
+SHARE_GAME,1,1,1,100|12,5|24,2|24,0,0,1,分享游戏x次

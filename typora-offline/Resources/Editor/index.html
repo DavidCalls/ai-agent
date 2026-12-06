@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>墨笺</title>
+    <script>
+        // 宿主可能来不及注入这个标记，所以先自己判断一次。
+        (function () {
+            var host = (navigator.userAgent.indexOf("Windows") !== -1) ? "windows" : "mac";
+            document.documentElement.dataset.host = host;
+        })();
+    </script>
+    <link rel="stylesheet" href="vendor/katex/katex.min.css">
+    <link rel="stylesheet" href="design-system.css">
+    <link rel="stylesheet" href="themes.css">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="polish.css">
+    <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+    <div id="app">
+        <header id="winbar">
+            <span class="brand"><img class="brand-icon" src="assets/mojian-logo.png" alt="">墨笺</span>
+            <nav class="winmenus">
+                <div class="menu">
+                    <button type="button">文件</button>
+                    <div class="menu-pop">
+                        <button type="button" data-post="openFile">打开</button>
+                        <button type="button" data-post="save">保存</button>
+                        <button type="button" data-post="saveAs">另存为</button>
+                    </div>
+                </div>
+                <div class="menu">
+                    <button type="button">编辑</button>
+                    <div class="menu-pop">
+                        <button type="button" data-command="undo">撤销</button>
+                        <button type="button" data-command="redo">重做</button>
+                        <button type="button" data-command="find">查找</button>
+                        <button type="button" data-command="polish">润色</button>
+                    </div>
+                </div>
+                <div class="menu">
+                    <button type="button">段落</button>
+                    <div class="menu-pop" id="paragraph-menu">
+                        <button type="button" data-command="h1">一级标题</button>
+                        <button type="button" data-command="h2">二级标题</button>
+                        <button type="button" data-command="paragraph">正文</button>
+                        <button type="button" data-command="quote">引用</button>
+                        <button type="button" data-command="ul">无序列表</button>
+                        <button type="button" data-command="ol">有序列表</button>
+                        <button type="button" data-command="task">任务列表</button>
+                    </div>
+                </div>
+                <div class="menu">
+                    <button type="button">格式</button>
+                    <div class="menu-pop">
+                        <button type="button" data-command="strong">粗体</button>
+                        <button type="button" data-command="em">斜体</button>
+                        <button type="button" data-command="code">代码</button>
+                        <button type="button" data-command="link">链接</button>
+                        <button type="button" data-command="clear">清除格式</button>
+                    </div>
+                </div>
+                <div class="menu">
+                    <button type="button">显示</button>
+                    <div class="menu-pop">
+                        <button type="button" data-command="outline">大纲</button>
+                        <button type="button" data-command="outlinePrev">上一标题</button>
+                        <button type="button" data-command="outlineNext">下一标题</button>
+                        <button type="button" data-command="source">源码模式</button>
+                        <button type="button" data-command="sidebar">侧边栏</button>
+                        <button type="button" data-command="focus">专注模式</button>
+                    </div>
+                </div>
+                <div class="menu">
+                    <button type="button">AIGC</button>
+                    <div class="menu-pop">
+                        <button type="button" data-command="polish" title="按住 Ctrl，依次按 A、I">润色（Ctrl+A+I）</button>
+                        <button type="button" data-command="aiSettings">模型设置</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <div id="workspace">
+        <aside id="sidebar">
+            <div class="brandline">
+                <img class="seal" src="assets/mojian-logo.png" alt="墨笺">
+                <span class="brand-name">墨笺</span>
+                <button type="button" id="sidebar-close" class="icon-btn" aria-label="关闭侧边栏" title="关闭侧边栏">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                </button>
+            </div>
+            <div class="tabs" role="tablist">
+                <button type="button" data-panel="outline" role="tab" aria-pressed="true">大纲</button>
+                <button type="button" data-panel="files" role="tab" aria-pressed="false">文件</button>
+                <button type="button" data-panel="articles" role="tab" aria-pressed="false">文档</button>
+            </div>
+            <div id="sidebody" tabindex="0"></div>
+        </aside>
+        <div id="stage">
+            <form id="findbar" hidden>
+                <input id="findq" type="text" placeholder="查找" aria-label="查找">
+                <input id="findrep" type="text" placeholder="替换为" aria-label="替换">
+                <button type="button" id="findprev">上一个</button>
+                <button type="button" id="findnext">下一个</button>
+                <button type="button" id="findreplace">替换</button>
+                <button type="button" id="findall">全部替换</button>
+                <button type="button" id="findclose">关闭</button>
+            </form>
+            <section id="polish" hidden>
+                <div class="sheet">
+                    <header class="polish-head">
+                        <div>
+                            <p class="kicker">墨笺 · 润色</p>
+                            <p id="polish-status">正在润色…</p>
+                            <p id="polish-model">当前模型：读取中…</p>
+                        </div>
+                        <div class="polish-head-actions">
+                            <div class="style-picker" id="style-picker" role="radiogroup" aria-label="润色风格"></div>
+                            <button type="button" id="polish-config-toggle" class="soft">模型</button>
+                            <button type="button" id="polish-close">关闭</button>
+                        </div>
+                    </header>
+                    <form id="polish-config" hidden>
+                        <label>接口<input id="ai-base" type="text" placeholder="https://api.minimaxi.com/v1/chat/completions" autocomplete="off" spellcheck="false"></label>
+                        <label>密钥<input id="ai-key" type="password" placeholder="密钥" autocomplete="off"></label>
+                        <label>模型<input id="ai-model" type="text" placeholder="例如 MiniMax-M3" autocomplete="off" spellcheck="false"></label>
+                        <div class="config-actions">
+                            <button type="button" id="ai-test" class="soft">测试连接</button>
+                            <button type="button" id="ai-save" class="soft">保存模型</button>
+                        </div>
+                        <p id="ai-test-result" class="config-result" hidden></p>
+                    </form>
+                    <div id="polish-thread"></div>
+                    <form id="polish-follow">
+                        <input id="polish-ask" type="text" placeholder="继续调整，例如：再短一点" autocomplete="off">
+                        <button type="button" id="polish-send" class="soft" disabled>继续</button>
+                    </form>
+                    <div class="polish-actions">
+                        <button type="button" id="polish-apply" class="primary" disabled>替换原文</button>
+                        <button type="button" id="polish-retry" class="soft">再试一次</button>
+                    </div>
+                </div>
+            </section>
+            <section id="help" hidden>
+                <p>直接在排好版的正文里写。输入 # 空格变成标题，**文字** 变成粗体，回车分段。源码模式在显示菜单里。</p>
+                <p># 标题，**粗体**，*斜体*，`代码`，~~删除线~~，==高亮==，$公式$，``` 代码块，```mermaid 图表，$$ 公式块。</p>
+                <p>列表用 - 或 1. ，任务用 - [ ] ，引用用 &gt; ，表格用竖线，[TOC] 是目录，文首 --- 是属性。</p>
+                <button type="button" id="helpclose" class="soft">知道了</button>
+            </section>
+            <article id="doc"></article>
+            <textarea id="source" spellcheck="false" aria-label="Markdown 源码"></textarea>
+        </div>
+        </div>
+    </div>
+    <footer id="status">
+        <span id="status-text">未命名</span>
+        <span id="status-mode">预览</span>
+    </footer>
+    <datalist id="code-languages"><option value="plaintext"></option><option value="javascript"></option><option value="typescript"></option><option value="java"></option><option value="python"></option><option value="go"></option><option value="rust"></option><option value="c"></option><option value="cpp"></option><option value="csharp"></option><option value="kotlin"></option><option value="swift"></option><option value="sql"></option><option value="json"></option><option value="yaml"></option><option value="toml"></option><option value="xml"></option><option value="html"></option><option value="css"></option><option value="scss"></option><option value="bash"></option><option value="powershell"></option><option value="php"></option><option value="ruby"></option><option value="lua"></option><option value="r"></option><option value="dart"></option><option value="scala"></option><option value="groovy"></option><option value="perl"></option><option value="makefile"></option><option value="dockerfile"></option><option value="nginx"></option><option value="ini"></option><option value="markdown"></option><option value="graphql"></option><option value="protobuf"></option><option value="diff"></option><option value="vue"></option><option value="svelte"></option><option value="objective-c"></option><option value="haskell"></option><option value="elixir"></option><option value="clojure"></option><option value="matlab"></option><option value="assembly"></option><option value="latex"></option></datalist>
+    <div id="codemenu" hidden role="menu" aria-label="代码块操作">
+        <label>语言 <input data-code-language list="code-languages" aria-label="代码语言" placeholder="自动识别 / 自定义语言"></label>
+        <button type="button" data-code-delete role="menuitem">删除代码块</button>
+    </div>
+    <div id="tablemenu" hidden role="menu" aria-label="表格行列操作"></div>
+    <div id="editmenu" hidden role="menu">
+        <button type="button" data-edit="cut">剪切</button>
+        <button type="button" data-edit="copy">拷贝</button>
+        <button type="button" data-edit="paste">粘贴</button>
+        <button type="button" data-edit="polish">AI 润色</button>
+    </div>
+    <script src="vendor/katex/katex.min.js"></script>
+    <script src="vendor/mermaid/mermaid.min.js"></script>
+    <script src="markdown.js"></script>
+    <script src="shortcuts.js"></script>
+    <script src="editor.js"></script>
+</body>
+</html>

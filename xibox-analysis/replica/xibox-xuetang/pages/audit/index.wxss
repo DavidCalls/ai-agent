@@ -1,0 +1,85 @@
+.index-module__main-title___zAYzm{color:#111;display:block;font-size:36rpx;font-weight:600;line-height:50rpx;padding-bottom:12rpx;position:relative;text-align:center;top:-4rpx;width:100%}
+.index-module__main-title___zAYzm:after{background:-webkit-gradient(linear,left top,right top,from(#ff4c2e),to(#ffa697));background:-webkit-linear-gradient(left,#ff4c2e,#ffa697);background:linear-gradient(90deg,#ff4c2e,#ffa697);border-radius:4rpx;bottom:-4rpx;content:" ";height:8rpx;left:50%;position:absolute;-webkit-transform:translateX(-50%);-ms-transform:translateX(-50%);transform:translateX(-50%);width:40rpx}
+.index-module__article-list___bmwwj{padding-top:20rpx}
+.index-module__article-item___y8Fdk{background:#fff;border-radius:40rpx;margin:auto auto 48rpx;position:relative;width:580rpx}
+.index-module__article-item___y8Fdk .index-module__cover-img___by3im{border-radius:24rpx 24rpx 0 0;display:block;height:386rpx;width:580rpx}
+.index-module__article-item___y8Fdk .index-module__footer___vnCeT{display:block;padding:32rpx 40rpx}
+.index-module__article-item___y8Fdk .index-module__title___iEsGZ{color:#151517;font-size:32rpx}
+.index-module__article-item___y8Fdk .index-module__sub-title___uDI95{color:#909399;font-size:24rpx;padding-top:16rpx}
+.index-module__person-info-ctn___j2Gvs{background:#f7f7f7;height:100%;width:100%}
+.index-module__person-info-bg___P7sX9{-ms-flex-pack:center;background:-webkit-gradient(linear,left top,left bottom,from(#ff4c2e),to(rgba(255,124,102,0)));background:-webkit-linear-gradient(top,#ff4c2e,rgba(255,124,102,0));background:linear-gradient(180deg,#ff4c2e,rgba(255,124,102,0));background-repeat:no-repeat;background-size:cover;display:-webkit-flex;display:-ms-flexbox;display:flex;height:496rpx;-webkit-justify-content:center;justify-content:center;opacity:.1;position:absolute;top:0;width:100%}
+.index-module__person-card-ctn___pj7b3{padding:32rpx 30rpx;position:absolute;width:100%}
+.index-module__person-card___nm6jx{background:#fff;border-radius:16rpx;-webkit-box-shadow:0rpx 4rpx 40rpx 0rpx rgba(0,0,0,.04);box-shadow:0rpx 4rpx 40rpx 0rpx rgba(0,0,0,.04);display:-webkit-flex;display:-ms-flexbox;display:flex;height:208rpx;padding:40rpx}
+.index-module__person-card-modify___VrPvV{-ms-flex-pack:center;-ms-flex-align:center;-webkit-align-items:center;align-items:center;background:#fff;border:2rpx solid #cfd2db;border-radius:44rpx;color:#35383e;display:-webkit-flex;display:-ms-flexbox;display:flex;font-size:24rpx;font-weight:400;height:48rpx;-webkit-justify-content:center;justify-content:center;line-height:28rpx;width:136rpx}
+.index-module__person-card-text___p6DfE{-ms-flex-negative:0;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;-webkit-flex-shrink:0;flex-shrink:0;margin-left:24rpx;margin-top:6rpx}
+.index-module__person-card-text-name___GzXTK{color:#151517;font-size:36rpx;font-weight:500;line-height:36rpx;max-width:330rpx;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.index-module__person-card-right___e7lS5{-ms-flex-align:center;-ms-flex-pack:end;-webkit-align-items:center;align-items:center;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-justify-content:flex-end;justify-content:flex-end;width:100%}
+.index-module__cert-card___sXWwP{-ms-flex-align:center;-webkit-align-items:center;align-items:center;background:#fff;border-radius:16rpx;-webkit-box-shadow:0rpx 4rpx 40rpx 0rpx rgba(0,0,0,.04);box-shadow:0rpx 4rpx 40rpx 0rpx rgba(0,0,0,.04);display:-webkit-flex;display:-ms-flexbox;display:flex;height:120rpx;margin-top:24rpx;padding:32rpx 20rpx 32rpx 40rpx;width:100%}
+.index-module__cert-card-icon___ctFlJ{-ms-flex-negative:0;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-shrink:0;flex-shrink:0;height:56rpx;width:56rpx}
+.index-module__cert-card-text___mnsD0{-ms-flex-negative:0;color:#151517;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-shrink:0;flex-shrink:0;font-size:32rpx;font-weight:500;line-height:44rpx;margin-left:24rpx}
+.index-module__cert-card-arrow-icon-ctn___iNMY9{-ms-flex-align:center;-ms-flex-pack:end;-webkit-align-items:center;align-items:center;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-justify-content:flex-end;justify-content:flex-end;width:100%}
+.index-module__cert-card-arrow-icon___YbBdv{height:32rpx;width:32rpx}
+.index-module__cert-card-number-icon___oMOSC{-ms-flex-pack:center;-ms-flex-align:center;-webkit-align-items:center;align-items:center;background:#f94616;border-radius:14rpx;display:-webkit-flex;display:-ms-flexbox;display:flex;height:28rpx;-webkit-justify-content:center;justify-content:center;width:40rpx}
+.index-module__cert-card-number-icon-text___szEo9{color:#fff;font-family:PingFangSC-Semibold,PingFang SC;font-size:16rpx;font-weight:600;height:20rpx;line-height:22rpx;text-align:center;width:20rpx}
+.index-module__person-split-card-ctn___maL1G{display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;margin-top:24rpx;width:100%}
+.index-module__person-split-card___HiDD8{-ms-flex-align:center;-webkit-align-items:center;align-items:center;background:#fff;display:-webkit-flex;display:-ms-flexbox;display:flex;height:120rpx;padding-left:32rpx;padding-right:20rpx;width:100%}
+.index-module__person-split-card-1___oG0Tj{border-radius:16rpx 16rpx 0 0}
+.index-module__person-split-card-2___C9vaC{border-radius:0 0 16rpx 16rpx}
+.index-module__person-split-card-text___PwecA{font-size:28rpx}
+.index-module__person-split-card-image___zDS8C{height:48rpx;width:48rpx}
+.index-module__person-avatar-wrap___ZqQrB{position:relative}
+.index-module__person-avatar-wrap___ZqQrB .index-module__platform-icon___xUZJb{border:2rpx solid #fff;border-radius:10rpx;bottom:0;-webkit-box-sizing:content-box;box-sizing:content-box;height:32rpx;position:absolute;right:0;width:32rpx}
+.index-module__person-avatar___FtovW{border-radius:50%;height:128rpx;width:128rpx}
+.index-module__person-avatar-ctn___kNBKI{margin-top:98rpx;text-align:center}
+.index-module__uid___cGDD4{color:#909399;font-size:24rpx;line-height:24rpx;margin-top:14rpx}
+.index-module__version___aQgjU{color:#909399;font-size:24rpx;font-weight:400;line-height:24rpx;margin-top:16rpx}
+.index-module__person-detail___MEHDI{-ms-flex-pack:justify;-ms-flex-align:center;-webkit-align-items:center;align-items:center;display:-webkit-flex;display:-ms-flexbox;display:flex;height:92rpx;-webkit-justify-content:space-between;justify-content:space-between;margin-bottom:24rpx;padding:0 68rpx 0 40rpx}
+.index-module__person-detail-ctn___G9zaY{margin-top:72rpx;width:100%}
+.index-module__person-detail-prop___Q9VYu{color:#030b18;font-size:28rpx;font-weight:600;line-height:40rpx}
+.index-module__person-detail-value___WmiQx{color:#a5a8ae;font-size:28rpx;font-weight:400;line-height:40rpx;position:relative}
+.index-module__person-detail-subtitle___RG_AP{color:#666;font-size:24rpx;font-weight:400}
+.index-module__gray-icon___XAfg1{height:18rpx;position:absolute;right:-28rpx;width:12rpx}
+.index-module__account-icon___UYxOg{top:12rpx}
+.index-module__modal-btn-ctn___hAZga{-ms-flex-pack:center;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-justify-content:center;justify-content:center}
+.index-module__modal-btn-ctn___hAZga .index-module__modal-btn___yTA8a{background-color:#f2f2f2;border-radius:46rpx;bottom:88rpx;color:rgba(0,0,0,.314);font-size:34rpx;font-weight:600;height:92rpx;line-height:92rpx;position:absolute;text-align:center;width:560rpx}
+.index-module__modal-btn-ctn___hAZga .index-module__active___yXz07{background:-webkit-gradient(linear,right top,left top,from(#ff4c2e),to(#ff6f57));background:-webkit-linear-gradient(right,#ff4c2e,#ff6f57);background:linear-gradient(270deg,#ff4c2e,#ff6f57);color:#fff}
+.index-module__liebian-flat-ctn___gxPb2{-ms-flex-align:center;-webkit-align-items:center;align-items:center;border-radius:16rpx;display:-webkit-flex;display:-ms-flexbox;display:flex;height:136rpx;margin:24rpx 0;width:100%}
+.index-module__liebian-flat-ctn___gxPb2 .index-module__liebian-flat-img___fvAbP{border-radius:16rpx;height:100%;width:100%}
+.index-module__cert-flat-ctn___Lt70o{-ms-flex-align:center;-webkit-align-items:center;align-items:center;background:#fff;border-radius:16rpx;display:-webkit-flex;display:-ms-flexbox;display:flex;height:208rpx;margin:24rpx 0;width:100%}
+.index-module__cert-el-ctn___jSbp3{-ms-flex-pack:center;-ms-flex-align:center;-webkit-align-items:center;align-items:center;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;position:relative;width:33.3%}
+.index-module__cert-el-icon___LlWNT{height:80rpx;width:80rpx}
+.index-module__cert-el-txt___Ulm5h{color:#606266;font-size:24rpx;font-weight:400;line-height:34rpx;margin-top:16rpx}
+.index-module__cert-el-unread___WzCXl{-ms-flex-pack:center;-ms-flex-align:center;-webkit-align-items:center;align-items:center;background:#111;border-radius:14rpx;color:#fff;display:-webkit-flex;display:-ms-flexbox;display:flex;font-size:16rpx;font-weight:600;height:28rpx;-webkit-justify-content:center;justify-content:center;line-height:22rpx;position:absolute;right:18%;top:0;width:40rpx}
+body{background:#f5f5f5}
+.styles-module__wrapper___nsWQn{padding-bottom:132rpx}
+.styles-module__body___sbhF0{padding:40rpx 0}
+.styles-module__tabbar___j7IwW{-ms-flex-pack:justify;background:#fff;bottom:0;display:-webkit-flex;display:-ms-flexbox;display:flex;height:96rpx;-webkit-justify-content:space-between;justify-content:space-between;position:fixed;width:100vw}
+.styles-module__tabbar___j7IwW .styles-module__item___LRQef{-ms-flex-pack:center;-ms-flex-align:center;-webkit-align-items:center;align-items:center;color:#9b9b9b;display:-webkit-flex;display:-ms-flexbox;display:flex;font-size:20rpx;height:100%;-webkit-justify-content:center;justify-content:center;text-align:center;width:33%}
+.styles-module__tabbar___j7IwW .styles-module__item___LRQef.styles-module__active___BfSPz .styles-module__icon___t8chw{-webkit-filter:none!important;filter:none!important}
+.styles-module__tabbar___j7IwW .styles-module__icon___t8chw{display:block;-webkit-filter:grayscale(1);filter:grayscale(1);height:48rpx;width:48rpx}
+.styles-module__camp-item___IHFTD{-ms-flex-align:center;-ms-flex-pack:center;-webkit-align-items:center;align-items:center;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-justify-content:center;justify-content:center;padding:20rpx;position:relative}
+.styles-module__camp-item___IHFTD .styles-module__camp-item-inner___DdrgZ{position:relative}
+.styles-module__camp-item___IHFTD .styles-module__camp-cover___fSUw6{border-radius:20rpx;height:312rpx;width:580rpx}
+.styles-module__camp-item___IHFTD .styles-module__join-btn___LPFY1{background-color:rgba(0,0,0,.3);border-radius:40rpx;bottom:24rpx;color:#fff;font-size:24rpx;padding:8rpx 16rpx;position:absolute;right:8rpx}
+.styles-module__person-info-ctn___j_ajp{-ms-flex-pack:center;-ms-flex-align:center;-webkit-align-items:center;align-items:center;background-color:#fff;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-justify-content:center;justify-content:center;padding:40rpx;width:100%}
+.styles-module__person-info-ctn___j_ajp .styles-module__person-info-ctn-inner___U_R9H{display:-webkit-flex;display:-ms-flexbox;display:flex}
+.styles-module__person-info-ctn___j_ajp .styles-module__person-image___IQ3BF{border-radius:50rpx;height:100rpx;width:100rpx}
+.styles-module__person-info-ctn___j_ajp .styles-module__person-detail___xeUUD{-ms-flex-pack:center;color:#333;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;margin-left:32rpx}
+.styles-module__person-info-ctn___j_ajp .styles-module__person-detail-title___aci8L{font-size:32rpx;font-weight:600;line-height:34rpx}
+.styles-module__person-info-ctn___j_ajp .styles-module__person-detail-content___FmGw7{font-size:24rpx;font-weight:400;line-height:34rpx;margin-top:10rpx}
+.styles-module__unlogin___AE3qk{height:100%;width:100%}
+.styles-module__unlogin___AE3qk .styles-module__login-guide___yn52A{-ms-flex-pack:center;-ms-flex-align:center;-webkit-align-items:center;align-items:center;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-justify-content:center;justify-content:center;margin-top:200rpx;position:relative}
+.styles-module__unlogin___AE3qk .styles-module__login-guide___yn52A > wx-image{height:320rpx;width:306rpx}
+.styles-module__unlogin___AE3qk .styles-module__login-guide-tip___GsLm0{color:#606266;display:block;font-size:28rpx;margin-top:96rpx;text-align:center;width:100%}
+.styles-module__unlogin___AE3qk .styles-module__login-btn___Nu7TO{background:-webkit-linear-gradient(250deg,#ff4c2e,#ff7c66);background:linear-gradient(200deg,#ff4c2e,#ff7c66);border-radius:46rpx;color:#fff;display:block;font-size:32rpx;font-weight:600;height:92rpx;line-height:92rpx;margin:96rpx auto auto;text-align:center;width:560rpx}
+.styles-module__person-info-audit-ctn___nM8Hr{background:#f7f7f7;height:100%;width:100%}
+.styles-module__person-info-bg___nQZCu{-ms-flex-pack:center;background-repeat:no-repeat;background-size:cover;display:-webkit-flex;display:-ms-flexbox;display:flex;height:496rpx;-webkit-justify-content:center;justify-content:center;position:absolute;top:0;width:100%}
+.styles-module__person-card___I6qYa{display:-webkit-flex;display:-ms-flexbox;display:flex;position:relative}
+.styles-module__person-card-ctn___dNkGP{border-bottom:2rpx solid silver;margin-top:48rpx;padding:32rpx 30rpx;width:100%}
+.styles-module__person-avatar-wrap___sCR_5{position:relative}
+.styles-module__person-avatar-wrap___sCR_5 .styles-module__platform-icon___HOmop{border:2rpx solid #fff;border-radius:10rpx;bottom:0;-webkit-box-sizing:content-box;box-sizing:content-box;height:32rpx;position:absolute;right:0;width:32rpx}
+.styles-module__person-avatar___f6oHq{border-radius:50%;height:128rpx;width:128rpx}
+.styles-module__person-avatar-ctn___ICynK{margin-top:98rpx;text-align:center}
+.styles-module__person-login___ynTGm{margin-left:32rpx;margin-top:4rpx}
+.styles-module__person-audit-tip-ctn_____FI3{-ms-flex-pack:center;-ms-flex-align:center;-webkit-align-items:center;align-items:center;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center}
+.styles-module__person-audit-tip-pic___gIToG{height:320rpx;width:320rpx}

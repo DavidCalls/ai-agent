@@ -1,0 +1,111 @@
+
+yel-flashfire-34.png
+size: 404,152
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+arm
+  rotate: true
+  xy: 214, 3
+  size: 41, 67
+  orig: 42, 76
+  offset: 1, 9
+  index: -1
+arm2
+  rotate: true
+  xy: 124, 2
+  size: 42, 88
+  orig: 42, 92
+  offset: 0, 4
+  index: -1
+body1
+  rotate: false
+  xy: 122, 46
+  size: 50, 104
+  orig: 50, 108
+  offset: 0, 4
+  index: -1
+body1xbase
+  rotate: false
+  xy: 64, 45
+  size: 56, 105
+  orig: 56, 105
+  offset: 0, 0
+  index: -1
+body2
+  rotate: false
+  xy: 2, 27
+  size: 60, 123
+  orig: 60, 127
+  offset: 0, 4
+  index: -1
+deco1
+  rotate: true
+  xy: 283, 4
+  size: 49, 81
+  orig: 54, 81
+  offset: 5, 0
+  index: -1
+deco2
+  rotate: false
+  xy: 174, 46
+  size: 47, 104
+  orig: 47, 109
+  offset: 0, 0
+  index: -1
+eye1
+  rotate: false
+  xy: 33, 4
+  size: 16, 21
+  orig: 17, 22
+  offset: 1, 1
+  index: -1
+fire1
+  rotate: false
+  xy: 2, 4
+  size: 29, 21
+  orig: 35, 28
+  offset: 3, 2
+  index: -1
+firex1
+  rotate: false
+  xy: 366, 11
+  size: 27, 61
+  orig: 27, 61
+  offset: 0, 0
+  index: -1
+gun1
+  rotate: false
+  xy: 371, 78
+  size: 31, 72
+  orig: 31, 72
+  offset: 0, 0
+  index: -1
+guna1
+  rotate: false
+  xy: 337, 74
+  size: 32, 76
+  orig: 32, 76
+  offset: 0, 0
+  index: -1
+light1
+  rotate: true
+  xy: 300, 63
+  size: 87, 35
+  orig: 119, 62
+  offset: 16, 14
+  index: -1
+up1
+  rotate: true
+  xy: 223, 55
+  size: 95, 75
+  orig: 95, 75
+  offset: 0, 0
+  index: -1
+z
+  rotate: true
+  xy: 51, 6
+  size: 19, 71
+  orig: 19, 75
+  offset: 0, 4
+  index: -1

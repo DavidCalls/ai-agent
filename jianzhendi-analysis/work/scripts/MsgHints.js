@@ -1,0 +1,5 @@
+// module: MsgHints
+// uuid: 922a144cLRCbrDv5hv5JyP8
+// label: MsgHints
+// deps: ../manager/PoolMgr":"PoolMgr, ../utils/Utils":"Utils
+{cc._RF.push(t,"922a144cLRCbrDv5hv5JyP8","MsgHints"),Object.defineProperty(a,"__esModule",{value:!0});var n=e("../utils/Utils"),o=e("../manager/PoolMgr"),i=cc._decorator,c=i.ccclass,s=(i.property,function(e){function t(){return null!==e&&e.apply(this,arguments)||this}var a;return __extends(t,e),a=t,t.show=function(e){if(""!=e)if(null!=a._prefab){if(0!=o.default.Instance().pools["PoolType.MSGHINTS"].size()){var t=o.default.Instance().get("PoolType.MSGHINTS");t.scaleY=0,t.parent=cc.find("Canvas"),t.zIndex=999,t.getChildByName("label").getComponent(cc.Label).string=e,t.getComponent(cc.Animation).play("msghints",0),t.runAction(cc.sequence(cc.delayTime(2),cc.callFunc((function(){o.default.Instance().put("PoolType.MSGHINTS",t)}))))}}else n.default.loadRes("prefab:common/msg_hints",cc.Prefab,(function(t,n){t||(a._prefab=n,o.default.Instance().initPool("PoolType.MSGHINTS",a._prefab,20),a.show(e))}))},t._prefab=null,a=__decorate([c],t)}(cc.Component));a.default=s,cc._RF.pop()}

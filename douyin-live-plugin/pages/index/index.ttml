@@ -1,0 +1,33 @@
+<scroll-view scroll-y="true" class="studio">
+  <view class="topline"><text class="brand">STAGE / ON</text><text class="tag">主播控制台</text></view>
+  <view class="heading">把互动，<text class="highlight">变成高光。</text></view>
+  <view class="subhead">LIVE INTERACTION STUDIO · 直播事件助手</view>
+  <view class="connection"><view class="signal"></view><text>{{channel}} · {{status}}</text></view>
+  <view class="metrics">
+    <view class="metric"><text class="num">{{real.likes}}</text><text class="label">真实点赞</text></view>
+    <view class="metric"><text class="num">{{real.gifts}}</text><text class="label">真实礼物数量</text></view>
+    <view class="metric"><text class="num">{{real.comments}}</text><text class="label">真实评论</text></view>
+  </view>
+  <button class="launch" bindtap="start" disabled="{{busy}}">{{busy ? '舞台已开启' : '开启互动舞台'}} <text>↗</text></button>
+  <view class="section-title"><text>节目试播</text><text class="muted">手动效果，不计入真实数据</text></view>
+  <view class="effects">
+    <view class="effect dance" bindtap="preview" data-kind="dance"><text class="effect-icon">♫</text><text class="effect-name">节拍全开</text><text class="effect-small">试播跳舞 ↗</text></view>
+    <view class="effect funny" bindtap="preview" data-kind="funny"><text class="effect-icon">☺</text><text class="effect-name">快乐失控</text><text class="effect-small">试播整活 ↗</text></view>
+    <view class="effect gift" bindtap="preview" data-kind="gift"><text class="effect-icon">✦</text><text class="effect-name">高光时刻</text><text class="effect-small">试播礼物 ↗</text></view>
+  </view>
+  <view class="rulebox">
+    <view class="section-title"><text>互动规则</text><text class="muted">当前会话生效</text></view>
+    <view class="ruleline"><text>点赞达标 → 跳舞</text><text class="rule-value">{{threshold}} 赞</text></view>
+    <slider min="20" max="500" step="20" value="{{threshold}}" bindchange="changeThreshold" activeColor="#d8fb73" backgroundColor="#353b30" block-color="#d8fb73" block-size="18"/>
+    <view class="ruleline"><text>单次播放时长</text><picker range="{{durationLabels}}" value="{{durationIndex}}" bindchange="changeDuration"><text class="rule-value">{{durationLabels[durationIndex]}} ▾</text></picker></view>
+    <view class="fine">收到礼物 → 高光特效 · 评论「整活」→ 搞笑动作</view>
+  </view>
+  <view class="playback"><view><text class="tiny">NOW PLAYING</text><view class="current">{{current}}</view></view><text class="play-tag">{{source === 'preview' ? '手动试播' : source === 'live' ? '真实互动' : '待机'}}</text><text class="queue">排队 {{queue}}</text></view>
+  <view class="footer-actions"><button bindtap="clearEffects" class="secondary">清空效果队列</button><button bindtap="stop" class="secondary">停止并退出</button></view>
+  <view class="rulebox"><view class="section-title">进房欢迎</view><input class="welcome-input" value="{{welcomeName}}" bindinput="changeWelcomeName" maxlength="16" placeholder="测试观众昵称"/><button class="secondary" bindtap="previewWelcome">预览欢迎文字</button><view class="fine">进房权限审核中，自动触发尚未接通。手机插件语音服务待接入；浏览器页面支持本地语音试听。</view></view>
+  <view class="fine" tt:if="{{displayArea}}">当前平台最大展示区域：{{displayArea}}</view>
+  <view class="error" tt:if="{{error}}">{{error}}</view>
+  <view class="message-toggle" bindtap="toggleDetails">{{details ? '收起' : '查看'}}最近真实互动消息 {{details ? '−' : '+'}}</view>
+  <view class="message-raw" tt:if="{{details}}">{{lastRaw || '尚未收到真实平台消息。手动试播不会生成消息数据。'}}</view>
+  <view class="disclaimer">真实事件仅来自已授权直播间。舞台为内置角色动画，未配置视频素材。进房权限审核中。</view>
+</scroll-view>

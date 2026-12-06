@@ -1,0 +1,8 @@
+抢劫箱,,,,,,,,,,,,,,
+name:string,num_of_slot:number,generator_rate:number,generator_min:number,generator_max:number,crystal_rate:number,crystal_min:number,crystal_max:number,gold_rate:number,gold_amount:number,elec_min:number,elec_max:number,tower_rate:number,tower_min:number,tower_max:number
+gift,4,25,1,2,5,5,10,20,12,950,1200,50,1,3
+boss,4,30,2,2,5,5,10,20,12,950,1200,45,1,3
+level,5,30,1,2,5,5,10,20,12,1750,2500,45,4,8
+rare,5,20,1,1,5,5,10,20,12,1250,1600,55,2,5
+epic,5,20,1,1,5,10,20,20,24,2500,3000,55,5,10
+legend,5,20,1,1,5,25,35,20,48,4500,6000,55,10,20

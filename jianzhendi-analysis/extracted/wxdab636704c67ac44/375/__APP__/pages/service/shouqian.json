@@ -1,0 +1,1 @@
+{"component":true,"usingComponents":{"uni-nav-bar":"../../uni_modules/uni-nav-bar/components/uni-nav-bar/uni-nav-bar","before-apply":"./components/BeforeApply","before-sale":"./components/BeforeSale","before-work":"./components/BeforeWork","before-finish":"./components/BeforeFinish","nfc-sign-dialog":"./components/nfcSignDialog"}}

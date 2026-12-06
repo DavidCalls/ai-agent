@@ -1,0 +1,83 @@
+
+minibot.png
+size: 140,144
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body
+  rotate: false
+  xy: 66, 2
+  size: 51, 30
+  orig: 56, 33
+  offset: 2, 3
+  index: -1
+creep1
+  rotate: false
+  xy: 109, 110
+  size: 24, 32
+  orig: 24, 32
+  offset: 0, 0
+  index: -1
+eye
+  rotate: true
+  xy: 119, 2
+  size: 30, 17
+  orig: 32, 19
+  offset: 1, 1
+  index: -1
+eyelid
+  rotate: false
+  xy: 2, 2
+  size: 31, 9
+  orig: 41, 10
+  offset: 5, 0
+  index: -1
+eyex
+  rotate: false
+  xy: 35, 2
+  size: 9, 9
+  orig: 11, 11
+  offset: 1, 1
+  index: -1
+feet
+  rotate: true
+  xy: 101, 34
+  size: 16, 27
+  orig: 19, 29
+  offset: 1, 1
+  index: -1
+shadow
+  rotate: false
+  xy: 2, 13
+  size: 62, 62
+  orig: 64, 64
+  offset: 1, 1
+  index: -1
+tail
+  rotate: false
+  xy: 101, 52
+  size: 11, 33
+  orig: 13, 35
+  offset: 1, 1
+  index: -1
+tail2
+  rotate: true
+  xy: 60, 87
+  size: 55, 47
+  orig: 55, 47
+  offset: 0, 0
+  index: -1
+top
+  rotate: true
+  xy: 66, 34
+  size: 51, 33
+  orig: 56, 35
+  offset: 2, 1
+  index: -1
+x
+  rotate: true
+  xy: 2, 77
+  size: 65, 56
+  orig: 67, 58
+  offset: 1, 1
+  index: -1

@@ -1,0 +1,346 @@
+/* ==========================================================================
+   墨笺 · 设计系统
+   --------------------------------------------------------------------------
+   一套面向「纸与墨」气质的设计变量。
+   纸是暖的，墨是沉的，朱砂是唯一的重音。
+   所有控件都从这层变量取色，改一处即可换肤。
+   ========================================================================== */
+
+:root {
+    /* 纸与墨 */
+    --bg: #efe4d2;
+    --paper: #fbf6ec;
+    --paper-raised: #fffdf8;
+    --ink: #1c1612;
+    --ink-soft: #4a3f36;
+    --muted: #8a7b6c;
+    --muted-soft: #a8998a;
+    --line: #e3d3bc;
+    --line-soft: #eee4d4;
+
+    /* 朱砂：唯一重音 */
+    --accent: #9c2b2b;
+    --accent-bright: #c0453a;
+    --accent-soft: rgba(156, 43, 43, 0.1);
+    --accent-glow: rgba(192, 69, 58, 0.28);
+
+    --mark: #f3e1a2;
+    --code: #f3eadc;
+    --side: #221c17;
+    --side-ink: #f6f0e6;
+    --side-line: rgba(246, 240, 230, 0.13);
+    --side-hover: rgba(246, 240, 230, 0.09);
+
+    /* 语义色 */
+    --good: #2e7846;
+    --good-soft: rgba(46, 120, 70, 0.16);
+    --bad: #a83232;
+    --bad-soft: rgba(168, 50, 50, 0.14);
+    --warn: #a8761f;
+
+    /* 控件 */
+    --btn-radius: 9px;
+    --btn-radius-lg: 12px;
+    --btn-radius-pill: 999px;
+    --control-height: 32px;
+    --shadow-sm: 0 1px 2px rgba(28, 22, 18, 0.07), 0 2px 6px rgba(28, 22, 18, 0.05);
+    --shadow-md: 0 2px 4px rgba(28, 22, 18, 0.08), 0 8px 20px rgba(28, 22, 18, 0.09);
+    --shadow-lg: 0 6px 14px rgba(28, 22, 18, 0.12), 0 24px 56px rgba(28, 22, 18, 0.16);
+    --shadow-accent: 0 2px 6px rgba(156, 43, 43, 0.26), 0 10px 26px rgba(156, 43, 43, 0.2);
+    --ring: 0 0 0 3px rgba(192, 69, 58, 0.22);
+
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --ease-back: cubic-bezier(0.34, 1.32, 0.64, 1);
+    --text: 18px;
+
+    color-scheme: light;
+}
+
+/* 夜：墨色更深，朱砂转暖 */
+/* 墨：青绿调，像夜里的竹影 */
+/* 印：偏蓝的宣纸，像钤印的冷调 */
+:root[data-theme="press"] {
+    --bg: #ece4d4;
+    --paper: #f6f0e4;
+    --paper-raised: #fdf9f0;
+    --ink: #1d1a16;
+    --ink-soft: #46413a;
+    --muted: #6d6458;
+    --muted-soft: #8b8175;
+    --line: #d5c7af;
+    --line-soft: #e5dccb;
+    --accent: #1d4e89;
+    --accent-bright: #2a63a8;
+    --accent-soft: rgba(29, 78, 137, 0.1);
+    --accent-glow: rgba(42, 99, 168, 0.26);
+    --mark: #f0d78c;
+    --code: #efe6d4;
+    --side: #241c16;
+    --side-ink: #f6f0e4;
+    --side-line: rgba(246, 240, 228, 0.13);
+    --side-hover: rgba(246, 240, 228, 0.09);
+    --good: #2c6a45;
+    --good-soft: rgba(44, 106, 69, 0.15);
+    --bad: #9c2b2b;
+    --bad-soft: rgba(156, 43, 43, 0.14);
+    --warn: #8a6414;
+    --shadow-sm: 0 1px 2px rgba(29, 26, 22, 0.07), 0 2px 6px rgba(29, 26, 22, 0.05);
+    --shadow-md: 0 2px 4px rgba(29, 26, 22, 0.08), 0 8px 20px rgba(29, 26, 22, 0.09);
+    --shadow-lg: 0 6px 14px rgba(29, 26, 22, 0.12), 0 24px 56px rgba(29, 26, 22, 0.16);
+    --shadow-accent: 0 2px 6px rgba(29, 78, 137, 0.26), 0 10px 26px rgba(29, 78, 137, 0.2);
+    --ring: 0 0 0 3px rgba(42, 99, 168, 0.22);
+    color-scheme: light;
+}
+
+/* ==========================================================================
+   基础
+   ========================================================================== */
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    height: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+html[data-theme="paper"] body {
+    background:
+        radial-gradient(1200px 480px at 50% -10%, rgba(255, 250, 240, 0.9), transparent 60%),
+        linear-gradient(180deg, #f4ead8 0%, var(--bg) 220px);
+}
+
+::selection { background: var(--accent-soft); }
+
+button, input, textarea { font: inherit; color: inherit; }
+
+button { -webkit-tap-highlight-color: transparent; }
+
+/* 统一的焦点环：键盘可见，鼠标不打扰 */
+:focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 2px;
+}
+
+#app {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#workspace {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+/* ==========================================================================
+   按钮系统
+   --------------------------------------------------------------------------
+   三档：ghost（安静）/ soft（次要）/ solid（主行动）。
+   每档都有 hover、active、disabled 三态，按下时轻微下沉。
+   ========================================================================== */
+
+.btn,
+.tabs button,
+#findbar button,
+#help button,
+#status button,
+.polish-actions button,
+#ai-save,
+#polish-send,
+#polish-config-toggle,
+#polish-close,
+#polish-retry,
+#editmenu button {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    letter-spacing: 0.06em;
+    transition:
+        background-color 0.18s var(--ease),
+        color 0.18s var(--ease),
+        border-color 0.18s var(--ease),
+        box-shadow 0.18s var(--ease),
+        transform 0.12s var(--ease),
+        opacity 0.18s var(--ease);
+}
+
+/* ghost：一层薄雾，主要用于次要动作 */
+.btn,
+#findbar button,
+#help button,
+#status button,
+#polish-config-toggle,
+#polish-close,
+#polish-retry {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    border-radius: var(--btn-radius);
+    padding: 7px 12px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn:hover,
+#findbar button:hover,
+#help button:hover,
+#status button:hover,
+#polish-config-toggle:hover,
+#polish-close:hover,
+#polish-retry:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.btn:active,
+#findbar button:active,
+#help button:active,
+#status button:active,
+#polish-config-toggle:active,
+#polish-close:active,
+#polish-retry:active {
+    transform: translateY(1px) scale(0.985);
+}
+
+.btn:disabled,
+#findbar button:disabled,
+#help button:disabled,
+#status button:disabled,
+#polish-config-toggle:disabled,
+#polish-close:disabled,
+#polish-retry:disabled {
+    opacity: 0.4;
+    cursor: default;
+    transform: none;
+    background: transparent;
+    color: var(--muted);
+}
+
+/* solid：唯一的重音，按下时下沉并加深 */
+.btn.primary,
+.polish-actions button.primary,
+#polish-apply.primary {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: var(--btn-radius-lg);
+    background: linear-gradient(180deg, var(--accent-bright) 0%, var(--accent) 100%);
+    color: #fffaf3;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    box-shadow: var(--shadow-accent);
+    position: relative;
+    overflow: hidden;
+}
+
+/* 顶��一道内高光，让按钮有厚度 */
+.btn.primary::before,
+.polish-actions button.primary::before,
+#polish-apply.primary::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 50%;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0));
+    pointer-events: none;
+}
+
+.btn.primary:hover:not(:disabled),
+.polish-actions button.primary:hover:not(:disabled),
+#polish-apply.primary:hover:not(:disabled) {
+    filter: brightness(1.07);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(156, 43, 43, 0.3), 0 14px 34px rgba(156, 43, 43, 0.26);
+}
+
+.btn.primary:active:not(:disabled),
+.polish-actions button.primary:active:not(:disabled),
+#polish-apply.primary:active:not(:disabled) {
+    transform: translateY(1px) scale(0.99);
+    filter: brightness(0.96);
+    box-shadow: 0 1px 3px rgba(156, 43, 43, 0.3);
+}
+
+.btn.primary:disabled,
+.polish-actions button.primary:disabled,
+#polish-apply.primary:disabled {
+    opacity: 0.45;
+    cursor: default;
+    filter: none;
+    transform: none;
+    box-shadow: none;
+}
+
+/* soft：次一级动作，有实体感但不抢戏 */
+.btn.soft,
+#ai-save,
+#polish-send {
+    border: 1px solid var(--line);
+    border-radius: var(--btn-radius-lg);
+    background: linear-gradient(180deg, var(--paper-raised) 0%, var(--paper) 100%);
+    color: var(--ink);
+    padding: 9px 16px;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn.soft:hover:not(:disabled),
+#ai-save:hover:not(:disabled),
+#polish-send:hover:not(:disabled) {
+    border-color: var(--accent-bright);
+    color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn.soft:active:not(:disabled),
+#ai-save:active:not(:disabled),
+#polish-send:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn.soft:disabled,
+#ai-save:disabled,
+#polish-send:disabled {
+    opacity: 0.42;
+    cursor: default;
+    transform: none;
+}
+
+/* 图标按钮 */
+.icon-btn {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    flex: none;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+        background-color 0.18s var(--ease),
+        color 0.18s var(--ease),
+        transform 0.12s var(--ease),
+        border-color 0.18s var(--ease);
+}
+
+.icon-btn svg { width: 13px; height: 13px; }
+
+.icon-btn:hover {
+    background: var(--side-hover);
+    color: var(--side-ink);
+    border-color: var(--side-line);
+}
+
+.icon-btn:active { transform: scale(0.9); }

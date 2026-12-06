@@ -1,0 +1,10 @@
+<view bindtap="onClick" class="footer">
+    <checkbox-group bindchange="radioChange" class="radio">
+        <checkbox checked="{{hasAgree}}" class="radio-small" color="#f86442" value="radio1"></checkbox>
+    </checkbox-group>
+    <text bindtap="radioChange">请您在使用前点击</text>
+    <text class="em" data-type="service">《用户服务协议》</text>
+    <text>和</text>
+    <text class="em" data-type="privacy">《隐私政策》</text>
+    <text bindtap="radioChange">并仔细阅读，若您同意全部内容，请勾选后进行登录</text>
+</view>

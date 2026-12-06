@@ -1,0 +1,83 @@
+
+mega1.png
+size: 256,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+arm
+  rotate: false
+  xy: 145, 12
+  size: 21, 35
+  orig: 23, 37
+  offset: 1, 1
+  index: -1
+bosshead
+  rotate: false
+  xy: 134, 2
+  size: 9, 45
+  orig: 9, 45
+  offset: 0, 0
+  index: -1
+eye
+  rotate: false
+  xy: 82, 8
+  size: 50, 25
+  orig: 52, 27
+  offset: 1, 1
+  index: -1
+eyeball
+  rotate: false
+  xy: 94, 40
+  size: 14, 7
+  orig: 16, 9
+  offset: 1, 1
+  index: -1
+feet
+  rotate: false
+  xy: 2, 3
+  size: 20, 30
+  orig: 21, 30
+  offset: 1, 0
+  index: -1
+hand
+  rotate: false
+  xy: 168, 42
+  size: 15, 18
+  orig: 17, 20
+  offset: 1, 1
+  index: -1
+head
+  rotate: true
+  xy: 94, 49
+  size: 77, 53
+  orig: 79, 55
+  offset: 1, 1
+  index: -1
+horn
+  rotate: true
+  xy: 145, 4
+  size: 6, 62
+  orig: 8, 64
+  offset: 1, 1
+  index: -1
+mouth
+  rotate: true
+  xy: 149, 62
+  size: 64, 32
+  orig: 64, 37
+  offset: 0, 1
+  index: -1
+o
+  rotate: false
+  xy: 24, 6
+  size: 56, 27
+  orig: 58, 29
+  offset: 1, 1
+  index: -1
+shadow
+  rotate: true
+  xy: 2, 35
+  size: 91, 90
+  orig: 93, 92
+  offset: 1, 1
+  index: -1

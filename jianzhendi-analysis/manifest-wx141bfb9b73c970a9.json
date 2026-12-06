@@ -1,0 +1,280 @@
+{
+  "appid": "wx141bfb9b73c970a9",
+  "records": [
+    {
+      "file": "__WITHOUT_MULTI_PLUGINCODE__.wxapkg",
+      "source": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/packages/wx141bfb9b73c970a9/515/__WITHOUT_MULTI_PLUGINCODE__.wxapkg",
+      "source_sha256": "17c2ac811a3878d94717c0ed88309eff86749cff6de1c5ae3921c1836e9cd711",
+      "entries": [
+        {
+          "name": "/assets/internal/config.e6604.json",
+          "offset": 1170,
+          "size": 1433,
+          "sha256": "86dfb3c26162158dff4bb0848254151631b88ef0ad94b6e737f7435cb148f04c"
+        },
+        {
+          "name": "/assets/internal/import/09/0967b326a.1f618.json",
+          "offset": 2603,
+          "size": 57712,
+          "sha256": "b89124ed6ab4421c3e644b4c2f106119d00f287ef4c1e895a510b1c6ea446cd7"
+        },
+        {
+          "name": "/assets/internal/native/02/0275e94c-56a7-410f-bd1a-fc7483f7d14a.cea68.png",
+          "offset": 60315,
+          "size": 82,
+          "sha256": "83c9b8ce1937570a40bcedde29457a4ab7865ca1db23a46d2d68e6b1949f3c28"
+        },
+        {
+          "name": "/assets/start-scene/config.0bb46.json",
+          "offset": 60397,
+          "size": 748,
+          "sha256": "db0129d94b4b8d4b6b7e26724a2f322101859978272ee338baf44ad2b07a9a0a"
+        },
+        {
+          "name": "/assets/start-scene/import/0d/0dcca0333.2198a.json",
+          "offset": 61145,
+          "size": 4749,
+          "sha256": "0fe9d90d05bb5fe2d38b413446986858e66857f4918aec75df8d4d0ecb2e9057"
+        },
+        {
+          "name": "/assets/start-scene/native/14/14eb998ff.9a346.png",
+          "offset": 65894,
+          "size": 25135,
+          "sha256": "2c4fd57c8a38568633d4f1380280427cf59549b9adc79f11d293ab48b41bdfeb"
+        },
+        {
+          "name": "/assets/start-scene/native/91/9197ca63-6d7e-4dbf-bada-ae5281573b2c.2bda1.png",
+          "offset": 91029,
+          "size": 7893,
+          "sha256": "4f92c3431edf5bb1661797f9b91d0dcada9800e9dfc0709a83cd877289c00ba7"
+        },
+        {
+          "name": "/cocos/plugin.json",
+          "offset": 98922,
+          "size": 34,
+          "sha256": "f015de246adb19287491ab0c4c88d14e96de23cbd2888996fd6ec04b339b9854"
+        },
+        {
+          "name": "/cocos/signature.json",
+          "offset": 98956,
+          "size": 181,
+          "sha256": "dec433cea0ead9f5c3722adb23b849a796c4414bb4db341bda717fbbe30af832"
+        },
+        {
+          "name": "/wasm/logic.wasm",
+          "offset": 99137,
+          "size": 180,
+          "sha256": "f2f028b86edfad82a172abee654283ae0ca4fff184a66a25e55fd82174423f6b"
+        },
+        {
+          "name": "/wx-open-data-project/render/item_bg_0.png",
+          "offset": 99317,
+          "size": 700,
+          "sha256": "da0decf854e3d1d2706b1150e62ae5fd628257d6feddea60aebcc3eb67ec542c"
+        },
+        {
+          "name": "/wx-open-data-project/render/item_bg_self.png",
+          "offset": 100017,
+          "size": 471,
+          "sha256": "ab85a8eaddb8dfdfb154cdb754b47223cf67e3bc5b989e67773a1192485b2d07"
+        },
+        {
+          "name": "/wx-open-data-project/render/item_bg_x.png",
+          "offset": 100488,
+          "size": 737,
+          "sha256": "136307d0732335b4605eed365c61b3e58ccdb00d4f0b874a6e45cf78ea5a5b01"
+        },
+        {
+          "name": "/wx-open-data-project/render/loading.png",
+          "offset": 101225,
+          "size": 2122,
+          "sha256": "3966c5a51faf79c2570631a017214e6c29d1cf75e5e165c22c8633325f5e332a"
+        },
+        {
+          "name": "/wx-open-data-project/render/rank_header_0.png",
+          "offset": 103347,
+          "size": 3654,
+          "sha256": "9200540a5983405b3e26c1296178209cc11c2b7b8d6abedf76a3152295b441ec"
+        },
+        {
+          "name": "/wx-open-data-project/render/rank_header_1.png",
+          "offset": 107001,
+          "size": 3677,
+          "sha256": "a99b3cdcbf271654b41d2494cf90c3cdd31f3259584ef37d6641a4622a581eb4"
+        },
+        {
+          "name": "/wx-open-data-project/render/rank_header_2.png",
+          "offset": 110678,
+          "size": 3965,
+          "sha256": "7b0253c0773440fa9ad6bd4e61bcc4ce902da394a8a69bc8f1d4a9e77c733bbe"
+        },
+        {
+          "name": "/wx-open-data-project/render/rank_header_other.png",
+          "offset": 114643,
+          "size": 3989,
+          "sha256": "f19a1096e84e5c1efcf9fed1712b5d48dff279ab823f71e292b7d69a68477209"
+        },
+        {
+          "name": "/wx-open-data-project/render/rank_header_self.png",
+          "offset": 118632,
+          "size": 2441,
+          "sha256": "578f742350cd823bca4b2fc75dc6ac18d116f2467f19dd265237405c4a8335ca"
+        },
+        {
+          "name": "/game.js",
+          "offset": 121073,
+          "size": 647141,
+          "sha256": "1de658fe42c1c8e9a5bb86630cffb9ab03d0681adcb4941e0b16cf892de5e67b"
+        },
+        {
+          "name": "/app-config.json",
+          "offset": 768214,
+          "size": 1589,
+          "sha256": "bdb8187552c9f03d253204f25abfcb440f48a21094f54dd15799a999e9b1a579"
+        },
+        {
+          "name": "/workers.js",
+          "offset": 769803,
+          "size": 37635,
+          "sha256": "cd075eb25151a5caac68170a7546e61aaf2ce282f3eef1272551be79b6c22eb5"
+        },
+        {
+          "name": "/subContext.js",
+          "offset": 807438,
+          "size": 280027,
+          "sha256": "3696691ad2c6ac1f664f6aac2c1cb4e8f10adda04fc3181495630d9bf9342009"
+        }
+      ]
+    },
+    {
+      "file": "_subpackages_game-effects-code-bundle_.wxapkg",
+      "source": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/packages/wx141bfb9b73c970a9/515/_subpackages_game-effects-code-bundle_.wxapkg",
+      "source_sha256": "929d1fb127a9e75a2401a9748988a4d2ff057630e31fc9991bc3f0311984ab8a",
+      "entries": [
+        {
+          "name": "/subpackages/game-effects-code-bundle/config.5b600.json",
+          "offset": 142,
+          "size": 242,
+          "sha256": "0da585a45fc51199bb10da2da6baebeac65bb36a95fd3299b83a28cdaef68a18"
+        },
+        {
+          "name": "/subpackages/game-effects-code-bundle/game.js",
+          "offset": 384,
+          "size": 66399,
+          "sha256": "98572439bbb62eee6b1877c41eff6804e440f6bee333edd9b7ebe13b06ebc4dd"
+        }
+      ]
+    },
+    {
+      "file": "_subpackages_script-bundle_.wxapkg",
+      "source": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/packages/wx141bfb9b73c970a9/515/_subpackages_script-bundle_.wxapkg",
+      "source_sha256": "c5ad618e5d9119198312b2b717b09da4db907942f801ba36fc49cfbcd39eb8b4",
+      "entries": [
+        {
+          "name": "/subpackages/script-bundle/config.4001c.json",
+          "offset": 888,
+          "size": 826,
+          "sha256": "a2b95c3f4b51440661d753deb65221ae6fe1ac02c6785eeff77404e3e7089901"
+        },
+        {
+          "name": "/subpackages/script-bundle/import/12/12e4fd12-4463-467a-ad29-9f69ee75dd1a.7bce7.json",
+          "offset": 1714,
+          "size": 8927,
+          "sha256": "bf5cf76c9388efd9391e3fa5af0492323eb7288d38a1987af3a825f680f285e0"
+        },
+        {
+          "name": "/subpackages/script-bundle/import/31/31528d34-64ea-4f0c-ad28-e1daa3128e38.d6327.json",
+          "offset": 10641,
+          "size": 553161,
+          "sha256": "b42616777bcec3d175895fb513593c9a7f457780ab811fe70170a2dd2ec1fe6b"
+        },
+        {
+          "name": "/subpackages/script-bundle/import/31/319a6087-d00a-4efb-9928-cc193fddbde8.c4d51.json",
+          "offset": 563802,
+          "size": 20723,
+          "sha256": "a154cc235d4fa1806de93f90c0234d79f71f5e15b6b7fb5b11aa2afcf72b75fa"
+        },
+        {
+          "name": "/subpackages/script-bundle/import/43/43516bdf-ffbb-48cf-85b3-96537ec8463a.f2134.json",
+          "offset": 584525,
+          "size": 593930,
+          "sha256": "d36f9a1c98fb05b41931c1a5527203d007f168bd996f20bcc514eacc20794a6e"
+        },
+        {
+          "name": "/subpackages/script-bundle/import/7b/7b29c816-e0b8-4b31-8ad3-8b6785907911.d5c8e.json",
+          "offset": 1178455,
+          "size": 363,
+          "sha256": "4b35b7bcb631f330bb35467112757113919d7a1dd36dd8f2743decf8dcc15823"
+        },
+        {
+          "name": "/subpackages/script-bundle/import/92/92a0e3a2-1d7c-454c-8970-6da710456c87.819da.json",
+          "offset": 1178818,
+          "size": 6167,
+          "sha256": "39529bfdb9a9accbd5201349efbb3d41387921cab45b39afe943e255202a03cb"
+        },
+        {
+          "name": "/subpackages/script-bundle/import/aa/aa7d31c6-7826-4da5-8ac5-cebfe06b767f.0fa6e.json",
+          "offset": 1184985,
+          "size": 738,
+          "sha256": "ef683d0800ea70d3e79c8f7b72df7e78bb113a01d3b7b99e34f3cb59d66f3529"
+        },
+        {
+          "name": "/subpackages/script-bundle/import/d2/d2d8ed08-a3f7-40c7-8879-67e05d4addcb.60c0c.json",
+          "offset": 1185723,
+          "size": 261201,
+          "sha256": "aab1c9269c05eae5978660415c0326ff51fa5c0f2ebdfe0c72eea5feb45c5772"
+        },
+        {
+          "name": "/subpackages/script-bundle/game.js",
+          "offset": 1446924,
+          "size": 6566482,
+          "sha256": "7f23433de67fecb13fb8dd775ba5838a9da26dcc54ba990e2fc4963cf4044e30"
+        }
+      ]
+    },
+    {
+      "file": "_subpackages_shared-effects-code-bundle_.wxapkg",
+      "source": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/packages/wx141bfb9b73c970a9/515/_subpackages_shared-effects-code-bundle_.wxapkg",
+      "source_sha256": "1982b76b677f31c91909de5e54edf6716cdea5cad75e1a68e6bfe918133db4d9",
+      "entries": [
+        {
+          "name": "/subpackages/shared-effects-code-bundle/config.80e3a.json",
+          "offset": 146,
+          "size": 244,
+          "sha256": "d14e872fe25be9d444078b4fcad008d88fad145c086228cc2619d0c3d995e618"
+        },
+        {
+          "name": "/subpackages/shared-effects-code-bundle/game.js",
+          "offset": 390,
+          "size": 10466,
+          "sha256": "c78b610d311387f4e26de6e6205cddde0dd392860d0e57bd5244c013cf757815"
+        }
+      ]
+    },
+    {
+      "file": "_subpackages_spokesperson-code-bundle_.wxapkg",
+      "source": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/packages/wx141bfb9b73c970a9/515/_subpackages_spokesperson-code-bundle_.wxapkg",
+      "source_sha256": "68036568c02f5388f11a3acc83a5dc529a6fd151ffafc224cfadc81fb205a6bf",
+      "entries": [
+        {
+          "name": "/subpackages/spokesperson-code-bundle/config.c0f69.json",
+          "offset": 249,
+          "size": 331,
+          "sha256": "1d40c94b2ecb12ad8bf3c6e05d940252cf222666161dd4e7cfe8f79168ef6e02"
+        },
+        {
+          "name": "/subpackages/spokesperson-code-bundle/import/83/83e9bc8a-c4ef-49f8-9577-2474070b335a.6bbb1.json",
+          "offset": 580,
+          "size": 118,
+          "sha256": "8573481f02e97d4bb35ba9b4eed293e08836c26beb7a375fa366a47e4e1e23cb"
+        },
+        {
+          "name": "/subpackages/spokesperson-code-bundle/game.js",
+          "offset": 698,
+          "size": 377999,
+          "sha256": "b4a6d7b0c1759cbedc66bd2e48b8b0fbcd7523a371af42da7088434b6de65883"
+        }
+      ]
+    }
+  ]
+}

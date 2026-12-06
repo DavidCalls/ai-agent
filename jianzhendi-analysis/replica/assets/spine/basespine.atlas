@@ -1,0 +1,55 @@
+
+basespine.png
+size: 512,64
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+2
+  rotate: false
+  xy: 235, 28
+  size: 23, 34
+  orig: 23, 34
+  offset: 0, 0
+  index: -1
+3
+  rotate: false
+  xy: 260, 56
+  size: 29, 6
+  orig: 29, 6
+  offset: 0, 0
+  index: -1
+a1
+  rotate: false
+  xy: 124, 6
+  size: 57, 56
+  orig: 57, 56
+  offset: 0, 0
+  index: -1
+base
+  rotate: false
+  xy: 2, 2
+  size: 60, 60
+  orig: 60, 60
+  offset: 0, 0
+  index: -1
+gear
+  rotate: false
+  xy: 183, 12
+  size: 50, 50
+  orig: 50, 50
+  offset: 0, 0
+  index: -1
+ground
+  rotate: false
+  xy: 64, 4
+  size: 58, 58
+  orig: 58, 58
+  offset: 0, 0
+  index: -1
+light
+  rotate: false
+  xy: 235, 21
+  size: 22, 5
+  orig: 22, 5
+  offset: 0, 0
+  index: -1

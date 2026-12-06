@@ -1,0 +1,111 @@
+
+droid-yellow.png
+size: 264,272
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body
+  rotate: true
+  xy: 2, 2
+  size: 85, 65
+  orig: 92, 66
+  offset: 3, 0
+  index: -1
+buff
+  rotate: true
+  xy: 201, 114
+  size: 72, 38
+  orig: 72, 38
+  offset: 0, 0
+  index: -1
+eye
+  rotate: true
+  xy: 139, 2
+  size: 34, 36
+  orig: 36, 38
+  offset: 1, 1
+  index: -1
+face
+  rotate: false
+  xy: 2, 89
+  size: 116, 87
+  orig: 118, 89
+  offset: 1, 1
+  index: -1
+fan
+  rotate: true
+  xy: 122, 110
+  size: 76, 77
+  orig: 76, 77
+  offset: 0, 0
+  index: -1
+fann
+  rotate: false
+  xy: 139, 38
+  size: 70, 70
+  orig: 70, 70
+  offset: 0, 0
+  index: -1
+flare
+  rotate: false
+  xy: 120, 91
+  size: 17, 17
+  orig: 19, 19
+  offset: 1, 1
+  index: -1
+gun
+  rotate: false
+  xy: 211, 9
+  size: 32, 50
+  orig: 36, 52
+  offset: 2, 1
+  index: -1
+gun2
+  rotate: false
+  xy: 211, 61
+  size: 32, 51
+  orig: 36, 52
+  offset: 2, 1
+  index: -1
+hat
+  rotate: false
+  xy: 122, 188
+  size: 118, 82
+  orig: 120, 84
+  offset: 1, 1
+  index: -1
+hat2
+  rotate: false
+  xy: 2, 178
+  size: 118, 92
+  orig: 120, 104
+  offset: 1, 7
+  index: -1
+holder
+  rotate: true
+  xy: 242, 199
+  size: 71, 14
+  orig: 73, 16
+  offset: 1, 1
+  index: -1
+lightdot
+  rotate: false
+  xy: 242, 180
+  size: 17, 17
+  orig: 19, 19
+  offset: 1, 1
+  index: -1
+lightslide
+  rotate: true
+  xy: 69, 5
+  size: 82, 68
+  orig: 84, 70
+  offset: 1, 1
+  index: -1
+shoot
+  rotate: true
+  xy: 177, 2
+  size: 34, 31
+  orig: 36, 33
+  offset: 1, 1
+  index: -1

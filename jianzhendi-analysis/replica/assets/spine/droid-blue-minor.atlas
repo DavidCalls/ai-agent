@@ -1,0 +1,62 @@
+
+droid-blue-minor.png
+size: 208,136
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+eye
+  rotate: false
+  xy: 188, 10
+  size: 15, 15
+  orig: 17, 17
+  offset: 1, 1
+  index: -1
+facex2
+  rotate: true
+  xy: 118, 8
+  size: 69, 68
+  orig: 72, 74
+  offset: 2, 3
+  index: -1
+fin
+  rotate: false
+  xy: 188, 27
+  size: 18, 50
+  orig: 20, 52
+  offset: 1, 1
+  index: -1
+flare
+  rotate: false
+  xy: 105, 68
+  size: 9, 9
+  orig: 11, 11
+  offset: 1, 1
+  index: -1
+lightdot
+  rotate: false
+  xy: 80, 54
+  size: 23, 23
+  orig: 27, 27
+  offset: 2, 1
+  index: -1
+lightslide
+  rotate: false
+  xy: 2, 46
+  size: 76, 87
+  orig: 78, 89
+  offset: 1, 1
+  index: -1
+tail
+  rotate: false
+  xy: 80, 79
+  size: 118, 54
+  orig: 122, 74
+  offset: 2, 16
+  index: -1
+tail1
+  rotate: false
+  xy: 2, 2
+  size: 114, 42
+  orig: 116, 44
+  offset: 1, 1
+  index: -1

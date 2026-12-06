@@ -1,0 +1,1 @@
+(wx["webpackJsonp"]=wx["webpackJsonp"]||[]).push([[3315],{45348:function(n,i,o){o.d(i,{V:function(){return p}});var p=function(n){return n[n["recording"]=1]="recording",n[n["ready"]=2]="ready",n[n["stop"]=3]="stop",n[n["playing"]=4]="playing",n[n["uploading"]=5]="uploading",n[n["uploaded"]=6]="uploaded",n[n["submiting"]=7]="submiting",n}({})}}]);

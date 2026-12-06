@@ -1,0 +1,132 @@
+
+ZiBao.png
+size: 512,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+ZiBao_00000
+  rotate: false
+  xy: 266, 173
+  size: 36, 35
+  orig: 128, 128
+  offset: 46, 47
+  index: -1
+ZiBao_00001
+  rotate: false
+  xy: 214, 159
+  size: 50, 49
+  orig: 128, 128
+  offset: 39, 40
+  index: -1
+ZiBao_00002
+  rotate: false
+  xy: 428, 379
+  size: 62, 62
+  orig: 128, 128
+  offset: 33, 33
+  index: -1
+ZiBao_00003
+  rotate: false
+  xy: 428, 443
+  size: 68, 67
+  orig: 128, 128
+  offset: 30, 31
+  index: -1
+ZiBao_00004
+  rotate: false
+  xy: 2, 8
+  size: 80, 80
+  orig: 128, 128
+  offset: 24, 24
+  index: -1
+ZiBao_00005
+  rotate: true
+  xy: 214, 210
+  size: 90, 88
+  orig: 128, 128
+  offset: 19, 20
+  index: -1
+ZiBao_00006
+  rotate: false
+  xy: 106, 2
+  size: 96, 96
+  orig: 128, 128
+  offset: 16, 16
+  index: -1
+ZiBao_00007
+  rotate: false
+  xy: 110, 200
+  size: 102, 100
+  orig: 128, 128
+  offset: 13, 14
+  index: -1
+ZiBao_00008
+  rotate: false
+  xy: 110, 302
+  size: 104, 102
+  orig: 128, 128
+  offset: 12, 13
+  index: -1
+ZiBao_00009
+  rotate: false
+  xy: 2, 406
+  size: 106, 104
+  orig: 128, 128
+  offset: 11, 12
+  index: -1
+ZiBao_00010
+  rotate: false
+  xy: 2, 300
+  size: 106, 104
+  orig: 128, 128
+  offset: 11, 12
+  index: -1
+ZiBao_00011
+  rotate: false
+  xy: 110, 406
+  size: 106, 104
+  orig: 128, 128
+  offset: 11, 12
+  index: -1
+ZiBao_00012
+  rotate: false
+  xy: 2, 194
+  size: 106, 104
+  orig: 128, 128
+  offset: 11, 12
+  index: -1
+ZiBao_00013
+  rotate: false
+  xy: 218, 408
+  size: 104, 102
+  orig: 128, 128
+  offset: 12, 13
+  index: -1
+ZiBao_00014
+  rotate: false
+  xy: 2, 90
+  size: 102, 102
+  orig: 128, 128
+  offset: 13, 13
+  index: -1
+ZiBao_00015
+  rotate: false
+  xy: 324, 410
+  size: 102, 100
+  orig: 128, 128
+  offset: 13, 14
+  index: -1
+ZiBao_00016
+  rotate: false
+  xy: 110, 100
+  size: 100, 98
+  orig: 128, 128
+  offset: 14, 15
+  index: -1
+ZiBao_00017
+  rotate: true
+  xy: 204, 4
+  size: 94, 92
+  orig: 128, 128
+  offset: 17, 18
+  index: -1

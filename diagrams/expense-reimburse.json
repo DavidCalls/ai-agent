@@ -1,0 +1,42 @@
+{
+  "type": "flowchart",
+  "lang": "zh-CN",
+  "title": "费用报销",
+  "subtitle": "从提交到到账",
+  "eyebrow": "示例",
+  "caption": "示例流程：主路径向下打款；缺票去左侧补交，驳回从右侧回到提交。",
+  "motion": "trace",
+  "size": "auto",
+  "dir": "TB",
+  "order": ["start","invoice","mgr","pass","pay","done"],
+  "nodes": [
+    {"id":"start","label":"提交申请","sub":"填单上传","shape":"terminal","icon":"document","row":0,"col":1},
+    {"id":"invoice","label":"发票齐全？","shape":"decision","row":1,"col":1},
+    {
+      "id": "fix",
+      "label": "补交票据",
+      "shape": "box",
+      "kind": "muted",
+      "icon": "document",
+      "row": 1,
+      "col": 0,
+      "sub": "补齐后再审"
+    },
+    {"id":"mgr","label":"主管审批","sub":"直属上级","shape":"box","icon":"person","row":2,"col":1},
+    {"id":"pass","label":"审批通过？","shape":"decision","row":3,"col":1},
+    {"id":"back","label":"退回修改","shape":"box","kind":"muted","icon":"mail","row":3,"col":2},
+    {"id":"pay","label":"财务打款","sub":"复核后支付","shape":"box","icon":"money","focal":true,"row":4,"col":1},
+    {"id":"done","label":"到账完成","shape":"terminal","icon":"check","row":5,"col":1}
+  ],
+  "edges": [
+    ["start","invoice"],
+    ["invoice","fix","否"],
+    ["invoice","mgr","是","primary"],
+    ["mgr","pass"],
+    ["pass","back","否"],
+    ["back","start"],
+    ["pass","pay","是","primary"],
+    ["pay","done","","primary"]
+  ],
+  "watermark": false
+}

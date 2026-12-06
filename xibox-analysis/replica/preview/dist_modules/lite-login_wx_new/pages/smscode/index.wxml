@@ -1,0 +1,23 @@
+<view class="container">
+    <view class="page">
+        <view class="mobile-header-ctn">
+            <view class="mobile-header-logo"></view>
+        </view>
+        <view class="main">
+            <form class="form">
+                <xm-form-item>
+                    <xm-phone-input bind:change="onPhoneInput"></xm-phone-input>
+                </xm-form-item>
+                <xm-form-item>
+                    <xm-code-input bind:input="onCodeInput" mobile="{{mobile}}"></xm-code-input>
+                </xm-form-item>
+                <view bindtap="onSubmit" class="btn tc login">登录</view>
+                <view bind:tap="handleNoLogin" class="tc tab-login no-login" wx:if="{{loginLinkVisible}}">
+                    <view class="btn tc login no-login">游客模式</view>
+                </view>
+            </form>
+        </view>
+    </view>
+    <xm-footer class="xmpage-login-footer" sIf="footerVisible"></xm-footer>
+    <agreement-modal bind:cancel="cancelAgreementModal" bind:confirm="confirmAgreement" show="{{showAgreementModal}}"></agreement-modal>
+</view>

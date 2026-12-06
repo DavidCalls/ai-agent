@@ -1,0 +1,14 @@
+@font-face{font-family:xm-icon;src:url(https://s1.xibocdn.com/sr012018/fe-passport/last/dist/fonts/font_1052369_2mgwplr2673_21a92d6.eot);src:url(https://s1.xibocdn.com/sr012018/fe-passport/last/dist/fonts/font_1052369_2mgwplr2673_6474090.eot?#iefix) format("embedded-opentype"),url(https://s1.xibocdn.com/sr012018/fe-passport/last/dist/fonts/font_1052369_2mgwplr2673_4ede717.woff) format("woff"),url(https://s1.xibocdn.com/sr012018/fe-passport/last/dist/fonts/font_1052369_2mgwplr2673_0019df0.ttf) format("truetype"),url(https://s1.xibocdn.com/sr012018/fe-passport/last/dist/fonts/font_1052369_2mgwplr2673_5f1eec4.svg#iconfont) format("svg")}
+.xm-icon{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-family:xm-icon!important;font-style:normal;vertical-align:baseline}
+.xm-icon:before{font-family:xm-icon!important}
+.xm-icon.icon-eye-close:before{content:"\e600"}
+.xm-icon.icon-eye-open:before{content:"\e60d"}
+.xm-icon.icon-delete:before{content:"\e620"}
+.xm-icon.icon-arrow_bottom:before{content:"\e632"}
+.xm-icon.icon-search:before{content:"\e6b3"}
+.xm-icon.icon-refresh:before{content:"\e616"}
+.phone-input{-ms-flex-align:center;-webkit-align-items:center;align-items:center;-webkit-box-sizing:border-box;box-sizing:border-box;display:-webkit-flex;display:-ms-flexbox;display:flex;font-family:PingFangSC;font-size:30rpx;font-weight:400;line-height:1.4}
+.selector{border-right:2rpx solid #979797;text-align:right;white-space:nowrap;width:128rpx}
+.selector .selector-text{color:#333;display:inline-block;margin-right:8rpx}
+.selector .xm-icon{color:#999;font-size:24rpx;margin-right:18rpx}
+.phone-input .inner-input{-ms-flex-positive:1;-webkit-flex-grow:1;flex-grow:1;font-size:30rpx;height:42rpx;line-height:1.4;padding:0 0 0 20rpx}

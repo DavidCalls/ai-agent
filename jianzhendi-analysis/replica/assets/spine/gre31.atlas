@@ -1,0 +1,83 @@
+
+gre31.png
+size: 128,272
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+back
+  rotate: false
+  xy: 91, 138
+  size: 34, 47
+  orig: 36, 49
+  offset: 1, 1
+  index: -1
+body
+  rotate: false
+  xy: 2, 133
+  size: 87, 87
+  orig: 89, 89
+  offset: 1, 1
+  index: -1
+fac32
+  rotate: false
+  xy: 2, 222
+  size: 89, 48
+  orig: 91, 50
+  offset: 1, 1
+  index: -1
+face1
+  rotate: false
+  xy: 2, 83
+  size: 84, 48
+  orig: 86, 50
+  offset: 1, 1
+  index: -1
+head
+  rotate: true
+  xy: 48, 7
+  size: 74, 75
+  orig: 76, 77
+  offset: 1, 1
+  index: -1
+leg
+  rotate: false
+  xy: 93, 255
+  size: 33, 15
+  orig: 35, 17
+  offset: 1, 1
+  index: -1
+legs
+  rotate: false
+  xy: 91, 119
+  size: 18, 17
+  orig: 18, 17
+  offset: 0, 0
+  index: -1
+light
+  rotate: true
+  xy: 2, 2
+  size: 79, 44
+  orig: 79, 44
+  offset: 0, 0
+  index: -1
+stink
+  rotate: true
+  xy: 91, 187
+  size: 28, 35
+  orig: 30, 37
+  offset: 1, 1
+  index: -1
+teeth
+  rotate: true
+  xy: 111, 120
+  size: 16, 13
+  orig: 17, 14
+  offset: 0, 1
+  index: -1
+wing
+  rotate: false
+  xy: 93, 217
+  size: 29, 36
+  orig: 31, 41
+  offset: 1, 1
+  index: -1

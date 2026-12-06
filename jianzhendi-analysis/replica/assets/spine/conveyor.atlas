@@ -1,0 +1,76 @@
+
+conveyor.png
+size: 1024,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: true
+  xy: 427, 38
+  size: 88, 123
+  orig: 90, 125
+  offset: 1, 1
+  index: -1
+1a
+  rotate: true
+  xy: 2, 2
+  size: 18, 114
+  orig: 20, 116
+  offset: 1, 1
+  index: -1
+2
+  rotate: true
+  xy: 300, 37
+  size: 89, 125
+  orig: 91, 127
+  offset: 1, 1
+  index: -1
+2a
+  rotate: true
+  xy: 552, 78
+  size: 21, 114
+  orig: 23, 116
+  offset: 1, 1
+  index: -1
+3
+  rotate: true
+  xy: 174, 30
+  size: 96, 124
+  orig: 98, 126
+  offset: 1, 1
+  index: -1
+base
+  rotate: true
+  xy: 2, 22
+  size: 104, 170
+  orig: 108, 172
+  offset: 1, 1
+  index: -1
+dot
+  rotate: false
+  xy: 552, 68
+  size: 8, 8
+  orig: 10, 10
+  offset: 1, 1
+  index: -1
+dot2
+  rotate: false
+  xy: 118, 17
+  size: 21, 3
+  orig: 23, 5
+  offset: 1, 1
+  index: -1
+guard
+  rotate: true
+  xy: 552, 101
+  size: 25, 165
+  orig: 31, 165
+  offset: 6, 0
+  index: -1
+ray
+  rotate: false
+  xy: 719, 115
+  size: 105, 11
+  orig: 107, 13
+  offset: 1, 1
+  index: -1

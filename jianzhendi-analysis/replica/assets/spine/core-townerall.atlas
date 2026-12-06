@@ -1,0 +1,34 @@
+
+core-townerall.png
+size: 120,68
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+eff
+  rotate: false
+  xy: 63, 2
+  size: 51, 16
+  orig: 51, 16
+  offset: 0, 0
+  index: -1
+full
+  rotate: false
+  xy: 2, 4
+  size: 59, 59
+  orig: 61, 61
+  offset: 1, 1
+  index: -1
+round
+  rotate: false
+  xy: 63, 20
+  size: 43, 43
+  orig: 45, 45
+  offset: 1, 1
+  index: -1
+toplight
+  rotate: true
+  xy: 108, 38
+  size: 25, 7
+  orig: 25, 7
+  offset: 0, 0
+  index: -1

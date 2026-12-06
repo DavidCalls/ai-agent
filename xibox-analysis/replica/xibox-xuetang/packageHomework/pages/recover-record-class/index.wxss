@@ -1,0 +1,8 @@
+./packageHomework/sub-vendors.wxss./packageHomework/sub-common/98f806a1392787e359c5cfbcbd101aaf.wxss./packageHomework/sub-common/8dce2fd162aff8afb9c4962add0b5ece.wxss./packageHomework/sub-common/e9dafcefc8490bae7511247a54668ffe.wxss./packageHomework/sub-common/d528a3d67a5f9629b6774fc9afd6fe39.wxssbody{display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;overflow:hidden}
+.index-module__record-video-wrap___Qt1rw,.index-module__record-video___DNAdV{height:56.25 vw;width:100%}
+.index-module__record-info-wrap___LwIOt{border-bottom:2rpx solid #f2f3f5;margin-top:32rpx;padding:0 40rpx 56rpx}
+.index-module__record-title___sWVzs{color:#151517;font-size:36rpx;font-weight:500;line-height:50rpx}
+.index-module__record-stat-ctn___oXvTr{-ms-flex-pack:justify;-ms-flex-align:center;-webkit-align-items:center;align-items:center;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-justify-content:space-between;justify-content:space-between;margin-top:32rpx}
+.index-module__record-stat-ctn___oXvTr .index-module__record-stat-txt___ss_WW{color:#909399;font-size:24rpx;font-weight:400;line-height:32rpx}
+.index-module__record-stat-ctn___oXvTr .index-module__open-on-pc-btn___mXUOi{-ms-flex-align:center;-ms-flex-pack:center;-webkit-align-items:center;align-items:center;background:#fff;border:2rpx solid #c0c4cc;border-radius:24rpx;color:#35383e;display:-webkit-flex;display:-ms-flexbox;display:flex;font-size:24rpx;font-weight:400;height:48rpx;-webkit-justify-content:center;justify-content:center;width:144rpx}
+.index-module__record-nav-title___k6UWH{max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

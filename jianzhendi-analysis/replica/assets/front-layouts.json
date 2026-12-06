@@ -1,0 +1,481 @@
+{
+ "battle6": [
+  {
+   "name": "frontgroundmap1",
+   "x": -392.114,
+   "y": 228.468
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": -370.18,
+   "y": 343.726
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": 368.607,
+   "y": 363.795
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": 375.194,
+   "y": 269.593
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": 328.163,
+   "y": -222.839
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": -352.719,
+   "y": -212.751
+  }
+ ],
+ "map7": [
+  {
+   "name": "frontgroudmap2",
+   "x": -366.931,
+   "y": 307.867
+  },
+  {
+   "name": "frontgroudmap2 copy",
+   "x": 380.696,
+   "y": 111.615
+  }
+ ],
+ "map9": [
+  {
+   "name": "frontgroundmap1",
+   "x": -328.252,
+   "y": 397.819
+  },
+  {
+   "name": "frontgroundmap1 copy",
+   "x": 276.746,
+   "y": 370.89
+  }
+ ],
+ "map3": [
+  {
+   "name": "frontgroundmap1",
+   "x": 113.055,
+   "y": 521.96
+  },
+  {
+   "name": "frontgroundmap1 copy",
+   "x": -387.929,
+   "y": 294.748
+  },
+  {
+   "name": "frontgroundmap1 copy",
+   "x": 258.322,
+   "y": -301.218
+  }
+ ],
+ "map4": [
+  {
+   "name": "frontgroundmap1",
+   "x": -327.588,
+   "y": -159.915
+  },
+  {
+   "name": "frontgroundmap1 copy",
+   "x": -347.703,
+   "y": -270.55
+  },
+  {
+   "name": "frontgroundmap1 copy",
+   "x": 299.341,
+   "y": -421.415
+  },
+  {
+   "name": "frontgroundmap1 copy",
+   "x": 237.318,
+   "y": 497.186
+  }
+ ],
+ "map10": [
+  {
+   "name": "frontgroundmap1",
+   "x": -373.261,
+   "y": -33.933
+  },
+  {
+   "name": "frontgroundmap1 copy",
+   "x": -318.969,
+   "y": 18.663
+  },
+  {
+   "name": "frontgroundmap1 copy",
+   "x": 227.351,
+   "y": 492.026
+  },
+  {
+   "name": "frontgroundmap1 copy",
+   "x": 327.453,
+   "y": -235.834
+  }
+ ],
+ "battle4": [
+  {
+   "name": "frontgroundmap1",
+   "x": -392.114,
+   "y": 228.468
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": -370.18,
+   "y": 343.726
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": 368.607,
+   "y": 363.795
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": 375.194,
+   "y": 269.593
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": 328.163,
+   "y": -222.839
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": -352.719,
+   "y": -212.751
+  }
+ ],
+ "map15": [
+  {
+   "name": "frontgroudmap2 copy",
+   "x": 334.411,
+   "y": 308.034
+  },
+  {
+   "name": "frontgroudmap2 copy",
+   "x": -312.26,
+   "y": -303.523
+  }
+ ],
+ "map1": [
+  {
+   "name": "frontgroundmap1",
+   "x": -318.264,
+   "y": 487.176
+  },
+  {
+   "name": "frontgroundmap1 copy",
+   "x": -320.042,
+   "y": -380.495
+  },
+  {
+   "name": "frontgroundmap1 copy",
+   "x": -215.14,
+   "y": -403.609
+  },
+  {
+   "name": "frontgroundmap1 copy",
+   "x": 305.818,
+   "y": -392.941
+  },
+  {
+   "name": "frontgroundmap1 copy",
+   "x": 222.251,
+   "y": 526.292
+  }
+ ],
+ "battle2": [
+  {
+   "name": "frontgroundmap1",
+   "x": -184.075,
+   "y": 8.871
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": 22.256,
+   "y": -374.148
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": 352.626,
+   "y": -13.307
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": -172.986,
+   "y": 46.573
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": -195.164,
+   "y": 532.265
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": -197.382,
+   "y": 640.936
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": 522.273,
+   "y": 465.588
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": 522.273,
+   "y": 345.037
+  }
+ ],
+ "battle1": [
+  {
+   "name": "frontgroundmap1",
+   "x": -3.069,
+   "y": 138.09
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": -364.564,
+   "y": 86.392
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": 18.331,
+   "y": 153.07
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": 645.801,
+   "y": -444.589
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": 55.078,
+   "y": -440.965
+  }
+ ],
+ "map8": [
+  {
+   "name": "frontgroudmap2",
+   "x": -366.931,
+   "y": 412.877
+  },
+  {
+   "name": "frontgroudmap2 copy",
+   "x": 352.963,
+   "y": -362.669
+  }
+ ],
+ "battle3": [
+  {
+   "name": "frontgroundmap1",
+   "x": 270.753,
+   "y": -196.382
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": -249.282,
+   "y": -188.56
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": -392.114,
+   "y": 228.468
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": -370.18,
+   "y": 343.726
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": 384.607,
+   "y": 363.795
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": 391.194,
+   "y": 269.593
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": -252.92,
+   "y": -302.064
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": 237.923,
+   "y": -292.344
+  }
+ ],
+ "map11": [
+  {
+   "name": "frontgroundmap1 copy",
+   "x": 339.097,
+   "y": -77.807
+  },
+  {
+   "name": "frontgroundmap1 copy",
+   "x": -331.27,
+   "y": -39.548
+  },
+  {
+   "name": "frontgroundmap1 copy",
+   "x": -121.676,
+   "y": 491.09
+  }
+ ],
+ "map6": [
+  {
+   "name": "frontgroudmap2",
+   "x": -366.931,
+   "y": 307.867
+  },
+  {
+   "name": "frontgroudmap2",
+   "x": -209.706,
+   "y": 546.678
+  },
+  {
+   "name": "frontgroudmap2 copy",
+   "x": 224.256,
+   "y": 511.222
+  }
+ ],
+ "map13": [
+  {
+   "name": "frontgroudmap2",
+   "x": -374.631,
+   "y": -116.966
+  },
+  {
+   "name": "frontgroudmap2 copy",
+   "x": 337.337,
+   "y": 272.921
+  }
+ ],
+ "map16": [
+  {
+   "name": "frontgroudmap2 copy",
+   "x": -392.778,
+   "y": 91.54
+  }
+ ],
+ "map12": [
+  {
+   "name": "frontgroundmap1 copy",
+   "x": 334.805,
+   "y": -150.551
+  },
+  {
+   "name": "frontgroundmap1 copy",
+   "x": -394.51,
+   "y": 18.544
+  }
+ ],
+ "map2": [
+  {
+   "name": "frontgroundmap1",
+   "x": -320.883,
+   "y": 542.446
+  },
+  {
+   "name": "frontgroundmap1 copy",
+   "x": 291.568,
+   "y": 504.692
+  },
+  {
+   "name": "frontgroundmap1 copy",
+   "x": 319.61,
+   "y": -376.911
+  },
+  {
+   "name": "frontgroundmap1 copy",
+   "x": -317.063,
+   "y": -86.588
+  }
+ ],
+ "map14": [
+  {
+   "name": "frontgroudmap2 copy",
+   "x": 337.337,
+   "y": 272.921
+  },
+  {
+   "name": "frontgroudmap2 copy",
+   "x": -352.276,
+   "y": -165.408
+  }
+ ],
+ "map5": [
+  {
+   "name": "frontgroudmap2 copy",
+   "x": -359.391,
+   "y": -49.008
+  },
+  {
+   "name": "frontgroudmap2",
+   "x": 361.938,
+   "y": -18.374
+  },
+  {
+   "name": "frontgroudmap2",
+   "x": 355.306,
+   "y": 202.844
+  },
+  {
+   "name": "frontgroudmap2",
+   "x": -362.114,
+   "y": 194.67
+  },
+  {
+   "name": "frontgroudmap2 copy",
+   "x": 217.054,
+   "y": 523.825
+  },
+  {
+   "name": "frontgroudmap2",
+   "x": -362.114,
+   "y": 194.67
+  },
+  {
+   "name": "frontgroudmap2",
+   "x": -243.11,
+   "y": 504.176
+  }
+ ],
+ "battle5": [
+  {
+   "name": "frontgroundmap1",
+   "x": -392.114,
+   "y": 228.468
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": -370.18,
+   "y": 343.726
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": 368.607,
+   "y": 363.795
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": 375.194,
+   "y": 269.593
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": 328.163,
+   "y": -222.839
+  },
+  {
+   "name": "frontgroundmap1",
+   "x": -352.719,
+   "y": -212.751
+  }
+ ]
+}

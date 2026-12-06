@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"a6d125HwOlOpphNBxokLDzo","SpokespersonAuthErrors"),Object.defineProperty(n,"__esModule",{value:!0}),n.SPOKESPERSON_AUTH_ERROR_TIP=n.isSpokespersonAuthError=void 0,n.isSpokespersonAuthError=function(e){return 16025===e||10003===e||11202===e},n.SPOKESPERSON_AUTH_ERROR_TIP="\u6d3b\u52a8\u51ed\u8bc1\u5df2\u5931\u6548\uff0c\u8bf7\u56de\u6e38\u620f\u91cd\u65b0\u8fdb\u5165",cc._RF.pop()};

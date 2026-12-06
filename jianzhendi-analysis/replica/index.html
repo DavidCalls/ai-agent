@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>坚守阵地</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <!-- 棋盘 -->
+  <div id="battle">
+    <div id="container">
+      <canvas id="canvas"></canvas>
+
+      <!-- 实体层 -->
+      <div id="ground_layer" class="layer"></div>
+      <div id="slot_layer" class="layer"></div>
+      <div id="merge_layer" class="layer"></div>
+      <div id="tower_layer" class="layer"></div>
+      <div id="enemy_layer" class="layer"></div>
+      <div id="bullet_layer" class="layer"></div>
+      <div id="effect_layer" class="layer"></div>
+      <div id="hero_layer" class="layer"></div>
+      <div id="damage_layer" class="layer"></div>
+    </div>
+
+    <!-- 提示 -->
+    <div id="tip"></div>
+    <div id="banner"></div>
+    <div id="toast"></div>
+
+    <!-- 顶栏 -->
+    <div id="TopUI" class="panel top">
+      <div class="top-left">
+        <button class="icon-btn" id="btn_map" data-act="map" title="地图">
+          <img src="assets/sprites/texture/map1.png" alt="地图">
+          <span>地图</span>
+        </button>
+      </div>
+      <div class="top-right">
+        <div class="currency"><span id="lbl_top_gem">0</span> 钻石</div>
+        <div class="currency"><span id="lbl_dianchi">0</span> 电池</div>
+        <div class="currency"><span id="lbl_base_chip">0</span> 基地碎片</div>
+        <div class="energy"><span id="lbl_energy">0</span></div>
+      </div>
+    </div>
+
+    <!-- 战役顶栏 -->
+    <div id="TopZhanYiUI" class="panel top" style="display:none">
+      <div class="top-left">
+        <button class="icon-btn" id="btn_zhanyi_exit" data-act="zhanyi"><img src="assets/sprites/texture/icon-base-skill.png" alt="返回"><span>战役</span></button>
+      </div>
+      <div class="top-right">
+        <div class="currency">波次 <span id="lbl_wave">0/0</span></div>
+        <div class="currency">生命 <span id="lbl_life">15/15</span></div>
+        <div class="currency">等级 <span id="lbl_zhanyi_lv">0</span></div>
+        <div class="energy"><span id="lbl_zhanyi_engry">0</span></div>
+      </div>
+    </div>
+
+    <!-- 底栏 -->
+    <div id="BottomUI" class="panel bottom">
+      <div class="bottom-left">
+        <button class="icon-btn" data-act="shop" id="btn_shop"><img src="assets/sprites/texture/effshop2.png" alt="商店"><span>商店</span></button>
+        <button class="icon-btn" data-act="tower" id="btn_tower"><img src="assets/sprites/texture/ventz.png" alt="炮塔"><span>塔</span></button>
+        <button class="icon-btn" data-act="base" id="btn_skill"><img src="assets/sprites/texture/icon-base-skill.png" alt="基地"><span>基地</span></button>
+        <button class="icon-btn" data-act="boost" id="boost-turbo"><img src="assets/sprites/texture/map1.png" alt="增益"><span>增益</span></button>
+      </div>
+      <div class="bottom-center">
+        <div class="buy-row" id="buy_row">
+          <button class="buy" data-act="buy_yel"><i class="dot yel"></i><span class="buy-cost">4</span></button>
+          <button class="buy" data-act="buy_gre"><i class="dot gre"></i><span class="buy-cost">4</span></button>
+          <button class="buy" data-act="buy_red"><i class="dot red"></i><span class="buy-cost">4</span></button>
+          <button class="buy" data-act="buy_blu"><i class="dot blu"></i><span class="buy-cost">4</span></button>
+          <button class="buy" data-act="buy_pur"><i class="dot pur"></i><span class="buy-cost">4</span></button>
+          <button class="buy random" data-act="buy_random"><i class="dot rnd"></i><span class="buy-cost">4</span></button>
+        </div>
+      </div>
+      <div class="bottom-right">
+        <button class="icon-btn" id="btn_skill1" data-act="bomb0"><img src="assets/sprites/texture/item_tab_yellow.png" alt="冰冻"><span>冰冻</span></button>
+        <button class="icon-btn" id="btn_skill2" data-act="bomb1"><img src="assets/sprites/texture/item-core-tittle-red.png" alt="爆炸"><span>爆炸</span></button>
+        <button class="icon-btn" id="btn_skill3" data-act="bomb2"><img src="assets/sprites/texture/item-core-tittle-gre.png" alt="毒"><span>毒</span></button>
+        <button class="icon-btn" id="btn_skill4" data-act="bomb3"><img src="assets/sprites/texture/item-core-tittle-blu.png" alt="电"><span>电磁</span></button>
+        <button class="icon-btn" id="trash" data-act="trash"><img src="assets/sprites/texture/icon-base-skill.png" alt="回收"><span>回收</span></button>
+      </div>
+    </div>
+
+    <!-- 战役底栏 -->
+    <div id="BottomZhanYiUI" class="panel bottom" style="display:none">
+      <div class="bottom-left">
+        <button class="icon-btn" data-act="zhanyi"><span>战役</span></button>
+      </div>
+      <div class="bottom-center">
+        <div class="buy-row">
+          <button class="buy" data-act="buy_random"><i class="dot rnd"></i><span>100</span></button>
+          <button class="buy" data-act="buy_yel"><i class="dot yel"></i><span>120</span></button>
+          <button class="buy" data-act="buy_gre"><i class="dot gre"></i><span>120</span></button>
+          <button class="buy" data-act="buy_red"><i class="dot red"></i><span>120</span></button>
+          <button class="buy" data-act="buy_blu"><i class="dot blu"></i><span>120</span></button>
+        </div>
+      </div>
+      <div class="bottom-right">
+        <button class="icon-btn" data-act="zhanyi"><span>技能</span></button>
+      </div>
+    </div>
+
+    <!-- 教程层 -->
+    <div id="guide_overlay">
+      <div id="guide_mask"></div>
+      <div id="guide_arrow">➤</div>
+      <div id="guide_talk"></div>
+    </div>
+
+    <!-- 弹窗层 -->
+    <div id="modal_layer"></div>
+
+    <!-- 启动遮罩 -->
+    <div id="splash">
+      <h1>坚守阵地</h1>
+      <p>刺激的策略塔防游戏，构筑你的钢铁防线。</p>
+      <button id="splash_btn">开始游戏</button>
+      <small>首次进入需点击以解锁音频</small>
+    </div>
+  </div>
+</div>
+
+
+<script src="js/gameconst.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/spine.js"></script>
+<script src="js/spine-loader.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/maps.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/gamecontroller.js"></script>
+<script src="js/view.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

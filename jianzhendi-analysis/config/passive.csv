@@ -1,0 +1,4 @@
+a,,,
+id:number,,evtCreate:inttable,evtMove:inttable
+100,增加射击速度,1001,
+101,增加黄色塔攻击范围,,1002

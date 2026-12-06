@@ -1,0 +1,111 @@
+
+pur21-deadray.png
+size: 360,144
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body1
+  rotate: true
+  xy: 183, 51
+  size: 91, 90
+  orig: 97, 97
+  offset: 3, 0
+  index: -1
+body1x
+  rotate: false
+  xy: 20, 38
+  size: 86, 104
+  orig: 86, 109
+  offset: 0, 5
+  index: -1
+bodyx1
+  rotate: true
+  xy: 114, 9
+  size: 33, 41
+  orig: 33, 41
+  offset: 0, 0
+  index: -1
+bodyx2
+  rotate: true
+  xy: 294, 25
+  size: 29, 57
+  orig: 29, 57
+  offset: 0, 0
+  index: -1
+eye1
+  rotate: false
+  xy: 347, 132
+  size: 9, 10
+  orig: 11, 12
+  offset: 1, 1
+  index: -1
+face
+  rotate: false
+  xy: 280, 8
+  size: 12, 46
+  orig: 17, 49
+  offset: 5, 0
+  index: -1
+facex
+  rotate: true
+  xy: 294, 7
+  size: 16, 59
+  orig: 18, 60
+  offset: 0, 1
+  index: -1
+fire1
+  rotate: true
+  xy: 108, 44
+  size: 98, 73
+  orig: 100, 75
+  offset: 1, 1
+  index: -1
+firex1
+  rotate: false
+  xy: 210, 2
+  size: 42, 47
+  orig: 43, 48
+  offset: 1, 1
+  index: -1
+firexx1
+  rotate: false
+  xy: 2, 37
+  size: 16, 105
+  orig: 18, 107
+  offset: 1, 1
+  index: -1
+gun1
+  rotate: false
+  xy: 254, 2
+  size: 24, 47
+  orig: 24, 47
+  offset: 0, 0
+  index: -1
+gun2
+  rotate: true
+  xy: 157, 12
+  size: 30, 51
+  orig: 33, 57
+  offset: 1, 2
+  index: -1
+guna1
+  rotate: true
+  xy: 60, 3
+  size: 33, 52
+  orig: 36, 55
+  offset: 3, 3
+  index: -1
+guna2
+  rotate: true
+  xy: 2, 2
+  size: 33, 56
+  orig: 40, 62
+  offset: 4, 0
+  index: -1
+light1
+  rotate: true
+  xy: 275, 56
+  size: 86, 70
+  orig: 86, 70
+  offset: 0, 0
+  index: -1

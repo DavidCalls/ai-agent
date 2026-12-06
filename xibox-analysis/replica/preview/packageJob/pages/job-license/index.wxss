@@ -1,0 +1,18 @@
+./packageJob/sub-vendors.wxss.index-module__phone-input___RIsBS{-ms-flex-align:center;-webkit-align-items:center;align-items:center;border-bottom:2rpx solid #eee;-webkit-box-sizing:border-box;box-sizing:border-box;display:-webkit-flex;display:-ms-flexbox;display:flex;font-size:28rpx;font-weight:400;line-height:1.4;padding-bottom:16rpx}
+.index-module__area___RLRdR{-ms-flex-align:center;-webkit-align-items:center;align-items:center;display:-webkit-flex;display:-ms-flexbox;display:flex;line-height:1.4;text-align:right;white-space:nowrap}
+.index-module__area___RLRdR .index-module__area-text___ihEKE{color:#333;display:inline-block}
+.index-module__area___RLRdR .index-module__icon-arrow-bottom___sQAZg{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAYAAABr5z2BAAAAAXNSR0IArs4c6QAAALBJREFUOE+lkjEOAiEQRf+ECr2TnYnRxgtQAokHWsKcwmYTEzu9k5QYNq5BFgxGOgjvzXwYwp+LlFJrKeWWmc+/uIwxxxDClbTWIxHtAJyY2fdIjDEWwBBjvJC1dhNjHAGseiQzDOAhhNhTqtgrKWHn3H0S9EhqcOLegm+SHCaig/f+Nhf+ENQkr4tDylzCiw4acdJxFW4Kik5Qq9yMkM9B+p20zzOXc7J4g55Byu88AbS8aIt/2xUeAAAAAElFTkSuQmCC);background-size:contain;display:inline-block;height:12rpx;margin-left:12rpx;position:relative;top:-4rpx;width:16rpx}
+.index-module__area___RLRdR .index-module__border___B6ZsH{background:#d6d6d6;display:inline-block;height:24rpx;margin-left:24rpx;position:relative;top:2rpx;width:2rpx}
+.index-module__inner-input___c32OW{-ms-flex-positive:1;-webkit-flex-grow:1;flex-grow:1;font-size:28rpx;height:40rpx;line-height:40rpx;padding-left:20rpx}
+.index-module__inner-input___c32OW .index-module__placehoder___s_2w2{color:#bbb}
+.index-module__area-picker___tcZtQ{position:relative}
+.index-module__job-license-page___gB3hq{height:100vh;position:relative;width:100vw}
+.index-module__guide-bar___samWp{background:#fff8ef;color:#ff7f1d;font-size:24rpx;font-weight:400;height:72rpx;padding-left:44rpx;width:100%}
+.index-module__guide-bar___samWp .index-module__marquee___pcp15{height:72rpx;line-height:72rpx}
+.index-module__body___OmlHc{font-size:24rpx;padding:72rpx 80rpx;position:relative}
+.index-module__license-box___jLN6I{-ms-flex-align:center;-webkit-align-items:center;align-items:center;color:#999;display:-webkit-flex;display:-ms-flexbox;display:flex;padding-top:56rpx}
+.index-module__license-box___jLN6I .index-module__license-txt___AVcDW{padding-left:16rpx}
+.index-module__license-box___jLN6I .index-module__license-name___JVcPR{color:#f86442}
+.index-module__footer___loJQI{-ms-flex-pack:center;bottom:80rpx;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-justify-content:center;justify-content:center;position:absolute;width:100%}
+.index-module__submit-btn___XzeSE{-ms-flex-pack:center;-ms-flex-align:center;-webkit-align-items:center;align-items:center;background:-webkit-linear-gradient(250deg,#ff4c2e,#ff7c66);background:linear-gradient(200deg,#ff4c2e,#ff7c66);border-radius:46rpx;color:#fff;display:-webkit-flex;display:-ms-flexbox;display:flex;font-size:34rpx;font-weight:600;height:92rpx;-webkit-justify-content:center;justify-content:center;line-height:92rpx;overflow:inherit;position:relative;-webkit-transition:all .5s;transition:all .5s;width:560rpx}
+.index-module__submit-btn___XzeSE.index-module__disabled___NwDni{background:#f2f2f2;color:#999}

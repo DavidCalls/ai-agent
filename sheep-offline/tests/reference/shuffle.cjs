@@ -1,0 +1,1 @@
+module.exports = function shuffle(e,t,n){t=t||o.XorShift.instance;for(let i=e.length-1;i>=0;i--){if(void 0!==n&&n--<=0)return e;const o=t.random();let a=Math.floor(o*(i+1)),s=e[a];e[a]=e[i],e[i]=s}return e};

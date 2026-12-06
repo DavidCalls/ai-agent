@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"af602W2B81Kp4iO6T2a+vwl","gd_postcard_num_data"),Object.defineProperty(n,"__esModule",{value:!0}),n.GDPostcardNumData=void 0,n.GDPostcardNumData=class{constructor(e,t){this._store=e,this._idx=t}get id(){return this._store.getNumber(this._idx,"id")}get type(){return this._store.getNumber(this._idx,"type")}get condition(){return this._store.getJson(this._idx,"condition")}get boxType(){return this._store.getJson(this._idx,"boxType")}},cc._RF.pop()};

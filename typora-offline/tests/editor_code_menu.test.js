@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict'),path=require('node:path');const {pathToFileURL}=require('node:url');const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+(async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH});try{const p=await b.newPage();p.setDefaultTimeout(2500);await p.goto(process.env.EDITOR_URL||pathToFileURL(path.resolve(__dirname,'../Resources/Editor/index.html')).href);
+ await p.evaluate(()=>mojian.load({markdown:'前文\n\n```javascript\nconst answer = "hello"; // comment\nconsole.log(42);\n```\n\n后文'}));
+ assert.equal(await p.locator('#doc .code-tools').count(),0,'code controls must not be permanent');
+ const code=p.locator('#doc pre.code code');await code.click();assert.equal(await p.locator('#codemenu').isVisible(),false);
+ await code.click({button:'right'});assert.equal(await p.locator('#codemenu').isVisible(),true);
+ assert.ok(await code.locator('.token.keyword').count());assert.ok(await code.locator('.token.string').count());assert.ok(await code.locator('.token.comment').count());assert.ok(await code.locator('.token.number').count());
+ await p.locator('[data-code-language]').fill('python');await p.locator('[data-code-language]').press('Enter');
+ assert.equal(await p.locator('#codemenu').isVisible(),false);assert.match(await p.evaluate(()=>mojian.markdown()),/```python/);
+ await code.click({button:'right'});await p.locator('[data-code-delete]').click();assert.equal(await p.locator('#doc pre.code').count(),0);
+ await p.evaluate(()=>mojian.command('undo'));assert.equal(await p.locator('#doc pre.code').count(),1);
+ await p.evaluate(()=>mojian.load({markdown:'```javascript\n\n```'}));await p.locator('#doc pre.code code').click();await p.keyboard.type('const x = "str";');
+ assert.ok(await p.locator('#doc code .token.keyword').count());assert.ok(await p.locator('#doc code .token.string').count());
+ assert.match(await p.evaluate(()=>mojian.markdown()),/const x = "str";/);
+ await p.evaluate(()=>mojian.load({markdown:'```javascript\n\n```'}));await p.locator('#doc pre.code code').click();await p.keyboard.type('const a = 1;');await p.keyboard.press('Enter');await p.keyboard.type('console.log(a);');
+ assert.equal(await p.evaluate(()=>mojian.markdown()),'```javascript\nconst a = 1;\nconsole.log(a);\n```');
+ console.log('ok code controls are context-only; language, delete/undo and live token highlighting preserve content');
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

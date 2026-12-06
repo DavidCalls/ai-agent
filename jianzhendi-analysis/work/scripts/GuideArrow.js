@@ -1,0 +1,5 @@
+// module: GuideArrow
+// uuid: a230a8IdTVEIYvZAXCbAqbJ
+// label: GuideArrow
+// deps: ../../core/component/BaseUI":"BaseUI
+{cc._RF.push(t,"a230a8IdTVEIYvZAXCbAqbJ","GuideArrow"),Object.defineProperty(a,"__esModule",{value:!0});var n=e("../../core/component/BaseUI"),o=cc._decorator,i=o.ccclass,c=(o.property,function(e){function t(){return null!==e&&e.apply(this,arguments)||this}return __extends(t,e),t.prototype.start=function(){},t.prototype.setData=function(e){this.arrow=this.node.children[0],this.arrow.angle=e.angle,this.arrow.stopAllActions();for(var t=[],a=0,n=e.movePoints;a<n.length;a++){var o=n[a];t.push(cc.moveTo(.6,o))}this.node.stopAllActions(),this.arrow.runAction(cc.sequence(t).repeatForever())},t.prototype.setActs=function(e){this.arrow=this.node.children[0],this.arrow.stopAllActions(),this.arrow.position=cc.v2(0,0),this.arrow.angle=-180,this.node.stopAllActions(),this.node.runAction(e)},__decorate([i],t)}(n.default));a.default=c,cc._RF.pop()}

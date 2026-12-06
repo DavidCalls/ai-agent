@@ -1,0 +1,5 @@
+// module: GuideZhanYi
+// uuid: 94ba3VPQixDa57onzBt1tLR
+// label: GuideZhanYi
+// deps: ../../core/component/BasePanel":"BasePanel, ../../core/manager/Data":"Data
+{cc._RF.push(t,"94ba3VPQixDa57onzBt1tLR","GuideZhanYi"),Object.defineProperty(a,"__esModule",{value:!0});var n=e("../../core/component/BasePanel"),o=e("../../core/manager/Data"),i=cc._decorator,c=i.ccclass,s=i.property,r=function(e){function t(){var t=null!==e&&e.apply(this,arguments)||this;return t.txt_talk=null,t.guideData=[],t.step=0,t}return __extends(t,e),t.prototype.onLoad=function(){e.prototype.onLoad.call(this),this.guideData[0]="欢迎来到战役，战役是产出英雄碎片的地方",this.guideData[1]="点击开始游戏来战斗吧!"},t.prototype.show=function(){this.txt_talk.string=this.guideData[this.step]},t.prototype.onClick=function(){this.step++,this.step>=this.guideData.length?(o.default.zhanyi.hasGuide=!0,o.default.save(),this.close()):this.txt_talk.string=this.guideData[this.step]},__decorate([s(cc.Label)],t.prototype,"txt_talk",void 0),__decorate([c],t)}(n.default);a.default=r,cc._RF.pop()}

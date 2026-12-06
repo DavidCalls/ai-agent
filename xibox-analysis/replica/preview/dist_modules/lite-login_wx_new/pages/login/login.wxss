@@ -1,0 +1,25 @@
+.sprite{background:url(https://imagev2.xibocdn.com/group72/M01/12/66/wKgO0F4JaPDAuvNdAADFBzysUWc497.png) no-repeat 0 0;background-size:100%;height:298rpx;width:550rpx}
+.sprite.head_pic_logo{background:url(https://imagev2.xibocdn.com/storages/3ab9-audiofreehighqps/77/15/CKwRIaIFBgfKAABVSgDe3Y5A.png) no-repeat 50%;background-size:64%}
+.sprite.head_pic{background-position:0 -308rpx}
+.sprite.search_not_found{background-position:0 -616rpx;height:112rpx;width:124rpx}
+.page.login{margin:auto;width:654rpx}
+.header-ctn{-ms-flex-pack:center;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-justify-content:center;justify-content:center;margin:12vh 0 12.2vh;width:100%}
+.login-home-logo{background:url(https://imagev2.xibocdn.com/storages/af5e-audiofreehighqps/A2/74/GKwRIJIGnAlTAAAxbQF49PF3.png);background-repeat:no-repeat;background-size:cover;height:166rpx;width:176rpx}
+.page.login .main{margin:auto;position:relative;width:654rpx}
+.page.login .main .btn.wechat-account{background:rgba(0,198,147,.15);border:2rpx solid #00c693;border-radius:54rpx;color:#00c693;font-size:32rpx;height:108rpx}
+.page.login .main .btn.xm-account{background:-webkit-gradient(linear,right top,left top,from(#ff4c2e),to(#ff7c66));background:-webkit-linear-gradient(right,#ff4c2e,#ff7c66);background:linear-gradient(270deg,#ff4c2e,#ff7c66);border-radius:54rpx;color:#fff;font-size:32rpx;font-weight:500;height:108rpx;line-height:32rpx}
+.page.login .btn.no-login{-ms-flex-align:center;-ms-flex-pack:center;-webkit-align-items:center;align-items:center;border:none;border-radius:40rpx;border-radius:54rpx;color:#151517;display:-webkit-flex;display:-ms-flexbox;display:flex;font-family:PingFangSC;font-size:32rpx;font-weight:500;height:108rpx;-webkit-justify-content:center;justify-content:center;line-height:80rpx;line-height:32rpx;margin:0 0 40rpx!important;text-align:center;width:100%}
+.page.login .main .main-mask{bottom:0;left:0;position:absolute;right:0;top:0;z-index:9}
+.page.login .main .btn{display:block}
+.page.login .main .btn{-ms-flex-pack:center;-ms-flex-align:center;-webkit-align-items:center;align-items:center;border:none;border-radius:40rpx;display:-webkit-flex;display:-ms-flexbox;display:flex;font-family:PingFangSC;font-size:28rpx;font-weight:500;height:80rpx;-webkit-justify-content:center;justify-content:center;line-height:80rpx;margin:0 0 40rpx!important;text-align:center;width:100%}
+.page.login .main .btn:last-of-type{margin-bottom:0}
+.page.login .main .btn::after{border:none}
+.page.login .main .btn.baidu-account{background:-webkit-gradient(linear,left top,right top,from(#568eff),to(#2c6eff));background:-webkit-linear-gradient(left,#568eff,#2c6eff);background:linear-gradient(90deg,#568eff,#2c6eff);color:#fff}
+.page.login .main .btn.qq-account{background:-webkit-gradient(linear,left top,right top,from(#53cffd),to(#47a6fe));background:-webkit-linear-gradient(left,#53cffd,#47a6fe);background:linear-gradient(90deg,#53cffd,#47a6fe);color:#fff}
+.quick-phone::after{border:none}
+.page.login .main .quick-phone{background:-webkit-gradient(linear,left top,right top,from(#ff9265),to(#f86442));background:-webkit-linear-gradient(left,#ff9265,#f86442);background:linear-gradient(90deg,#ff9265,#f86442);border-radius:40rpx;color:#fff;display:block;font-family:PingFangSC;font-size:28rpx;font-weight:500;height:80rpx;line-height:80rpx;margin:0 0 40rpx!important;text-align:center;width:100%}
+.page.login .main .btn.alipay-account{background:-webkit-gradient(linear,left top,right top,from(#34c0fb),to(#01a9ef));background:-webkit-linear-gradient(left,#34c0fb,#01a9ef);background:linear-gradient(90deg,#34c0fb,#01a9ef);color:#fff}
+.tc{text-align:center}
+.login-bottom-ctn{-ms-flex-pack:center;-ms-flex-align:center;-webkit-align-items:center;align-items:center;color:#909399;display:-webkit-flex;display:-ms-flexbox;display:flex;font-size:24rpx;font-weight:400;-webkit-justify-content:center;justify-content:center;line-height:34rpx}
+.login-tip-icon{background:url(https://imagev2.xibocdn.com/storages/0be7-audiofreehighqps/5D/3E/GKwRIasGnBdHAAACpQF4_zXa.png);background-repeat:no-repeat;background-size:cover;height:24rpx;margin-right:6rpx;width:24rpx}
+.appeal-smscode{background:#ff5539!important;color:#fff!important}

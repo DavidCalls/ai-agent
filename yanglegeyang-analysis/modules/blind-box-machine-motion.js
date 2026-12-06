@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"5d70fwsd6RAo61a2kH6xAEd","blind-box-machine-motion"),Object.defineProperty(n,"__esModule",{value:!0}),n.getBlindBoxStop=n.getBlindBoxPose=void 0;const i=2*Math.PI;n.getBlindBoxPose=function(e,t,n){const o=n+e*i/t,a=Math.cos(o),s=a>0?Math.pow(a,4):a;return{x:275*-Math.sin(o)/(1.5-.7*a),y:a>0?60*(1-s)-45:15-38*a,scale:1.35*(.45+.275*(s+1)),depth:a}},n.getBlindBoxStop=function(e,t,n){const o=e*i/t;return Math.ceil((n+o)/i)*i-o},cc._RF.pop()};

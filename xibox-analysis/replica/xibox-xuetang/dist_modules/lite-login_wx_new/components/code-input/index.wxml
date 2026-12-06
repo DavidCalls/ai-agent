@@ -1,0 +1,5 @@
+<view class="code-input">
+    <input bind:input="onInput" class="inner-input" placeholder="{{placeholder}}" type="number"></input>
+    <view bindtap="onCodeBtnClick" class="code-btn">{{codeBtnText}}</view>
+</view>
+<captcha bindinit="initcap" bpid="{{env==='test'?143:139}}" env="{{env}}"></captcha>

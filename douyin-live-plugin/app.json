@@ -1,0 +1,5 @@
+{
+  "pages": ["pages/index/index"],
+  "liveCards": ["live-card/card"],
+  "window": {"navigationBarTitleText": "直播事件助手"}
+}

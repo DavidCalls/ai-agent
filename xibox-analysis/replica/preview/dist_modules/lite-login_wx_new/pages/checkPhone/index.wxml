@@ -1,0 +1,22 @@
+<view class="container">
+    <view class="page">
+        <view class="header check-phone-sprite head_pic" wx:if="{{appKey==='wx5cbadb79ad885413'}}"></view>
+        <view class="header sprite head_pic" wx:if="{{appKey!=='wx5cbadb79ad885413'}}"></view>
+        <view class="main">
+            <form class="form">
+                <xm-form-item>
+                    <xm-phone-input bind:change="onPhoneInput" bpid="{{env==='test'?208:152}}" mobileMask="{{mobileMask}}"></xm-phone-input>
+                </xm-form-item>
+                <xm-form-item>
+                    <xm-code-input bind:input="onCodeInput" mobile="{{mobile}}"></xm-code-input>
+                </xm-form-item>
+                <view bindtap="onSubmit" class="btn tc login">提交</view>
+                <view bind:tap="handleNoLogin" class="no-login">
+                    <view>游客模式</view>
+                </view>
+            </form>
+        </view>
+        <xm-to-unbind></xm-to-unbind>
+        <agreement-modal bind:cancel="cancelAgreementModal" bind:confirm="confirmAgreement" show="{{showAgreementModal}}"></agreement-modal>
+    </view>
+</view>

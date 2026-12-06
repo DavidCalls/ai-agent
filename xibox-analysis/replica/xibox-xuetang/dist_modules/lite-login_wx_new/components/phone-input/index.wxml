@@ -1,0 +1,9 @@
+<view class="phone-input">
+    <view class="selector">
+        <text bindtap="onSelect" class="selector-text">+{{areaCode}}</text>
+        <text class="xm-icon icon-arrow_bottom"></text>
+    </view>
+    <text class="inner-input" wx:if="{{mobileMask}}">{{mobileMask}}</text>
+    <input bind:input="onInput" class="inner-input" placeholder="{{placeholder}}" type="number" wx:else></input>
+</view>
+<area-code-panel bind:close="onPanelClose" bind:selected="onSelected" open="{{panelVisible}}"></area-code-panel>

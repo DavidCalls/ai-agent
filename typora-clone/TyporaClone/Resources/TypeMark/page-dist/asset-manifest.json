@@ -1,0 +1,25 @@
+{
+  "files": {
+    "LicenseIndex.180dd4c7.css": "./static/css/LicenseIndex.180dd4c7.302ceaec.css",
+    "LicenseIndex.180dd4c7.js": "./static/js/LicenseIndex.180dd4c7.f315b3f2.js",
+    "Preferences.962926a4.css": "./static/css/Preferences.962926a4.d430ac69.css",
+    "Preferences.962926a4.js": "./static/js/Preferences.962926a4.daa22b73.js",
+    "WelcomeIndex.63db304f.css": "./static/css/WelcomeIndex.63db304f.8eb582ed.css",
+    "WelcomeIndex.63db304f.js": "./static/js/WelcomeIndex.63db304f.b5feccf6.js",
+    "localSettingIndex.a2c75cbd.css": "./static/css/localSettingIndex.a2c75cbd.694f4ef9.css",
+    "localSettingIndex.a2c75cbd.js": "./static/js/localSettingIndex.a2c75cbd.aa47ae4d.js",
+    "main.js": "./static/js/main.d3487bd0.js",
+    "index.html": "./index.html",
+    "license.html": "./license.html",
+    "local-setting.html": "./local-setting.html",
+    "precache-manifest.86909a638b4a270bcca8a2440ad92fa2.js": "./precache-manifest.86909a638b4a270bcca8a2440ad92fa2.js",
+    "service-worker.js": "./service-worker.js",
+    "setting.html": "./setting.html",
+    "static/media/icon.png": "./static/media/icon.06a6aa23.png",
+    "static/media/photon.css": "./static/media/photon-entypo.bf614256.woff",
+    "welcome.html": "./welcome.html"
+  },
+  "entrypoints": [
+    "static/js/main.d3487bd0.js"
+  ]
+}

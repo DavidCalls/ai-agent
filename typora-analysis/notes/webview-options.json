@@ -1,0 +1,21 @@
+[
+ "appPath",
+ "buildTime",
+ "curTheme",
+ "currentThemeFolder",
+ "dirname",
+ "documentsPath",
+ "initMountFolder",
+ "locale",
+ "mountFolder",
+ "onFirstLaunch",
+ "osVersion",
+ "searchService",
+ "sidebarTab",
+ "sidebarWidth",
+ "theme",
+ "tooOldToReport",
+ "userDataPath",
+ "userLocale",
+ "zoomFactor"
+]

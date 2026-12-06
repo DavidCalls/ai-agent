@@ -1,0 +1,157 @@
+/* ==========================================================================
+   侧边栏
+   --------------------------------------------------------------------------
+   案头的一侧：印章标题、三个页签、目录。
+   页签可切换，但只在侧边栏内部切换；收起靠右上角的 × 或 Esc。
+   ========================================================================== */
+
+#sidebar {
+    width: 252px;
+    flex: none;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, transparent 180px),
+        var(--side);
+    color: var(--side-ink);
+    display: none;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    border-right: 1px solid rgba(0, 0, 0, 0.16);
+    box-shadow: 1px 0 0 rgba(255, 255, 255, 0.04) inset;
+    animation: sidebar-in 0.24s var(--ease) both;
+}
+
+@keyframes sidebar-in {
+    from { opacity: 0; transform: translateX(-14px); }
+    to { opacity: 1; transform: none; }
+}
+
+body.sidebar-on #sidebar { display: flex; }
+
+.brandline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 12px 10px 16px;
+    font-size: 15px;
+}
+
+/* Shared identity with the native app icon. */
+.seal {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    object-fit: contain;
+}
+
+.brand-icon {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+.brand-name {
+    flex: 1;
+    min-width: 0;
+    letter-spacing: 0.32em;
+    color: var(--side-ink);
+}
+
+#sidebar-close {
+    color: rgba(246, 240, 230, 0.5);
+}
+
+#sidebar-close:hover {
+    background: rgba(246, 240, 230, 0.12);
+    color: var(--side-ink);
+    border-color: rgba(246, 240, 230, 0.2);
+}
+
+.tabs {
+    display: flex;
+    gap: 3px;
+    padding: 0 12px 12px;
+    border-bottom: 1px solid var(--side-line);
+}
+
+.tabs button {
+    position: relative;
+    border: 0;
+    background: transparent;
+    color: rgba(246, 240, 230, 0.52);
+    border-radius: var(--btn-radius);
+    padding: 6px 11px;
+    cursor: pointer;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    transition: color 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+
+.tabs button:hover {
+    color: var(--side-ink);
+    background: var(--side-hover);
+}
+
+/* 当前页签：朱砂下划线 */
+.tabs button[aria-pressed="true"] {
+    color: #fff;
+    background: transparent;
+    box-shadow: none;
+}
+
+.tabs button[aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    left: 11px;
+    right: 11px;
+    bottom: -13px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #c0453a, #e07a63);
+    box-shadow: 0 0 8px rgba(192, 69, 58, 0.5);
+}
+
+#sidebody {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 14px 12px 28px;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 13px;
+}
+
+.side-item, .outline-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    color: rgba(246, 240, 230, 0.82);
+    padding: 6px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    line-height: 1.5;
+    transition: background-color 0.16s var(--ease), color 0.16s var(--ease);
+}
+
+.side-item:hover, .outline-item:hover {
+    background: var(--side-hover);
+    color: #fff;
+}
+
+/* 当前标题：朱砂左标 + 提亮 */
+.outline-item.current, .outline-item:focus {
+    background: rgba(192, 69, 58, 0.16);
+    color: #ffd9c4;
+    box-shadow: inset 2px 0 0 #c0453a;
+    outline: none;
+}
+
+.outline-item.l2 { padding-left: 19px; }
+.outline-item.l3, .outline-item.l4, .outline-item.l5, .outline-item.l6 { padding-left: 29px; }
+
+.side-item.dir { color: #f0b9a0; }

@@ -1,0 +1,45 @@
+./packageJob/sub-vendors.wxss./packageJob/sub-common/aa154aed7b4b691d2c18f6b2dab4cd02.wxss.styles-module__job-resume-voice-tag___McpnR{padding:32rpx 34rpx 40rpx 32rpx}
+.styles-module__job-resume-voice-tag-wrap___mSw6D{-ms-flex-pack:justify;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-justify-content:space-between;justify-content:space-between}
+.styles-module__job-resume-voice-tag-title___E4bST{color:#000;font-size:32rpx;font-weight:600;line-height:44rpx}
+.styles-module__job-resume-voice-tag-change___mJpnY{-ms-flex-align:center;-webkit-align-items:center;align-items:center;color:#333;display:-webkit-flex;display:-ms-flexbox;display:flex;font-size:24rpx;font-weight:400;line-height:34rpx}
+.styles-module__job-resume-voice-tag-arrow___JvcdK{border-left:2rpx solid #373737;border-top:2rpx solid #373737;height:12rpx;margin-left:4rpx;-webkit-transform:rotate(135deg);-ms-transform:rotate(135deg);transform:rotate(135deg);width:12rpx}
+.styles-module__job-resume-voice-tag-margin___nRpEB{margin-top:30rpx}
+.styles-module__job-resume-voice-tag-no___Q2MSZ{-ms-flex-pack:center;-ms-flex-align:center;-webkit-align-items:center;align-items:center;color:#a5a8ae;display:-webkit-flex;display:-ms-flexbox;display:flex;font-size:24rpx;font-weight:400;-webkit-justify-content:center;justify-content:center;line-height:34rpx}
+.styles-module__job-resume-ablity___XcOug{color:#111;font-size:30rpx;font-weight:500;margin-top:472rpx}
+.styles-module__job-resume-ablity-title___EkgGz{padding-left:36rpx}
+.styles-module__job-resume-ablity-card___Zs4sd{-ms-flex-pack:justify;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-justify-content:space-between;justify-content:space-between;margin-bottom:40rpx;margin-top:22rpx;padding:0 28rpx}
+.styles-module__job-resume-ablity-card-item___vjfSw{-ms-flex-align:center;-webkit-align-items:center;align-items:center;background-color:#f8f8f8;border-radius:16rpx;display:-webkit-flex;display:-ms-flexbox;display:flex;height:122rpx;padding-left:52rpx;width:334rpx}
+.styles-module__job-resume-ablity-card-item-full___D3taF{width:100%}
+.styles-module__job-resume-ablity-card-inner___jGtXu{-ms-flex-pack:justify;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:row;-ms-flex-direction:row;flex-direction:row;-webkit-justify-content:space-between;justify-content:space-between}
+.styles-module__job-resume-ablity-icon-record___dzE0i{background-image:url(https://imagev2.xibocdn.com/storages/3ab3-audiofreehighqps/A4/BF/CKwRIJIFBOnMAAAMFgDelxiL.png);background-repeat:no-repeat;background-size:cover;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;height:64rpx;margin-top:8rpx;width:64rpx}
+.styles-module__job-resume-ablity-icon-mandarin___bEVTr{background-image:url(https://imagev2.xibocdn.com/storages/5c13-audiofreehighqps/57/CC/CKwRIJEFBOnLAAALRwDelxh9.png);background-repeat:no-repeat;background-size:cover;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;height:64rpx;margin-top:8rpx;width:64rpx}
+.styles-module__job-resume-ablity-txt___VqbNp{display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;padding-left:24rpx}
+.styles-module__job-resume-ablity-txt-1___DY_vI{color:#111;display:block;font-size:28rpx;line-height:40rpx;overflow-wrap:break-word;text-align:left;white-space:nowrap}
+.styles-module__job-resume-ablity-txt-2___EK6iE{-ms-flex-align:center;-ms-flex-item-align:start;-webkit-align-items:center;align-items:center;-webkit-align-self:flex-start;align-self:flex-start;color:#a5a8ae;display:-webkit-flex;display:-ms-flexbox;display:flex;font-size:24rpx;line-height:34rpx;overflow-wrap:break-word;text-align:left;white-space:nowrap}
+.styles-module__job-resume-ablity-txt-arrow___ZFqq7{border-left:2rpx solid #a5a8ae;border-top:2rpx solid #a5a8ae;height:12rpx;margin-left:4rpx;-webkit-transform:rotate(135deg);-ms-transform:rotate(135deg);transform:rotate(135deg);width:12rpx}
+.styles-module__job-resume-ablity-txt-pass___hISFR{color:#111}
+.styles-module__job-resume-split___BGNnV{background-color:#f7f7f7;height:16rpx;width:100%}
+.styles-module__job-resume-ctn___A6ou5{height:100%;width:100%}
+.styles-module__job-resume-bg___lqmcG{-ms-flex-pack:center;background:url(https://imagev2.xibocdn.com/storages/b48a-audiofreehighqps/E9/DD/CKwRIasFA98HAACD0ADeXUC7.png);background-repeat:no-repeat;background-size:cover;display:-webkit-flex;display:-ms-flexbox;display:flex;height:492rpx;-webkit-justify-content:center;justify-content:center;position:absolute;top:0;width:100%}
+.styles-module__job-resume-card___Aye_h{background:-webkit-linear-gradient(315deg,#e7f7fa,#cee5ff 48%,#d9c7fc);background:linear-gradient(135deg,#e7f7fa,#cee5ff 48%,#d9c7fc);border-radius:20rpx;-webkit-box-shadow:0rpx 24rpx 66rpx -16rpx rgba(154,105,84,.22);box-shadow:0rpx 24rpx 66rpx -16rpx rgba(154,105,84,.22);-webkit-box-sizing:border-box;box-sizing:border-box;display:-webkit-flex;display:-ms-flexbox;display:flex;height:380rpx;margin:0 40rpx;position:relative;top:41.5%;width:100%}
+.styles-module__job-resume-card-wrap___D25VG{-ms-flex-align:center;-webkit-align-items:center;align-items:center;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;height:100%;width:100%}
+.styles-module__job-resume-avatar___tSNR6{border:6rpx solid hsla(0,0%,100%,.8);border-radius:50%;height:140rpx;margin-top:60rpx;position:relative;width:140rpx}
+.styles-module__job-resume-avatar-img___SdT2J{border-radius:50%;height:128rpx;width:128rpx}
+.styles-module__job-resume-level-plate___JFUy0{-ms-flex-pack:center;-ms-flex-align:center;-webkit-align-items:center;align-items:center;background-image:url(https://aod.xibocdn.com/storages/0f81-audiofreehighqps/90/6F/GMCoOScHsRaQAAAPzwHzJmbk.png);background-repeat:no-repeat;background-size:cover;border-radius:32rpx;bottom:-20rpx;color:#b4613a;display:-webkit-flex;display:-ms-flexbox;display:flex;font-family:Futura;font-size:20rpx;font-weight:700;height:40rpx;-webkit-justify-content:center;justify-content:center;line-height:20rpx;position:absolute;width:132rpx}
+.styles-module__job-resume-level-plate-level-5___sLVXc{background-image:url(https://imagev2.xibocdn.com/storages/0891-audiofreehighqps/8F/E2/GKwRIUEHsRaQAAAPMAHzJmaG.png)}
+.styles-module__job-resume-level-plate-level-img___i0lkJ{height:17rpx;margin:6rpx 0 0 16rpx;width:52rpx}
+.styles-module__job-resume-name___pYgwu{-ms-flex-align:center;-webkit-align-items:center;align-items:center;color:#000;display:-webkit-flex;display:-ms-flexbox;display:flex;font-size:32rpx;font-weight:600;line-height:40rpx;margin-top:40rpx}
+.styles-module__resume-edit-icon___DWT1K{height:28rpx;margin-left:14rpx;width:28rpx}
+.styles-module__job-resume-id___pErN1{color:#5f697b;font-size:24rpx;font-weight:600;line-height:34rpx;margin-top:10rpx}
+.styles-module__job-resume-voice-work___zthSc{padding:32rpx 40rpx 40rpx}
+.styles-module__job-resume-voice-work-wrap___Ppcfe{display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column}
+.styles-module__job-resume-voice-work-title___Eai7s{color:#000;font-size:32rpx;font-weight:600;line-height:44rpx}
+.styles-module__job-resume-voice-work-change___zYXYE{-ms-flex-align:center;-webkit-align-items:center;align-items:center;color:#333;display:-webkit-flex;display:-ms-flexbox;display:flex;font-size:24rpx;font-weight:400;line-height:34rpx}
+.styles-module__job-resume-voice-work-arrow___bumRJ{border-left:2rpx solid #373737;border-top:2rpx solid #373737;height:12rpx;margin-left:4rpx;-webkit-transform:rotate(135deg);-ms-transform:rotate(135deg);transform:rotate(135deg);width:12rpx}
+.styles-module__job-resume-voice-work-margin___MI_SM{margin-top:30rpx}
+.styles-module__resume-simple-work___FpX99{display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-direction:column;-ms-flex-direction:column;flex-direction:column;margin-top:32rpx}
+.styles-module__resume-simple-work-item___zhmA9{margin-bottom:32rpx}
+.styles-module__job-resume-split___MRvh6{background-color:#f7f7f7;height:16rpx;width:100%}
+.index-module__job-resume-ctn___MDHSt{height:100%;width:100%}
+.index-module__job-resume-id___pyacp{color:#5f697b;font-size:24rpx;font-weight:600;line-height:34rpx;margin-top:10rpx}
+.index-module__job-resume-split___ADXi8{background-color:#f7f7f7;height:16rpx;width:100%}

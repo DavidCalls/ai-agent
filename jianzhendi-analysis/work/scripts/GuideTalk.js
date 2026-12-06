@@ -1,0 +1,5 @@
+// module: GuideTalk
+// uuid: 4921am7aB5OkKd+zwfM3IBs
+// label: GuideTalk
+// deps: ../../core/component/BaseUI":"BaseUI
+{cc._RF.push(t,"4921am7aB5OkKd+zwfM3IBs","GuideTalk"),Object.defineProperty(a,"__esModule",{value:!0});var n=e("../../core/component/BaseUI"),o=cc._decorator,i=o.ccclass,c=(o.property,function(e){function t(){return null!==e&&e.apply(this,arguments)||this}return __extends(t,e),t.prototype.start=function(){},t.prototype.setData=function(e){var t=this;this.SetText("label",""),this.GetGameObject("bg").width=0,this.GetGameObject("bg").height=2,cc.tween(this.GetGameObject("bg")).to(.3,{width:300}).call((function(){cc.tween(t.GetGameObject("bg")).to(.2,{height:100}).call((function(){t.SetText("label",e)})).start()})).start()},__decorate([i],t)}(n.default));a.default=c,cc._RF.pop()}

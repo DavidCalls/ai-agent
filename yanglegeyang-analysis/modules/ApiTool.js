@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"b8fa1Acz1tD5ZSWCVi3x62F","ApiTool"),Object.defineProperty(n,"__esModule",{value:!0});class i extends cc.Component{static get instance(){return this._instance||(this._instance=new i),this._instance}}n.default=i,i._instance=null,i.avatar="",i.dailyAllNumber=0,i.dailywinNumber=0,cc._RF.pop()};

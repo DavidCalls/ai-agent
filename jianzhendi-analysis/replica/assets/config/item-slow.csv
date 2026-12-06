@@ -1,0 +1,160 @@
+
+item-slow.png
+size: 768,300
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+box
+  rotate: false
+  xy: 443, 37
+  size: 61, 61
+  orig: 61, 61
+  offset: 0, 0
+  index: -1
+boxx
+  rotate: false
+  xy: 609, 46
+  size: 56, 56
+  orig: 56, 56
+  offset: 0, 0
+  index: -1
+cap
+  rotate: true
+  xy: 502, 104
+  size: 59, 58
+  orig: 59, 60
+  offset: 0, 1
+  index: -1
+capl
+  rotate: true
+  xy: 562, 104
+  size: 59, 58
+  orig: 59, 60
+  offset: 0, 1
+  index: -1
+core
+  rotate: false
+  xy: 382, 2
+  size: 27, 27
+  orig: 27, 27
+  offset: 0, 0
+  index: -1
+eye
+  rotate: false
+  xy: 411, 3
+  size: 12, 26
+  orig: 12, 26
+  offset: 0, 0
+  index: -1
+eyeball
+  rotate: false
+  xy: 302, 2
+  size: 8, 8
+  orig: 8, 8
+  offset: 0, 0
+  index: -1
+face
+  rotate: true
+  xy: 687, 3
+  size: 52, 46
+  orig: 52, 46
+  offset: 0, 0
+  index: -1
+facecap
+  rotate: true
+  xy: 649, 6
+  size: 38, 36
+  orig: 38, 36
+  offset: 0, 0
+  index: -1
+item
+  rotate: true
+  xy: 506, 5
+  size: 97, 101
+  orig: 98, 103
+  offset: 1, 1
+  index: -1
+iteml
+  rotate: true
+  xy: 667, 57
+  size: 52, 51
+  orig: 52, 52
+  offset: 0, 1
+  index: -1
+lightball1
+  rotate: false
+  xy: 502, 165
+  size: 132, 133
+  orig: 133, 135
+  offset: 1, 1
+  index: -1
+lightball2
+  rotate: false
+  xy: 636, 170
+  size: 128, 128
+  orig: 128, 128
+  offset: 0, 0
+  index: -1
+lightwing
+  rotate: false
+  xy: 382, 31
+  size: 59, 67
+  orig: 59, 67
+  offset: 0, 0
+  index: -1
+lightx
+  rotate: true
+  xy: 437, 19
+  size: 10, 31
+  orig: 11, 32
+  offset: 0, 1
+  index: -1
+mouth2
+  rotate: true
+  xy: 425, 10
+  size: 19, 10
+  orig: 19, 10
+  offset: 0, 0
+  index: -1
+round
+  rotate: false
+  xy: 302, 100
+  size: 198, 198
+  orig: 200, 200
+  offset: 1, 1
+  index: -1
+roundbigx
+  rotate: true
+  xy: 2, 2
+  size: 296, 298
+  orig: 308, 310
+  offset: 1, 1
+  index: -1
+smoke
+  rotate: false
+  xy: 302, 12
+  size: 78, 86
+  orig: 80, 88
+  offset: 1, 1
+  index: -1
+stand
+  rotate: false
+  xy: 622, 111
+  size: 52, 52
+  orig: 52, 52
+  offset: 0, 0
+  index: -1
+wing
+  rotate: false
+  xy: 676, 116
+  size: 46, 52
+  orig: 46, 52
+  offset: 0, 0
+  index: -1
+wingcap
+  rotate: false
+  xy: 609, 4
+  size: 38, 40
+  orig: 38, 40
+  offset: 0, 0
+  index: -1

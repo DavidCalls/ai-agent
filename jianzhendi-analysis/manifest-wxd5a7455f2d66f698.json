@@ -1,0 +1,144 @@
+{
+  "appid": "wxd5a7455f2d66f698",
+  "records": [
+    {
+      "file": "__WITHOUT_MULTI_PLUGINCODE__.wxapkg",
+      "source": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/packages/wxd5a7455f2d66f698/15/__WITHOUT_MULTI_PLUGINCODE__.wxapkg",
+      "source_sha256": "353baf56fc3a15a0396d50ea9969a261ecc13c240325afb0108b6f20c6efce32",
+      "entries": [
+        {
+          "name": "/images/background.png",
+          "offset": 946,
+          "size": 846532,
+          "sha256": "db54304c03370120cab39baa8548327cdc2e6c4ef01574e1cdaf1716bee21eed"
+        },
+        {
+          "name": "/images/logo_white.png",
+          "offset": 847478,
+          "size": 33086,
+          "sha256": "8cf213d1b79a2f3ef925d73a1ddaee8371f42778ade8a5e37246b47fef16f699"
+        },
+        {
+          "name": "/open-data/package.json",
+          "offset": 880564,
+          "size": 247,
+          "sha256": "4e9b6c9671bfd32e643eb674da15a6fca1fdf356b7f6abda6cb89c412d5aa6af"
+        },
+        {
+          "name": "/open-data/render/image/avatarBg.png",
+          "offset": 880811,
+          "size": 5628,
+          "sha256": "37c79de27500ff681fba0bd70e345ad8fc85cea77128262d0667a183525c7c27"
+        },
+        {
+          "name": "/open-data/render/image/button.png",
+          "offset": 886439,
+          "size": 6404,
+          "sha256": "2c5fdcec7dc620a326702b2478e23bd5a3a246457929e050b741bdbef864086e"
+        },
+        {
+          "name": "/open-data/render/image/first.png",
+          "offset": 892843,
+          "size": 7188,
+          "sha256": "765af118de1cf11080a39e06121d774f4ee57fc3f1e24e6531e8899327b1aa4e"
+        },
+        {
+          "name": "/open-data/render/image/firstScoreBg.png",
+          "offset": 900031,
+          "size": 1370,
+          "sha256": "5c5a294dbddd0b3280604987d33b269522f25a628a94ee93babd4ea1dfd6b2fb"
+        },
+        {
+          "name": "/open-data/render/image/firstback.png",
+          "offset": 901401,
+          "size": 42942,
+          "sha256": "ecdd7ff8755b954bf45e62fe32a006a56026586be4e101bce356e3463a313466"
+        },
+        {
+          "name": "/open-data/render/image/icon.png",
+          "offset": 944343,
+          "size": 2627,
+          "sha256": "f188fc503c462721682c0d88c34a339ffb6be90d07f92e4b29a1b620c492208a"
+        },
+        {
+          "name": "/open-data/render/image/normal.png",
+          "offset": 946970,
+          "size": 1426,
+          "sha256": "8f3323fc54847358aa0b84abc9b3a6d908dbd1e22aae4b2e1054a8b30d8091bd"
+        },
+        {
+          "name": "/open-data/render/image/normalScoreBg.png",
+          "offset": 948396,
+          "size": 1370,
+          "sha256": "9b7766d95c43d2275e79d8ea2977b258553a7db7add22ead2b4574b5e29b8287"
+        },
+        {
+          "name": "/open-data/render/image/normalback.png",
+          "offset": 949766,
+          "size": 3173,
+          "sha256": "0525f24f99ac8ecd79f89752a3ff86ee389fe66d8a45def10b7b1249acb53626"
+        },
+        {
+          "name": "/open-data/render/image/second.png",
+          "offset": 952939,
+          "size": 7901,
+          "sha256": "e24c66964dbcbf3d239bebefc45f49067e8a065998a9c9ef96e808d9aede3002"
+        },
+        {
+          "name": "/open-data/render/image/secondScoreBg.png",
+          "offset": 960840,
+          "size": 1370,
+          "sha256": "c2afd75a5db7233d7198c0be3507a56e7688eb91916a44573fa3154f07715e12"
+        },
+        {
+          "name": "/open-data/render/image/secondback.png",
+          "offset": 962210,
+          "size": 32382,
+          "sha256": "7a86771b1a53f3ae577758d1c74c2527121590337b651ae87e67d3f3ae730423"
+        },
+        {
+          "name": "/open-data/render/image/third.png",
+          "offset": 994592,
+          "size": 8086,
+          "sha256": "70e55ec3751127177f38729300bcac79c7de155d440134af9bd746953264244e"
+        },
+        {
+          "name": "/open-data/render/image/thirdScoreBg.png",
+          "offset": 1002678,
+          "size": 1370,
+          "sha256": "eb955c769f16d43e3720b4f63a28265da0d64b8cda1db474edf82f82c6a8e3f8"
+        },
+        {
+          "name": "/open-data/render/image/thirdback.png",
+          "offset": 1004048,
+          "size": 43243,
+          "sha256": "fd6415bcda5fa79bdbbe8ab33fbf29ed366a0d9f30853043a8702cc7fc790195"
+        },
+        {
+          "name": "/game.js",
+          "offset": 1047291,
+          "size": 1278045,
+          "sha256": "6d875a5caa09c3fd67480ec5c7dbf94d3258660cb27196b42dee2ad26ad2afc6"
+        },
+        {
+          "name": "/app-config.json",
+          "offset": 2325336,
+          "size": 750,
+          "sha256": "820d728ada3f5916519cb3dd9f482ba2cf6bd5bb8b43bfa9398bc8c9a8e095e0"
+        },
+        {
+          "name": "/workers.js",
+          "offset": 2326086,
+          "size": 1748,
+          "sha256": "9bda9622c9cd6b888a70e4301073755293f5a3f57c93db4042185ccd27f54297"
+        },
+        {
+          "name": "/subContext.js",
+          "offset": 2327834,
+          "size": 28005,
+          "sha256": "35c53a6482d82f06bcd72d407d30dbea55909daa80261d8d54a5f634afb4584c"
+        }
+      ]
+    }
+  ]
+}

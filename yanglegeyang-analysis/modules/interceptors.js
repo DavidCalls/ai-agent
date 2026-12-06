@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"a658aZdx9BJS7dU/gvmgrk3","interceptors"),Object.defineProperty(n,"__esModule",{value:!0}),n.InterceptorManager=void 0,n.InterceptorManager=class{constructor(){this.nextId=0,this.handlers=new Map}use(e,t){const n=this.nextId++;return this.handlers.set(n,{onFulfilled:e,onRejected:t}),n}eject(e){this.handlers.delete(e)}clear(){this.handlers.clear()}values(){return Array.from(this.handlers.values())}},cc._RF.pop()};

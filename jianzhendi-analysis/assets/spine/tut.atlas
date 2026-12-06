@@ -1,0 +1,272 @@
+
+tut.png
+size: 316,524
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: false
+  xy: 283, 228
+  size: 13, 28
+  orig: 13, 28
+  offset: 0, 0
+  index: -1
+2
+  rotate: false
+  xy: 291, 135
+  size: 20, 28
+  orig: 20, 28
+  offset: 0, 0
+  index: -1
+3
+  rotate: false
+  xy: 238, 68
+  size: 20, 29
+  orig: 20, 29
+  offset: 0, 0
+  index: -1
+4
+  rotate: false
+  xy: 260, 69
+  size: 20, 28
+  orig: 20, 29
+  offset: 0, 0
+  index: -1
+Auto
+  rotate: true
+  xy: 129, 2
+  size: 44, 16
+  orig: 46, 18
+  offset: 1, 1
+  index: -1
+Standard
+  rotate: false
+  xy: 89, 101
+  size: 85, 16
+  orig: 87, 18
+  offset: 1, 1
+  index: -1
+X
+  rotate: false
+  xy: 96, 283
+  size: 6, 239
+  orig: 8, 241
+  offset: 1, 1
+  index: -1
+a
+  rotate: false
+  xy: 96, 216
+  size: 216, 8
+  orig: 218, 10
+  offset: 1, 1
+  index: -1
+arrow
+  rotate: true
+  xy: 2, 7
+  size: 62, 78
+  orig: 62, 78
+  offset: 0, 0
+  index: -1
+b
+  rotate: false
+  xy: 96, 212
+  size: 206, 2
+  orig: 208, 4
+  offset: 1, 1
+  index: -1
+boom
+  rotate: false
+  xy: 189, 151
+  size: 59, 59
+  orig: 61, 61
+  offset: 1, 1
+  index: -1
+box
+  rotate: false
+  xy: 104, 258
+  size: 140, 74
+  orig: 142, 76
+  offset: 1, 1
+  index: -1
+core
+  rotate: false
+  xy: 82, 2
+  size: 45, 45
+  orig: 47, 47
+  offset: 1, 1
+  index: -1
+creep
+  rotate: true
+  xy: 241, 99
+  size: 32, 35
+  orig: 34, 37
+  offset: 1, 1
+  index: -1
+creepleg
+  rotate: true
+  xy: 227, 27
+  size: 19, 9
+  orig: 21, 11
+  offset: 1, 1
+  index: -1
+creepshadow
+  rotate: true
+  xy: 250, 133
+  size: 30, 39
+  orig: 32, 41
+  offset: 1, 1
+  index: -1
+dot
+  rotate: true
+  xy: 278, 99
+  size: 8, 15
+  orig: 10, 17
+  offset: 1, 1
+  index: -1
+drone
+  rotate: false
+  xy: 246, 426
+  size: 68, 96
+  orig: 68, 96
+  offset: 0, 0
+  index: -1
+eff1
+  rotate: false
+  xy: 189, 99
+  size: 50, 50
+  orig: 52, 52
+  offset: 1, 1
+  index: -1
+eff2
+  rotate: false
+  xy: 89, 49
+  size: 50, 50
+  orig: 52, 52
+  offset: 1, 1
+  index: -1
+energy
+  rotate: true
+  xy: 141, 52
+  size: 47, 44
+  orig: 49, 46
+  offset: 1, 1
+  index: -1
+gate
+  rotate: false
+  xy: 299, 260
+  size: 15, 35
+  orig: 17, 37
+  offset: 1, 1
+  index: -1
+hand
+  rotate: true
+  xy: 246, 297
+  size: 43, 68
+  orig: 45, 70
+  offset: 1, 1
+  index: -1
+i
+  rotate: false
+  xy: 96, 263
+  size: 6, 18
+  orig: 8, 20
+  offset: 1, 1
+  index: -1
+mapline
+  rotate: true
+  xy: 2, 204
+  size: 318, 92
+  orig: 319, 94
+  offset: 0, 1
+  index: -1
+off
+  rotate: true
+  xy: 298, 232
+  size: 24, 16
+  orig: 26, 18
+  offset: 1, 1
+  index: -1
+on
+  rotate: true
+  xy: 278, 109
+  size: 22, 12
+  orig: 24, 14
+  offset: 1, 1
+  index: -1
+option-active
+  rotate: false
+  xy: 250, 165
+  size: 64, 45
+  orig: 66, 47
+  offset: 1, 1
+  index: -1
+sel
+  rotate: true
+  xy: 2, 71
+  size: 131, 85
+  orig: 131, 85
+  offset: 0, 0
+  index: -1
+sell
+  rotate: false
+  xy: 104, 334
+  size: 131, 85
+  orig: 131, 85
+  offset: 0, 0
+  index: -1
+sellx
+  rotate: false
+  xy: 104, 421
+  size: 140, 101
+  orig: 154, 101
+  offset: 7, 0
+  index: -1
+slot
+  rotate: false
+  xy: 187, 48
+  size: 49, 49
+  orig: 51, 51
+  offset: 1, 1
+  index: -1
+tow
+  rotate: false
+  xy: 96, 119
+  size: 91, 91
+  orig: 93, 93
+  offset: 1, 1
+  index: -1
+tower-slot
+  rotate: false
+  xy: 237, 342
+  size: 77, 77
+  orig: 79, 79
+  offset: 1, 1
+  index: -1
+ui
+  rotate: false
+  xy: 96, 226
+  size: 185, 30
+  orig: 187, 32
+  offset: 1, 1
+  index: -1
+v
+  rotate: true
+  xy: 147, 8
+  size: 42, 37
+  orig: 44, 39
+  offset: 1, 1
+  index: -1
+xx
+  rotate: true
+  xy: 186, 11
+  size: 35, 39
+  orig: 54, 47
+  offset: 10, 4
+  index: -1
+xxx
+  rotate: true
+  xy: 246, 258
+  size: 37, 51
+  orig: 39, 51
+  offset: 2, 0
+  index: -1

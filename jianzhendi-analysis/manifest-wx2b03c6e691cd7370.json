@@ -1,0 +1,384 @@
+{
+  "appid": "wx2b03c6e691cd7370",
+  "records": [
+    {
+      "file": "__PLUGINCODE__.wxapkg",
+      "source": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/packages/wx2b03c6e691cd7370/79/__PLUGINCODE__.wxapkg",
+      "source_sha256": "24f1280644b2045b40bbc19ea9ecfd904e897b5904af2afbe8194c43ab289167",
+      "entries": [
+        {
+          "name": "/plugin.json",
+          "offset": 3704,
+          "size": 5126,
+          "sha256": "5648e1041ce5d0b7b9fbd9c4950fd9017fc14d9b557909476453e96919151ec7"
+        },
+        {
+          "name": "/components/pendant/pendant.html",
+          "offset": 8830,
+          "size": 530,
+          "sha256": "b0d09ef6887184a333542cd80120df9994a7b8b42d1084dd2df3cdd0a8266aea"
+        },
+        {
+          "name": "/components/subscribe/subscribe.html",
+          "offset": 9360,
+          "size": 538,
+          "sha256": "67f0dcb48833a43217e24faed1d67ea075f77656f575a13a774039b0192f35d7"
+        },
+        {
+          "name": "/miniprogram_dist/actionsheet/actionsheet.html",
+          "offset": 9898,
+          "size": 558,
+          "sha256": "defd1991a28796eb012d53d639b1d5c7af4c3ee12070a306f2ba2ec0ae3ef75e"
+        },
+        {
+          "name": "/miniprogram_dist/cell/cell.html",
+          "offset": 10456,
+          "size": 530,
+          "sha256": "9e36b881474f78643359f2822dc15c2063ec299ae8be70bebaacac7c396f7102"
+        },
+        {
+          "name": "/miniprogram_dist/cells/cells.html",
+          "offset": 10986,
+          "size": 534,
+          "sha256": "d38f9a368e4198527373949f8155dfedac203c821ae21cb4e8e9fbcdaff1ee46"
+        },
+        {
+          "name": "/miniprogram_dist/checkbox-group/checkbox-group.html",
+          "offset": 11520,
+          "size": 570,
+          "sha256": "2c593186e751f1ae2c7ce6ab4d29abf5e8882fe2daf0089cb49f0211067d428f"
+        },
+        {
+          "name": "/miniprogram_dist/checkbox/checkbox.html",
+          "offset": 12090,
+          "size": 546,
+          "sha256": "68ef466685b9793d6760f6ab2a5d7b8beece5160fd52baf4778dfa547f429ec7"
+        },
+        {
+          "name": "/miniprogram_dist/emoji/index.html",
+          "offset": 12636,
+          "size": 534,
+          "sha256": "82973935850f870cd011043be5e53f187a1ec2e1cf9654468b133a7d99f75688"
+        },
+        {
+          "name": "/miniprogram_dist/half-screen-dialog/half-screen-dialog.html",
+          "offset": 13170,
+          "size": 586,
+          "sha256": "835ec10d233a9dbebc0f3290d19a90d54fe588d867a0b2451bec736058f6c93d"
+        },
+        {
+          "name": "/miniprogram_dist/icon/icon.html",
+          "offset": 13756,
+          "size": 530,
+          "sha256": "85fd1233567a759847fe2848a864b2eb8accc732102a728116be834f70e6deda"
+        },
+        {
+          "name": "/miniprogram_dist/msg/msg.html",
+          "offset": 14286,
+          "size": 526,
+          "sha256": "af705a8d537f895c0f4bc46214c649daed8f296202b0b1c06ca384fdd6a8c310"
+        },
+        {
+          "name": "/miniprogram_dist/navigation-bar/navigation-bar.html",
+          "offset": 14812,
+          "size": 570,
+          "sha256": "ee677d39091c5c7d1fb08b37b1d47d7d0ce66afefbff1ae9d04877c0ac5fd983"
+        },
+        {
+          "name": "/pages/live-player-plugin.html",
+          "offset": 15382,
+          "size": 526,
+          "sha256": "55cb375630a05f8036c8707a4deb2fda61b1cee9975a0048bb30e0e2b75b2fde"
+        },
+        {
+          "name": "/wxlive-components/activity-nudge/activity-nudge.html",
+          "offset": 15908,
+          "size": 572,
+          "sha256": "4acd4ec5daa439a51353b8bf16e87ef1f9683891b79e0a994174d18eb1cf1929"
+        },
+        {
+          "name": "/wxlive-components/advance-detail/advance-detail.html",
+          "offset": 16480,
+          "size": 572,
+          "sha256": "06e6020bc23692f70a954e7f4e225f64fa5a740ada1daaa4591535d85e5d386a"
+        },
+        {
+          "name": "/wxlive-components/advance/advance.html",
+          "offset": 17052,
+          "size": 544,
+          "sha256": "1775937e85a81b2678adaa1906c0f6ef7f72b2975dcd0b3b56807207f47a9f51"
+        },
+        {
+          "name": "/wxlive-components/attention-guide/attention-guide.html",
+          "offset": 17596,
+          "size": 576,
+          "sha256": "3ab92cc4492f82967f93f054f29e1fe49eff71592bf0f604b00c400654838705"
+        },
+        {
+          "name": "/wxlive-components/auto-reply-panel/auto-reply-panel.html",
+          "offset": 18172,
+          "size": 580,
+          "sha256": "a969a249b7c104c75631b79767a52e813deb50f9c91ca324e09c32a03a86d508"
+        },
+        {
+          "name": "/wxlive-components/auto-reply/auto-reply.html",
+          "offset": 18752,
+          "size": 556,
+          "sha256": "dda89a91c14dad59d35c5c2528dbca8ecea00e97853991199109449f4f136ab1"
+        },
+        {
+          "name": "/wxlive-components/barrage-list/barrage-list.html",
+          "offset": 19308,
+          "size": 564,
+          "sha256": "5d2e90fd77efb704dadb9d6c2f9372c5e2ea901d3a6e1730acce5c071de75320"
+        },
+        {
+          "name": "/wxlive-components/comment-action-sheet/comment-action-sheet.html",
+          "offset": 19872,
+          "size": 596,
+          "sha256": "afe2b8051e5f26617402caadc22e68fb2b127df5f3b02842288ccc73370c87d2"
+        },
+        {
+          "name": "/wxlive-components/comments/comments.html",
+          "offset": 20468,
+          "size": 548,
+          "sha256": "8450c19fa63cbc394c1cc12eef65630131a340b59146ae0a1f3b54e2f156438a"
+        },
+        {
+          "name": "/wxlive-components/coupon-push/coupon-push.html",
+          "offset": 21016,
+          "size": 560,
+          "sha256": "c3037b8971e78d0fc9c0feca0367ccba9f85ff9571d66141beff17793bbd3752"
+        },
+        {
+          "name": "/wxlive-components/end-block/end-block.html",
+          "offset": 21576,
+          "size": 552,
+          "sha256": "3e916cab401b1605efa90c0d0714d0f1927035b7767112e420c50a53051ec9bc"
+        },
+        {
+          "name": "/wxlive-components/ext-player/address-preview/address-preview.html",
+          "offset": 22128,
+          "size": 598,
+          "sha256": "3f2d47681873ce892ecacfc643d3efabb7c77bc43db9c4965def71c1ec7d5cc3"
+        },
+        {
+          "name": "/wxlive-components/ext-player/complaint-comment/complaint-comment.html",
+          "offset": 22726,
+          "size": 606,
+          "sha256": "f3989df4808a082beaa5a19fb3c3146ea5feb00f42e298adbb5952c9ff81e04e"
+        },
+        {
+          "name": "/wxlive-components/ext-player/complaint-room/complaint-room.html",
+          "offset": 23332,
+          "size": 594,
+          "sha256": "726cb6b6792d25cd470560aa0d8d652e86c1368c47b9467120145395875c5010"
+        },
+        {
+          "name": "/wxlive-components/forbid-user-list/forbid-user-list.html",
+          "offset": 23926,
+          "size": 580,
+          "sha256": "5e8e83f24eacc2486ebe45ca1e629a2f1bf3b8bacceeefa8ebbc5f88ac1caff8"
+        },
+        {
+          "name": "/wxlive-components/goods-push/goods-push.html",
+          "offset": 24506,
+          "size": 556,
+          "sha256": "bbd338c1c8440fb35bffcffd8d1d659097788137b456767b79b35df0ff4a7b40"
+        },
+        {
+          "name": "/wxlive-components/help-list-entr/help-list-entr.html",
+          "offset": 25062,
+          "size": 572,
+          "sha256": "56bd18542f3102e1d259d5eba0d7c05f7a7709cddb15f1dfef59fa37dc357852"
+        },
+        {
+          "name": "/wxlive-components/help-panel/help-panel.html",
+          "offset": 25634,
+          "size": 556,
+          "sha256": "b4e39794065683f4414649632105fd957a63b38083c702ef7f0d8ec245812204"
+        },
+        {
+          "name": "/wxlive-components/help-rule-panel/help-rule-panel.html",
+          "offset": 26190,
+          "size": 576,
+          "sha256": "eeaf60a685cbcc49352c4370e97dedcd96f88b1592b70918fb74aa22f1d55bfd"
+        },
+        {
+          "name": "/wxlive-components/lottery-fill-phone/lottery-fill-phone.html",
+          "offset": 26766,
+          "size": 588,
+          "sha256": "c582a3a904bd7dcdf3c1f926649de0d51f451c1ed5d764fc856c0e5f60067fc3"
+        },
+        {
+          "name": "/wxlive-components/lottery-oper-result/lottery-oper-result.html",
+          "offset": 27354,
+          "size": 592,
+          "sha256": "a9a6b9947f781f1ca2401d7b25547cfab9e8e6554cdc8d766048fe4a5f230238"
+        },
+        {
+          "name": "/wxlive-components/lottery-oper-rewards/lottery-oper-rewards.html",
+          "offset": 27946,
+          "size": 596,
+          "sha256": "7495c71c06e6206f8331a993542f946f3eb1c18bd3efe547ebee79649ba827bf"
+        },
+        {
+          "name": "/wxlive-components/lottery-oper/lottery-oper.html",
+          "offset": 28542,
+          "size": 564,
+          "sha256": "253bfc432e24d83439586b478871d1d4c208b0666264a3fd45186d8687fc9d19"
+        },
+        {
+          "name": "/wxlive-components/lottery/lottery.html",
+          "offset": 29106,
+          "size": 544,
+          "sha256": "94c9339a331c4c343d8de1a612fb5beaa7551318b3c655af479adffa2824b4e3"
+        },
+        {
+          "name": "/wxlive-components/menu-half-pusher/menu-half-pusher.html",
+          "offset": 29650,
+          "size": 580,
+          "sha256": "de5665d0a0009dfd2cd52a7dee72cad34929b02aebeebd43317815b13d0fff48"
+        },
+        {
+          "name": "/wxlive-components/menu-half/menu-half.html",
+          "offset": 30230,
+          "size": 552,
+          "sha256": "b5fb83a66481daf05226ca925d00283b69eb79f994aaefb08567c7d8390ec93f"
+        },
+        {
+          "name": "/wxlive-components/mic-panel/mic-panel.html",
+          "offset": 30782,
+          "size": 552,
+          "sha256": "4da8bb7570cf4a708d9542aa9804a71c16b7e6eb6544cdd51a75650734c32ec0"
+        },
+        {
+          "name": "/wxlive-components/mic-system-msg/mic-system-msg.html",
+          "offset": 31334,
+          "size": 572,
+          "sha256": "19026e27bc17f893568ff10c445c06892ffe01c2d8e08f461ae362145e2335cf"
+        },
+        {
+          "name": "/wxlive-components/mic-tag/mic-tag.html",
+          "offset": 31906,
+          "size": 544,
+          "sha256": "e175a26e0cf0864d4a7786a4bbd0f5d58cc5bae6eae5f3df71ec341a70ac483b"
+        },
+        {
+          "name": "/wxlive-components/notice-toptips/notice-toptips.html",
+          "offset": 32450,
+          "size": 572,
+          "sha256": "22c990859965ebab9c2ea1e2bae67e7c09f1431c878c53465c2c80c9cf90a73b"
+        },
+        {
+          "name": "/wxlive-components/operate-paster/operate-paster.html",
+          "offset": 33022,
+          "size": 572,
+          "sha256": "1aa690e8647931fd619010176cee71e892a4104cacc6f3dfaade8c6f2c076b34"
+        },
+        {
+          "name": "/wxlive-components/page-live-player/page-live-player.html",
+          "offset": 33594,
+          "size": 580,
+          "sha256": "0a1f17729f7a5a80903aa6133482f8484fbdc3976e26ce0b2c3a90619de4b4ba"
+        },
+        {
+          "name": "/wxlive-components/page-live-record/page-live-record.html",
+          "offset": 34174,
+          "size": 580,
+          "sha256": "bb44f49fc19762910cad05d95860a5ce160538eb0b42ab3aaa90458d5a341775"
+        },
+        {
+          "name": "/wxlive-components/page-live-replay/page-live-replay.html",
+          "offset": 34754,
+          "size": 580,
+          "sha256": "59bdfa497b3c5fc3c6b9fa17580ec1d72078b6340ac7ad9a232e7a0a718ec8ee"
+        },
+        {
+          "name": "/wxlive-components/person-operation/person-operation.html",
+          "offset": 35334,
+          "size": 580,
+          "sha256": "a03c2cdf9bf3eda6436ab0ea8b1c5a984bf91ebef7fc0f446e547e411af1bcb8"
+        },
+        {
+          "name": "/wxlive-components/profile-card/profile-card.html",
+          "offset": 35914,
+          "size": 564,
+          "sha256": "5cf009199049473708748285d31caa1810ea991a82d94728767c0785f4013aad"
+        },
+        {
+          "name": "/wxlive-components/profile-modal/profile-modal.html",
+          "offset": 36478,
+          "size": 568,
+          "sha256": "c041fd34f8ea7c0c3a85721900eeefb200ebefc011d3ffac975a65c8922a5cd4"
+        },
+        {
+          "name": "/wxlive-components/push-comment/push-comment.html",
+          "offset": 37046,
+          "size": 564,
+          "sha256": "0045c4275751352f1c5d2fefbf43685904db4c021953cc5e504f0f9883c77715"
+        },
+        {
+          "name": "/wxlive-components/setting-more/setting-more.html",
+          "offset": 37610,
+          "size": 564,
+          "sha256": "e0698666a73c5ef3efade04f08304f7b4f3e425904ca9209157c7f209858d4f7"
+        },
+        {
+          "name": "/wxlive-components/share-panel/share-panel.html",
+          "offset": 38174,
+          "size": 560,
+          "sha256": "a960c42ec069b1a94e23e073dc267fc62aa52473150b45239514fae02a35c5ee"
+        },
+        {
+          "name": "/wxlive-components/store-list/store-list.html",
+          "offset": 38734,
+          "size": 556,
+          "sha256": "0f7f699fd9460399270e85c1ccaf6269a40ffe67b332e3d1ba7c5ae915639a59"
+        },
+        {
+          "name": "/wxlive-components/subscribe-card/subscribe-card.html",
+          "offset": 39290,
+          "size": 572,
+          "sha256": "05b1e7bac5e3ba222054fa9d0c77e477dc9ad288397587ff074f068aff2da1f3"
+        },
+        {
+          "name": "/wxlive-components/top-player/top-player.html",
+          "offset": 39862,
+          "size": 556,
+          "sha256": "e69d03a301fb3ba9ee5aa2b46a3f89fddab98dacd48dd092b04726b79febf190"
+        },
+        {
+          "name": "/wxlive-components/video-control/video-control.html",
+          "offset": 40418,
+          "size": 568,
+          "sha256": "ec15d04020a6b00dd8fef759b392de40e9d2acee9b440d8254a274513c323d16"
+        },
+        {
+          "name": "/wxlive-components/video-dot-card/video-dot-card.html",
+          "offset": 40986,
+          "size": 572,
+          "sha256": "90d4de9ff229b86851f45a3e8e7e9f6fad84db8463a0aff0766d5eb57e881445"
+        },
+        {
+          "name": "/wxlive-components/video-dot-list/video-dot-list.html",
+          "offset": 41558,
+          "size": 572,
+          "sha256": "edc3f5d7aa421fac247d7152333acad533f42fbcfcd7aeeace6bac1fd8198683"
+        },
+        {
+          "name": "/pageframe.js",
+          "offset": 42130,
+          "size": 719540,
+          "sha256": "aec760cbee4e5bd9b7e6e26853fd9664db646038ed141bd37e9c47958098ab68"
+        },
+        {
+          "name": "/appservice.js",
+          "offset": 761670,
+          "size": 928154,
+          "sha256": "5eb939149ebc08db2b53f60867973651cdef412a555056fad7fde8490b70cfd1"
+        }
+      ]
+    }
+  ]
+}

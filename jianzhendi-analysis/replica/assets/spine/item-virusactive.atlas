@@ -1,0 +1,48 @@
+
+item-virusactive.png
+size: 1024,1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+lightball1
+  rotate: true
+  xy: 348, 628
+  size: 219, 223
+  orig: 221, 225
+  offset: 1, 1
+  index: -1
+lightball2toxic
+  rotate: false
+  xy: 135, 636
+  size: 211, 211
+  orig: 213, 213
+  offset: 1, 1
+  index: -1
+round
+  rotate: false
+  xy: 573, 516
+  size: 332, 331
+  orig: 334, 333
+  offset: 1, 1
+  index: -1
+roundbig-toxic
+  rotate: false
+  xy: 2, 179
+  size: 451, 447
+  orig: 451, 447
+  offset: 0, 0
+  index: -1
+roundbigx
+  rotate: true
+  xy: 455, 2
+  size: 512, 514
+  orig: 514, 516
+  offset: 1, 1
+  index: -1
+smoke-toxic
+  rotate: true
+  xy: 2, 742
+  size: 105, 131
+  orig: 133, 146
+  offset: 21, 9
+  index: -1

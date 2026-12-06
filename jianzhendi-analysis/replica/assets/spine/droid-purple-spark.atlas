@@ -1,0 +1,34 @@
+
+droid-purple-spark.png
+size: 112,80
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+lightdot
+  rotate: false
+  xy: 92, 12
+  size: 17, 17
+  orig: 19, 19
+  offset: 1, 1
+  index: -1
+shock2
+  rotate: false
+  xy: 63, 2
+  size: 27, 27
+  orig: 29, 29
+  offset: 1, 1
+  index: -1
+shock3
+  rotate: false
+  xy: 63, 31
+  size: 46, 46
+  orig: 48, 48
+  offset: 1, 1
+  index: -1
+shock4
+  rotate: false
+  xy: 2, 18
+  size: 59, 59
+  orig: 63, 63
+  offset: 2, 2
+  index: -1

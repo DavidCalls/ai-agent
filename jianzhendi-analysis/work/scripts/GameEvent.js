@@ -1,0 +1,5 @@
+// module: GameEvent
+// uuid: 7698aOBsGFKDogqTQs289dG
+// label: GameEvent
+// deps: ../manager/Singleton":"Singleton
+{cc._RF.push(t,"7698aOBsGFKDogqTQs289dG","GameEvent"),Object.defineProperty(a,"__esModule",{value:!0});var n=function(e){function t(){var t=null!==e&&e.apply(this,arguments)||this;return t.eventHash={},t.ower=null,t.type=null,t.callback=null,t}return __extends(t,e),t.prototype.clearAll=function(){this.eventHash={}},t.prototype.register=function(e,t,a){var n={};n.ower=e,n.type=t,n.callback=a,this.eventHash.hasOwnProperty(t)||(this.eventHash[t]=[]),this.eventHash[t].push(n)},t.prototype.unregister=function(e,t){var a=this.eventHash[t];a&&a.length>0&&a.forEach((function(n,o){n.ower===e&&n.type===t&&a.splice(o,1)}))},t.prototype.dispatch=function(e){for(var t=[],a=1;a<arguments.length;a++)t[a-1]=arguments[a];var n=this.eventHash[e];if(n&&n.length>0)for(var o in n){var i=n[o];i.callback&&i.callback.apply(i,t)}},t}(e("../manager/Singleton").default);a.default=n,cc._RF.pop()}

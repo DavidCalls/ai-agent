@@ -1,0 +1,5 @@
+// module: GuideModel
+// uuid: 962e64iezBORJDqNqtu7nXl
+// label: GuideModel
+// deps: 
+{cc._RF.push(t,"962e64iezBORJDqNqtu7nXl","GuideModel"),Object.defineProperty(a,"__esModule",{value:!0});var n=cc._decorator,o=n.ccclass,i=(n.property,[]);function c(e,t){i.push(t)}var s=function(){function e(){this.gmae_tip=!0,this.currentGuideID=1,this.completedGuideList=[]}return e.prototype.start=function(){},e.prototype.startZhanYiGuide=function(){},e.prototype.getUploadData=function(){for(var e={},t=0;t<i.length;++t)e[i[t]]=this[i[t]];return e},e.prototype.isComplete=function(e){return-1!=this.completedGuideList.indexOf(e)},e.prototype.setComplete=function(e){-1==this.completedGuideList.indexOf(e)&&this.completedGuideList.push(e)},e.prototype.setData=function(e){if(e)for(var t=0;t<i.length;++t){var a=e[i[t]];if(null!=a||null!=a)if("[object Object]"==Object.prototype.toString.call(a))for(var n in a)this[i[t]][n]=a[n];else this[i[t]]=a}},__decorate([c],e.prototype,"gmae_tip",void 0),__decorate([c],e.prototype,"currentGuideID",void 0),__decorate([c],e.prototype,"completedGuideList",void 0),__decorate([o],e)}();a.default=s,cc._RF.pop()}

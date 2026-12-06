@@ -1,0 +1,5 @@
+// module: PoisonTower
+// uuid: c428aEUPcNJt6xqctI0zk7S
+// label: PoisonTower
+// deps: ../controller/GameController":"GameController, ./Tower":"Tower
+{cc._RF.push(t,"c428aEUPcNJt6xqctI0zk7S","PoisonTower"),Object.defineProperty(a,"__esModule",{value:!0});var n=e("../controller/GameController"),o=e("./Tower"),i=cc._decorator,c=i.ccclass,s=(i.property,function(e){function t(){return null!==e&&e.apply(this,arguments)||this}return __extends(t,e),t.prototype.checkEnemyInRange=function(e){if(this.checkEnemyTime+=e,!this.attacking&&this.checkEnemyTime>.02){this.enemyInRange=[];for(var t=n.default.Instance.enemys.length-1;t>=0;t--){var a=n.default.Instance.enemys[t];!a.isKilling&&this.node.position.sub(a.node.position).mag()<=this.attackRange&&this.enemyInRange.push(a)}this.checkEnemyTime=0}},__decorate([c],t)}(o.default));a.default=s,cc._RF.pop()}

@@ -1,0 +1,328 @@
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    height: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", "Iowan Old Style", Palatino, "Palatino Linotype", serif;
+}
+
+html:not([data-theme="night"]):not([data-theme="ink"]) body {
+    background:
+        radial-gradient(1200px 480px at 50% -10%, rgba(255, 250, 240, 0.9), transparent 60%),
+        linear-gradient(180deg, #f4ead8 0%, var(--bg) 220px);
+}
+
+::selection { background: rgba(156, 43, 43, 0.18); }
+
+button, input, textarea { font: inherit; color: inherit; }
+
+#app {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+#workspace {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+#winbar {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    height: 46px;
+    padding: 0 18px;
+    background: #1a1512;
+    color: #f6f0e6;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+html[data-host="windows"] #winbar { display: flex; }
+
+#winbar .brand {
+    font-family: "Songti SC", "Noto Serif SC", "SimSun", Palatino, serif;
+    letter-spacing: 0.28em;
+    margin-right: 12px;
+}
+
+.winmenus, .menu { display: flex; align-items: center; }
+.menu { position: relative; }
+.winmenus > .menu > button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 13px;
+}
+.menu-pop {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 30;
+    min-width: 148px;
+    padding: 6px;
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    box-shadow: 0 16px 40px rgba(28, 22, 18, 0.16);
+}
+.menu:hover .menu-pop, .menu:focus-within .menu-pop { display: block; }
+.menu-pop button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    padding: 7px 10px;
+    cursor: pointer;
+    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 13px;
+}
+.menu-pop button:hover { background: rgba(156, 43, 43, 0.08); }
+
+#stage {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    position: relative;
+}
+
+#findbar, #help {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 16px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    font-family: "PingFang SC", sans-serif;
+    font-size: 13px;
+}
+
+#findbar[hidden], #help[hidden], #polish[hidden] { display: none; }
+
+#editmenu[hidden] { display: none; }
+#editmenu button {
+    display: block;
+    width: 100%;
+    padding: 7px 16px;
+    text-align: left;
+    background: transparent;
+    color: inherit;
+    letter-spacing: 0.08em;
+}
+#editmenu button:hover, #editmenu button:focus { background: #9c2b2b; color: #fffaf3; }
+#editmenu button[data-edit="polish"] { border-top: 1px solid rgba(246, 240, 230, 0.16); }
+#editmenu[hidden] { display: none; }
+#editmenu button {
+    display: block;
+    width: 100%;
+    padding: 7px 16px;
+    text-align: left;
+    background: transparent;
+    color: inherit;
+    letter-spacing: 0.08em;
+}
+#editmenu button:hover, #editmenu button:focus { background: #9c2b2b; color: #fffaf3; }
+#editmenu button[data-edit="polish"] { border-top: 1px solid rgba(246, 240, 230, 0.16); }
+#help {
+    display: block;
+    max-width: none;
+}
+
+#help[hidden] { display: none; }
+
+#doc, #source {
+    width: min(680px, calc(100% - 96px));
+    max-width: 100%;
+    margin: 48px auto 0;
+    padding-bottom: 40vh;
+    font-size: var(--text);
+    line-height: 1.85;
+    overflow-wrap: anywhere;
+}
+
+#doc { min-height: calc(100vh - 48px); }
+
+#source {
+    display: none;
+    min-height: calc(100vh - 140px);
+    border: 0;
+    resize: none;
+    outline: none;
+    background: transparent;
+    white-space: pre-wrap;
+}
+
+body.source-mode #doc { display: none; }
+body.source-mode #source { display: block; }
+
+.block {
+    margin: 0 0 0.85em;
+    border-radius: 8px;
+    scroll-margin-top: 28px;
+}
+
+.block [contenteditable="true"] {
+    outline: none;
+    min-height: 1.2em;
+    cursor: text;
+}
+.block .source-inline {
+    outline: none;
+    white-space: pre-wrap;
+    font-family: "SF Mono", ui-monospace, Menlo, monospace;
+    font-size: 0.9em;
+    background: transparent;
+    min-height: 1.4em;
+}
+
+.block-heading .editor { font-weight: 600; }
+.block h1, .block-heading[data-level="1"] .editor { font-size: 2em; line-height: 1.25; }
+.block h2, .block-heading[data-level="2"] .editor { font-size: 1.6em; line-height: 1.3; }
+.block h3, .block-heading[data-level="3"] .editor { font-size: 1.3em; }
+.block h4, .block h5, .block h6 { font-size: 1.05em; }
+
+p { margin: 0; }
+a { color: var(--accent); }
+mark { background: var(--mark); }
+code {
+    font-family: "SF Mono", ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace;
+    font-size: 0.86em;
+    background: var(--code);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+}
+pre.code, pre.yaml {
+    background: var(--code);
+    padding: 12px 14px;
+    overflow: auto;
+    border-radius: 8px;
+}
+pre.code code, pre.yaml { background: transparent; padding: 0; }
+.token { color: var(--accent); }
+blockquote {
+    margin: 0;
+    padding-left: 14px;
+    border-left: 3px solid var(--accent);
+    color: var(--muted);
+}
+table { border-collapse: collapse; width: 100%; max-width: 100%; table-layout: fixed; font-size: 0.95em; }
+td, th { border: 1px solid var(--line); padding: 6px 8px; vertical-align: top; word-break: break-word; }
+pre, img, .diagram { max-width: 100%; }
+th { background: var(--code); }
+.block-table th:focus, .block-table td:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+hr { border: 0; border-top: 1px solid var(--line); margin: 1.4em 0; }
+img { max-width: 100%; border-radius: 6px; }
+ul.task { list-style: none; padding-left: 0; }
+ul.task li::before { content: "☐ "; }
+ul.task li.done::before { content: "☑ "; }
+ul.task li.done { color: var(--muted); text-decoration: line-through; }
+.comment { color: var(--muted); font-style: italic; }
+.footnote { color: var(--muted); font-size: 0.92em; }
+.toc { background: var(--code); padding: 12px 16px; border-radius: 8px; }
+.toc ul { margin: 0; padding-left: 1.1em; }
+.yaml { color: var(--muted); }
+.diagram { overflow: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+.math-block { overflow-x: auto; padding: 6px 0; }
+.tex-source { display: none; }
+.placeholder {
+    color: var(--muted);
+    font-family: "PingFang SC", sans-serif;
+}
+
+body.focus-mode .block { opacity: 0.38; }
+body.focus-mode .block.active,
+body.focus-mode .block:focus-within { opacity: 1; }
+
+#status {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 22px;
+    background: var(--paper);
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+}
+
+body.exporting #sidebar,
+body.exporting #findbar,
+body.exporting #help,
+body.exporting #polish,
+body.exporting #status,
+body.exporting #source { display: none !important; }
+body.exporting #doc { display: block !important; margin-top: 0; }
+
+#tablemenu {
+    position: fixed;
+    z-index: 10000;
+    min-width: 180px;
+    max-height: calc(100vh - 16px);
+    overflow-y: auto;
+    padding: 5px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+    font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+#tablemenu[hidden] { display: none; }
+#tablemenu button {
+    display: block;
+    width: 100%;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    padding: 7px 12px;
+    cursor: pointer;
+}
+#tablemenu button:hover, #tablemenu button:focus-visible {
+    background: var(--accent);
+    color: #fffaf3;
+}
+body.exporting #tablemenu { display: none !important; }
+
+.block-code pre.code { margin-top:0; }
+.block-code pre.code code { display:block; min-height:1.5em; white-space:pre; }
+
+.block-code pre.code { padding:16px 18px; border:1px solid #39414d; border-radius:8px; background:#20252d; color:#e6edf3; }
+.block-code pre.code code { color:inherit; background:transparent; }
+pre.code .token.keyword { color:#c792ea; }
+pre.code .token.string { color:#c3e88d; }
+pre.code .token.comment { color:#8b949e; font-style:italic; }
+pre.code .token.number { color:#f78c6c; }
+pre.code .token.function { color:#82aaff; }
+#codemenu { position:fixed; z-index:10000; width:280px; max-width:calc(100vw - 16px); padding:10px; border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink); box-shadow:0 8px 28px rgba(0,0,0,.2); font:13px/1.5 -apple-system,sans-serif; }
+#codemenu[hidden] { display:none; }
+#codemenu label { display:flex; align-items:center; gap:8px; padding:4px 2px 10px; }
+#codemenu input { min-width:0; flex:1; padding:5px 7px; background:var(--paper-raised); color:var(--ink); border:1px solid var(--line); border-radius:5px; }
+#codemenu button { display:block; width:100%; padding:7px 10px; border:0; border-radius:4px; background:transparent; color:inherit; text-align:left; }
+#codemenu button:hover, #codemenu button:focus-visible { background:var(--accent); color:#fffaf3; }
+body.exporting #codemenu { display:none !important; }
+
+#paragraph-menu { max-height:calc(100vh - 80px); overflow-y:auto; min-width:260px; }
+#paragraph-menu button { display:flex; justify-content:space-between; align-items:center; gap:24px; }
+#paragraph-menu kbd { color:var(--muted); font:11px/1.5 -apple-system,sans-serif; white-space:nowrap; }
+#paragraph-menu hr { margin:4px 8px; }

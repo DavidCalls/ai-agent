@@ -1,0 +1,104 @@
+
+red2-mattress-12.png
+size: 196,272
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body
+  rotate: false
+  xy: 105, 95
+  size: 87, 86
+  orig: 88, 86
+  offset: 0, 0
+  index: -1
+bodyx
+  rotate: false
+  xy: 2, 171
+  size: 101, 99
+  orig: 101, 99
+  offset: 0, 0
+  index: -1
+duz
+  rotate: false
+  xy: 42, 129
+  size: 61, 40
+  orig: 63, 42
+  offset: 1, 1
+  index: -1
+eye1
+  rotate: true
+  xy: 80, 109
+  size: 18, 22
+  orig: 18, 22
+  offset: 0, 0
+  index: -1
+eyea1
+  rotate: true
+  xy: 51, 78
+  size: 15, 18
+  orig: 16, 18
+  offset: 0, 0
+  index: -1
+fire1
+  rotate: true
+  xy: 42, 95
+  size: 32, 36
+  orig: 32, 36
+  offset: 0, 0
+  index: -1
+firea1
+  rotate: true
+  xy: 132, 39
+  size: 54, 55
+  orig: 56, 57
+  offset: 1, 1
+  index: -1
+gun1
+  rotate: false
+  xy: 97, 13
+  size: 33, 63
+  orig: 33, 63
+  offset: 0, 0
+  index: -1
+gun1a
+  rotate: false
+  xy: 51, 6
+  size: 44, 70
+  orig: 44, 70
+  offset: 0, 0
+  index: -1
+gun2
+  rotate: false
+  xy: 2, 95
+  size: 38, 74
+  orig: 38, 74
+  offset: 0, 0
+  index: -1
+guna2
+  rotate: false
+  xy: 2, 13
+  size: 47, 80
+  orig: 47, 80
+  offset: 0, 0
+  index: -1
+mouth1
+  rotate: true
+  xy: 80, 78
+  size: 29, 18
+  orig: 29, 18
+  offset: 0, 0
+  index: -1
+o
+  rotate: false
+  xy: 132, 2
+  size: 35, 35
+  orig: 37, 37
+  offset: 1, 1
+  index: -1
+up1
+  rotate: false
+  xy: 105, 183
+  size: 88, 87
+  orig: 88, 97
+  offset: 0, 10
+  index: -1

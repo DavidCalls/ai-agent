@@ -1,0 +1,55 @@
+
+deal.png
+size: 64,260
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1stdeal
+  rotate: true
+  xy: 2, 107
+  size: 69, 34
+  orig: 71, 36
+  offset: 1, 1
+  index: -1
+base
+  rotate: true
+  xy: 2, 14
+  size: 91, 31
+  orig: 104, 32
+  offset: 13, 1
+  index: -1
+dot
+  rotate: true
+  xy: 2, 178
+  size: 40, 41
+  orig: 40, 41
+  offset: 0, 0
+  index: -1
+hotdeal
+  rotate: false
+  xy: 2, 220
+  size: 57, 36
+  orig: 59, 38
+  offset: 1, 1
+  index: -1
+line1
+  rotate: true
+  xy: 35, 2
+  size: 77, 23
+  orig: 79, 25
+  offset: 1, 1
+  index: -1
+line2
+  rotate: true
+  xy: 38, 81
+  size: 95, 23
+  orig: 97, 25
+  offset: 1, 1
+  index: -1
+ray
+  rotate: false
+  xy: 45, 187
+  size: 7, 31
+  orig: 9, 33
+  offset: 1, 1
+  index: -1

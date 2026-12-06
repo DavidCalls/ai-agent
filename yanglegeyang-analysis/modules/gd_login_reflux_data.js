@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"e812fmhaG5PBI0Tz4qdiaQY","gd_login_reflux_data"),Object.defineProperty(n,"__esModule",{value:!0}),n.GDLoginRefluxData=void 0,n.GDLoginRefluxData=class{constructor(e,t){this._store=e,this._idx=t}get id(){return this._store.getNumber(this._idx,"id")}get refluxTime(){return this._store.getNumber(this._idx,"refluxTime")}get dropId(){return this._store.getNumber(this._idx,"dropId")}},cc._RF.pop()};

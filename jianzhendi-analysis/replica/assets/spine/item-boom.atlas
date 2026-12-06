@@ -1,0 +1,62 @@
+
+item-boom.png
+size: 512,512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+boom
+  rotate: true
+  xy: 147, 115
+  size: 77, 73
+  orig: 79, 75
+  offset: 1, 1
+  index: -1
+boom1
+  rotate: false
+  xy: 94, 4
+  size: 75, 43
+  orig: 77, 45
+  offset: 1, 1
+  index: -1
+boom2
+  rotate: true
+  xy: 147, 51
+  size: 62, 87
+  orig: 64, 89
+  offset: 1, 1
+  index: -1
+boom3
+  rotate: true
+  xy: 222, 137
+  size: 55, 81
+  orig: 57, 83
+  offset: 1, 1
+  index: -1
+boom4
+  rotate: false
+  xy: 2, 2
+  size: 90, 45
+  orig: 92, 47
+  offset: 1, 1
+  index: -1
+ledboom
+  rotate: true
+  xy: 236, 74
+  size: 61, 57
+  orig: 63, 59
+  offset: 1, 1
+  index: -1
+light
+  rotate: false
+  xy: 2, 194
+  size: 313, 314
+  orig: 315, 316
+  offset: 1, 1
+  index: -1
+lightboom
+  rotate: false
+  xy: 2, 49
+  size: 143, 143
+  orig: 145, 145
+  offset: 1, 1
+  index: -1

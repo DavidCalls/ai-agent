@@ -1,0 +1,83 @@
+
+boss1.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+arm
+  rotate: true
+  xy: 28, 3
+  size: 30, 25
+  orig: 36, 37
+  offset: 1, 9
+  index: -1
+armguard
+  rotate: true
+  xy: 77, 7
+  size: 26, 37
+  orig: 27, 37
+  offset: 0, 0
+  index: -1
+body
+  rotate: true
+  xy: 144, 46
+  size: 80, 75
+  orig: 80, 75
+  offset: 0, 0
+  index: -1
+eye
+  rotate: false
+  xy: 207, 30
+  size: 55, 14
+  orig: 55, 14
+  offset: 0, 0
+  index: -1
+face
+  rotate: false
+  xy: 116, 5
+  size: 70, 35
+  orig: 70, 35
+  offset: 0, 0
+  index: -1
+feet
+  rotate: false
+  xy: 55, 3
+  size: 20, 30
+  orig: 21, 30
+  offset: 1, 0
+  index: -1
+hand
+  rotate: false
+  xy: 2, 2
+  size: 24, 31
+  orig: 26, 31
+  offset: 1, 0
+  index: -1
+head
+  rotate: true
+  xy: 94, 42
+  size: 84, 48
+  orig: 88, 48
+  offset: 2, 0
+  index: -1
+horn
+  rotate: false
+  xy: 188, 5
+  size: 17, 39
+  orig: 21, 39
+  offset: 0, 0
+  index: -1
+pilot
+  rotate: true
+  xy: 221, 75
+  size: 51, 44
+  orig: 51, 44
+  offset: 0, 0
+  index: -1
+shadow
+  rotate: true
+  xy: 2, 35
+  size: 91, 90
+  orig: 93, 92
+  offset: 1, 1
+  index: -1

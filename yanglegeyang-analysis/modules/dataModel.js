@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"f787b1iWeJMv6XB6Y+Z4lEb","dataModel"),Object.defineProperty(n,"__esModule",{value:!0}),n.TopicRankModel=n.TopicModel=void 0,n.TopicModel=class{constructor(){this.topic_id=0,this.side=0,this.index=0,this.fail=0}},n.TopicRankModel=class{constructor(){this.left=0,this.left_fail=0,this.right=0,this.right_fail=0,this.your_index=0,this.your_side=0}},cc._RF.pop()};

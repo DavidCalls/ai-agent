@@ -1,0 +1,104 @@
+
+redx3-12.png
+size: 120,448
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body1
+  rotate: false
+  xy: 79, 166
+  size: 35, 71
+  orig: 51, 82
+  offset: 0, 11
+  index: -1
+body2
+  rotate: true
+  xy: 2, 192
+  size: 45, 75
+  orig: 51, 82
+  offset: 0, 7
+  index: -1
+bodylower2
+  rotate: true
+  xy: 2, 371
+  size: 75, 110
+  orig: 77, 133
+  offset: 0, 18
+  index: -1
+eyes
+  rotate: false
+  xy: 2, 13
+  size: 40, 27
+  orig: 41, 27
+  offset: 1, 0
+  index: -1
+lightglow
+  rotate: false
+  xy: 2, 100
+  size: 65, 64
+  orig: 65, 64
+  offset: 0, 0
+  index: -1
+lowerbody1
+  rotate: true
+  xy: 2, 321
+  size: 48, 95
+  orig: 62, 115
+  offset: 0, 20
+  index: -1
+mouth2
+  rotate: true
+  xy: 87, 239
+  size: 80, 31
+  orig: 112, 31
+  offset: 16, 0
+  index: -1
+rocket
+  rotate: false
+  xy: 2, 166
+  size: 70, 24
+  orig: 70, 24
+  offset: 0, 0
+  index: -1
+rockex
+  rotate: false
+  xy: 44, 19
+  size: 21, 21
+  orig: 21, 21
+  offset: 0, 0
+  index: -1
+shoulder1
+  rotate: false
+  xy: 69, 54
+  size: 40, 51
+  orig: 49, 57
+  offset: 0, 6
+  index: -1
+shoulder1x
+  rotate: false
+  xy: 69, 2
+  size: 40, 50
+  orig: 49, 57
+  offset: 0, 7
+  index: -1
+shoulder2
+  rotate: false
+  xy: 69, 107
+  size: 49, 57
+  orig: 60, 57
+  offset: 0, 0
+  index: -1
+shoulder2x
+  rotate: true
+  xy: 2, 42
+  size: 56, 65
+  orig: 60, 72
+  offset: 0, 0
+  index: -1
+up
+  rotate: false
+  xy: 2, 239
+  size: 83, 80
+  orig: 84, 81
+  offset: 1, 1
+  index: -1

@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"74ce0WRNwpGq5GtLk/IdDXr","level-theme-decoration-controller"),Object.defineProperty(n,"__esModule",{value:!0}),n.default=class{constructor(e,t=(()=>!0)){this.defaultStates=e.map(e=>({node:e,active:e.active})),this.isValid=t}hideForTheme(){this.defaultStates.forEach(e=>{this.isValid(e.node)&&(e.node.active=!1)})}restoreDefault(){this.defaultStates.forEach(e=>{this.isValid(e.node)&&(e.node.active=e.active)})}},cc._RF.pop()};

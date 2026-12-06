@@ -1,0 +1,2130 @@
+quickOpen.cacheRecentFiles
+v24@?0@8@?<v@?@>16
+quickOpen.query
+quickOpen.reindexFolderIfNeeded
+quickOpen.stopQuery
+quickOpen.updateResult
+quickOpen.setSearchState
+i
+
+kMDItemDisplayName LIKE[cd] '*%@*' && 
+'
+\'
+%@(kMDItemDisplayName ENDSWITH '.md' || kMDItemDisplayName ENDSWITH '.mmd' || kMDItemDisplayName ENDSWITH '.markdown' || kMDItemDisplayName ENDSWITH '.txt' || kMDItemDisplayName ENDSWITH '.text' || kMDItemDisplayName ENDSWITH '.mkd' || kMDItemDisplayName ENDSWITH '.mdown' || kMDItemDisplayName ENDSWITH '.mdtxt' || kMDItemDisplayName ENDSWITH '.mdtext' || kMDItemDisplayName ENDSWITH '.mdwn' || kMDItemContentTypeTree == 'net.daringfireball.markdown' || kMDItemContentTypeTree == 'public.text' && NOT (kMDItemFSName CONTAINS '.'))
+fileChanged
+path
+quickOpen.initFileCache
+v8@?0
+abnerworks.typora.plist
+userOp
+quickOpen.setRecentFiles
+recentFolder
+pinnedFolder
+quickOpen.setRecentFolders
+v16@?0@"NSOperation"8
+quickOpen.updateCacheByRename
+src
+dest
+quickOpen.updateCache
+toDel
+toAdd
+group
+hasUpdate
+window.File.editor && File.option && (File.option.hasUpdate = true)
+https://typora.io
+useMirrorInCN
+https://typoraio.cn
+autoUpdateToDev
+%@/%@
+releases/dev_macos.xml
+releases/macos.xml
+ClosedWindowFrame
+File
+New Tab
+tabbedWindows
+fillLicense
+unfillLicense
+OK
+v16@?0q8
+document.querySelector(".%@") && document.querySelector(".%@").remove()
+t%@y
+UNREGISTERED
+id
+imageLink
+error
+version
+json
+xref
+
+0 %lu
+
+%@ %@ %@
+
+offset
+generation
+deleted
+%010d
+%05d
+f
+n
+jpg
+jpeg
+image/jpg
+png
+image/png
+application/json
+text/plain
+text/html
+Content-Type
+Content-Length
+%lu
+HTTP/1.1
+woff
+font/woff
+ttf
+font/opentype
+m4a
+audio/mp4a-latm
+js
+application/javascript; charset=utf-8
+html
+text/html; charset=utf-8
+%ld
+User-Agent
+__webviewproxyreq__
+#__webviewproxyreq__
+self MATCHES '^Mozilla.*Mac OS X.*'
+self.fragment ENDSWITH '__webviewproxyreq__'
+scheme MATCHES[cd] %@
+host MATCHES[cd] %@
+host MATCHES[cd] %@ AND path MATCHES[cd] %@
+^%@.*
+/
+text.
+text.md
+info.json
+assets
+type
+net.daringfireball.markdown
+transient
+creatorIdentifier
+abnerworks.typora
+v16@?0@"NSError"8
+CloseFD
+xctool[%d]: Errored [%d] while creating IO channel
+v12@?0i8
+removed
+isDir
+created
+modified
+oldPath
+newPath
+rename
+controller.calcMountFolder
+controller.shouldLoadFolder
+controller.switchFolder
+controller.bindFolderMonitor
+controller.selectFolder
+controller.openFolder
+controller.screenshotHTML
+rect
+extension
+controller.switchDocumentTarget
+controller.openInNewWindow
+controller.openInTypora
+controller.canSwitchWithoutAsk
+controller.startDrag
+controller.syncFullContent
+controller.showErrorDialog
+v24@?0@"NSString"8@?<v@?@>16
+license.show
+controller.runCommand
+v24@?0@"NSDictionary"8@?<v@?@>16
+args
+cwd
+v16@?0@"NSTask"8
+v32@?0@"NSNumber"8@"NSString"16@"NSString"24
+File.editor.library.showSidebar('files')
+v28@?0@"NSDocument"8B16@"NSError"20
+startDrag
+NSConcreteTextStorage
+NSTouchBar
+touchBar.setBlockStyle
+touchBar.setInlineStates
+touchBar.setInlineEnabled
+touchBar.setFencesOnSetLang
+touchBar.updateFindReplaceMode
+v24@?0@"NSArray"8@?<v@?@>16
+touchBar.showFindReplaceTouchBar
+touchBar.updateInsertTableTouchBar
+touchBar.showInsertTableTouchBar
+touchBar.showDialogTouchBar
+window.File.editor.imgEdit.copyImage()
+window.File.editor.UserOp.copyAsMarkdown()
+window.File.editor.UserOp.copyAsSemanticHTML()
+window.File.editor.UserOp.copyAsHTMLSource()
+window.File.editor.UserOp.copyAsPlainText()
+window.File.pasteAsPlainText()
+window.File.editor.selection.jumpSelection()
+window.File.editor.selection.jumpTop()
+window.File.editor.selection.jumpBottom()
+window.File.editor.selection.jumpToLineStart()
+window.File.editor.selection.jumpToLineEnd()
+File.editor.UserOp.moveRowUpOrDown(true);
+File.editor.UserOp.moveRowUpOrDown(false);
+window.File.editor.mathBlock.forceRefresh()
+window.File.editor && File.editor.imgEdit.insertLocalImage()
+images.prepareUploadAllImagesOnMac
+v16@?0@"NSArray"8
+pass_upload_confirm
+File.editor.imgEdit.copyAllImages()
+File.editor.imgEdit.moveAllImages()
+window.File.editor && File.setLineEnding(true, true);
+window.File.editor && File.setLineEnding(false, true);
+!File.finalNewline
+false
+true
+window.File.editor && File.setFinalNewline(%@);
+window.File.editor && File.setIndentFirstLine(%@);
+indentFirstLine
+window.File.editor && File.setHideBrAndLineBreak(%@);
+hideBrAndLineBreak
+window.File.editor && File.setIgnoreLineBreak(%@);
+ignoreLineBreak
+library.setFilesInDragging
+File.editor.imgEdit.revealInFinder()
+window.File.editor && File.editor.imgEdit.copyToSelectedFolderAction(true)
+window.File.editor && File.editor.imgEdit.copyToSelectedFolderAction(false)
+window.File.editor && File.editor.imgEdit.deleteImageAction(true)
+window.File.editor && File.editor.imgEdit.uploadAction()
+window.File.editor && File.editor.imgEdit.refreshLocalImg(true)
+smartQuote
+smartDash
+Text Replacement
+Convert on Input
+SmartyPantsOnRendering
+remapPunctuation
+editor.getSpeechText
+v16@?0@"NSString"8
+<< 
+/%@ 
+%@ 
+>>
+
+window.File.toggleSourceMode();
+window.File.editor.toggleFocusMode();
+window.File.editor.toggleTypeWriterMode();
+window.File.editor && File.editor.searchPanel && File.editor.searchPanel.showPanel()
+window.File.editor && File.editor.searchPanel && File.editor.searchPanel.showPanel(true)
+window.File.editor && File.editor.searchPanel && File.editor.searchPanel.highlightNext(true)
+window.File.editor && File.editor.searchPanel && File.editor.searchPanel.highlightNext()
+window.File.editor && File.editor.searchPanel && File.editor.searchPanel.replaceSelection()
+window.File.editor && File.editor.library && File.editor.library.togglePanel('outline')
+window.File.editor && File.editor.library && File.editor.library.toggleSidebar()
+window.File.editor && File.editor.library &&  File.editor.library.togglePanel('file-list')
+window.File.editor && File.editor.library && File.editor.library.togglePanel('file-tree')
+window.File.editor && File.editor.library && File.editor.library.fileSearch.toggleSearch();
+zoomFactor
+editor.showZoomPanel
+File.option.zoomFactor = %f;
+File.editor && File.editor.diagrams.refreshMermaidAfterZoom()
+TypeMark/page-dist/license.html?%@
+window.File.editor && (window.File.isLocked = false);
+(window.File.editor && window.File.freshLock && window.File.freshLock(undefined, true)); (window.onWindowFocusForMac && window.onWindowFocusForMac());
+window.onWindowBlur && window.onWindowBlur()
+_ClosedWindowFrame
+mac.enterFullscreen
+window
+always_show_wordcount
+mac.exitFullscreen
+window.File.editor && File.editor.library.tmpHideSidebar(true)
+window.File.editor && File.editor.library.recoverSidebar()
+typora.url
+document
+var e = document.createEvent('Events'); e.initEvent('%@', true, false);  e.data=%@ || {}; %@.dispatchEvent(e); (e.data.resultFromFront || '')
+v24@?0@8@"NSError"16
+document.addEventListener('DOMContentLoaded', function () {%@});
+name
+data
+method
+__bridge__
+Cancel
+setting
+touchbar
+menu
+controller
+contextMenu
+library
+clipboard
+images
+postMessage
+callSync
+File Format:
+All Image Types
+SVG
+PNG
+JPEG
+onSelectionChange:
+svg
+clipboard.read
+clipboard.readImage
+imageStorageFolder
+slient
+clipboard.write
+shouldClear
+clipboard.writeImage
+http:
+https:
+data:
+base64,
+otherData
+clipboard.postCopy
+public.html
+text/markhtml
+text
+markhtml
+com.apple.notes.richtext
+Apple Notes
+upload
+clipboard.processClipboardHTML
+Q
+com.apple.webarchive
+untitled.md
+utf-8
+readText
+wordCountDelimiter
+_wordCountButton, _tocButton, _sideButton, _sourceModeButton
+H:[_wordCountButton]-(4@2)-[_tocButton(16@2)]-[_sideButton(16@2)]-(8@2)-|
+H:[_sourceModeButton(96@3)]-(3@4)-|
+V:|-(0@3)-[_wordCountButton(13@3)]-(5@6)-|
+V:|-(4@5)-[_tocButton(10@3)]-(3@3)-|
+V:|-(3@5)-[_sideButton(13@3)]-(3@3)-|
+V:|-(0@3)-[_sourceModeButton(18@3)]-(5@6)-|
+V:|-(6.5@6)-[_tocButton(10@3)]-(3@3)-|
+V:|-(5@6)-[_sideButton(13@3)]-(3@3)-|
+_tocButton, _sideButton
+H:[_tocButton(16@2)]-[_sideButton(16@2)]-(12@2)-|
+tocButton
+Show Outline Popover
+sideButton
+Toggle Sidebar
+Side Panel Tab
+Outline
+Articles
+File Tree
+outline
+file-list
+file-tree
+File.editor.library.togglePanel('%@')
+library.getActiveTab
+File.editor.wordCount.setDelimiter(%ld)
+  
+ 
+	%ld %@
+Words
+wordCount.getLabelsToShowOnMac
+|
+
+
+%@
+In Selection
+Characters
+Lines
+Minutes
+Word
+Character
+Line
+Minute
+%d %@
+tocButtonWhite
+sideButtonWhite
+success
+iPicUpload
+This function requires latest version of iPic to be installed.
+Get iPic
+macappstore://itunes.apple.com/app/id1101244278
+This feature require macOS >= 10.11
+One More Step
+iPic
+No images to upload
+ipic
+picgo-app
+v32@?0@"NSString"8@"NSString"16@"NSString"24
+piclist-app
+%@: %@
+
+v24@?0@"NSString"8@"NSError"16
+Please set an image uploader in Preferences panel before using this function.
+B16@?0q8
+images.allImageUploadCallback
+command
+updateMap
+message
+v20@?0B8@"NSString"12
+sources
+Notice
+Typora will launch 3rd party app with file paths of all local images. The image uploader and cloud image storage will then have access to your local images. Are you sure to confinue?
+Do not show this again
+Continue
+Enable this feature on preferences panel
+The option `%@` must be enabled first to automatically upload images.
+Allow upload images automatically based on YAML settings
+Close
+https://support.typoraio.cn/Upload-Image/#per-document-setting
+https://support.typora.io/Upload-Image/#per-document-setting
+Document must be saved first
+Settings in YAML can override the default setting in preferences panel.
+Typora will copy newly inserted image to folder by selected relative path, so please save save the file first.
+images.tagetImageStorageFolderExcludeSetting
+images.doSetImageCopyToFolder
+images.doRemoveImageCopyToFolder
+allow_image_upload
+images.doSetImageCopyToIPic
+docMenu.getLocalRootUrl
+images.doSetImageRootPath
+docMenu.removeProperty
+typora-root-url
+\
+\\
+"
+\"
+"%@"
+%@ %@
+/bin/bash
+-c
+Command timeout
+list
+http://127.0.0.1:36677/upload
+POST
+Using picgo/piclist server http://127.0.0.1:36677/upload
+(none)
+v32@?0@"NSData"8@"NSURLResponse"16@"NSError"24
+com.molunerfinn.picgo
+com.kuingsmile.piclist
+PicGo
+PicList
+Using %@ http://127.0.0.1:36677/upload
+%@ not found
+Failed to launch %@
+v24@?0@"NSRunningApplication"8@"NSError"16
+Too short file
+Failed to read pdf header
+File must begin with '%' symbol
+Unknown object syntax
+Xref unknown syntax
+trailer
+startxref
+Type
+Contents
+reference
+Size: %ld bytes
+
+Version: %@
+
+Binary: True
+
+Binary: False
+
+Objects: %ld
+
+Streams: %ld
+
+Comments: %ld
+
+Catalog
+trailer
+
+/Size %lu 
+/Root %@ R 
+/Prev %ld 
+startxref
+%@
+
+%%EOF
+contextMenu.setItems
+setItems
+input
+normal
+none
+WKMenuItemIdentifierCut
+WKMenuItemIdentifierCopy
+WKMenuItemIdentifierPaste
+file
+folder
+highlight
+sourceMode
+copyImg
+copyLink
+WKMenuItemIdentifierShareMenu
+WKMenuItemIdentifierToggleFullScreen
+WKMenuItemIdentifierToggleEnhancedFullScreen
+WKMenuItemIdentifierDownloadMedia
+Cut
+Copy
+Paste
+WKMenuItemIdentifierInspectElement
+WebKitDeveloperExtras
+WKMenuItemIdentifierOpenLink
+WKMenuItemIdentifierReload
+if(!File.isLocked && File.editor && File.editor.undo) {         File.editor.undo.undo();         File.freshMenu();     }
+if(!File.isLocked) {         File.editor.undo.redo();         File.freshMenu();     }
+window.File.editor && File.editor.selection.selectAll();
+window.File.editor && File.editor.selection.selectLine();
+window.File.editor && File.editor.selection.selectBlock();
+window.File.editor && File.editor.selection.selectPhrase();
+window.File.editor && File.editor.selection.selectWord();
+if(window.File.editor && !File.isLocked) File.editor.UserOp.deleteBlock(File.editor);
+if(window.File.editor && !File.isLocked) File.editor.UserOp.deleteLine(File.editor);
+if (window.File.editor && !File.isLocked) { 					File.editor.selection.selectPhrase(); 					File.editor.UserOp.backspaceHandler(File.editor, null, 'delSelection');                }
+if (window.File.editor && !File.isLocked) { 					File.editor.selection.selectWord(false, true); 					File.editor.UserOp.backspaceHandler(File.editor, null, 'delSelection');                }
+window.File.editor && File.editor.stylize.changeBlock('header1');
+window.File.editor && File.editor.stylize.changeBlock('header2');
+window.File.editor && File.editor.stylize.changeBlock('header3');
+window.File.editor && File.editor.stylize.changeBlock('header4');
+window.File.editor && File.editor.stylize.changeBlock('header5');
+window.File.editor && File.editor.stylize.changeBlock('header6');
+window.File.editor && File.editor.stylize.changeBlock('paragraph');
+window.File.editor && File.editor.UserOp.insertParagraph(true);
+window.File.editor && File.editor.UserOp.insertParagraph(false);
+window.File.editor && File.editor.stylize.increaseHeaderLevel();
+window.File.editor && File.editor.stylize.decreaseHeaderLevel();
+window.File.editor && File.editor.stylize.insertBlock('def_footnote');
+window.File.editor && File.editor.stylize.insertBlock('def_link');
+window.File.editor && File.editor.stylize.insertMetaBlock();
+window.File.editor && File.editor.stylize.insertBlock('hr');
+window.File.editor && File.editor.tableEdit.insertTable();
+window.File.editor && window.File.editor.tableEdit.addRow(true)
+window.File.editor && window.File.editor.tableEdit.addRow(false)
+window.File.editor && window.File.editor.tableEdit.deleteRow()
+window.File.editor && window.File.editor.tableEdit.addCol(true)
+window.File.editor && window.File.editor.tableEdit.addCol(false)
+window.File.editor && window.File.editor.tableEdit.deleteCol()
+window.File.editor && window.File.editor.tableEdit.deleteTable()
+window.File.editor && window.File.editor.tableEdit.copyTable()
+window.File.editor && window.File.editor.tableEdit.reformatTable()
+window.File.editor && window.File.editor.tableEdit.moveRowUpOrDown(true)
+window.File.editor && window.File.editor.tableEdit.moveRowUpOrDown(false)
+window.File.editor && window.File.editor.tableEdit.moveColLeftOrRight(true)
+window.File.editor && window.File.editor.tableEdit.moveColLeftOrRight(false)
+window.File.editor && window.File.editor.fences.copyContent()
+window.File.editor && window.File.editor.fences.formatContent()
+window.File.editor && window.File.editor.fences.formatContent(true)
+images.zoomImage
+images.switchSyntax
+window.File.editor && File.editor.stylize.toggleFences();
+window.File.editor && File.editor.stylize.toggleIndent('blockquote');
+window.File.editor && File.editor.stylize.insertAlert("%@");
+tip
+note
+important
+warning
+caution
+window.File.editor && File.editor.stylize.toggleIndent('ol');
+window.File.editor && File.editor.stylize.toggleIndent('ul');
+window.File.editor && File.editor.stylize.toggleIndent('tasklist');
+window.File.editor && File.editor.stylize.toggleTaskStatus();
+window.File.editor && File.editor.stylize.toggleTaskStatus(true);
+window.File.editor && File.editor.stylize.toggleTaskStatus(false);
+window.File.editor && File.editor.stylize.toggleMathBlock();
+window.File.editor && File.editor.stylize.insertBlock('toc');
+window.File.editor && File.editor.UserOp.moreIndent(File.editor);
+window.File.editor && File.editor.UserOp.lessIndent(File.editor);
+window.File.editor && File.editor.stylize.toggleStyle('strong');
+window.File.editor && File.editor.stylize.toggleStyle('em');
+window.File.editor && File.editor.stylize.toggleStyle('underline');
+window.File.editor && File.editor.stylize.toggleStyle('code');
+window.File.editor && File.editor.stylize.toggleStyle('del');
+window.File.editor && File.editor.stylize.toggleStyle('inline_math');
+window.File.editor && File.editor.stylize.toggleStyle('highlight');
+window.File.editor && File.editor.stylize.toggleStyle('subscript');
+window.File.editor && File.editor.stylize.toggleStyle('superscript');
+window.File.editor && File.editor.stylize.toggleStyle('comment');
+window.File.editor && File.editor.stylize.toggleStyle('link');
+window.File.editor && File.editor.openCurrentLink()
+window.File.editor && File.editor.copyCurrentLink()
+window.File.editor && File.editor.stylize.toggleStyle('image');
+window.File.editor && File.editor.stylize.clearStyle()
+utf8
+application/octet-stream
+-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7nVoGCHqIMJyqgALEUrc
+5JJhap0+HtJqzPE04pz4y+nrOmY7/12f3HvZyyoRsxKdXTZbO0wEHFIh0cRqsuaJ
+PyaOOPbA0BsalofIAY3mRhQQ3vSf+rn3g+w0S+udWmKV9DnmJlpWqizFajU4T/E4
+5ZgMNcXt3E1ips32rdbTR0Nnen9PVITvrbJ3l6CI2BFBImZQZ2P8N+LsqfJsqyVV
+wDkt3mHAVxV7FZbfYWG+8FDSuKQHaCmvgAtChx9hwl3J6RekkqDVa6GIV13D23LS
+qdk0Jb521wFJi/V6QAK6SLBiby5gYN6zQQ5RQpjXtR53MwzTdiAzGEuKdOtrY2Me
+DwIDAQAB
+-----END PUBLIC KEY-----
+
+typora-license
+setting.put
+value
+key
+setting.showAndHighlight
+image-setting-group
+setting.fetchAnalytics
+appPath: %@, 
+userDataPath: %@, 
+instance: %@, 
+uuid: %@, 
+appVersion: %@, 
+locale: %@, 
+noAutoLink: %d,
+noAutoLink
+enableInlineMath: %d,
+enable_inline_math
+noLegacyMath: %d,
+noLegacyMath
+gitlabMath
+gitlabMath: %d,
+enableHighlight: %d,
+enable_highlight
+enableSuperscript: %d,
+enable_superscript
+enableSubscript: %d,
+enable_subscript
+enableDiagram: %d,
+enable_diagram
+enableAlert: %d,
+enableAlert
+copyMarkdownByDefault: %d,
+copy_markdown_by_default
+lineWiseCopyCut: %d,
+lineWiseCopyCut
+showLineNumbersForFence: %d,
+show_line_numbers_for_fence
+noPairingMatch: %d,
+no_pairing_match
+noEmojiAutoComplete: %d,
+noEmojiAutoComplete
+autoPairExtendSymbol: %d,
+match_pari_markdown
+expandSimpleBlock: %d,
+auto_expand_block
+headingStyle: %ld,
+heading_style
+ulStyle: %ld,
+ul_style
+olStyle: %ld,
+ol_style
+scrollWithCursor: !%d,
+no_mid_caret
+autoNumberingForMath: '%@',
+auto_numbering_for_math
+allowPhysicsConflict: %d,
+allowPhysicsConflict
+noDisplayLinesInMath: %d,
+noDisplayLinesInMath
+useRelativePathForImg: %d,
+use_relative_path_for_img
+relativePathWithDot: %d,
+relativePathWithDot
+allowImageUpload: %d,
+noWarnigUploadDisabled: %d,
+noWarnigUploadDisabled
+applyImageMoveForWeb: %d,
+apply_image_move_for_web
+applyImageMoveForLocal: !%d,
+no_image_move_for_local
+image_save_location
+custom
+defaultImageStorage: %@,
+custom_image_save_location
+textbundle
+defaultImageStorage: '',
+imageUploader: %@,
+image_uploader
+customImageUploader: %@,
+custom_image_uploader
+preferCRLF: %d,
+line_ending_crlf
+sidebarTab: %@,
+sidebar_tab
+useTreeStyle: %d,
+useTreeStyle
+strictMarkdown: %d,
+strict_mode
+noLineWrapping: %d,
+no_line_wrapping
+prettyIndent: %d,
+prettyIndent
+convertSmartOnRender: %d,
+smartDash: %d,
+smartQuote: %d,
+remapUnicodePunctuation: %d,
+indentSize: %ld,
+indentSize
+codeIndentSize: %ld,
+codeIndentSize
+userQuotesArray: %@,
+preLinebreakOnExport: %d,
+preLinebreakOnExport
+indentFirstLine: %d,
+ignoreLineBreak: %d,
+hideBrAndLineBreak: %d,
+isFocusMode: %d,
+isFocusMode
+isTypeWriterMode: %d,
+isTypeWriterMode
+canCollapseOutlinePanel: %d,
+can_collapse_outline_panel
+useCustomFontSize: %d,
+useCustomFontSize
+customFontSize: %f,
+customFontSize
+theme: %@, 
+theme
+curTheme: %@, 
+currentThemeFolder: %@,
+currentThemeFolder
+sendAnonymousUsage: %@,
+send_usage_info
+useMirrorInCN: %@,
+sidebarWidth: %@,
+sidebar-width
+caseSensitive: %@,
+caseSensitive
+wholeWord: %@,
+wholeWord
+useRegexp: %@,
+useRegexp
+fileSearchCaseSensitive: %@,
+fileSearchCaseSensitive
+fileSearchWholeWord: %@,
+fileSearchWholeWord
+fileSearchUseRegexp: %@,
+fileSearchUseRegexp
+wordCountDelimiter: %@ || 0,
+userPath: %@,
+listNoGroup: %@,
+listNoGroup
+treeNoGroup: %@,
+treeNoGroup
+file_sort_type
+treeSortType
+treeSortType: %ld,
+listSortType
+listSortType: %ld,
+customWordsPerMinute
+wordsPerMinute: 382,
+wordsPerMinute: %@ || 382,
+wordsPerMinute
+zoomFactor: %@,
+zoomByMouse: %d,
+zoomByMouse
+systemVersion: %ld,
+autoEscapeImageURL: %d,
+autoEscapeImageURL
+mathFormatOnCopy: %@ || 'svg',
+mathFormatOnCopy
+hasUpdate: %@ || false,
+noWarnigForTypeWriterMode: %@ || false,
+noWarnigForTypeWriterMode
+noWarnigForFocusMode: %@ || false,
+noWarnigForFocusMode
+noHintForOpenLink: %@ || false,
+noHintForOpenLink
+pandocPath: %@,
+pandocPath
+onFirstLaunch: true,
+osVersion: '%ld.%ld',
+tooOldToReport: %@,
+noRecentFiles: %@,
+noRecentFiles
+defaultExtension: %@ || 'md',
+defaultExtension
+defaultCodeLang: %@,
+defaultCodeLang
+defaultCodeLangOption: %ld || 1,
+defaultCodeLangOption
+actionWhenDropFolder: %@,
+actionWhenDropFolder
+actionWhenDropFile: %@,
+actionWhenDropFile
+actionWhenDropImport: %@,
+actionWhenDropImport
+indentEmptyP: false,
+indentEmptyP: true,
+devVersion: false,
+hasLicense: %@,
+always_show_wordcount: %d,
+save_file_on_switch: %d,
+saveFileOnSwitch: %d,
+NSCloseAlwaysConfirmsChanges: %d,
+NSCloseAlwaysConfirmsChanges
+restoreWhenLaunch: %@,
+restoreWhenLaunch
+quitAfterWindowClose: %d,
+quitAfterWindowClose
+userLanguage: %@,
+userLanguage
+use_seamless_window: %d,
+use_seamless_window
+pinFolder: %@,
+pinFolder
+WebKitDeveloperExtras: %d,
+hideDebugSwitch: 1,
+hidePrintPageMarginX: 1,
+no_image_move_for_local: %d,
+apply_image_move_for_web: %d,
+use_relative_path_for_img: %d,
+allow_image_upload: %d,
+enable_inline_math: %d,
+enable_highlight: %d,
+enable_superscript: %d,
+enable_subscript: %d,
+enable_diagram: %d,
+strict_mode: %d,
+heading_style: %ld,
+ul_style: %ld,
+ol_style: %ld,
+copy_markdown_by_default: %d,
+show_line_numbers_for_fence: %d,
+no_pairing_match: %d,
+match_pari_markdown: %d,
+auto_expand_block: %d,
+no_mid_caret: %d,
+auto_numbering_for_math: %@,
+custom_image_save_location: %@,
+image_save_location: %@,
+image_uploader: %@,
+custom_image_uploader: %@,
+line_ending_crlf: %d,
+can_collapse_outline_panel: %d,
+no_line_wrapping: %d,
+SmartyPantsOnRendering: %d,
+remapPunctuation: %d,
+send_usage_info: %@,
+_documentPath: %@,
+allThemes: %@,
+useSeparateDarkTheme: %d,
+useSeparateDarkTheme
+darkTheme: %@,
+darkTheme
+canUseDarkMode: true,
+arch: 'arm64',
+arch: 'x64',
+enableAutoUpdate: %@,
+autoUpdateToDev: %d,
+shiftTabAutoIndent: %d,
+shiftTabAutoIndent
+customExport
+customExport: %@,
+general
+pdf
+html-plain
+image
+"export.%@": %@,
+export.%@
+window._options = {
+
+keyboardLayout: %@, 
+mountFolder: %@, 
+isLocked: %d,
+moveColLeftKey: '%@',
+moveColRightKey: '%@',
+moveRowUpKey: '%@',
+moveRowDownKey: '%@',
+jumpToLineStartKey: '%@',
+jumpToLineEndKey: '%@',
+}
+shift
+alt
+control
+fn
+left
+right
+up
+down
++
+get
+.
+try {%@} catch(e){}
+{}
+Apply to All
+Overwrite
+Stop
+All Supported Formats
+  MS Word (.docx)
+  LaTeX (.latex, .tex, .ltx)
+  reStructuredText (.rst, .txt, .rest)
+  Org-Mode (.org)
+  MediaWiki (.wiki)
+  DokuWiki (.dokuwiki, .wiki)
+  Textile (.txt, .textile)
+  Apache Open Office (.opt)
+  EPUB (.epub)
+  Docbook (.db)
+  OPML (.opml)
+docx
+latex
+tex
+ltx
+rst
+rest
+org
+wiki
+dokuwiki
+texttile
+opml
+epub
+txt
+textile
+odt
+db
+-f
+undoFiles
+Operation Failed
+Open
+Open in New Window
+Copy File Path
+Reveal in Finder
+New File
+New Folder
+Duplicate
+Articles (List View)
+File Tree (Tree View)
+Expand All
+Collapse All
+Highlight Current Header
+Filter
+Collapsible Outline
+Flat Outline
+Search
+File.editor.library.fileSearch.toggleSearch()
+File.editor.library.switch('file-list')
+File.editor.library.switch('file-tree')
+File.editor.library.expandAllSearch()
+File.editor.library.collapseAllSearch()
+File.editor.library.outline.highlightVisibleHeader(undefined, undefined, true, true)
+File.editor.library.outline.toggleSearch();
+File.editor.library.outline.expandAll();
+File.editor.library.outline.collapseAll();
+File.editor.library.outline.useCollapsibleOutline();
+File.editor.library.outline.useFlatOutline();
+undo
+filter
+filter-on
+expand-all
+collapse-all
+collapsible-outline
+collapsible-outline-on
+flat-outline
+flat-outline-on
+file-search
+file-search-empty
+file-list-readonly
+folder-root
+folder-root-readonly
+folder-readonly
+folder-recent
+file-recent
+file-readonly
+iphone.rear.camera
+Undo %@
+File.editor.library.openFileCommand(File.editor.contextMenu.getContextTarget())
+File.editor.library.openFileInNewWindowCommand(File.editor.contextMenu.getContextTarget())
+File.editor.library.copyFullPathCommand(File.editor.contextMenu.getContextTarget())
+File.editor.library.revealFileInFinderCommand(File.editor.contextMenu.getContextTarget())
+File.editor.library.newFileCommand(File.editor.contextMenu.getContextTarget())
+File.editor.library.renameFileCommand(File.editor.contextMenu.getContextTarget())
+File.editor.library.newFolderCommand(File.editor.contextMenu.getContextTarget())
+File.editor.library.deleteFileCommand(File.editor.contextMenu.getContextTarget())
+File.editor.library.showFilePropertyCommand(File.editor.contextMenu.getContextTarget())
+File.editor.library.duplicateFileCommand(File.editor.contextMenu.getContextTarget())
+uaf://
+uat://
+af://
+at://
+exportPDF.noRewriteHttpLink
+Annots
+A
+URI
+Rect
+applewebdata://
+#%@
+backgroundColorStr
+pdfHeader
+${pageNo}
+%d
+${totalPages}
+paper.marginTop
+paper.marginLeft
+paper.marginRight
+pdfFooter
+paper.marginBottom
+footer
+BaseFont
+ToUnicode
+Font
+Subtype
+TrueType
+Type1
+pdf.getFixData
+:headers:
+v16@?0@"NSDictionary"8
+, 
+unset
+Typora
+Typora, macOS, Quartz PDFContext
+title
+author
+creator
+subject
+keywords
+tags
+TypeMark/page-dist/setting.html?os=mac%@
+&releaseType=stable
+window._options.hasLicense=true; window.forceReload();
+window._options.hasLicense=false; window.forceReload();
+HTML (without styles)
+HTML
+PDF
+Word (.docx)
+OpenOffice
+RTF
+rtf
+Epub
+LaTeX
+Media Wiki
+reStructuredText
+Textile
+OPML
+export.general
+Export
+p
+v32@?0@"NSDictionary"8Q16^B24
+Export with Previous
+e
+Export and Overwrite with Previous
+paper.margin
+net.toolinbox.ipic.uploader
+Unknow Error
+iPic wasn't installed.
+iPic isn't compatible.
+macOS isn't compatible.
+The file isn't accessable.
+Invalid image file.
+Invalid image host.
+Failed to upload.
+Time out.
+mountFolder
+useDarkTheme
+effectiveAppearance
+window.File.editor && File.editor.library && File.editor.library.outline.toggleOutline()
+NSThemeDocumentButton
+NSTheme
+document.body.classList.add('mac-seamless-mode');
+document.body.classList.remove('mac-seamless-mode');
+NSTitlebarContainerView
+NSTitlebarView
+AppleMiniaturizeOnDoubleClick
+NSUseRemoteSavePanel
+unknown
+R
+PrintPanelAccessory
+splitPages
+setTimeout(function(){window.setBreakPage(%@)}, 100);
+updateCount
+On
+PrintAccessory
+Off
+printPref
+export.dataForExport
+forPrint
+noBackground
+File.editor.EditHelper.hideNotification();
+content
+v16@?0@8
+window.alert = null; window.prompt = null; window.XMLHttpRequest = null; window.fetch = null;window.Request;
+imageFilePath
+imageData
+initialize_ver
+CFBundleShortVersionString
+newInstall
+0.9.9.31.8
+0.9.9.34.3
+Night
+0.10.11
+upgradeApp
+change
+to
+downgradeApp
+updateLocation
+verInitTime
+hasThemeFolder
+WKWebView_ver
+CFBundleVersion
+Github
+%@/%@/%@
+Library/Spelling
+LocalDictionary
+
+Typora
+typora
+
+old-themes
+%@/%@/themes
+themes
+TypeMark/style/themes
+arm
+begin
+end
+cancel
+window.File.editor && File.editor.searchPanel.highlightNext(true)
+window.File.editor && File.editor.searchPanel.highlightNext(false)
+$('#searchpanel-case-option-btn').trigger('mousedown')
+$('#searchpanel-word-option-btn').trigger('mousedown')
+view
+H:[view(%d)]
+Rows %ld
+Columns %ld
+$('#table-insert-row').val(function(){return Math.max(2, $(this).val() - 0 - 1); })
+$('#table-insert-row').val(function(){return Math.min(99, $(this).val() - 0 + 1); })
+$('#table-insert-row').focus()
+;File.editor.tableEdit.updateInsertTableTouchBar();
+$('#table-insert-col').val(function(){return Math.max(1, $(this).val() - 0 - 1); })
+$('#table-insert-col').val(function(){return Math.min(20, $(this).val() - 0 + 1); })
+$('#table-insert-col').focus()
+-
+v
+[%@(%d)]-%d-
+Paragraph
+Quote
+window.File.editor && File.editor.tableEdit.updateInsertTableTouchBar()
+window.File.editor.stylize.changeStyleFromMenu('%@')
+$('.modal.fade.in .modal-footer .btn-default[data-dismiss]').trigger('click'); File.freshMenu();
+$('.modal.fade.in .modal-footer .btn-primary').trigger('click'); File.freshMenu();
+window.File.editor.stylize.toggleStyle('%@')
+window.File.editor.imgEdit.selectComponent(false)
+window.File.editor.imgEdit.selectComponent(true)
+window.File.editor.tableEdit.moveRowUpOrDown(true)
+window.File.editor.tableEdit.moveRowUpOrDown(false)
+window.File.editor.tableEdit.moveColLeftOrRight(true)
+window.File.editor.tableEdit.moveColLeftOrRight(false)
+window.File.editor.UserOp.insertParagraph(false)
+strong
+em
+link
+Heading 1
+Heading 2
+Heading 3
+Times
+Heading 4
+Heading 5
+Code Fences
+Meta Block
+Courier
+Math Block
+Link Reference
+Footnotes
+Table of Contents
+com.typora.block.scrollview
+H:|-8-
+Heading %d
+paragraphIcon
+quoteIcon
+Table
+tableIcon
+fencesIcon
+mathIcon
+tocIcon
+------
+Horizontal Line
+button%@
+[%@]-8-
+ul
+ol
+tasklist
+com.typora.editor
+listType
+blockStyle
+underQuote
+Jump to Fences Content
+Set Syntax Language
+window.File.editor && File.editor.fences.toggleFocusedComponent();
+window.File.editor && File.editor.selection.jumpDefComponent(%@);
+window.File.editor && File.editor.finishRawBlockEdit()
+table
+HTML Block
+Link
+Content
+YAML Front Matter
+window.File.deleteActive()
+deleteIcon
+Delete Table Popover
+code fences
+math block
+html block
+footnotes
+link reference
+Delete %@
+Change list type
+emphasis
+hyperlink
+unlinkButton
+linkButton
+window.File.editor.stylize.toggleIndent('%@', true)
+com.typora.view.exitSourceMode
+com.typora.magic.popover
+com.typora.block.group
+com.typora.inline.segment
+com.typora.list.popover
+Block Styles
+NSTouchBarTextBoldTemplate
+NSTouchBarTextItalicTemplate
+Inline Styles
+List Styles / Remove Block
+Exit Source Code Mode
+codeIcon
+com.typora.view.toggleSourceMode
+Toggle Source Code Mode
+com.typora.view.toggleSidebar
+NSTouchBarSidebarTemplate
+com.typora.view.newTab
+gl-ES
+fa-IR
+ca-ES
+View
+Menu
+Panel
+Front
+Welcome
+untitled
+Untitled
+lproj
+TypeMark/page-dist/welcome.html?os=mac
+%f
+noMagnification
+launch
+savedLastOpen
+x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles
+io.typora.DocumentPath
+v16@?0@"Document"8
+v24@?0^{__CFRunLoopObserver=}8Q16
+https://support.typora.io/What's-New/
+mailto:hi@typora.io
+https://support.typoraio.cn
+https://support.typora.io
+Credits
+Change Log
+Privacy Policy
+TypeMark/Docs/
+md
+https://support.typora.io/Line-Break/
+https://support.typora.io/Images/
+B24@?0@8@"NSDictionary"16
+^[^\sA-Z]+\.css
+.user.css
+backgroundColor2
+backgroundColor
+runtime-storage
+window.File.editor && window.File.setTheme("%@")
+Smart Quotes
+File.option && (File.option.smartQuote = true)
+File.option && (File.option.smartQuote = false)
+Smart Dashes
+File.option && (File.option.smartDash = true)
+File.option && (File.option.smartDash = false)
+Convert on Rendering
+File.setConvertSmartOnRender(true)
+File.setConvertSmartOnRender(false)
+Remap Unicode Punctuation on Parse
+File.option && (File.option.remapUnicodePunctuation = true)
+File.option && (File.option.remapUnicodePunctuation = false)
+Dock Menu
+New
+Preferences
+smart-punctuation-group
+pandoc-setting-group
+export-setting-group
+typora-app
+v24@?0@"NSURLRequest"8@"WVPResponse"16
+http://typora-app/
+typora-theme
+http://typora-theme/
+SwissGerman
+^
+$
+German
+#
+com.apple.keylayout.Spanish
+tabbingId
+windowId
+instanceId
+PATH
+/opt/homebrew/bin:/usr/local/bin:
+en_US.UTF-8
+LC_ALL
+images.insertLocalImage
+images.savePNG
+images.copyImage
+fileNameDefined
+ignoreAlert
+msg
+images.addToBundle
+filename
+images.selectImageSavePath
+defaultName
+absolutePath
+images.iPicValidateBeforeUpload
+images.prepImageMove
+images.upload
+images.getScale
+shell.showDownload
+shell.showSaveImage
+image.saveSVGDialog
+image.saveSVG
+images.startCopyAllImages
+gif
+tiff
+images.fetchImageLocalStorageFolder
+Select
+public.image
+convertFakeUrl
+ftp:
+[#?]([^.]*)$
+%@-%@.%@
+Typora are trying copy the newly inserted image to folder %@ according to your YAML Front Matter setting or global preferences. But the target folder does not exist, create it now?
+Create Folder and Continue
+%@ is a file, not a directory
+webp
+bmp
+exif
+image uploader not configured
+images.insertImage
+iPic not installed
+macOS verion incompatible
+Validation succeed.
+TypeMark/assets/icon/icon_512x512
+TypeMark/assets/icon/icon_256x256
+jpe
+v32@?0@"NSURL"8@"NSURLResponse"16@"NSError"24
+images.copyAllImages
+locked
+fileURL
+window.File.editor && (File.activeWindow = false)
+window.onBecomeActive
+v12@?0B8
+Document
+org.textbundle.package
+File.generateSnapForBackup
+ERROR
+nodeMap
+undoRedo
+useCRLF
+finalNewline
+fromSourceMode
+srcHist
+timeStamp
+cursorPos
+scrollOffset
+window.File.unlock()
+window.File.lock()
+File.syncContent
+File.reloadContent
+fromDiskChange
+images.updateLocalRootUrl
+File.setDocumentState
+Analytics.record
+saveNewFile
+saveFile
+Pandoc is needed for importing these file formats
+Check help->Install and use Pandoc from menubar for detail
+public.folder
+File.getSuggestedFileName()
+editor.applyChange
+File.tryEnterOversize('', true, true);
+window.clientHandlerOnPresentationMoved()
+window.File.presentedItemChanged(%@, undefined, %@)
+window.File.editor.quickOpenPanel.show()
+File.editor.library.revealInFileList()
+File.editor.library.revealInFileTree()
+File.trashSelf()
+window.File.editor && (File.bundle.isLocked=%@)
+file rename foud
+File.setFilePath
+io.typora.plain-text
+public.data
+public.text
+isLocked
+currentFilePath
+currentFolderPath
+oversize
+markdown
+textFile
+objc_cb_%ld
+callbackId
+handlerName
+responseId
+WebViewJavascriptBridge: WARNING: Invalid %@ received: %@
+RCVD
+callback
+responseData
+https
+wvjbscheme
+__wvjb_queue_message__
+__bridge_loaded__
+typeof WebViewJavascriptBridge == 'object';
+WebViewJavascriptBridge._fetchQueue();
+_disableJavascriptAlertBoxSafetyTimeout
+SEND
+\n
+
+\r
+
+\f
+\u2028
+\u2029
+ WebViewJavascriptBridge._handleMessageFromObjC('%@');
+net.toolinbox.ipic.pasteboard
+v16@?0@"NSTimer"8
+net.toolinbox.iPic.iPicImage
+net.toolinbox.ipic.pasteboard.iPicImage
+net.toolinbox.ipic.pasteboard.iPicUploaderVersion
+net.toolinbox.ipic.pasteboard.iPicUploadResult
+net.toolinbox.iPic.iPicUploadResult
+net.toolinbox.ipic.pasteboard.iPicUploaderVersionResult
+ R
+fals
+0
+stream
+endstream
+None
+%@ obj
+
+Length
+stream
+
+endstream
+
+endobj
+
+uuid
+Base
+en
+AppleLanguages
+zh-Hans
+zh-Hant
+pl
+pl-PL
+pt-BR
+pt
+pt-PT
+it
+it-IT
+nl
+nl-NL
+nn-
+nn
+nn-NO
+ko-
+ko
+ko-KR
+es
+es-ES
+el
+el-GR
+de-CH
+de
+de-DE
+cs
+cs-CZ
+fr
+fr-FR
+fa
+ar
+ar-SA
+gl
+hr
+hr-HR
+ru
+ru-RU
+ro-
+ro
+ro-RO
+ja
+ja-JP
+hu
+hu-HU
+sv
+sv-SE
+sk
+sk-SK
+id-ID
+vi
+vi-VN
+ca
+da
+dav
+da-DK
+uk
+uk-UA
+tr
+tr-TR
+he
+he-IL
+ms
+ms-MY
+sl
+sl-SI
+hi
+hi-IN
+nb
+nb-NO
+th
+th-TH
+save_file_on_switch
+NSUserQuotesArray
+getInteger
+put
+getUserQuotesArray
+getLocale
+Dec 30 2025
+MMM d yyyy
+en_US
+3/15/2020 9:15 PM
+MM/dd/yyyy HH:mm a
+%c
+1.2.12
+Copy as Markdown
+Copy as HTML Code
+Copy without Theme Styling
+Paste as Plain Text
+document.on.clipboard.fill
+Insert Paragraph Before
+Insert Paragraph After
+Delete
+Edit
+Delete Code Block
+Copy Emoji
+Copy as Image
+Copy as MathML
+Copy as Tex
+Copy Math
+Copy Image Content
+Upload Image
+Delete Image
+Delete Image File
+Open Link
+Copy Link Address
+Reveal in Sidebar
+insertParagraphBefore
+insertParagraphAfter
+edit
+delete
+delete-fences
+revealImgInFinder
+revealImgInBrowser
+copyImgToSelect
+moveImgToSelect
+deleteImg
+deleteImgFile
+uploadImg
+text.line.first.and.arrowtriangle.forward
+text.line.last.and.arrowtriangle.forward
+tablecells
+arrow.up.right
+sidebar.left
+apple.terminal
+pencil
+photo
+x.squareroot
+Code Tools
+Copy Code Content
+Auto Indent Whole Code
+Auto Indent Selected Code
+Switch Image Syntax
+Markdown ![alt](src)
+HTML <img src="src" />
+Zoom Image
+25%
+33%
+50%
+67%
+100%
+150%
+200%
+Add Row Above
+Add Row Below
+Add Column Before
+Add Column After
+Delete Row
+Delete Column
+Copy Table
+Prettify Source Code
+Delete Table
+window.File.editor.tryOpenLink(null, true)
+window.File.editor.copyCurrentLink();
+window.File.editor.library.revealInSidebar()
+window.File.editor.tableEdit.addRow(true)
+window.File.editor.tableEdit.addRow(false)
+window.File.editor.tableEdit.deleteRow()
+window.File.editor.tableEdit.addCol(true)
+window.File.editor.tableEdit.addCol(false)
+window.File.editor.tableEdit.deleteCol()
+window.File.editor.tableEdit.deleteTable()
+window.File.editor.tableEdit.copyTable()
+window.File.editor.tableEdit.reformatTable()
+window.File.editor.contextMenu.deleteActive()
+window.File.editor.contextMenu.editActive()
+window.File.editor.contextMenu.insertParagraphBefore()
+window.File.editor.contextMenu.insertParagraphAfter()
+File.editor.imgEdit.copyImage()
+File.editor.imgEdit.copyToTargetFolderAction()
+File.editor.imgEdit.copyToTargetFolderAction(true)
+File.editor.imgEdit.copyToSelectedFolderAction()
+File.editor.imgEdit.copyToSelectedFolderAction(true)
+File.editor.imgEdit.uploadAction()
+File.editor.imgEdit.deleteImageAction(true)
+File.editor.imgEdit.deleteImageAction(false)
+window.File.editor.mathInline.copyAsTex()
+window.File.editor.mathInline.copyAsMathML()
+window.File.editor.mathInline.copyAsImage()
+window.File.editor.mathBlock.copyAsTex()
+window.File.editor.mathBlock.copyAsMathML()
+window.File.editor.contextMenu.copyAsImageAction()
+window.File.editor.contextMenu.downloadAsAction()
+download-
+square.and.arrow.down
+openLink
+copyMathBlock
+copyMathInline
+copyImgToTarget-
+Copy to %@
+moveImgToTarget-
+Move to %@
+copyEmoji-
+Copy '%@'
+copy-as-image
+zoomImg
+imgSyntaxMarkdown
+imgSyntaxHTML
+code-tools
+Unlearn Spelling
+Pages
+Count
+Kids
+app
+relativePath
+sourceURL
+lineNumber
+Yes
+No
+library.search
+library.fetchAllDocs
+library.listDocsUnder
+library.updateListItem
+mark
+library.updateListItemIfIsOpen
+library.newFolder
+library.newFile
+library.newFileUnder
+library.renameFile
+old
+new
+library.trashItem
+library.moveFile
+source
+shouldOpen
+library.duplicate
+library.getRecentFolders
+setting.removeRecentFolder
+setting.askForClearRecentDocuments
+setting.updateRecentFile
+pinned
+library.showProperty
+node_modules
+isDirectory
+alias
+isFile
+subdir
+fetched
+lastModified
+createDate
+isOpen
+alais
+File.editor.library.fileList.endRender(false)
+B24@?0@"NSURL"8@"NSError"16
+fileList.renderAll
+folderName
+folderPath
+summary
+Trash Item cannoe be done in given time limit.
+Delete Permanently
+noWarnigForDeleteFile
+Are you sure you want to delete %@?
+You can restore from the Trash.
+File.option.noWarnigForDeleteFile = true
+Failed to rename file
+Rename %@
+fileList.appendItem
+Failed to create folder
+library.onFileChanges
+updownArrow
+updownArrowTransparent
+_bridge
+_setting
+window._options={%@%@}
+allowFileAccessFromFileURLs
+developerExtrasEnabled
+window.makeHighlight('%@')
+enableAutoUpdate
+selectFolderOrFile
+openFolder
+exitFocusAndTypewriterMode
+updateDebugMode
+updateWindowStyle
+updatePandocPath
+execCommand
+updateAlwaysShowWordCount
+updateImageSaveLocation
+setSmartQuote
+setSmartDash
+setConvertOnRendering
+setRemapPunctuation
+testImageUploader
+applyTheme
+reloadExportMenu
+checkForUpdates
+close
+quit
+addLicense
+email
+license
+removeLicense
+license.machineCode
+offlineActivation
+v36@?0B8@"NSString"12@"NSString"20@"NSString"28
+setZoom
+File.editor.diagrams.refreshMermaidAfterZoom()
+window.onMessageCallback(%@)
+window.File.editor && File.setDefaultImageStorage('%@');
+File.isFocusMode = false; File.isTypeWriterMode; File.editor.updateFocusMode(false); File.editor.setTypeWriterMode(false, true);
+selectFolder
+epub2
+epub3
+ipynb
+fodt
+dbk
+fb2
+bfz
+roff
+-l
+which pandoc
+--version
+[\d.]{2,}
+2.0
+SHELL
+/bin/
+Got exception: %@    Reason: %@
+native
+-s
+-o
+--wrap=none
+-t
+gfm-smart+tex_math_dollars-fenced_divs-bracketed_spans-raw_html
+Import Failed
+Importing...
+Importing in progress...
+Converting file with Pandoc. This may take some time.
+Abort
+preparePandoc
+Install and Use Pandoc
+Require Pandoc to Continue...
+Follow instructions to install Pandoc
+Set Pandoc Path
+Type Suggestions
+NSTouchBarItemIdentifierTextFormat
+backspaceKeyNavigationEnabled
+index
+TypeMark
+[Bridge] error on exec js (%@): %@
+TypeMark/index.html
+NSErrorFailingURLStringKey
+checkSpelling
+window.File.editor && File.editor.beforeSpellChecking()
+window.File.editor && File.editor.afterSpellChecking()
+FlateDecode
+menu.updateMenu
+state
+hidden
+enabled
+Insert Table
+TypeMark/lib/bin/arm/rg
+TypeMark/lib/bin/x64/rg
+globalSearch.onSearchUpdate
+pathMatch
+emptyFilePathMatch
+OnError: %@
+globalSearch.onErrorMsg
+-m
+2
+--max-filesize
+2M
+.*
+-H
+-U
+--json
+--no-messages
+-g
+--iglob
+*%@*
+0K
+--files
+%@-%d-%d-%d
+document.documentElement.scrollHeight
+quality
+export.onExportFailed
+export.onExportSuccess
+option
+v24@?0@"NSImage"8@"NSError"16
+imageWidth
+exportTheme
+(function getColors(){var color = window.getComputedStyle(document.body).backgroundColor;var colors = (color.match(/[\d.]+/gi) || []).map(function(c){return c - 0;});if(colors[3] === undefined || colors[3] === null) {colors[3] = 1;}return JSON.stringify([colors[0]/255, colors[1]/255, colors[2]/255, colors[3]]);})();
+forImage
+imageFontSize
+fontSize
+x
+y
+width
+height
+%u.html
+BadWebViewType
+Unknown web view type.
+document.updateChangeCount
+v24@?0@"NSNumber"8@?<v@?@>16
+document.updateChangeCountIfUnedited
+document.enterOversize
+document.syncChangeIfNeeded
+document.setContent
+document.getContent
+document.refreshContentFromDisk
+document.getDataFromFile
+document.loadInitData
+document.loadData
+document.switchDocument
+document.needsUpdateSnap
+document.buildDocumentSnap
+document.requestBuildSnap
+document.recordUnusedAssets
+window._documentState=%@
+getContent
+buildDocumentSnap
+setContent
+isDocumentEdited
+word.updateWordCount
+sel
+all
+word.getSpellSuggestionInContext
+context
+start
+length
+word.getTextReplacement
+WebAutomaticTextReplacementEnabled
+NSUserDictionaryReplacementItems
+NSAutomaticTextReplacementEnabled
+fences.needUpdateReplaceDict
+path.openFolderInFinder
+path.showInFinder
+path.home
+path.openURL
+:
+sh
+bash
+csh
+jar
+py
+bin
+path.openFile
+relateToFolder
+url
+anchor
+relateTo
+path.copyFile
+from
+path.delete
+shell.trashItem
+shell.isFolder
+shell.removeIfEmpty
+path.createFileAndOpen
+path.createFolderAndOpen
+path.moveTo
+path.moveFile
+path.removeFiles
+path.isDirectory
+path.selectFolderOrFile
+path.showSaveDialog
+filters
+defaultPath
+typora-user-images
+mdown
+mmd
+rmarkdown
+mkd
+mdwn
+mdtxt
+rmd
+qmd
+mdtext
+mdx
+yyyyMMddHHmmssSSS
+%@-%@
+Library
+Autosave Information
+Finder/Show Info
+dir
+forExport
+fromPath
+srcContent
+isOutDated
+document.documentElement.classList.add('mac-supports-vibrant');
+document.querySelector('#fix-font-glitch').textContent = document.querySelector('#fix-font-glitch-code').textContent;window._shouldFixFontGlitch = true;
+setTimout(function(){         if(window.$){$('body').addClass('typora-fullscreen');$('#top-hotpot, #bottom-hotpot').show();         }, 1000);
+drawsTransparentBackground
+window.setBackground
+window.setIsSchemeAwareness
+schemeAwareness
+window.setTitlebarTextMarginLeft
+window.focus
+window.open
+window.previewFile
+window.pasteAsPlainText
+window.selectNextTab
+window.selectPreviousTab
+window.updateUIAfterExitSourceMode
+window.updateMenuForIsAlwaysOnTop
+logger.info
+logger.error
+logger.warn
+logger.debug
+window.loadFinished
+window.zoomIn
+window.zoomOut
+window.resetZoom
+window.showDialog
+buttons
+checkbox
+window.execForAll
+window.refreshFullContentState
+export.recordLastExport
+rgba(%d, %d, %d, %d)
+document.body.style.backgroundColor = '%@'; document.body.style.setProperty('--bg-color', '%@');
+net.toolinbox.ipic
+ipic://
+file://%@
+NSTitlebarAccessoryViewController
+abnerworks.Typora
+File does not exist
+File does not exist at path %@, do you want to create one at that path ?
+Create File
+Create Folder
+SpawnTask
+didShowWelcomePanel
+Error
+This dev version of Typora is expired, please download and install a newer version.
+https://typora.io/#download
+.%@
+plist
+dev
+installDate
+https://store.typora.io
+https://dian.typora.com.cn
+https://typoraio.cn/store
+macOS|%@
+%@ | %@ | macOS
+IOPlatformExpertDevice
+IOPlatformUUID
+47DEQpj8HB
+/=+-
+a
+^[^\s@'"/\\=?]+@[^\s@'"/\\]+\.[^\s@'"/\\]+$
+L23456789ABCDEFGHJKMNPQRSTUVWXYZ
+%C
+^([A-Z0-9]{6}-){3}[A-Z0-9]{6}$
+1.0.9
+window.File.option && (File.option.hasLicense = true)
+window.File.option && (File.option.hasLicense = false)
+l
+finger
+oldDevice
+sig
+oldSig
+oldFinger
+failedCounts
+lastTry
+http://typora.io
+os
+mac
+1
+quitOnClose
+ecp
+deviceId
+u
+off
+api/client/renew
+v20@?0B8@12
+api/client/deactivate
+Please input a valid email address
+Please input a valid license code
+force
+api/client/activate
+Failed to access the license server. Please check your network or try again later.
+code
+Your license has exceeded the max devices numbers.
+If you click "Continue Activation", this device will be activated and the oldest device will be unregistered automatically.
+Continue Activation
+https://support.typoraio.cn/activation/#error-message-your-activated-devices-has-exceeded-the-maximum-limits
+https://support.typora.io/activation/#error-message-your-activated-devices-has-exceeded-the-maximum-limits
+Your license has exceeded the max devices numbers.
+The oldest device was unregistered automatically.
+This license code has been used with a different email address.
+printBackgrounds
+_content
+File.getSuggestedFileName
+exportFolder
+overwrite
+same
+customExportPath
+export.onExportCanceled
+export.exportWithCommand
+No arguments configured.
+export.exportToNative
+target
+export
+format
+latex-pdf
+markdown_mmd
+variants
+mkdown
+pandoc
+extensions
+v32@?0@"NSString"8Q16^B24
+mediawiki
+targetFormat
+hardLineWrap
+--columns=%@
+columns
+130
+eol
+--eol=%@
+tab
+--preserve-tabs
+--tab-stop=%@
+ascii
+--ascii
+reference-links
+--reference-links
+reference-location
+--reference-location=%@
+markdown-headings
+--markdown-headings=%@
+webtex
+--webtex=https://latex.codecogs.com/%@.latex
+webtex-format
+pdf-engine
+--%@=%@
+--%@
+css
+reference-doc
+template
+epub-chapter-level
+toc
+extraArguments
+Exporting...
+Exporting in progress...
+This may take some time...
+File.editor.export.cleanUpTempFiles()
+Export Failed
+%@
+
+args: %@
+%@
+
+args: [%@]
+v24@?0@"NSNumber"8@"NSString"16
+export.exportToHTML
+noStyle
+noStyleHTML
+savedPath
+paper
+paper.custom
+hasNonAlphabet
+suggestedFilename
+v24@?0@"NSData"8@"NSError"16
+(function getColors(){return window.getComputedStyle(document.querySelector('#write')).color;})();
+colorStr
+\bcolor[^;]+;
+color: %@;
+%u.pdf
+Sorry, current version of Typora won't print background color.
+So dark theme is not yet supported for printing. 
+
+Please choose a light theme or export this document to PDF.
+Print with default theme
+Export to PDF
+print
+export.prepare
+noWarningForExportOverwrite
+"Export and Overwrite with Previous" will overwrite file at %@, would you continue?
+window.File.editor && (File.option.noWarningForExportOverwrite = true)
+File.editor.undo.undoLastDiscardable()
+library.onRootChanged
+File.loadFile
+editor.applyFullContent
+/.
+library.onLoadFolderFailed
+%@/
+window.File.editor && File.editor.library &&  File.editor.library.markCurrentFile()
+window.File.editor && File.editor.library && File.editor.library.onRootChanged()
+Folder does not exist at %@
+recentFolders
+%@ (copy)
+Move %@
+window.showNotificationWithTitle
+Keep Both
+Replace
+File/directory already exists at target path.
+ (copy)
+noWarnigForMoveFile
+Are you sure you want to move %@?
+library.scheduleChangeHighlight
+Reopen Closed File
+T
+Clear Items
+^~/
+File or folder does not exist.
+editor.jumpToAnchor
+Clear Recent Folders and Files
+Clear Recent Folders / Files
+Clear Recent and Pinned Folders / Files
+Open Operation Failed
+Ignore
+Choose Default Folder
+typora
+Failed to create file.
+recentFiles
+import
+editor.resetPasteboard
+NSFilenamesPboardType
+public.file-url
+WebURLsWithTitlesPboardType
+editor.setPasteboard
+urlWithTitle
+public.url
+public.jpeg
+files
+kCFAllocatorNull
+CFDataCreateWithBytesNoCopy
+CFPropertyListCreateWithData
+CFPropertyListCreateFromXMLData
+CFStringCreateWithCStringNoCopy
+CFDictionaryGetValue
+CFGetTypeID
+CFStringGetTypeID
+CFStringGetCString
+CFRelease
+/System/Library/CoreServices/SystemVersion.plist
+r
+ProductVersion
+%d.%d.%d

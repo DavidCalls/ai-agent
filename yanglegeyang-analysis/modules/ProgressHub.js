@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"b342amM3EFBrKp6kRLBA8Sl","ProgressHub"),Object.defineProperty(n,"__esModule",{value:!0});const i=e("../config/res-config"),o=e("./pop-manager-new");class a{static get instance(){return this._instance||(this._instance=new a),this._instance}showLoading(){o.default.instance.open(i.ResConfig.gameLoading)}hideLoading(){o.default.instance.close(i.ResConfig.gameLoading)}}n.default=a,a._instance=null,cc._RF.pop()};

@@ -1,0 +1,24 @@
+{
+  "appid": "wx7a727ff7d940bb3f",
+  "records": [
+    {
+      "file": "__PLUGINCODE__.wxapkg",
+      "source": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/packages/wx7a727ff7d940bb3f/30/__PLUGINCODE__.wxapkg",
+      "source_sha256": "cf5653796751911d06232c04fe87c93ac53bb18d58e198213aae878b32f20247",
+      "entries": [
+        {
+          "name": "/plugin.json",
+          "offset": 64,
+          "size": 20,
+          "sha256": "28f9e6be9d09add33f904f191685ff022a955fe038d5e38e9ee18ce54ef9bf31"
+        },
+        {
+          "name": "/plugin.js",
+          "offset": 84,
+          "size": 90046,
+          "sha256": "2ada57a5d6afaf63f93ee853be6ce87bbdef48ad22b609c15000358b26113f6d"
+        }
+      ]
+    }
+  ]
+}

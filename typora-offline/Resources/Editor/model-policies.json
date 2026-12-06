@@ -1,0 +1,20 @@
+{
+  "rules": [
+    {"model":"(^|/)(o1|o3|o4)(-|$)|(^|/)gpt-5(-|$)|(^|/)gpt-5\\.[0-9]+-(pro|codex)|(^|/)gpt-6(\\.2-(astra|sol)|-astra|\\.1-sol)","error":"模型强制思考，无法关闭。请选择支持非思考的模型。"},
+    {"model":"(^|/)(deepseek-r1|deepseek-reasoner|glm-5\\.3|kimi-k3|kimi-.*thinking|qwen.*thinking|minimax-m4|minimax-m3\\.1-flash|gemini-2\\.5-pro|gemini-[34])","error":"该模型无法关闭思考。请选择支持非思考的模型。"},
+    {"model":"(^|/)minimax-m(3|2(\\.(7|5))?)(-highspeed)?$","params":{"thinking":{"type":"disabled"},"reasoning_split":true},"note":"已关闭思考（MiniMax）"},
+    {"model":"(^|/)claude-(fable|mythos)|(^|/)claude-opus-5-5","error":"该 Claude 型号强制思考，无法关闭。请选择支持非思考的型号。"},
+    {"host":"(^|\\.)openrouter\\.ai$","params":{"reasoning":{"enabled":false}},"note":"已请求关闭思考（OpenRouter）"},
+    {"model":"(^|/)deepseek-(v[34]|flash|chat)","params":{"thinking":{"type":"disabled"}},"note":"已关闭思考（DeepSeek）"},
+    {"host":"^api\\.deepseek\\.com$","params":{"thinking":{"type":"disabled"}},"note":"已关闭思考（DeepSeek）"},
+    {"model":"(^|/)(qwen[34]|qwen-(plus|max|turbo))","params":{"enable_thinking":false},"note":"已关闭思考（Qwen）"},
+    {"model":"(^|/)(glm-([45])|doubao-)","params":{"thinking":{"type":"disabled"}},"note":"已关闭思考"},
+    {"host":"(^|\\.)volces\\.com$","params":{"thinking":{"type":"disabled"}},"note":"已请求关闭思考（火山方舟）"},
+    {"model":"(^|/)gpt-5\\.[1-6](-|$)|(^|/)gpt-6(-sol|-luna|\\.1-terra)(-|$)","params":{"reasoning_effort":"none"},"note":"已关闭思考（OpenAI）"},
+    {"model":"(^|/)gemini-2\\.5-flash","params":{"reasoning_effort":"none"},"note":"已关闭思考（Gemini Flash）"},
+    {"model":"(^|/)claude-sonnet-5-5","params":{"thinking":{"type":"between_tools"}},"note":"已关闭回答前思考（Claude）"},
+    {"model":"(^|/)claude-(sonnet|haiku|opus)","params":{"thinking":{"type":"disabled"}},"note":"已请求关闭思考（Claude 兼容接口）"},
+    {"model":"(^|/)(gpt-4|qwen2|moonshot-v1|kimi-k2-instruct)","params":{},"note":"非思考模型"}
+  ],
+  "fallbackNote":"未识别思考开关，请核对模型接口的非思考设置"
+}

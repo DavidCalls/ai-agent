@@ -1,0 +1,13 @@
+.sprite{background:url(https://imagev2.xibocdn.com/group72/M01/12/66/wKgO0F4JaPDAuvNdAADFBzysUWc497.png) no-repeat 0 0;background-size:100%;height:298rpx;width:550rpx}
+.sprite.head_pic_logo{background:url(https://imagev2.xibocdn.com/storages/3ab9-audiofreehighqps/77/15/CKwRIaIFBgfKAABVSgDe3Y5A.png) no-repeat 50%;background-size:64%}
+.sprite.head_pic{background-position:0 -308rpx}
+.sprite.search_not_found{background-position:0 -616rpx;height:112rpx;width:124rpx}
+.page{margin:auto;padding:0.2rpx;width:550rpx}
+.mobile-header-ctn{-ms-flex-pack:center;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-justify-content:center;justify-content:center;margin:202rpx 0 82rpx;width:100%}
+.mobile-header-logo{background:url(https://imagev2.xibocdn.com/storages/4a84-audiofreehighqps/A6/2A/GKwRIJEGnAiqAAAxSQF49Hjs.png);background-repeat:no-repeat;background-size:cover;height:76rpx;width:290rpx}
+.tc{text-align:center}
+.main{font-family:PingFangSC}
+.main .btn{border:none;border-radius:40rpx;font-size:28rpx;font-weight:500;height:80rpx;line-height:80rpx}
+.main .btn.login{background:-webkit-gradient(linear,left top,right top,from(#ff9265),to(#f86442));background:-webkit-linear-gradient(left,#ff9265,#f86442);background:linear-gradient(90deg,#ff9265,#f86442);color:#fff;margin:36rpx 0}
+.tab-login{color:#171717;font-size:26rpx;font-weight:300;line-height:36rpx}
+.no-login{background:#f0f0f0!important;border-radius:80rpx;color:#171717!important;font-weight:400!important;left:25%;margin-top:40rpx;position:relative;width:50%}

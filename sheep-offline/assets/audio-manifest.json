@@ -1,0 +1,124 @@
+[
+  {
+    "name": "sound/clickBlock",
+    "file": "assets/audio/sound/clickBlock.mp3",
+    "source_cache": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/local/wx141bfb9b73c970a9/usr/gamecaches/resources/179523787750621.mp3",
+    "original_url": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/native/77/7707a34c-69ce-4387-bb34-2aeb87bfc465.05b18.mp3",
+    "sha256": "7539a03284b4b9a9332f30e648dc5d4f9cf9df85439d49e5f8e0dfef39f8f905",
+    "bytes": 13688
+  },
+  {
+    "name": "music/main_music",
+    "file": "assets/audio/music/main_music.mp3",
+    "source_cache": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/local/wx141bfb9b73c970a9/usr/gamecaches/resources/179523799994721.mp3",
+    "original_url": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/native/af/af08da0b-da84-4f1a-b262-7358e067110c.d047c.mp3",
+    "sha256": "c23fcc564f817d686618f5a958c19cf5339deeae9967db8312077429aa4c12d6",
+    "bytes": 261027
+  },
+  {
+    "name": "sound/meet_bottom",
+    "file": "assets/audio/sound/meet_bottom.mp3",
+    "source_cache": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/local/wx141bfb9b73c970a9/usr/gamecaches/resources/1795238069090153.mp3",
+    "original_url": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/native/f3/f37c3489-e5be-44e2-8bf4-e8bd3c55609e.5b26d.mp3",
+    "sha256": "275400b17d4916f564ffb681da05dbe7af6592c4651dfb3c9556a52a423c8622",
+    "bytes": 10883
+  },
+  {
+    "name": "sound/danger_all_eliminate",
+    "file": "assets/audio/sound/danger_all_eliminate.mp3",
+    "source_cache": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/local/wx141bfb9b73c970a9/usr/gamecaches/resources/1795238070610156.mp3",
+    "original_url": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/native/43/434191b4-69e3-4af0-85cc-cf069e6bb558.b56fc.mp3",
+    "sha256": "d2f28983570b20ba5279d4e6477518901ff378fab5a2dc845f2d0d59e2786dd5",
+    "bytes": 19452
+  },
+  {
+    "name": "sound/almost_fail",
+    "file": "assets/audio/sound/almost_fail.mp3",
+    "source_cache": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/local/wx141bfb9b73c970a9/usr/gamecaches/resources/1795238071635158.mp3",
+    "original_url": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/native/64/64d88e0a-260d-493d-a05c-120e5bc5fefb.edacf.mp3",
+    "sha256": "8010fb8b089207914cb60c490b570a1be63489653e74efa3a2efd34727876f67",
+    "bytes": 11928
+  },
+  {
+    "name": "sound/reveal_four",
+    "file": "assets/audio/sound/reveal_four.mp3",
+    "source_cache": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/local/wx141bfb9b73c970a9/usr/gamecaches/resources/1795238073657162.mp3",
+    "original_url": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/native/28/28162658-be18-42d5-8950-488646add4b9.9ec34.mp3",
+    "sha256": "546c55502d8f36cd0b90ee7ce14511b74225fc54376edf0404494516683982ba",
+    "bytes": 9003
+  },
+  {
+    "name": "sound/block_bricks",
+    "file": "assets/audio/sound/block_bricks.mp3",
+    "source_cache": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/local/wx141bfb9b73c970a9/usr/gamecaches/resources/1795238075178165.mp3",
+    "original_url": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/native/0c/0c43d159-1632-4404-8bcb-377bacb57380.8014c.mp3",
+    "sha256": "79c1739bf110b1671012bbb3273ceb23add552c9cf7e574aedce45f3f7a07489",
+    "bytes": 23227
+  },
+  {
+    "name": "sound/crush",
+    "file": "assets/audio/sound/crush.mp3",
+    "source_cache": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/local/wx141bfb9b73c970a9/usr/gamecaches/resources/1795238076191167.mp3",
+    "original_url": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/native/f2/f24cd81f-d3a6-4f36-ae7c-4e4b769c856c.1acc0.mp3",
+    "sha256": "4d0fc16b55de87ee1d09823127cdea9f1b2d9cbf8d9165822c5216e776f88caf",
+    "bytes": 8834
+  },
+  {
+    "name": "sound/combo",
+    "file": "assets/audio/sound/combo.mp3",
+    "source_cache": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/local/wx141bfb9b73c970a9/usr/gamecaches/resources/1795238079226173.mp3",
+    "original_url": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/native/dc/dc698d2a-44a8-4a4a-a9c1-d4e7c857802f.424a7.mp3",
+    "sha256": "52a30f4f6836dd944a236c636dfa07914216e5e785b862849b02fdeb77b4d6a9",
+    "bytes": 2226
+  },
+  {
+    "name": "sound/transitFont",
+    "file": "assets/audio/sound/transitFont.mp3",
+    "source_cache": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/local/wx141bfb9b73c970a9/usr/gamecaches/resources/1795238114533243.mp3",
+    "original_url": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/native/fc/fc856c7d-2af0-40bf-a4a4-ccb026dc3550.1ce42.mp3",
+    "sha256": "c6745ec21403e8a87dcbed19beda7b2ddeaddc60402ccbfbaeb71d7c03277c0d",
+    "bytes": 10988
+  },
+  {
+    "name": "music/game_cycle",
+    "file": "assets/audio/music/game_cycle.mp3",
+    "source_cache": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/local/wx141bfb9b73c970a9/usr/gamecaches/resources/1795238115035244.mp3",
+    "original_url": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/native/a4/a4fcfcfb-d829-4d13-9d2d-2d6c1ea5a5cd.4b58d.mp3",
+    "sha256": "5f91549993fab07152ac0e5b42235c85a58f2e05ac20def0160fad1cd8696ad5",
+    "bytes": 744161
+  },
+  {
+    "name": "music/game_begin",
+    "file": "assets/audio/music/game_begin.mp3",
+    "source_cache": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/local/wx141bfb9b73c970a9/usr/gamecaches/resources/1795238115538245.mp3",
+    "original_url": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/native/ba/baf4b4e8-d38c-453a-9129-fecd42dded85.d3c06.mp3",
+    "sha256": "8bf674d2d0f304c1f6129184d995722afc7b1556c564a9b65bd2d14d24e7b604",
+    "bytes": 417940
+  },
+  {
+    "name": "sound/levelInit",
+    "file": "assets/audio/sound/levelInit.mp3",
+    "source_cache": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/local/wx141bfb9b73c970a9/usr/gamecaches/resources/1795238117563249.mp3",
+    "original_url": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/native/b5/b5383548-6622-497b-a127-560c50380573.a8ef0.mp3",
+    "sha256": "1a2e1b216225c7fca75ddbf9806042a1e87aedbd7ff41dd286bb701d514edec7",
+    "bytes": 18476
+  },
+  {
+    "name": "sound/moveOut",
+    "file": "assets/audio/sound/moveOut.mp3",
+    "source_cache": null,
+    "original_url": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/native/80/805486a9-fbc2-483d-b086-4f6104c80f0b.bc433.mp3",
+    "sha256": "beb375e96ae7973b9ff367207574677efb9871af3707fa38d9113a4074c15c93",
+    "bytes": 1388,
+    "acquisition": "Exact versioned URL from cached original resources config"
+  },
+  {
+    "name": "sound/blockRandom",
+    "file": "assets/audio/sound/blockRandom.mp3",
+    "source_cache": null,
+    "original_url": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/native/a4/a4bdaba7-b4bc-41e3-871d-b76b2b0fcd25.f1e7e.mp3",
+    "sha256": "51ec60b5b6bec0d307adb82d7e2fba3fab0a676643dbbc2251b00fbe9531102a",
+    "bytes": 62429,
+    "acquisition": "Exact versioned URL from cached original resources config"
+  }
+]

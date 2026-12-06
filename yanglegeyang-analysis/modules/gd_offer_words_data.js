@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"e8b637LmeVCA4crCJ6/7grM","gd_offer_words_data"),Object.defineProperty(n,"__esModule",{value:!0}),n.GDOfferWordsData=void 0,n.GDOfferWordsData=class{constructor(e,t){this._store=e,this._idx=t}get id(){return this._store.getNumber(this._idx,"id")}get type(){return this._store.getNumber(this._idx,"type")}get title(){return this._store.getString(this._idx,"title")}get desc(){return this._store.getString(this._idx,"desc")}},cc._RF.pop()};

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>碎纸机删除 · 任务状态</title>
+<style>
+  body {
+    margin: 0;
+    background: #f7f5f1;
+    color: #16151b;
+    font: 15px/1.5 "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 72px; }
+  .board { position: relative; margin: 0 0 10px; }
+  canvas {
+    touch-action: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 539 / 208;
+    display: block;
+    border-radius: 12px;
+  }
+  #shredder { background: #d6dce6; }
+  #status { background: #e6e2da; }
+  .hint { margin: 0 0 22px; color: #57535f; font-size: 14px; }
+  #acts { position: absolute; inset: 0; }
+  #acts button {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgba(22, 21, 27, 0.14);
+    color: #16151b;
+    font: 600 11px "PingFang SC", "Hiragino Sans GB", sans-serif;
+    line-height: 1;
+    cursor: pointer;
+  }
+  #acts button.ok { color: #119c72; }
+  #acts button.bad { color: #d93a55; }
+  #restore {
+    margin: 0 0 28px;
+    height: 32px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px rgba(22, 21, 27, 0.14);
+    color: #16151b;
+    font: 600 13px "PingFang SC", "Hiragino Sans GB", sans-serif;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="board">
+    <canvas id="shredder" width="539" height="208" aria-label="文件列表。把一行拖进右侧碎纸机进纸口。"></canvas>
+  </div>
+  <p class="hint">按住一行，拖到进纸口再松开。</p>
+  <button id="restore" type="button" hidden>放回文件</button>
+  <div class="board">
+    <canvas id="status" data-controls="dom" width="539" height="208" aria-label="任务列表"></canvas>
+    <div id="acts"></div>
+  </div>
+</main>
+<script src="shredder.js?v=10"></script>
+<script src="status.js?v=10"></script>
+<script>
+function fit(canvas, pack) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cssW = canvas.clientWidth || pack.w;
+  canvas.width = Math.max(1, Math.round(cssW * dpr));
+  canvas.height = Math.max(1, Math.round(cssW * pack.h / pack.w * dpr));
+}
+const shredder = document.getElementById("shredder");
+const status = document.getElementById("status");
+const restore = document.getElementById("restore");
+fit(shredder, motionPick.shredder);
+fit(status, motionPick.status);
+motionPick.shredder.mount(shredder);
+const live = motionPick.status.mount(status);
+
+function makeButton(label, act) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.dataset.act = act;
+  if (act === "ok") button.className = "ok";
+  if (act === "fail") button.className = "bad";
+  return button;
+}
+const cardW = motionPick.status.w;
+const cardH = motionPick.status.h;
+function pin(button, spot) {
+  button.style.left = (spot.x / cardW * 100) + "%";
+  button.style.top = (spot.y / cardH * 100) + "%";
+  button.style.width = (spot.w / cardW * 100) + "%";
+  button.style.height = (spot.h / cardH * 100) + "%";
+}
+const acts = document.getElementById("acts");
+const rows = live.spots.map((spot, i) => {
+  const buttons = {
+    start: makeButton("开始", "start"),
+    ok: makeButton("完成", "ok"),
+    fail: makeButton("失败", "fail"),
+    again: makeButton("重来", "reset"),
+  };
+  pin(buttons.start, spot.start);
+  pin(buttons.ok, spot.ok);
+  pin(buttons.fail, spot.fail);
+  pin(buttons.again, spot.again);
+  for (const button of Object.values(buttons)) {
+    button.hidden = true;
+    button.addEventListener("click", () => live.apply(i, button.dataset.act));
+    acts.append(button);
+  }
+  return buttons;
+});
+function sync() {
+  live.jobs.forEach((job, i) => {
+    rows[i].start.hidden = job.mode !== "idle";
+    rows[i].ok.hidden = job.mode !== "spin";
+    rows[i].fail.hidden = job.mode !== "spin";
+    rows[i].again.hidden = job.mode !== "hold";
+  });
+  restore.hidden = shredder._live.gone.size === 0;
+}
+live.onchange = sync;
+shredder._live.onchange = sync;
+restore.addEventListener("click", () => shredder._live.restore());
+sync();
+addEventListener("resize", () => {
+  fit(shredder, motionPick.shredder);
+  fit(status, motionPick.status);
+  motionPick.shredder.mount(shredder);
+  live.paint(performance.now());
+});
+</script>
+</body>
+</html>

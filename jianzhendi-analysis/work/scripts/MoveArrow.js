@@ -1,0 +1,5 @@
+// module: MoveArrow
+// uuid: 605e7rXGVxPNrJw7c1iIVGt
+// label: MoveArrow
+// deps: ../../../core/component/BaseUI":"BaseUI
+{cc._RF.push(t,"605e7rXGVxPNrJw7c1iIVGt","MoveArrow"),Object.defineProperty(a,"__esModule",{value:!0});var n=e("../../../core/component/BaseUI"),o=cc._decorator,i=o.ccclass,c=(o.property,function(e){function t(){return null!==e&&e.apply(this,arguments)||this}return __extends(t,e),Object.defineProperty(t.prototype,"tLen",{get:function(){return this._tLen},set:function(e){this._tLen=e,this.GetGameObject("box").width=e},enumerable:!1,configurable:!0}),t.prototype.start=function(){this.arrowList=this.GetGameObject("box").children,this.endPos=this.arrowList[this.arrowList.length-1].position.add(cc.v2(82,0))},t.prototype.setInfo=function(e,t){this.owner=e,this.targetPos=t},t.prototype.update=function(e){this.node.position=this.owner.node.position;var t=this.targetPos.sub(this.node.position);this.tLen=t.mag();var a=Math.atan2(t.y,t.x);this.node.angle=cc.misc.radiansToDegrees(a);for(var n=0;n<this.arrowList.length;n++){var o=this.arrowList[n];o.x+=100*e,o.x>this.endPos.x&&(o.x=0)}},__decorate([i],t)}(n.default));a.default=c,cc._RF.pop()}

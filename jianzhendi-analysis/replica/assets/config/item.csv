@@ -1,0 +1,6 @@
+
+item:string,cooldown:number,r_cooldown:number,c_cooldown:number,cr_cooldown:number,value1:number,r_value1:number,value2:number,r_value2:number,note:string
+name_item_freezing,45,-2.5,30,-2,40,2.5,1.5,1,%slow/duration
+name_item_boom,60,-3.5,40,-3,8,1.125,0,0,%damage
+name_item_poison,45,-2.5,40,-3,1,0.18,8,1,%dps/duration
+name_item_emf,60,-3.5,35,-2,7,1,30,2.25,%dmg/%stun

@@ -1,0 +1,5 @@
+// module: InviteIHeaditem
+// uuid: d9e159p1qlHc4ZFaamYAAze
+// label: InviteIHeaditem
+// deps: ../../core/component/BaseUI":"BaseUI, ./InviteMgr":"InviteMgr
+{cc._RF.push(t,"d9e159p1qlHc4ZFaamYAAze","InviteIHeaditem"),Object.defineProperty(a,"__esModule",{value:!0});var n=e("../../core/component/BaseUI"),o=e("./InviteMgr"),i=cc._decorator,c=i.ccclass,s=(i.property,function(e){function t(){var t=null!==e&&e.apply(this,arguments)||this;return t.info=null,t}return __extends(t,e),t.prototype.setInfo=function(e){this.info=e,this.GetGameObject("head").active=!0,e.data.user.avatarUrl&&""!=e.data.user.avatarUrl?(this.SetSpriteUrl("head",e.data.user.avatarUrl),this.SetText("lbl_name","")):this.SetText("lbl_name","好友未授权"),this.GetGameObject("btn").active=!1},t.prototype.onBtnClicked=function(e){switch(e.target.name){case"btn":if(this.info)return;o.default.Instance().wxShare()}},__decorate([c],t)}(n.default));a.default=s,cc._RF.pop()}

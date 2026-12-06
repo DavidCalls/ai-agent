@@ -1,0 +1,39 @@
+<view class="area-code-panel {{open?'open':'close'}}">
+    <view class="search-bar">
+        <view class="search-bar-input">
+            <text class="xm-icon icon-search"></text>
+            <input bind:input="onSearchInput" class="search-inner-input input"></input>
+        </view>
+        <view bindtap="closePanel" class="close-btn">取消</view>
+    </view>
+    <scroll-view class="area-code-wrapper" scrollY="{{true}}">
+        <view bindtap="onItemClicked" class="list-wrapper">
+            <view class="query-list-wrapper" wx:if="{{inputData}}">
+                <view class="area-code-item" data-code="{{coutry.code}}" data-coutry="{{coutry}}" wx:for="{{queryList}}" wx:for-item="coutry">
+                    <text class="name">{{coutry.name}}</text>
+                    <text class="code">{{coutry.code}}</text>
+                </view>
+            </view>
+            <view class="list-view" wx:else>
+                <view class="key-list-item">
+                    <view class="area-code-keyword">
+                        <text>常用</text>
+                    </view>
+                    <view class="area-code-item" data-code="{{coutry.code}}" data-coutry="{{coutry}}" wx:for="{{history}}" wx:for-item="coutry">
+                        <text class="name">{{coutry.name}}</text>
+                        <text class="code">{{coutry.code}}</text>
+                    </view>
+                </view>
+                <view class="key-list-item" data-keyword="{{item.keyword}}" wx:for="{{areaCodeList}}">
+                    <view class="area-code-keyword">
+                        <text>{{item.keyword}}</text>
+                    </view>
+                    <view class="area-code-item" data-code="{{coutry.code}}" data-coutry="{{coutry}}" wx:for="{{item.list}}" wx:for-item="coutry">
+                        <text class="name">{{coutry.name}}</text>
+                        <text class="code">{{coutry.code}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </scroll-view>
+</view>

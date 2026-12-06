@@ -1,0 +1,7 @@
+{
+  "window": {
+    "navigationBarTitleText": "通知",
+    "enablePullDownRefresh": true,
+    "backgroundTextStyle": "dark"
+  }
+}

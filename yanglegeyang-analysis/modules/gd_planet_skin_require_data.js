@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"8e843VKDZhBKINGoIjj6Ody","gd_planet_skin_require_data"),Object.defineProperty(n,"__esModule",{value:!0}),n.GDPlanetSkinRequireData=void 0,n.GDPlanetSkinRequireData=class{constructor(e,t){this._store=e,this._idx=t}get id(){return this._store.getNumber(this._idx,"id")}get memberRequire(){return this._store.getNumber(this._idx,"memberRequire")}},cc._RF.pop()};

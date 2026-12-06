@@ -1,0 +1,160 @@
+
+droid-blue.png
+size: 916,144
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+cap
+  rotate: true
+  xy: 610, 48
+  size: 94, 49
+  orig: 96, 51
+  offset: 1, 1
+  index: -1
+eye
+  rotate: false
+  xy: 339, 7
+  size: 15, 15
+  orig: 17, 17
+  offset: 1, 1
+  index: -1
+face
+  rotate: false
+  xy: 387, 33
+  size: 147, 109
+  orig: 147, 109
+  offset: 0, 0
+  index: -1
+face1
+  rotate: true
+  xy: 176, 17
+  size: 125, 109
+  orig: 125, 109
+  offset: 0, 0
+  index: -1
+facex
+  rotate: false
+  xy: 536, 2
+  size: 69, 40
+  orig: 72, 74
+  offset: 2, 32
+  index: -1
+facex1
+  rotate: false
+  xy: 838, 3
+  size: 68, 68
+  orig: 72, 74
+  offset: 2, 3
+  index: -1
+facex2
+  rotate: true
+  xy: 768, 2
+  size: 69, 68
+  orig: 72, 74
+  offset: 2, 3
+  index: -1
+facex3
+  rotate: false
+  xy: 739, 73
+  size: 69, 69
+  orig: 72, 74
+  offset: 2, 3
+  index: -1
+facex4
+  rotate: true
+  xy: 810, 73
+  size: 69, 56
+  orig: 72, 74
+  offset: 2, 16
+  index: -1
+fin
+  rotate: true
+  xy: 287, 4
+  size: 18, 50
+  orig: 20, 52
+  offset: 1, 1
+  index: -1
+flare
+  rotate: false
+  xy: 2, 3
+  size: 9, 9
+  orig: 11, 11
+  offset: 1, 1
+  index: -1
+head
+  rotate: true
+  xy: 88, 15
+  size: 127, 86
+  orig: 129, 88
+  offset: 1, 1
+  index: -1
+head1
+  rotate: true
+  xy: 2, 14
+  size: 128, 84
+  orig: 129, 88
+  offset: 1, 4
+  index: -1
+lightdot
+  rotate: false
+  xy: 356, 3
+  size: 23, 23
+  orig: 27, 27
+  offset: 2, 1
+  index: -1
+lightslide
+  rotate: false
+  xy: 661, 55
+  size: 76, 87
+  orig: 78, 89
+  offset: 1, 1
+  index: -1
+mouth
+  rotate: true
+  xy: 575, 46
+  size: 96, 33
+  orig: 98, 35
+  offset: 1, 1
+  index: -1
+mouth2
+  rotate: true
+  xy: 536, 44
+  size: 98, 37
+  orig: 110, 47
+  offset: 6, 5
+  index: -1
+side
+  rotate: false
+  xy: 868, 77
+  size: 45, 65
+  orig: 48, 73
+  offset: 2, 7
+  index: -1
+side2
+  rotate: true
+  xy: 694, 6
+  size: 47, 72
+  orig: 52, 73
+  offset: 4, 0
+  index: -1
+tail
+  rotate: true
+  xy: 287, 24
+  size: 118, 54
+  orig: 122, 74
+  offset: 2, 16
+  index: -1
+tail1
+  rotate: true
+  xy: 343, 28
+  size: 114, 42
+  orig: 116, 44
+  offset: 1, 1
+  index: -1
+under
+  rotate: false
+  xy: 610, 2
+  size: 82, 44
+  orig: 84, 46
+  offset: 1, 1
+  index: -1

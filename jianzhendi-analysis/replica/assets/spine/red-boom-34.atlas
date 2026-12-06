@@ -1,0 +1,139 @@
+
+red-boom-34.png
+size: 660,112
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body2
+  rotate: false
+  xy: 118, 5
+  size: 95, 105
+  orig: 116, 115
+  offset: 11, 10
+  index: -1
+body2x
+  rotate: false
+  xy: 2, 3
+  size: 114, 107
+  orig: 114, 107
+  offset: 0, 0
+  index: -1
+deco2
+  rotate: true
+  xy: 215, 9
+  size: 101, 56
+  orig: 103, 60
+  offset: 1, 3
+  index: -1
+duz
+  rotate: true
+  xy: 444, 49
+  size: 61, 40
+  orig: 63, 42
+  offset: 1, 1
+  index: -1
+eye2
+  rotate: false
+  xy: 370, 5
+  size: 11, 17
+  orig: 17, 23
+  offset: 3, 4
+  index: -1
+eyea2
+  rotate: false
+  xy: 383, 5
+  size: 11, 17
+  orig: 18, 23
+  offset: 4, 4
+  index: -1
+fire2
+  rotate: true
+  xy: 550, 10
+  size: 42, 30
+  orig: 44, 32
+  offset: 1, 1
+  index: -1
+firea2
+  rotate: false
+  xy: 544, 54
+  size: 55, 56
+  orig: 57, 58
+  offset: 1, 1
+  index: -1
+gun2
+  rotate: false
+  xy: 444, 2
+  size: 51, 45
+  orig: 53, 47
+  offset: 1, 1
+  index: -1
+gun2x
+  rotate: false
+  xy: 486, 54
+  size: 56, 56
+  orig: 56, 57
+  offset: 0, 1
+  index: -1
+guna2
+  rotate: false
+  xy: 497, 2
+  size: 51, 50
+  orig: 53, 52
+  offset: 1, 1
+  index: -1
+guna2x
+  rotate: false
+  xy: 601, 57
+  size: 56, 53
+  orig: 56, 55
+  offset: 0, 1
+  index: -1
+gunx2
+  rotate: false
+  xy: 619, 3
+  size: 29, 25
+  orig: 31, 27
+  offset: 1, 1
+  index: -1
+gunxa2
+  rotate: false
+  xy: 619, 30
+  size: 30, 25
+  orig: 31, 27
+  offset: 1, 1
+  index: -1
+mouth1
+  rotate: false
+  xy: 273, 5
+  size: 28, 7
+  orig: 30, 11
+  offset: 1, 2
+  index: -1
+mouth2
+  rotate: false
+  xy: 396, 10
+  size: 28, 12
+  orig: 30, 16
+  offset: 1, 1
+  index: -1
+o
+  rotate: false
+  xy: 582, 17
+  size: 35, 35
+  orig: 37, 37
+  offset: 1, 1
+  index: -1
+up2
+  rotate: true
+  xy: 273, 14
+  size: 96, 95
+  orig: 98, 97
+  offset: 1, 1
+  index: -1
+xxxx
+  rotate: false
+  xy: 370, 24
+  size: 72, 86
+  orig: 75, 86
+  offset: 0, 0
+  index: -1

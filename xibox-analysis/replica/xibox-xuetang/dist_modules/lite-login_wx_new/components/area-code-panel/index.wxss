@@ -1,0 +1,26 @@
+@font-face{font-family:xm-icon;src:url(https://s1.xibocdn.com/sr012018/fe-passport/last/dist/fonts/font_1052369_2mgwplr2673_21a92d6.eot);src:url(https://s1.xibocdn.com/sr012018/fe-passport/last/dist/fonts/font_1052369_2mgwplr2673_6474090.eot?#iefix) format("embedded-opentype"),url(https://s1.xibocdn.com/sr012018/fe-passport/last/dist/fonts/font_1052369_2mgwplr2673_4ede717.woff) format("woff"),url(https://s1.xibocdn.com/sr012018/fe-passport/last/dist/fonts/font_1052369_2mgwplr2673_0019df0.ttf) format("truetype"),url(https://s1.xibocdn.com/sr012018/fe-passport/last/dist/fonts/font_1052369_2mgwplr2673_5f1eec4.svg#iconfont) format("svg")}
+.xm-icon{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-family:xm-icon!important;font-style:normal;vertical-align:baseline}
+.xm-icon:before{font-family:xm-icon!important}
+.xm-icon.icon-eye-close:before{content:"\e600"}
+.xm-icon.icon-eye-open:before{content:"\e60d"}
+.xm-icon.icon-delete:before{content:"\e620"}
+.xm-icon.icon-arrow_bottom:before{content:"\e632"}
+.xm-icon.icon-search:before{content:"\e6b3"}
+.xm-icon.icon-refresh:before{content:"\e616"}
+.area-code-panel{background:#fff;bottom:0;font-size:28rpx;left:0;position:fixed;right:0;top:0;z-index:10}
+.area-code-panel.open{display:block}
+.area-code-panel.close{display:none}
+.search-bar{-ms-flex-align:center;-webkit-align-items:center;align-items:center;-webkit-box-shadow:4rpx 0 10rpx #e8e8e8;box-shadow:4rpx 0 10rpx #e8e8e8;display:-webkit-flex;display:-ms-flexbox;display:flex;font-size:28rpx;height:120rpx;padding:0 30rpx}
+.search-bar-input .icon-search{color:#999;margin:0 20rpx}
+.search-bar-input .icon-delete{color:#999;margin-right:20rpx}
+.search-bar-input{-ms-flex-align:center;-ms-flex-positive:1;-webkit-align-items:center;align-items:center;background:#f3f4f5;border-radius:54rpx;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-flex-grow:1;flex-grow:1;height:54rpx;margin-right:20rpx}
+.search-bar-input .search-inner-input{font-size:28rpx;line-height:1.2;vertical-align:middle}
+.search-bar .close-btn{background-color:#f86442;border-radius:8rpx;color:#fff;font-size:28rpx;height:54rpx;line-height:54rpx;padding:0 6rpx;text-align:center}
+.area-code-wrapper{height:calc(100% - 120rpx)}
+.query-list-wrapper{padding:0 30rpx}
+.area-code-item{border-bottom:2rpx solid #e8e8e8;font-size:32rpx;padding:48rpx 0}
+.area-code-item:active{background:#e8e8e8}
+.area-code-item .code{float:right}
+.area-code-keyword{border-bottom:2rpx solid #e8e8e8;padding:6rpx 0}
+.key-list-item{padding:0 30rpx}
+.input{background:transparent}

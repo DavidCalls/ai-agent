@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"29e93ZKuIdOHJRzuAOngqj3","gd_bell_reward_data"),Object.defineProperty(n,"__esModule",{value:!0}),n.GDBellRewardData=void 0,n.GDBellRewardData=class{constructor(e,t){this._store=e,this._idx=t}get id(){return this._store.getNumber(this._idx,"id")}get bellNum(){return this._store.getNumber(this._idx,"bellNum")}get dropId(){return this._store.getNumber(this._idx,"dropId")}},cc._RF.pop()};

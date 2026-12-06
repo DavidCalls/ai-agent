@@ -1,0 +1,83 @@
+
+pur-chargee-12.png
+size: 572,108
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body1
+  rotate: false
+  xy: 120, 6
+  size: 116, 99
+  orig: 118, 103
+  offset: 1, 1
+  index: -1
+body1x
+  rotate: false
+  xy: 2, 3
+  size: 116, 102
+  orig: 118, 103
+  offset: 1, 1
+  index: -1
+bodyx1
+  rotate: false
+  xy: 470, 74
+  size: 51, 31
+  orig: 53, 33
+  offset: 1, 1
+  index: -1
+eye1
+  rotate: true
+  xy: 478, 2
+  size: 9, 11
+  orig: 12, 14
+  offset: 1, 2
+  index: -1
+face
+  rotate: false
+  xy: 470, 49
+  size: 42, 23
+  orig: 44, 25
+  offset: 1, 1
+  index: -1
+fire1
+  rotate: false
+  xy: 357, 22
+  size: 111, 83
+  orig: 113, 85
+  offset: 1, 1
+  index: -1
+firex1
+  rotate: false
+  xy: 523, 53
+  size: 47, 52
+  orig: 49, 54
+  offset: 1, 1
+  index: -1
+firexx1
+  rotate: true
+  xy: 357, 2
+  size: 18, 119
+  orig: 20, 121
+  offset: 1, 1
+  index: -1
+gun1
+  rotate: false
+  xy: 478, 13
+  size: 32, 34
+  orig: 35, 36
+  offset: 2, 1
+  index: -1
+guna1
+  rotate: true
+  xy: 514, 12
+  size: 39, 40
+  orig: 41, 42
+  offset: 1, 1
+  index: -1
+light1
+  rotate: false
+  xy: 238, 8
+  size: 117, 97
+  orig: 120, 99
+  offset: 1, 1
+  index: -1

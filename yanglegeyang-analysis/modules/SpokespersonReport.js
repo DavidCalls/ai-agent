@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"a4495lbwIxIT5L1H5OxZPyX","SpokespersonReport"),Object.defineProperty(n,"__esModule",{value:!0}),n.reportSpokespersonSubmission=void 0;const i=e("../manager/report-common");n.reportSpokespersonSubmission=function(e){console.log("[spokesperson] submission",e);try{i.default.reportTACommon(i.ReportKey.spokesperson,{submission:e})}catch(t){}},cc._RF.pop()};

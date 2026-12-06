@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"aab2fNrxdZKFrMZ2y53Q3oJ","gd_theme_data"),Object.defineProperty(n,"__esModule",{value:!0}),n.GDThemeData=void 0,n.GDThemeData=class{constructor(e,t){this._store=e,this._idx=t}get id(){return this._store.getNumber(this._idx,"id")}get themeId(){return this._store.getNumber(this._idx,"themeId")}get themeName(){return this._store.getString(this._idx,"themeName")}get access(){return this._store.getString(this._idx,"access")}},cc._RF.pop()};

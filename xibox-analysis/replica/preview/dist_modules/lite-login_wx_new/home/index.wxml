@@ -1,0 +1,7 @@
+<xm-header-tip wx:if="{{headerTipVisible}}"></xm-header-tip>
+<xmpage-login appKey="{{appKey}}" class="xmpage-login" ignoreWays="{{ignoreWays}}" noAuth="{{noAuth}}" wx:if="{{url==='/login'}}"></xmpage-login>
+<xmpage-smscode loginLinkVisible="{{loginLinkVisible}}" wx:elif="{{url==='/smscode'}}"></xmpage-smscode>
+<xmpage-bind-phone wx:elif="{{url==='/bindPhone'}}"></xmpage-bind-phone>
+<xmpage-check-phone wx:elif="{{url==='/checkPhone'}}"></xmpage-check-phone>
+<xmpage-account enterByRoot="{{enterByRoot}}" loginLinkVisible="{{loginLinkVisible}}" noTip="{{noTip}}" wx:elif="{{url==='/account'}}"></xmpage-account>
+<xm-footer class="xmpage-login-footer" sIf="footerVisible" wx:if="{{url!=='/smscode'}}"></xm-footer>

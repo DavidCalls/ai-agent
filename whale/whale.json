@@ -1,0 +1,21 @@
+{
+ "title": "座头鲸幼崽学气泡网",
+ "checked": "Every reachable state checked (9 states, 11 with their data, 14 steps). All 3 rules hold.",
+ "rules": [
+  {
+   "rule": "Every step can happen, and none is a dead end",
+   "says": "Each of the 9 states is reached from the start, every step can fire, and no state leaves you stuck.",
+   "path": "Holds on every path."
+  },
+  {
+   "rule": "看清鱼群才能进网",
+   "says": "幼崽只有标出鱼群之后，才会进入已经合拢的气泡网。",
+   "path": "Take away the 鱼群已标出 guard and it breaks in 6 steps: 下一步, 下一步, 下一步, 等气泡圈, 下一步, 冲."
+  },
+  {
+   "rule": "圈没合上不发信号",
+   "says": "母亲要等气泡圈合上，才喊幼崽冲。",
+   "path": "Take away the 气泡圈已合上 guard and it breaks in 4 steps: 下一步, 下一步, 下一步, 下一步."
+  }
+ ]
+}

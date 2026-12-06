@@ -1,0 +1,43 @@
+{
+  "appid": "wx7095f7fa398a2f30",
+  "records": [
+    {
+      "file": "__PLUGINCODE__.wxapkg",
+      "source": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/packages/wx7095f7fa398a2f30/30/__PLUGINCODE__.wxapkg",
+      "source_sha256": "23c56f93bea838dfc2726794c9d88afea0039f188dc58eefc77377b43a9be0f5",
+      "entries": [
+        {
+          "name": "/plugin.json",
+          "offset": 64,
+          "size": 28,
+          "sha256": "6adbd57bf6b8e8062dcc423817c9fd7de61839801e31471deb2e67c7dc07107a"
+        },
+        {
+          "name": "/plugin.js",
+          "offset": 92,
+          "size": 2032898,
+          "sha256": "94cb04e01c550dca8e493182303f6b267caee2e57b8d5b793ce65c3f1aca3642"
+        }
+      ]
+    },
+    {
+      "file": "__PLUGINCODE__.wxapkg",
+      "source": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/packages/wx7095f7fa398a2f30/38/__PLUGINCODE__.wxapkg",
+      "source_sha256": "7d36d6e223b940b4ebdafec111fa67f92eb159a2f027c8bf12c6224f6c23b7e5",
+      "entries": [
+        {
+          "name": "/plugin.json",
+          "offset": 64,
+          "size": 28,
+          "sha256": "6adbd57bf6b8e8062dcc423817c9fd7de61839801e31471deb2e67c7dc07107a"
+        },
+        {
+          "name": "/plugin.js",
+          "offset": 92,
+          "size": 2054844,
+          "sha256": "6b6e14c0078f3feaa7803d3d9acb8d4aad27e839d77b553d396063d37a247f81"
+        }
+      ]
+    }
+  ]
+}

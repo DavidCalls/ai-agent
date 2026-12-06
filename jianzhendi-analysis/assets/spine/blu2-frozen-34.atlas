@@ -1,0 +1,125 @@
+
+blu2-frozen-34.png
+size: 176,436
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body2
+  rotate: true
+  xy: 2, 296
+  size: 52, 102
+  orig: 52, 102
+  offset: 0, 0
+  index: -1
+body2x
+  rotate: false
+  xy: 118, 338
+  size: 56, 96
+  orig: 56, 96
+  offset: 0, 0
+  index: -1
+deco1
+  rotate: false
+  xy: 90, 131
+  size: 82, 77
+  orig: 82, 77
+  offset: 0, 0
+  index: -1
+deco2
+  rotate: false
+  xy: 2, 350
+  size: 114, 84
+  orig: 114, 84
+  offset: 0, 0
+  index: -1
+eye1
+  rotate: false
+  xy: 106, 339
+  size: 9, 9
+  orig: 9, 9
+  offset: 0, 0
+  index: -1
+face1
+  rotate: false
+  xy: 2, 39
+  size: 57, 41
+  orig: 57, 41
+  offset: 0, 0
+  index: -1
+face2
+  rotate: false
+  xy: 75, 87
+  size: 71, 42
+  orig: 71, 42
+  offset: 0, 0
+  index: -1
+fire2
+  rotate: true
+  xy: 140, 31
+  size: 52, 20
+  orig: 54, 22
+  offset: 1, 1
+  index: -1
+firex2
+  rotate: false
+  xy: 2, 2
+  size: 42, 35
+  orig: 44, 37
+  offset: 1, 1
+  index: -1
+firexx2
+  rotate: false
+  xy: 75, 68
+  size: 63, 17
+  orig: 65, 19
+  offset: 1, 1
+  index: -1
+gun1
+  rotate: false
+  xy: 61, 20
+  size: 53, 46
+  orig: 53, 46
+  offset: 0, 0
+  index: -1
+gun2
+  rotate: true
+  xy: 106, 281
+  size: 55, 68
+  orig: 55, 68
+  offset: 0, 0
+  index: -1
+guna1
+  rotate: false
+  xy: 2, 82
+  size: 71, 61
+  orig: 71, 61
+  offset: 0, 0
+  index: -1
+guna2
+  rotate: true
+  xy: 2, 219
+  size: 75, 86
+  orig: 75, 86
+  offset: 0, 0
+  index: -1
+gunx2
+  rotate: false
+  xy: 148, 85
+  size: 25, 44
+  orig: 25, 44
+  offset: 0, 0
+  index: -1
+light2
+  rotate: false
+  xy: 90, 210
+  size: 84, 69
+  orig: 87, 90
+  offset: 1, 10
+  index: -1
+xxxx
+  rotate: true
+  xy: 2, 145
+  size: 72, 86
+  orig: 75, 86
+  offset: 0, 0
+  index: -1

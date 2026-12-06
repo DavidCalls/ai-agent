@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";var i;cc._RF.push(t,"98cde8uKppIQ5HsEZk6VFlE","postcard-image-group"),Object.defineProperty(n,"__esModule",{value:!0}),n.isPostcardImageGroup=n.PostcardImageGroup=void 0,function(e){e.Card="card",e.CardDetail="card_detail",e.Theme="theme"}(i=n.PostcardImageGroup||(n.PostcardImageGroup={})),n.isPostcardImageGroup=function(e){return Object.values(i).includes(e)},cc._RF.pop()};

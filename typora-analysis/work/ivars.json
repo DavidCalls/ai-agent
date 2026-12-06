@@ -1,0 +1,2131 @@
+{
+ "supers": {
+  "QuickOpenCommands": "CommandsBase",
+  "Updater": "NSObject",
+  "TyWindowController": "NSWindowController",
+  "YPString": "NSString",
+  "iPicUploadResult": "NSObject",
+  "YPXref": "NSObject",
+  "WVPRequestMatcher": "NSObject",
+  "WVPResponse": "NSObject",
+  "WebViewProxyURLProtocol": "NSURLProtocol",
+  "WebViewProxy": "NSObject",
+  "TextBundleDocument": "NSDocument",
+  "FileCloseQueue": "NSObject",
+  "FileChanges": "NSObject",
+  "ControllerCommands": "CommandsBase",
+  "CommandsBase": "NSObject",
+  "TyButtonTextTopCell": "NSButtonCell",
+  "TouchbarCommands": "CommandsBase",
+  "YPDictionary": "NSObject",
+  "TyApplication": "NSApplication",
+  "LicenseWindowController": "WKWebViewWindowController",
+  "CommandBridge": "NSObject",
+  "MockTitlebarAccessoryViewController": "NSViewController",
+  "FileTypeSelectorAccessory": "NSObject",
+  "TitlebarLeftAccessoryViewController": "NSTitlebarAccessoryViewController",
+  "ClipboardCommands": "CommandsBase",
+  "TitlebarRightAccessoryViewController": "NSTitlebarAccessoryViewController",
+  "IPicBridge": "NSObject",
+  "WordCountPopover": "NSPopover",
+  "YPDocument": "NSObject",
+  "ContextMenuCommands": "CommandsBase",
+  "DocWebViewURLHandler": "NSObject",
+  "Crypto": "NSObject",
+  "SettingCommands": "CommandsBase",
+  "Utils": "NSObject",
+  "TyMoveToLibraryFileManagerDelegate": "NSObject",
+  "ImportPanelAccessoryView": "NSView",
+  "TyFilesOp": "NSObject",
+  "TyPDFEngine": "NSObject",
+  "WKPreferenceController": "WKWebViewWindowController",
+  "TyExport": "NSObject",
+  "iPicUploadError": "NSObject",
+  "TTWindow": "NSWindow",
+  "YPAttribute": "NSObject",
+  "PrintPanelAccessoryController": "NSViewController",
+  "iPicImage": "NSObject",
+  "TyporaUtils": "NSObject",
+  "HoldableButton": "NSButton",
+  "TyTouchBar": "NSObject",
+  "I18nUtils": "NSObject",
+  "StringUtils": "NSObject",
+  "Notifier": "NSObject",
+  "WelcomeWindowController": "WKWebViewWindowController",
+  "WKCommonWebView": "WKWebView",
+  "YPNumber": "NSObject",
+  "TyApplicationDelegate": "NSObject",
+  "TTColorView": "NSView",
+  "DocumentPath": "NSObject",
+  "EnvUtils": "NSObject",
+  "ImageCommands": "CommandsBase",
+  "Document": "NSDocument",
+  "WebViewJavascriptBridgeBase": "NSObject",
+  "MainThreadRunner": "NSObject",
+  "iPicPasteboardHelper": "NSObject",
+  "YPObjectReference": "NSObject",
+  "YPObject": "NSObject",
+  "Setting": "NSObject",
+  "IPicUploadWindowController": "NSWindowController",
+  "YPPages": "NSObject",
+  "YPName": "NSMutableString",
+  "WebViewDelegate": "NSObject",
+  "LibraryCommands": "CommandsBase",
+  "MockNSTouchBar": "NSObject",
+  "WordCountButton": "NSButton",
+  "JSEventHelper": "NSObject",
+  "YPHexString": "NSString",
+  "WKWebViewJavascriptBridge": "NSObject",
+  "WKWebViewWindowController": "NSWindowController",
+  "PandocBridge": "NSObject",
+  "YPObjectStream": "NSObject",
+  "iPicUploader": "NSObject",
+  "MenuCommands": "CommandsBase",
+  "WebViewJavascriptBridge": "NSObject",
+  "DocumentCommands": "CommandsBase",
+  "WordCommands": "CommandsBase",
+  "YPBool": "NSObject",
+  "PathCommands": "CommandsBase",
+  "TyHorizontalLineButton": "NSButtonCell",
+  "DocumentSnap": "NSObject",
+  "BlockMenuItem": "NSMenuItem",
+  "YPArray": "NSArray",
+  "WindowCommands": "CommandsBase",
+  "iPicUploadHelper": "NSObject",
+  "TyAssertFailureHandler": "NSAssertionHandler",
+  "IconButton": "NSButton",
+  "SpawnTask": "NSObject",
+  "LicenseManager": "NSObject",
+  "WKWebViewWindow": "NSWindow",
+  "DocumentController": "NSDocumentController",
+  "DocWebView": "WKWebView"
+ },
+ "ivars": {
+  "QuickOpenCommands": [
+   [
+    "_metadataQuery",
+    "8"
+   ],
+   [
+    "allFileQuery",
+    "16"
+   ],
+   [
+    "isListAllRunning",
+    "24"
+   ],
+   [
+    "oldFileURL",
+    "32"
+   ]
+  ],
+  "Updater": [],
+  "TyWindowController": [
+   [
+    "_pdfHelper",
+    "8"
+   ],
+   [
+    "_accessoryController",
+    "16"
+   ],
+   [
+    "_savePanel",
+    "24"
+   ],
+   [
+    "_exportTask",
+    "32"
+   ],
+   [
+    "_exportAlert",
+    "40"
+   ],
+   [
+    "_autoPairRegExp",
+    "48"
+   ],
+   [
+    "_pauseWindowEvent",
+    "56"
+   ],
+   [
+    "_lastCursorStore",
+    "64"
+   ],
+   [
+    "_switchFileCallback",
+    "72"
+   ],
+   [
+    "_wordCountConstrainsInFullscreen",
+    "80"
+   ],
+   [
+    "_trialButtonClassName",
+    "88"
+   ],
+   [
+    "sourceMode",
+    "96"
+   ],
+   [
+    "wordCountOnContentView",
+    "97"
+   ],
+   [
+    "_lastExportNoOverwrite",
+    "98"
+   ],
+   [
+    "_loadFolder",
+    "99"
+   ],
+   [
+    "folderChangeNotifier",
+    "104"
+   ],
+   [
+    "monitorInfo",
+    "112"
+   ],
+   [
+    "filesViewMode",
+    "120"
+   ],
+   [
+    "lastExport",
+    "128"
+   ],
+   [
+    "lastSearchKey",
+    "136"
+   ],
+   [
+    "pathTask",
+    "144"
+   ],
+   [
+    "contentTask",
+    "152"
+   ],
+   [
+    "emptyPathTask",
+    "160"
+   ],
+   [
+    "_fileURL",
+    "168"
+   ],
+   [
+    "__zoomFactor",
+    "176"
+   ],
+   [
+    "_wordCountPopover",
+    "184"
+   ],
+   [
+    "_iPicBridge",
+    "192"
+   ]
+  ],
+  "YPString": [],
+  "iPicUploadResult": [
+   [
+    "id",
+    "8"
+   ],
+   [
+    "imageLink",
+    "16"
+   ],
+   [
+    "error",
+    "24"
+   ],
+   [
+    "version",
+    "32"
+   ],
+   [
+    "json",
+    "40"
+   ]
+  ],
+  "YPXref": [
+   [
+    "objectEntries",
+    "8"
+   ]
+  ],
+  "WVPRequestMatcher": [
+   [
+    "_predicate",
+    "8"
+   ],
+   [
+    "_handler",
+    "16"
+   ]
+  ],
+  "WVPResponse": [
+   [
+    "_request",
+    "8"
+   ],
+   [
+    "_protocol",
+    "16"
+   ],
+   [
+    "_headers",
+    "24"
+   ],
+   [
+    "_stopped",
+    "32"
+   ],
+   [
+    "_stopLoadingHandler",
+    "40"
+   ],
+   [
+    "_cachePolicy",
+    "48"
+   ]
+  ],
+  "WebViewProxyURLProtocol": [
+   [
+    "_correctedRequest",
+    "16"
+   ],
+   [
+    "_proxyResponse",
+    "24"
+   ],
+   [
+    "_requestMatcher",
+    "32"
+   ]
+  ],
+  "WebViewProxy": [],
+  "TextBundleDocument": [
+   [
+    "_oldUnused",
+    "8"
+   ],
+   [
+    "documentFileWrapper",
+    "16"
+   ],
+   [
+    "infoFileWrapper",
+    "24"
+   ],
+   [
+    "info",
+    "32"
+   ],
+   [
+    "textFileWrapper",
+    "40"
+   ],
+   [
+    "assetFileWrapper",
+    "48"
+   ],
+   [
+    "doc",
+    "56"
+   ],
+   [
+    "_trashedFileWrapper",
+    "64"
+   ]
+  ],
+  "FileCloseQueue": [],
+  "FileChanges": [
+   [
+    "fileManager_",
+    "8"
+   ],
+   [
+    "changes_",
+    "16"
+   ],
+   [
+    "createdFolders_",
+    "24"
+   ],
+   [
+    "isRenameValid",
+    "32"
+   ],
+   [
+    "renameAfter",
+    "40"
+   ],
+   [
+    "renameBefore",
+    "48"
+   ]
+  ],
+  "ControllerCommands": [],
+  "CommandsBase": [
+   [
+    "_bridge",
+    "8"
+   ]
+  ],
+  "TyButtonTextTopCell": [],
+  "TouchbarCommands": [],
+  "YPDictionary": [
+   [
+    "nsdict",
+    "8"
+   ]
+  ],
+  "TyApplication": [],
+  "LicenseWindowController": [
+   [
+    "showDetail",
+    "8"
+   ]
+  ],
+  "CommandBridge": [
+   [
+    "_bridge",
+    "8"
+   ],
+   [
+    "_registeredMethods",
+    "16"
+   ],
+   [
+    "_documentCommands",
+    "24"
+   ],
+   [
+    "_windowCommands",
+    "32"
+   ],
+   [
+    "_controllerCommands",
+    "40"
+   ],
+   [
+    "_settingCommands",
+    "48"
+   ],
+   [
+    "_clipboardCommands",
+    "56"
+   ],
+   [
+    "_contextMenuCommands",
+    "64"
+   ],
+   [
+    "_pathCommands",
+    "72"
+   ],
+   [
+    "_libraryCommands",
+    "80"
+   ],
+   [
+    "_imageCommands",
+    "88"
+   ],
+   [
+    "_menuCommands",
+    "96"
+   ],
+   [
+    "_quickOpenCommands",
+    "104"
+   ],
+   [
+    "_touchbarCommands",
+    "112"
+   ],
+   [
+    "_wordCommands",
+    "120"
+   ],
+   [
+    "controller",
+    "128"
+   ],
+   [
+    "webView",
+    "136"
+   ]
+  ],
+  "MockTitlebarAccessoryViewController": [],
+  "FileTypeSelectorAccessory": [
+   [
+    "_savePanel",
+    "8"
+   ],
+   [
+    "_select",
+    "16"
+   ],
+   [
+    "_view",
+    "24"
+   ]
+  ],
+  "TitlebarLeftAccessoryViewController": [],
+  "ClipboardCommands": [],
+  "TitlebarRightAccessoryViewController": [
+   [
+    "_tocButton",
+    "8"
+   ],
+   [
+    "_sideButton",
+    "16"
+   ],
+   [
+    "_wordCountButton",
+    "24"
+   ],
+   [
+    "_sourceModeButton",
+    "32"
+   ],
+   [
+    "_window",
+    "40"
+   ],
+   [
+    "_sidebarSelectorMenu",
+    "48"
+   ],
+   [
+    "_constainsWithWordcount",
+    "56"
+   ],
+   [
+    "_constainsWithoutWordcount",
+    "64"
+   ],
+   [
+    "_trialButtonRemoved",
+    "72"
+   ],
+   [
+    "delimiter",
+    "80"
+   ]
+  ],
+  "IPicBridge": [
+   [
+    "_isAborted",
+    "8"
+   ],
+   [
+    "errorCount",
+    "12"
+   ],
+   [
+    "successCount",
+    "16"
+   ],
+   [
+    "errorMessage",
+    "24"
+   ],
+   [
+    "updateMap",
+    "32"
+   ],
+   [
+    "_uploadPanel",
+    "40"
+   ],
+   [
+    "_task",
+    "48"
+   ],
+   [
+    "_window",
+    "56"
+   ]
+  ],
+  "WordCountPopover": [
+   [
+    "_wordCountField",
+    "8"
+   ],
+   [
+    "_charCountField",
+    "16"
+   ],
+   [
+    "_timeCountField",
+    "24"
+   ],
+   [
+    "_lineCountField",
+    "32"
+   ],
+   [
+    "_wordCountFieldInSelection",
+    "40"
+   ],
+   [
+    "_charCountFieldInSelection",
+    "48"
+   ]
+  ],
+  "YPDocument": [
+   [
+    "_errorMessage",
+    "8"
+   ],
+   [
+    "_version",
+    "16"
+   ],
+   [
+    "objects",
+    "24"
+   ],
+   [
+    "comments",
+    "32"
+   ],
+   [
+    "docSize",
+    "40"
+   ],
+   [
+    "modifiedPDFData",
+    "48"
+   ],
+   [
+    "updateObjectQueue",
+    "56"
+   ],
+   [
+    "lastTrailerOffset",
+    "64"
+   ]
+  ],
+  "ContextMenuCommands": [
+   [
+    "curSelectedText",
+    "8"
+   ],
+   [
+    "_undoFileOp",
+    "16"
+   ],
+   [
+    "_copyMath",
+    "24"
+   ],
+   [
+    "_copyAsTex",
+    "32"
+   ],
+   [
+    "_copyAsImage",
+    "40"
+   ],
+   [
+    "_copyAsMathML",
+    "48"
+   ],
+   [
+    "_codeTools",
+    "56"
+   ],
+   [
+    "_items",
+    "64"
+   ],
+   [
+    "menuMap",
+    "72"
+   ],
+   [
+    "openFile",
+    "80"
+   ],
+   [
+    "openFileInNewWindow",
+    "88"
+   ],
+   [
+    "menuCopyFullPath",
+    "96"
+   ],
+   [
+    "revealFileInFinder",
+    "104"
+   ],
+   [
+    "createFileInLibraryView",
+    "112"
+   ],
+   [
+    "renameFileInLibraryView",
+    "120"
+   ],
+   [
+    "createFolderInLibraryView",
+    "128"
+   ],
+   [
+    "trashFile",
+    "136"
+   ],
+   [
+    "showFileProperty",
+    "144"
+   ],
+   [
+    "moreCopyPasteItem",
+    "152"
+   ],
+   [
+    "tableItem",
+    "160"
+   ],
+   [
+    "zoomImageItem",
+    "168"
+   ],
+   [
+    "imageMarkdownSyntaxItem",
+    "176"
+   ],
+   [
+    "imageHTMLSyntaxItem",
+    "184"
+   ],
+   [
+    "openLink",
+    "192"
+   ],
+   [
+    "menuCopyLink",
+    "200"
+   ],
+   [
+    "revealInSidebar",
+    "208"
+   ],
+   [
+    "menuCopyEmoji",
+    "216"
+   ],
+   [
+    "menuCopyImgToTarget",
+    "224"
+   ],
+   [
+    "menuMoveImgToTarget",
+    "232"
+   ],
+   [
+    "_duplicateFileInLibraryView",
+    "240"
+   ],
+   [
+    "_switchFileTreeView",
+    "248"
+   ],
+   [
+    "_switchFileListView",
+    "256"
+   ],
+   [
+    "_globalSearchView",
+    "264"
+   ],
+   [
+    "_expandAllSearch",
+    "272"
+   ],
+   [
+    "_collapseAllSearch",
+    "280"
+   ],
+   [
+    "_expandAllOutline",
+    "288"
+   ],
+   [
+    "_collapseAllOutline",
+    "296"
+   ],
+   [
+    "_collapsibleOutlineView",
+    "304"
+   ],
+   [
+    "_flatOutlineView",
+    "312"
+   ],
+   [
+    "_highlightCurrentHeader",
+    "320"
+   ],
+   [
+    "_searchOutline",
+    "328"
+   ]
+  ],
+  "DocWebViewURLHandler": [
+   [
+    "_doc",
+    "8"
+   ]
+  ],
+  "Crypto": [],
+  "SettingCommands": [],
+  "Utils": [],
+  "TyMoveToLibraryFileManagerDelegate": [
+   [
+    "_window",
+    "8"
+   ],
+   [
+    "forceContinue",
+    "16"
+   ],
+   [
+    "forceSkip",
+    "17"
+   ]
+  ],
+  "ImportPanelAccessoryView": [
+   [
+    "_labelArray",
+    "8"
+   ],
+   [
+    "_fileTypesArray",
+    "16"
+   ],
+   [
+    "_externArgArray",
+    "24"
+   ],
+   [
+    "selectedIndex",
+    "32"
+   ],
+   [
+    "pandoc",
+    "40"
+   ],
+   [
+    "importPanel",
+    "48"
+   ],
+   [
+    "_fileTypeCombo",
+    "56"
+   ]
+  ],
+  "TyFilesOp": [
+   [
+    "_hasUndo",
+    "8"
+   ],
+   [
+    "undoFrom",
+    "16"
+   ],
+   [
+    "undoTo",
+    "24"
+   ],
+   [
+    "undoDesc",
+    "32"
+   ]
+  ],
+  "TyPDFEngine": [
+   [
+    "_headerPositionMap",
+    "8"
+   ],
+   [
+    "_userAnchorMap",
+    "16"
+   ],
+   [
+    "_webView",
+    "24"
+   ]
+  ],
+  "WKPreferenceController": [],
+  "TyExport": [],
+  "iPicUploadError": [],
+  "TTWindow": [
+   [
+    "_titleBarContainerView",
+    "8"
+   ],
+   [
+    "_titleBarView",
+    "16"
+   ],
+   [
+    "_isDark",
+    "24"
+   ],
+   [
+    "_hasMouseMovedEvent",
+    "25"
+   ],
+   [
+    "_titlebarRightController",
+    "32"
+   ],
+   [
+    "_titlebarLeftController",
+    "40"
+   ],
+   [
+    "oldWindowRect",
+    "48"
+   ],
+   [
+    "_renderedAsFullContent",
+    "80"
+   ],
+   [
+    "_loadFinished",
+    "81"
+   ],
+   [
+    "mountFolder",
+    "88"
+   ],
+   [
+    "windowId",
+    "96"
+   ],
+   [
+    "_webView",
+    "104"
+   ],
+   [
+    "_titlebarTintColor",
+    "112"
+   ],
+   [
+    "_tintView",
+    "120"
+   ],
+   [
+    "_wordCountPopover",
+    "128"
+   ],
+   [
+    "_titlebarTextMarginLeft",
+    "136"
+   ],
+   [
+    "_titleTextField",
+    "144"
+   ]
+  ],
+  "YPAttribute": [
+   [
+    "attributeAsString",
+    "8"
+   ],
+   [
+    "attributeType",
+    "16"
+   ]
+  ],
+  "PrintPanelAccessoryController": [
+   [
+    "_printView",
+    "8"
+   ],
+   [
+    "webView",
+    "16"
+   ],
+   [
+    "printOp",
+    "24"
+   ],
+   [
+    "updateCount",
+    "32"
+   ]
+  ],
+  "iPicImage": [
+   [
+    "id",
+    "8"
+   ],
+   [
+    "imageFilePath",
+    "16"
+   ],
+   [
+    "imageData",
+    "24"
+   ],
+   [
+    "version",
+    "32"
+   ],
+   [
+    "json",
+    "40"
+   ],
+   [
+    "_handler",
+    "48"
+   ]
+  ],
+  "TyporaUtils": [],
+  "HoldableButton": [],
+  "TyTouchBar": [
+   [
+    "_blockStyle",
+    "8"
+   ],
+   [
+    "_listType",
+    "16"
+   ],
+   [
+    "_underQuote",
+    "24"
+   ],
+   [
+    "_headerButtons",
+    "32"
+   ],
+   [
+    "_paragraphButton",
+    "40"
+   ],
+   [
+    "_blockquoteButton",
+    "48"
+   ],
+   [
+    "_tableButton",
+    "56"
+   ],
+   [
+    "_fencesButton",
+    "64"
+   ],
+   [
+    "_mathBlockButton",
+    "72"
+   ],
+   [
+    "_defLinkButton",
+    "80"
+   ],
+   [
+    "_defFootnoteButton",
+    "88"
+   ],
+   [
+    "_metaBlockButton",
+    "96"
+   ],
+   [
+    "_tocBlockButton",
+    "104"
+   ],
+   [
+    "_hrButton",
+    "112"
+   ],
+   [
+    "_allBlockButtons",
+    "120"
+   ],
+   [
+    "_blockGroup",
+    "128"
+   ],
+   [
+    "_listPopover",
+    "136"
+   ],
+   [
+    "_defaultButtonFont",
+    "144"
+   ],
+   [
+    "_cancelButton",
+    "152"
+   ],
+   [
+    "_labelMap",
+    "160"
+   ],
+   [
+    "_blockScrollView",
+    "168"
+   ],
+   [
+    "_controller",
+    "176"
+   ],
+   [
+    "_paragraphPopover",
+    "184"
+   ],
+   [
+    "_inlineSegment",
+    "192"
+   ],
+   [
+    "_imagePopover",
+    "200"
+   ],
+   [
+    "_listSegment",
+    "208"
+   ],
+   [
+    "_clearBlockButton",
+    "216"
+   ],
+   [
+    "_addTabButton",
+    "224"
+   ],
+   [
+    "_exitSourceModeButton",
+    "232"
+   ],
+   [
+    "_toggleSourceModeButton",
+    "240"
+   ],
+   [
+    "_toggleOutlineButton",
+    "248"
+   ],
+   [
+    "_fencesTouchBar",
+    "256"
+   ],
+   [
+    "_jumpFencesLocationButton",
+    "264"
+   ],
+   [
+    "_rawBlockTouchBar",
+    "272"
+   ],
+   [
+    "_tableTouchBar",
+    "280"
+   ],
+   [
+    "_insertTableTouchBar",
+    "288"
+   ],
+   [
+    "_findReplaceTouchBar",
+    "296"
+   ],
+   [
+    "_blockTouchBar",
+    "304"
+   ],
+   [
+    "_blockPopoverTouchBar",
+    "312"
+   ],
+   [
+    "_listIndentTouchBar",
+    "320"
+   ],
+   [
+    "_deleteTableTouchBar",
+    "328"
+   ],
+   [
+    "_listTypeTouchBar",
+    "336"
+   ],
+   [
+    "_defTouchBar",
+    "344"
+   ],
+   [
+    "_selectableBlockTouchBar",
+    "352"
+   ],
+   [
+    "_dialogTouchBar",
+    "360"
+   ],
+   [
+    "_jumpToDefButton",
+    "368"
+   ],
+   [
+    "_jumpToContentButton",
+    "376"
+   ],
+   [
+    "_moveTablePopover",
+    "384"
+   ],
+   [
+    "_addTableRowButton",
+    "392"
+   ],
+   [
+    "_addTableColButton",
+    "400"
+   ],
+   [
+    "_deleteTableRowButton",
+    "408"
+   ],
+   [
+    "_deleteTableColButton",
+    "416"
+   ],
+   [
+    "_deleteTableButton",
+    "424"
+   ],
+   [
+    "_tableRowCountSegement",
+    "432"
+   ],
+   [
+    "_tableColumnCountSegement",
+    "440"
+   ],
+   [
+    "_findReplaceGoNextSegment",
+    "448"
+   ],
+   [
+    "_findReplaceModeSegment",
+    "456"
+   ]
+  ],
+  "I18nUtils": [],
+  "StringUtils": [],
+  "Notifier": [
+   [
+    "paths",
+    "8"
+   ],
+   [
+    "stream",
+    "16"
+   ],
+   [
+    "context",
+    "24"
+   ],
+   [
+    "_path",
+    "64"
+   ]
+  ],
+  "WelcomeWindowController": [],
+  "WKCommonWebView": [],
+  "YPNumber": [
+   [
+    "real",
+    "8"
+   ],
+   [
+    "intValue",
+    "12"
+   ],
+   [
+    "realValue",
+    "16"
+   ]
+  ],
+  "TyApplicationDelegate": [
+   [
+    "_menuObserver",
+    "8"
+   ],
+   [
+    "_themeFolder",
+    "16"
+   ],
+   [
+    "_speechSynthesizer",
+    "24"
+   ],
+   [
+    "_preferences",
+    "32"
+   ],
+   [
+    "_tabbingStatus",
+    "40"
+   ],
+   [
+    "_allThemes",
+    "48"
+   ],
+   [
+    "appStarted",
+    "56"
+   ],
+   [
+    "inBatchClosing",
+    "57"
+   ],
+   [
+    "inRestoreWindows",
+    "58"
+   ],
+   [
+    "inReopenOnStart",
+    "59"
+   ],
+   [
+    "bgColor",
+    "64"
+   ],
+   [
+    "instanceId",
+    "72"
+   ],
+   [
+    "lastExport",
+    "80"
+   ],
+   [
+    "_exportMenuItem",
+    "88"
+   ],
+   [
+    "_smartyPantsMenuItem",
+    "96"
+   ],
+   [
+    "_allowMagnification",
+    "104"
+   ],
+   [
+    "_importImageMenuItem",
+    "112"
+   ],
+   [
+    "_sourceCodeMenuItem",
+    "120"
+   ],
+   [
+    "_levelUpItem",
+    "128"
+   ],
+   [
+    "_levelDownItem",
+    "136"
+   ],
+   [
+    "_clearFormatItem",
+    "144"
+   ],
+   [
+    "_welcomePanelItem",
+    "152"
+   ],
+   [
+    "_licensePanelItem",
+    "160"
+   ],
+   [
+    "_pandoc",
+    "168"
+   ]
+  ],
+  "TTColorView": [
+   [
+    "trackingArea",
+    "8"
+   ],
+   [
+    "selfWindow",
+    "16"
+   ],
+   [
+    "_backgroundColor",
+    "24"
+   ]
+  ],
+  "DocumentPath": [
+   [
+    "path",
+    "8"
+   ],
+   [
+    "mountFolder",
+    "16"
+   ],
+   [
+    "tabbingId",
+    "24"
+   ],
+   [
+    "content",
+    "32"
+   ],
+   [
+    "windowId",
+    "40"
+   ],
+   [
+    "instanceId",
+    "48"
+   ]
+  ],
+  "EnvUtils": [],
+  "ImageCommands": [],
+  "Document": [
+   [
+    "windowsCount",
+    "8"
+   ],
+   [
+    "_syncData",
+    "16"
+   ],
+   [
+    "autoPairRegExp",
+    "24"
+   ],
+   [
+    "_linkedWindowControllers",
+    "32"
+   ],
+   [
+    "_needsUpdateSnap",
+    "40"
+   ],
+   [
+    "oldPath",
+    "48"
+   ],
+   [
+    "_suggestedFilename",
+    "56"
+   ],
+   [
+    "queuedCallbacks",
+    "64"
+   ],
+   [
+    "_lastSaved",
+    "72"
+   ],
+   [
+    "_lastWriteToURL",
+    "80"
+   ],
+   [
+    "_lastSavedContent",
+    "88"
+   ],
+   [
+    "_textBundleDocument",
+    "96"
+   ],
+   [
+    "_nextSaveType",
+    "104"
+   ],
+   [
+    "isOnBackup",
+    "112"
+   ],
+   [
+    "content",
+    "120"
+   ],
+   [
+    "snap",
+    "128"
+   ],
+   [
+    "_activeWindow",
+    "136"
+   ]
+  ],
+  "WebViewJavascriptBridgeBase": [
+   [
+    "_webViewDelegate",
+    "8"
+   ],
+   [
+    "_uniqueId",
+    "16"
+   ],
+   [
+    "_delegate",
+    "24"
+   ],
+   [
+    "_startupMessageQueue",
+    "32"
+   ],
+   [
+    "_responseCallbacks",
+    "40"
+   ],
+   [
+    "_messageHandlers",
+    "48"
+   ],
+   [
+    "_messageHandler",
+    "56"
+   ]
+  ],
+  "MainThreadRunner": [],
+  "iPicPasteboardHelper": [
+   [
+    "pasteboard",
+    "8"
+   ],
+   [
+    "pasteboardObservingTimer",
+    "16"
+   ],
+   [
+    "pasteboardObservingTimerInterval",
+    "24"
+   ],
+   [
+    "pasteboardChangedCount",
+    "32"
+   ],
+   [
+    "delegate",
+    "40"
+   ]
+  ],
+  "YPObjectReference": [
+   [
+    "firstNumber",
+    "8"
+   ],
+   [
+    "secondNumber",
+    "16"
+   ],
+   [
+    "link",
+    "24"
+   ]
+  ],
+  "YPObject": [
+   [
+    "rawData",
+    "8"
+   ],
+   [
+    "dataLength",
+    "16"
+   ],
+   [
+    "index",
+    "24"
+   ],
+   [
+    "contents",
+    "32"
+   ],
+   [
+    "pdfContents",
+    "40"
+   ],
+   [
+    "value",
+    "48"
+   ],
+   [
+    "firstNumber",
+    "56"
+   ],
+   [
+    "secondNumber",
+    "64"
+   ],
+   [
+    "references",
+    "72"
+   ],
+   [
+    "stream",
+    "80"
+   ],
+   [
+    "dictionary",
+    "88"
+   ]
+  ],
+  "Setting": [
+   [
+    "curSetting",
+    "8"
+   ],
+   [
+    "_locale",
+    "16"
+   ],
+   [
+    "_instanceKey",
+    "24"
+   ],
+   [
+    "_analyticsEvents",
+    "32"
+   ],
+   [
+    "launchFromDifferentVer",
+    "40"
+   ],
+   [
+    "prevVersion",
+    "48"
+   ]
+  ],
+  "IPicUploadWindowController": [
+   [
+    "_abortButton",
+    "8"
+   ],
+   [
+    "_progressBar",
+    "16"
+   ]
+  ],
+  "YPPages": [
+   [
+    "document",
+    "8"
+   ],
+   [
+    "pageInfoObjectNum",
+    "16"
+   ]
+  ],
+  "YPName": [],
+  "WebViewDelegate": [
+   [
+    "mainMenu",
+    "8"
+   ],
+   [
+    "curSelectedText",
+    "16"
+   ],
+   [
+    "_setting",
+    "24"
+   ]
+  ],
+  "LibraryCommands": [
+   [
+    "_items",
+    "8"
+   ]
+  ],
+  "MockNSTouchBar": [],
+  "WordCountButton": [
+   [
+    "_hideImage",
+    "8"
+   ],
+   [
+    "_trackingArea",
+    "16"
+   ],
+   [
+    "_menu",
+    "24"
+   ],
+   [
+    "_selectedIndex",
+    "32"
+   ],
+   [
+    "delegate",
+    "40"
+   ]
+  ],
+  "JSEventHelper": [],
+  "YPHexString": [],
+  "WKWebViewJavascriptBridge": [
+   [
+    "_webView",
+    "8"
+   ],
+   [
+    "_webViewDelegate",
+    "16"
+   ],
+   [
+    "_uniqueId",
+    "24"
+   ],
+   [
+    "_base",
+    "32"
+   ]
+  ],
+  "WKWebViewWindowController": [
+   [
+    "webView",
+    "8"
+   ]
+  ],
+  "PandocBridge": [
+   [
+    "initialized",
+    "8"
+   ],
+   [
+    "_pandocPath",
+    "16"
+   ],
+   [
+    "_importTask",
+    "24"
+   ],
+   [
+    "_supportedImportFileTypes",
+    "32"
+   ],
+   [
+    "_pandocVersion",
+    "40"
+   ],
+   [
+    "_pandocImportAlert",
+    "48"
+   ]
+  ],
+  "YPObjectStream": [
+   [
+    "_rawData",
+    "8"
+   ]
+  ],
+  "iPicUploader": [
+   [
+    "version",
+    "8"
+   ],
+   [
+    "versionIniPic",
+    "16"
+   ],
+   [
+    "pendingImages",
+    "24"
+   ],
+   [
+    "pendingImagesLocker",
+    "32"
+   ],
+   [
+    "uploadTimeoutSeconds",
+    "40"
+   ],
+   [
+    "requestVersionTimeoutSeconds",
+    "48"
+   ],
+   [
+    "iPicPasteboard",
+    "56"
+   ]
+  ],
+  "MenuCommands": [
+   [
+    "_cachedMenuItems",
+    "8"
+   ]
+  ],
+  "WebViewJavascriptBridge": [
+   [
+    "_webView",
+    "8"
+   ],
+   [
+    "_webViewDelegate",
+    "16"
+   ],
+   [
+    "_uniqueId",
+    "24"
+   ],
+   [
+    "_base",
+    "32"
+   ]
+  ],
+  "DocumentCommands": [],
+  "WordCommands": [
+   [
+    "_spellChecker",
+    "8"
+   ]
+  ],
+  "YPBool": [
+   [
+    "value",
+    "8"
+   ]
+  ],
+  "PathCommands": [],
+  "TyHorizontalLineButton": [],
+  "DocumentSnap": [
+   [
+    "fromSourceMode",
+    "8"
+   ],
+   [
+    "useCRLF",
+    "9"
+   ],
+   [
+    "finalNewline",
+    "10"
+   ],
+   [
+    "isOutDated",
+    "11"
+   ],
+   [
+    "fromPath",
+    "16"
+   ],
+   [
+    "lastSync",
+    "24"
+   ],
+   [
+    "nodeMap",
+    "32"
+   ],
+   [
+    "undoRedo",
+    "40"
+   ],
+   [
+    "timeStamp",
+    "48"
+   ],
+   [
+    "content",
+    "56"
+   ],
+   [
+    "srcContent",
+    "64"
+   ],
+   [
+    "srcHist",
+    "72"
+   ],
+   [
+    "cursorPos",
+    "80"
+   ],
+   [
+    "scrollOffset",
+    "88"
+   ]
+  ],
+  "BlockMenuItem": [
+   [
+    "_handler",
+    "8"
+   ],
+   [
+    "handler",
+    "16"
+   ],
+   [
+    "args",
+    "24"
+   ]
+  ],
+  "YPArray": [],
+  "WindowCommands": [
+   [
+    "_previewFilePath",
+    "8"
+   ]
+  ],
+  "iPicUploadHelper": [],
+  "TyAssertFailureHandler": [],
+  "IconButton": [
+   [
+    "rightClickAction",
+    "8"
+   ],
+   [
+    "rightClickDelegate",
+    "16"
+   ]
+  ],
+  "SpawnTask": [
+   [
+    "_pid",
+    "8"
+   ],
+   [
+    "_cout_pipe",
+    "12"
+   ],
+   [
+    "_cerr_pipe",
+    "20"
+   ],
+   [
+    "_action",
+    "32"
+   ],
+   [
+    "_launchQueue",
+    "40"
+   ],
+   [
+    "_delegate",
+    "48"
+   ]
+  ],
+  "LicenseManager": [
+   [
+    "_licenseDict",
+    "8"
+   ],
+   [
+    "_installDate",
+    "16"
+   ],
+   [
+    "_hasLicense",
+    "24"
+   ],
+   [
+    "_fingerPrint",
+    "32"
+   ],
+   [
+    "_lastOpened",
+    "40"
+   ],
+   [
+    "_appStarted",
+    "48"
+   ]
+  ],
+  "WKWebViewWindow": [],
+  "DocumentController": [
+   [
+    "_snaps",
+    "8"
+   ],
+   [
+    "_menu2path",
+    "16"
+   ],
+   [
+    "_name2menus",
+    "24"
+   ],
+   [
+    "menuTagStart",
+    "32"
+   ],
+   [
+    "disableAnimation",
+    "40"
+   ],
+   [
+    "_recentFilesMenu",
+    "48"
+   ]
+  ],
+  "DocWebView": [
+   [
+    "_candidateList",
+    "8"
+   ],
+   [
+    "onDropping",
+    "16"
+   ],
+   [
+    "_pageHasLoaded",
+    "17"
+   ],
+   [
+    "parentWindow",
+    "24"
+   ],
+   [
+    "bridge",
+    "32"
+   ],
+   [
+    "contextState",
+    "40"
+   ],
+   [
+    "_touchBarDelegate",
+    "48"
+   ]
+  ],
+  "NSMetadataQuery": [],
+  "NSNotificationCenter": [],
+  "NSURL": [],
+  "NSCharacterSet": [],
+  "NSString": [],
+  "NSNumber": [],
+  "NSArray": [],
+  "NSPredicate": [],
+  "NSMutableArray": [],
+  "NSDocumentController": [],
+  "NSFileManager": [],
+  "NSOperationQueue": [],
+  "NSDictionary": [],
+  "NSMutableDictionary": [],
+  "NSProcessInfo": [],
+  "NSAlert": [],
+  "NSData": [],
+  "NSJSONSerialization": [],
+  "NSHTTPURLResponse": [],
+  "NSBitmapImageRep": [],
+  "NSURLProtocol": [],
+  "NSFileWrapper": [],
+  "NSThread": [],
+  "NSMutableSet": [],
+  "WKProcessPool": [],
+  "NSUserDefaults": [],
+  "NSMenuItem": [],
+  "WKWebsiteDataStore": [],
+  "NSSet": [],
+  "NSDate": [],
+  "NSURLCache": [],
+  "NSApplication": [],
+  "NSBundle": [],
+  "NSWindow": [],
+  "NSScreen": [],
+  "NSLayoutConstraint": [],
+  "WKUserScript": [],
+  "NSRunLoop": [],
+  "NSWorkspace": [],
+  "NSView": [],
+  "NSTextField": [],
+  "NSPopUpButton": [],
+  "UTType": [],
+  "NSImage": [],
+  "NSPasteboard": [],
+  "NSAttributedString": [],
+  "WebArchive": [],
+  "NSUUID": [],
+  "WebResource": [],
+  "NSMenu": [],
+  "NSFont": [],
+  "NSColor": [],
+  "NSMutableParagraphStyle": [],
+  "NSTextTab": [],
+  "NSButton": [],
+  "NSMutableString": [],
+  "NSOpenPanel": [],
+  "NSTask": [],
+  "NSPipe": [],
+  "NSMutableURLRequest": [],
+  "NSURLSession": [],
+  "NSWorkspaceOpenConfiguration": [],
+  "NSMutableData": [],
+  "NSIndexSet": [],
+  "NSError": [],
+  "NSURLResponse": [],
+  "NSDistributedNotificationCenter": [],
+  "NSRunningApplication": [],
+  "SUUpdater": [],
+  "NSNull": [],
+  "PDFDocument": [],
+  "NSMutableAttributedString": [],
+  "PDFOutline": [],
+  "PDFDestination": [],
+  "NSEvent": [],
+  "NSColorSpace": [],
+  "NSAppearance": [],
+  "NSSavePanel": [],
+  "WebView": [],
+  "WebPreferences": [],
+  "WKWebView": [],
+  "NSFileHandle": [],
+  "NSFontManager": [],
+  "NSScrollView": [],
+  "WebUndefined": [],
+  "NSGroupTouchBarItem": [],
+  "NSCustomTouchBarItem": [],
+  "NSPopoverTouchBarItem": [],
+  "NSKeyedUnarchiver": [],
+  "NSRegularExpression": [],
+  "NSURLConnection": [],
+  "NSSpeechSynthesizer": [],
+  "NSTrackingArea": [],
+  "NSObject": [],
+  "NSTextStorage": [],
+  "NSPageLayout": [],
+  "NSPrintInfo": [],
+  "NSInvocation": [],
+  "NSBlockOperation": [],
+  "NSTimer": [],
+  "NSPasteboardItem": [],
+  "NSKeyedArchiver": [],
+  "NSLocale": [],
+  "NSDateFormatter": [],
+  "NSDateInterval": [],
+  "NSSpellChecker": [],
+  "NSURLRequest": [],
+  "WKWebViewConfiguration": [],
+  "NSCandidateListTouchBarItem": [],
+  "NSTouchBar": [],
+  "NSRecursiveLock": [],
+  "NSGraphicsContext": [],
+  "NSException": [],
+  "NSBezierPath": [],
+  "NSVisualEffectView": [],
+  "QLPreviewPanel": [],
+  "NSHost": [],
+  "NSCalendar": [],
+  "NSURLComponents": [],
+  "NSURLQueryItem": [],
+  "NSPrintOperation": [],
+  "NSMutableCharacterSet": [],
+  "NSValue": [],
+  "WKPDFConfiguration": [],
+  "NSMutableIndexSet": []
+ }
+}

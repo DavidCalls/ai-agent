@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"c553fnNhiJJdpOlDtV4Fi9y","net-log"),Object.defineProperty(n,"__esModule",{value:!0});class i{}n.default=i,i.log=(e,...t)=>{const n=`%c[ws] ${e}`;console.log("NetLog:",n,t)},i.debug=(e,...t)=>{const n=`%c[ws] ${e}`;console.debug("NetLog:",n,t)},i.warn=e=>{const t=`%c[ws] %c${e}`;console.warn("NetLog:",t)},cc._RF.pop()};

@@ -1,0 +1,90 @@
+
+yel-turret-34.png
+size: 300,144
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body2
+  rotate: false
+  xy: 96, 36
+  size: 81, 106
+  orig: 84, 110
+  offset: 2, 2
+  index: -1
+body2x
+  rotate: false
+  xy: 2, 31
+  size: 92, 111
+  orig: 94, 112
+  offset: 1, 1
+  index: -1
+bodyx2
+  rotate: true
+  xy: 2, 10
+  size: 19, 43
+  orig: 21, 48
+  offset: 0, 3
+  index: -1
+deco2
+  rotate: false
+  xy: 179, 8
+  size: 88, 60
+  orig: 90, 62
+  offset: 1, 1
+  index: -1
+eye1
+  rotate: false
+  xy: 269, 16
+  size: 24, 24
+  orig: 24, 24
+  offset: 0, 0
+  index: -1
+eyex2
+  rotate: true
+  xy: 167, 20
+  size: 14, 9
+  orig: 16, 12
+  offset: 1, 2
+  index: -1
+fire2
+  rotate: false
+  xy: 269, 2
+  size: 26, 12
+  orig: 28, 14
+  offset: 1, 1
+  index: -1
+firex2
+  rotate: false
+  xy: 263, 79
+  size: 35, 63
+  orig: 37, 65
+  offset: 1, 1
+  index: -1
+gun2
+  rotate: false
+  xy: 47, 4
+  size: 35, 25
+  orig: 37, 27
+  offset: 1, 1
+  index: -1
+guna2
+  rotate: true
+  xy: 269, 42
+  size: 35, 25
+  orig: 37, 27
+  offset: 1, 1
+  index: -1
+light2
+  rotate: false
+  xy: 96, 2
+  size: 69, 32
+  orig: 71, 34
+  offset: 1, 1
+  index: -1
+up2
+  rotate: false
+  xy: 179, 70
+  size: 82, 72
+  orig: 84, 74
+  offset: 1, 1
+  index: -1

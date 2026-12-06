@@ -1,0 +1,20 @@
+<view class="container">
+    <view class="page">
+        <view class="header sprite head_pic_logo"></view>
+        <view class="main">
+            <form class="form">
+                <xm-form-item>
+                    <xm-phone-input bind:change="onPhoneInput"></xm-phone-input>
+                </xm-form-item>
+                <xm-form-item>
+                    <input bind:input="onPwdInput" class="input pwd" password="{{true}}" placeholder="请输入密码"></input>
+                </xm-form-item>
+                <view bindtap="onSubmit" class="btn tc login">登录</view>
+                <view bindtap="changeLogin" class="tc tab-login" wx:if="{{loginLinkVisible}}">
+                    <text>其他登录方式</text>
+                </view>
+            </form>
+        </view>
+    </view>
+    <captcha bindinit="initcap" bpid="{{env==='test'?143:139}}" env="{{env}}"></captcha>
+</view>

@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"2fc66w31OVAtokg3KP/ppxU","cash-collection-config"),Object.defineProperty(n,"__esModule",{value:!0}),n.CASH_COLLECTION_PREHEAT_END=n.CASH_COLLECTION_PREHEAT_START=void 0,n.CASH_COLLECTION_PREHEAT_START=Date.parse("2026-11-04T00:00:00+08:00"),n.CASH_COLLECTION_PREHEAT_END=Date.parse("2026-11-13T00:00:00+08:00"),cc._RF.pop()};

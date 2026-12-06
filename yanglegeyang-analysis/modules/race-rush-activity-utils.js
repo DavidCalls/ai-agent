@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"bdb43FbSPJOvYV8uXks9A+u","race-rush-activity-utils"),Object.defineProperty(n,"__esModule",{value:!0}),n.awardToReward=n.createReward=void 0;const i=e("../../../net/protobuf/proto_server2client");function o(e,t,n=1){const o=new i.Server2Client.ItemInfo;return o.ItemId=e,o.ItemType=t,o.ItemCount=n,o}n.createReward=o,n.awardToReward=function(e){return(null==e?void 0:e.awardId)&&e.awardType?o(e.awardId,e.awardType,e.awardCnt||1):null},cc._RF.pop()};

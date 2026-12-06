@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"ed50eNwdU5NEIckEMrm0J32","fail-pop-helper"),Object.defineProperty(n,"__esModule",{value:!0}),n.shouldAutoRestartFailPop=n.FAIL_AUTO_RESTART_IDLE_SECONDS=void 0,n.FAIL_AUTO_RESTART_IDLE_SECONDS=5,n.shouldAutoRestartFailPop=function(e){return!(!e.isFailPopOpened||e.hasReliveChance||!e.hasAutoRestartAB||e.hasAutoRestartDailyCache||e.hasUserOperation)},cc._RF.pop()};

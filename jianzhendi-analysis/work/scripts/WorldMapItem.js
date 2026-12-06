@@ -1,0 +1,5 @@
+// module: WorldMapItem
+// uuid: cd9b8paUn1NYI8uBoBHLXPR
+// label: WorldMapItem
+// deps: ../../core/component/BaseUI":"BaseUI, ../../core/manager/Data":"Data
+{cc._RF.push(t,"cd9b8paUn1NYI8uBoBHLXPR","WorldMapItem"),Object.defineProperty(a,"__esModule",{value:!0});var n=e("../../core/component/BaseUI"),o=e("../../core/manager/Data"),i=cc._decorator,c=i.ccclass,s=(i.property,function(e){function t(){return null!==e&&e.apply(this,arguments)||this}return __extends(t,e),t.prototype.setInfo=function(e){var t=Math.floor(o.default.user.maxWave/768);this.SetText("lbl_area","区域"+(e.id+16*t));var a=e.wave.split("-"),n=Number(a[0])+768*t,i=Number(a[1])+768*t;this.SetText("lbl_wave","第"+n+"波 - "+i);var c=["","A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"][t]||"";this.SetText("lbl_name",e.name+" "+c),o.default.user.maxWave>=Number(n)&&o.default.user.maxWave<Number(i)?this.GetGameObject("mask").active=!1:this.GetGameObject("mask").active=!0},__decorate([c],t)}(n.default));a.default=s,cc._RF.pop()}

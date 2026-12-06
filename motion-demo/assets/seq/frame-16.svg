@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">
+  <rect width="960" height="960" fill="#000"/>
+  <g opacity="0.35" stroke="#2a2a2a" stroke-width="1">
+    <path d="M80 80 H880 M80 880 H880 M80 80 V880 M880 80 V880" fill="none"/>
+  </g>
+  <g transform="translate(480 470) rotate(7.04) scale(1.4983)">
+    <ellipse rx="210" ry="78" fill="none" stroke="#3a3a3a" stroke-width="10"/>
+    <ellipse rx="210" ry="78" fill="none" stroke="#dddddd" stroke-width="1.4"/>
+    <ellipse rx="118" ry="46" fill="#000" stroke="#aa88ff" stroke-width="1.2" transform="rotate(16)"/>
+    <line x1="0" y1="0" x2="62.40" y2="9.08" stroke="#aa88ff" stroke-width="1" opacity="0.637"/><line x1="0" y1="0" x2="31.52" y2="28.88" stroke="#aa88ff" stroke-width="1" opacity="0.637"/><line x1="0" y1="0" x2="-17.83" y2="31.77" stroke="#aa88ff" stroke-width="1" opacity="0.637"/><line x1="0" y1="0" x2="-56.73" y2="16.05" stroke="#aa88ff" stroke-width="1" opacity="0.637"/><line x1="0" y1="0" x2="-62.40" y2="-9.08" stroke="#aa88ff" stroke-width="1" opacity="0.637"/><line x1="0" y1="0" x2="-31.52" y2="-28.88" stroke="#aa88ff" stroke-width="1" opacity="0.637"/><line x1="0" y1="0" x2="17.83" y2="-31.77" stroke="#aa88ff" stroke-width="1" opacity="0.637"/><line x1="0" y1="0" x2="56.73" y2="-16.05" stroke="#aa88ff" stroke-width="1" opacity="0.637"/>
+    <circle r="25.48" fill="#aa88ff" opacity="0.741"/>
+    <circle r="7.13" fill="#fff" opacity="0.741"/>
+  </g>
+  <text x="72" y="900" fill="#8a8a8a" font-family="ui-monospace, Menlo, monospace" font-size="18">16 / 23</text>
+</svg>

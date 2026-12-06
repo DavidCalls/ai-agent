@@ -1,0 +1,6565 @@
+{
+  "sprites": [
+    {
+      "resource": "resources/public-tip-bg",
+      "file": "assets/sprites/resources/public-tip-bg.png",
+      "name": "public-tip-bg",
+      "rect": [
+        988,
+        406,
+        4,
+        4
+      ],
+      "originalSize": [
+        4,
+        4
+      ],
+      "rotated": false,
+      "capInsets": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/67/67961d85-977b-4a47-9ffe-b77fc42db513.7e1c6.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/loading",
+      "file": "assets/sprites/resources/loading.png",
+      "name": "loading",
+      "rect": [
+        75,
+        3,
+        62,
+        56
+      ],
+      "originalSize": [
+        62,
+        62
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "147f19db8",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/51/513daf6a-0588-4bd7-9147-f4a8c549b30f.93295.json",
+      "source_sha256": "2fc469078fe13324acfc79e495d7fee87fffe15229244d60280577efaccbb69c"
+    },
+    {
+      "resource": "resources/danger_frame",
+      "file": "assets/sprites/resources/danger_frame.png",
+      "name": "danger_frame",
+      "rect": [
+        303,
+        612,
+        106,
+        106
+      ],
+      "originalSize": [
+        106,
+        106
+      ],
+      "rotated": false,
+      "capInsets": [
+        52,
+        52,
+        52,
+        52
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/07/07c47c085.719df.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/bar",
+      "file": "assets/sprites/resources/bar.png",
+      "name": "bar",
+      "rect": [
+        415,
+        654,
+        48,
+        60
+      ],
+      "originalSize": [
+        48,
+        60
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/05/05da9cf35.97773.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/dot_tile",
+      "file": "assets/sprites/resources/dot_tile.png",
+      "name": "dot_tile",
+      "rect": [
+        706,
+        486,
+        15,
+        12
+      ],
+      "originalSize": [
+        15,
+        12
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/05/05da9cf35.97773.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/progress_fill",
+      "file": "assets/sprites/resources/progress_fill.png",
+      "name": "progress_fill",
+      "rect": [
+        706,
+        504,
+        11,
+        10
+      ],
+      "originalSize": [
+        11,
+        10
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/05/05da9cf35.97773.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/progress_bg",
+      "file": "assets/sprites/resources/progress_bg.png",
+      "name": "progress_bg",
+      "rect": [
+        706,
+        520,
+        11,
+        10
+      ],
+      "originalSize": [
+        11,
+        10
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/05/05da9cf35.97773.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/sp_date_bg",
+      "file": "assets/sprites/resources/sp_date_bg.png",
+      "name": "sp_date_bg",
+      "rect": [
+        798,
+        774,
+        30,
+        30
+      ],
+      "originalSize": [
+        30,
+        30
+      ],
+      "rotated": false,
+      "capInsets": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/cc/ccc44548-dafa-4bc5-b6f7-660e7e2a4a2b.2cb78.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/sp_stage_1",
+      "file": "assets/sprites/resources/sp_stage_1.png",
+      "name": "sp_stage_1",
+      "rect": [
+        405,
+        1007,
+        83,
+        39
+      ],
+      "originalSize": [
+        83,
+        39
+      ],
+      "rotated": true,
+      "capInsets": [
+        29,
+        0,
+        31,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/c0/c0ca7f02-af8c-4791-b8a0-7075279f456f.2b1e0.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/Skill_ShiftOut1",
+      "file": "assets/sprites/resources/Skill_ShiftOut1.png",
+      "name": "Skill_ShiftOut1",
+      "rect": [
+        177,
+        818,
+        115,
+        133
+      ],
+      "originalSize": [
+        115,
+        133
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/01/019fb8313.57191.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/sp_stage_2",
+      "file": "assets/sprites/resources/sp_stage_2.png",
+      "name": "sp_stage_2",
+      "rect": [
+        998,
+        3,
+        54,
+        23
+      ],
+      "originalSize": [
+        54,
+        23
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/01/019fb8313.57191.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/midBg_topic",
+      "file": "assets/sprites/resources/midBg_topic.png",
+      "name": "midBg_topic",
+      "rect": [
+        514,
+        1007,
+        80,
+        92
+      ],
+      "originalSize": [
+        80,
+        92
+      ],
+      "rotated": true,
+      "capInsets": [
+        37,
+        43,
+        36,
+        45
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/01/019fb8313.57191.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/Skill_Revocation1",
+      "file": "assets/sprites/resources/Skill_Revocation1.png",
+      "name": "Skill_Revocation1",
+      "rect": [
+        213,
+        1098,
+        113,
+        125
+      ],
+      "originalSize": [
+        113,
+        125
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/01/019fb8313.57191.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/No1",
+      "file": "assets/sprites/resources/No1.png",
+      "name": "No1",
+      "rect": [
+        297,
+        1049,
+        42,
+        45
+      ],
+      "originalSize": [
+        42,
+        45
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/01/019fb8313.57191.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/topic_setting",
+      "file": "assets/sprites/resources/topic_setting.png",
+      "name": "topic_setting",
+      "rect": [
+        0,
+        0,
+        81,
+        87
+      ],
+      "originalSize": [
+        81,
+        87
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "d96a23ea-3c0e-4d09-b09f-c2a5069d51a8",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/01/019fb8313.57191.json",
+      "source_sha256": "c47a5291f43159a62fcdef99d528132a395d254ec33c70d29d4892d59af4e137"
+    },
+    {
+      "resource": "resources/sp_stage_0",
+      "file": "assets/sprites/resources/sp_stage_0.png",
+      "name": "sp_stage_0",
+      "rect": [
+        998,
+        63,
+        23,
+        23
+      ],
+      "originalSize": [
+        23,
+        23
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/01/019fb8313.57191.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/midBgworld",
+      "file": "assets/sprites/resources/midBgworld.png",
+      "name": "midBgworld",
+      "rect": [
+        100,
+        818,
+        71,
+        152
+      ],
+      "originalSize": [
+        71,
+        152
+      ],
+      "rotated": false,
+      "capInsets": [
+        30,
+        58,
+        33,
+        60
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/01/019fb8313.57191.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/Cookie_Get1",
+      "file": "assets/sprites/resources/Cookie_Get1.png",
+      "name": "Cookie_Get1",
+      "rect": [
+        0,
+        0,
+        111,
+        110
+      ],
+      "originalSize": [
+        111,
+        110
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "12add6f8-1377-491e-9f7f-940ab60b6faa",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/01/019fb8313.57191.json",
+      "source_sha256": "24a4fdbdd416efdf277ce59672ee3954aad1386fd53b8d780f3289f74c37831c"
+    },
+    {
+      "resource": "resources/Skill_Random1",
+      "file": "assets/sprites/resources/Skill_Random1.png",
+      "name": "Skill_Random1",
+      "rect": [
+        177,
+        957,
+        114,
+        135
+      ],
+      "originalSize": [
+        114,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/01/019fb8313.57191.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/propBtn",
+      "file": "assets/sprites/resources/propBtn.png",
+      "name": "propBtn",
+      "rect": [
+        344,
+        1097,
+        147,
+        122
+      ],
+      "originalSize": [
+        147,
+        122
+      ],
+      "rotated": false,
+      "capInsets": [
+        23,
+        0,
+        24,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/01/019fb8313.57191.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "head/header_rect_black",
+      "file": "assets/sprites/head/header_rect_black.png",
+      "name": "header_rect_black",
+      "rect": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "originalSize": [
+        16,
+        16
+      ],
+      "rotated": false,
+      "capInsets": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "texture": "ee70e1be-98fd-4b98-9508-7bc9cad398ca",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0a/0ad8d5afa.d5b1b.json",
+      "source_sha256": "774cd4bdb708cdaaf7b8cc48fd01b55f8bc77c37c8387385e27a9f221eb1d14a"
+    },
+    {
+      "resource": "resources/add",
+      "file": "assets/sprites/resources/add.png",
+      "name": "add",
+      "rect": [
+        998,
+        321,
+        20,
+        20
+      ],
+      "originalSize": [
+        20,
+        20
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/5a/5a052ca1-cbf5-497c-af47-7be0e87e9173.253d2.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/midBg_bottom",
+      "file": "assets/sprites/resources/midBg_bottom.png",
+      "name": "midBg_bottom",
+      "rect": [
+        3,
+        3,
+        720,
+        62
+      ],
+      "originalSize": [
+        720,
+        62
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0d/0d2e27396.136e5.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/midBg_left",
+      "file": "assets/sprites/resources/midBg_left.png",
+      "name": "midBg_left",
+      "rect": [
+        998,
+        118,
+        20,
+        197
+      ],
+      "originalSize": [
+        20,
+        197
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0d/0d2e27396.136e5.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/midBg",
+      "file": "assets/sprites/resources/midBg.png",
+      "name": "midBg",
+      "rect": [
+        741,
+        810,
+        71,
+        152
+      ],
+      "originalSize": [
+        71,
+        152
+      ],
+      "rotated": false,
+      "capInsets": [
+        30,
+        58,
+        33,
+        60
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0d/0d2e27396.136e5.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "pop-dialog/dialog-sheepRankPop/image/rank_item_black",
+      "file": "assets/sprites/pop-dialog/dialog-sheepRankPop/image/rank_item_black.png",
+      "name": "rank_item_black",
+      "rect": [
+        3,
+        663,
+        19,
+        59
+      ],
+      "originalSize": [
+        19,
+        59
+      ],
+      "rotated": true,
+      "capInsets": [
+        8,
+        20,
+        8,
+        20
+      ],
+      "texture": "1ada22367",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/19/19187f81-76bb-447a-be93-15afba72c228.330f2.json",
+      "source_sha256": "0cfadd69806f8b2b837b0c23f877c784710d9ba3c0708d4cf9e0e6d64f23276a"
+    },
+    {
+      "resource": "head/rank_icon_default",
+      "file": "assets/sprites/head/rank_icon_default.png",
+      "name": "rank_icon_default",
+      "rect": [
+        0,
+        0,
+        55,
+        55
+      ],
+      "originalSize": [
+        55,
+        55
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "ffdb50a5-0abe-4242-b616-7f3d5b328293",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/ba/ba14f293-1e8c-4df1-8d69-ac096bf48161.c695b.json",
+      "source_sha256": "073f7c40d2463aeb5b30bb7710613689a1987f8dcd385189ab049fa59f61a212"
+    },
+    {
+      "resource": "resources/atom",
+      "file": "assets/sprites/resources/atom.png",
+      "name": "atom",
+      "rect": [
+        0,
+        0,
+        31,
+        31
+      ],
+      "originalSize": [
+        31,
+        31
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "d0a82d39-bede-46c4-b698-c81ff0dedfff",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0cf658b0e.a250f.json",
+      "source_sha256": "cbca4eb7ae6158b9d65fc6495828b6c3a540085f8c704b1780f0690f0f0eba71"
+    },
+    {
+      "resource": "resources/star2",
+      "file": "assets/sprites/resources/star2.png",
+      "name": "star2",
+      "rect": [
+        0,
+        0,
+        86,
+        86
+      ],
+      "originalSize": [
+        86,
+        86
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "3c8b0030-4bdb-42f4-b06a-4c3d29fd5e61",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/e1/e12c6005-04e8-482b-bb29-3bd294206109.96fda.json",
+      "source_sha256": "e8dd8b68fd1a877371b66d3cd85b5816b2e74d5bd26b5db9878768dd918a0ca4"
+    },
+    {
+      "resource": "rank/rank_point_blue",
+      "file": "assets/sprites/rank/rank_point_blue.png",
+      "name": "rank_point_blue",
+      "rect": [
+        349,
+        204,
+        197,
+        154
+      ],
+      "originalSize": [
+        197,
+        154
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "15d6cfc95",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c6d802b0.60c70.json",
+      "source_sha256": "4503453b825694c34b2d8dc2ef03d3a8ceb2446c204cdefece28cc1cad92f4e7"
+    },
+    {
+      "resource": "resources/rank-btn-province",
+      "file": "assets/sprites/resources/rank-btn-province.png",
+      "name": "rank-btn-province",
+      "rect": [
+        3,
+        241,
+        106,
+        92
+      ],
+      "originalSize": [
+        106,
+        98
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1ff2b976a",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c6d802b0.60c70.json",
+      "source_sha256": "a6f5901d03f805c0e5de45d8ffe73cc7fa45d189c332680c510cc86e0bb19a75"
+    },
+    {
+      "resource": "resources/me-btn",
+      "file": "assets/sprites/resources/me-btn.png",
+      "name": "me-btn",
+      "rect": [
+        3,
+        339,
+        106,
+        92
+      ],
+      "originalSize": [
+        106,
+        92
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1ff2b976a",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c6d802b0.60c70.json",
+      "source_sha256": "a6f5901d03f805c0e5de45d8ffe73cc7fa45d189c332680c510cc86e0bb19a75"
+    },
+    {
+      "resource": "resources/grass-2",
+      "file": "assets/sprites/resources/grass-2.png",
+      "name": "grass-2",
+      "rect": [
+        169,
+        38,
+        30,
+        35
+      ],
+      "originalSize": [
+        30,
+        35
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1ff2b976a",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c6d802b0.60c70.json",
+      "source_sha256": "a6f5901d03f805c0e5de45d8ffe73cc7fa45d189c332680c510cc86e0bb19a75"
+    },
+    {
+      "resource": "rank/rank_point_sige_blue",
+      "file": "assets/sprites/rank/rank_point_sige_blue.png",
+      "name": "rank_point_sige_blue",
+      "rect": [
+        206,
+        225,
+        141,
+        117
+      ],
+      "originalSize": [
+        141,
+        117
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "15d6cfc95",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c6d802b0.60c70.json",
+      "source_sha256": "4503453b825694c34b2d8dc2ef03d3a8ceb2446c204cdefece28cc1cad92f4e7"
+    },
+    {
+      "resource": "resources/to-top-btn",
+      "file": "assets/sprites/resources/to-top-btn.png",
+      "name": "to-top-btn",
+      "rect": [
+        3,
+        143,
+        123,
+        92
+      ],
+      "originalSize": [
+        123,
+        92
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1ff2b976a",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c6d802b0.60c70.json",
+      "source_sha256": "a6f5901d03f805c0e5de45d8ffe73cc7fa45d189c332680c510cc86e0bb19a75"
+    },
+    {
+      "resource": "resources/grass-1",
+      "file": "assets/sprites/resources/grass-1.png",
+      "name": "grass-1",
+      "rect": [
+        169,
+        3,
+        53,
+        29
+      ],
+      "originalSize": [
+        53,
+        29
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1ff2b976a",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c6d802b0.60c70.json",
+      "source_sha256": "a6f5901d03f805c0e5de45d8ffe73cc7fa45d189c332680c510cc86e0bb19a75"
+    },
+    {
+      "resource": "rank/rank_point_bg",
+      "file": "assets/sprites/rank/rank_point_bg.png",
+      "name": "rank_point_bg",
+      "rect": [
+        349,
+        3,
+        195,
+        160
+      ],
+      "originalSize": [
+        195,
+        160
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "15d6cfc95",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c6d802b0.60c70.json",
+      "source_sha256": "4503453b825694c34b2d8dc2ef03d3a8ceb2446c204cdefece28cc1cad92f4e7"
+    },
+    {
+      "resource": "resources/rank-btn-city",
+      "file": "assets/sprites/resources/rank-btn-city.png",
+      "name": "rank-btn-city",
+      "rect": [
+        115,
+        247,
+        106,
+        92
+      ],
+      "originalSize": [
+        106,
+        98
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1ff2b976a",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c6d802b0.60c70.json",
+      "source_sha256": "a6f5901d03f805c0e5de45d8ffe73cc7fa45d189c332680c510cc86e0bb19a75"
+    },
+    {
+      "resource": "resources/world-chat",
+      "file": "assets/sprites/resources/world-chat.png",
+      "name": "world-chat",
+      "rect": [
+        181,
+        576,
+        126,
+        45
+      ],
+      "originalSize": [
+        126,
+        45
+      ],
+      "rotated": false,
+      "capInsets": [
+        69,
+        0,
+        53,
+        0
+      ],
+      "texture": "1ed3f1b60",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c6d802b0.60c70.json",
+      "source_sha256": "1a1280f524c110b312e82edef87e23c4cca2c5e75a5f3c3f14d8ea050bf7d2b1"
+    },
+    {
+      "resource": "rank/rank_point_ble_little",
+      "file": "assets/sprites/rank/rank_point_ble_little.png",
+      "name": "rank_point_ble_little",
+      "rect": [
+        3,
+        225,
+        197,
+        154
+      ],
+      "originalSize": [
+        197,
+        154
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "15d6cfc95",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c6d802b0.60c70.json",
+      "source_sha256": "4503453b825694c34b2d8dc2ef03d3a8ceb2446c204cdefece28cc1cad92f4e7"
+    },
+    {
+      "resource": "common/icon/rank-btn-icon",
+      "file": "assets/sprites/common/icon/rank-btn-icon.png",
+      "name": "rank-btn-icon",
+      "rect": [
+        615,
+        134,
+        125,
+        132
+      ],
+      "originalSize": [
+        125,
+        132
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c6d802b0.60c70.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "resources/rank-btn-nation",
+      "file": "assets/sprites/resources/rank-btn-nation.png",
+      "name": "rank-btn-nation",
+      "rect": [
+        132,
+        143,
+        106,
+        98
+      ],
+      "originalSize": [
+        106,
+        98
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1ff2b976a",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c6d802b0.60c70.json",
+      "source_sha256": "a6f5901d03f805c0e5de45d8ffe73cc7fa45d189c332680c510cc86e0bb19a75"
+    },
+    {
+      "resource": "rank/rank_icon_bubble",
+      "file": "assets/sprites/rank/rank_icon_bubble.png",
+      "name": "rank_icon_bubble",
+      "rect": [
+        3,
+        407,
+        144,
+        173
+      ],
+      "originalSize": [
+        144,
+        204
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "15d6cfc95",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c6d802b0.60c70.json",
+      "source_sha256": "4503453b825694c34b2d8dc2ef03d3a8ceb2446c204cdefece28cc1cad92f4e7"
+    },
+    {
+      "resource": "resources/back-btn",
+      "file": "assets/sprites/resources/back-btn.png",
+      "name": "back-btn",
+      "rect": [
+        115,
+        345,
+        106,
+        92
+      ],
+      "originalSize": [
+        106,
+        92
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1ff2b976a",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c6d802b0.60c70.json",
+      "source_sha256": "a6f5901d03f805c0e5de45d8ffe73cc7fa45d189c332680c510cc86e0bb19a75"
+    },
+    {
+      "resource": "rank/rank_point_sige_black",
+      "file": "assets/sprites/rank/rank_point_sige_black.png",
+      "name": "rank_point_sige_black",
+      "rect": [
+        206,
+        372,
+        110,
+        116
+      ],
+      "originalSize": [
+        110,
+        116
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "15d6cfc95",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c6d802b0.60c70.json",
+      "source_sha256": "4503453b825694c34b2d8dc2ef03d3a8ceb2446c204cdefece28cc1cad92f4e7"
+    },
+    {
+      "resource": "pop-dialog/dialog-confirm-tip/image/light-gray-bg",
+      "file": "assets/sprites/pop-dialog/dialog-confirm-tip/image/light-gray-bg.png",
+      "name": "light-gray-bg",
+      "rect": [
+        87,
+        142,
+        30,
+        30
+      ],
+      "originalSize": [
+        30,
+        30
+      ],
+      "rotated": false,
+      "capInsets": [
+        13,
+        13,
+        13,
+        14
+      ],
+      "texture": "1d9548546",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/09/09eaed5a8.ccb09.json",
+      "source_sha256": "00ea1893053698b0bacd75c68c6b9ca748c4119434ffcc3a24e6807e0083f494"
+    },
+    {
+      "resource": "resources/tomb_bubble_icon",
+      "file": "assets/sprites/resources/tomb_bubble_icon.png",
+      "name": "tomb_bubble_icon",
+      "rect": [
+        727,
+        406,
+        255,
+        152
+      ],
+      "originalSize": [
+        255,
+        152
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/bb/bb09f0ce-c639-4cda-98fb-2a430f2244da.77ed9.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/public_block_barefoot",
+      "file": "assets/sprites/resources/public_block_barefoot.png",
+      "name": "public_block_barefoot",
+      "rect": [
+        3,
+        71,
+        476,
+        248
+      ],
+      "originalSize": [
+        476,
+        248
+      ],
+      "rotated": false,
+      "capInsets": [
+        223,
+        101,
+        231,
+        126
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/eb/eb1ba642-72f9-417d-9cf0-c1f603c6a875.4b2cc.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/main_btn_white",
+      "file": "assets/sprites/resources/main_btn_white.png",
+      "name": "main_btn_white",
+      "rect": [
+        706,
+        669,
+        306,
+        99
+      ],
+      "originalSize": [
+        306,
+        99
+      ],
+      "rotated": false,
+      "capInsets": [
+        21,
+        21,
+        25,
+        30
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/c0/c034ec80-651f-4b7f-928d-720f326e86f0.c71aa.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/edge-tip",
+      "file": "assets/sprites/resources/edge-tip.png",
+      "name": "edge-tip",
+      "rect": [
+        228,
+        3,
+        125,
+        4
+      ],
+      "originalSize": [
+        125,
+        4
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1ff2b976a",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/71/7173d8ab-10c8-42d2-81b6-839e9ec38cc0.c1a8a.json",
+      "source_sha256": "a6f5901d03f805c0e5de45d8ffe73cc7fa45d189c332680c510cc86e0bb19a75"
+    },
+    {
+      "resource": "resources/singleColor",
+      "file": "assets/sprites/resources/singleColor.png",
+      "name": "singleColor",
+      "rect": [
+        706,
+        536,
+        10,
+        10
+      ],
+      "originalSize": [
+        10,
+        10
+      ],
+      "rotated": false,
+      "capInsets": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/c5/c575d77a-8608-4a2c-8282-e6cee527ce16.ca6ae.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "pop-dialog/dialog-confirm-tip/image/close-btn",
+      "file": "assets/sprites/pop-dialog/dialog-confirm-tip/image/close-btn.png",
+      "name": "close-btn",
+      "rect": [
+        3,
+        145,
+        69,
+        76
+      ],
+      "originalSize": [
+        69,
+        76
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1d9548546",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/08/08934a742.39202.json",
+      "source_sha256": "00ea1893053698b0bacd75c68c6b9ca748c4119434ffcc3a24e6807e0083f494"
+    },
+    {
+      "resource": "pop-dialog/dialog-confirm-tip/image/normal-title-bg",
+      "file": "assets/sprites/pop-dialog/dialog-confirm-tip/image/normal-title-bg.png",
+      "name": "normal-title-bg",
+      "rect": [
+        3,
+        3,
+        52,
+        91
+      ],
+      "originalSize": [
+        52,
+        91
+      ],
+      "rotated": true,
+      "capInsets": [
+        20,
+        34,
+        20,
+        39
+      ],
+      "texture": "1d9548546",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/08/08934a742.39202.json",
+      "source_sha256": "00ea1893053698b0bacd75c68c6b9ca748c4119434ffcc3a24e6807e0083f494"
+    },
+    {
+      "resource": "pop-dialog/dialog-confirm-tip/image/pop-bg",
+      "file": "assets/sprites/pop-dialog/dialog-confirm-tip/image/pop-bg.png",
+      "name": "pop-bg",
+      "rect": [
+        3,
+        61,
+        78,
+        78
+      ],
+      "originalSize": [
+        78,
+        78
+      ],
+      "rotated": false,
+      "capInsets": [
+        35,
+        35,
+        35,
+        35
+      ],
+      "texture": "1d9548546",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/08/08934a742.39202.json",
+      "source_sha256": "00ea1893053698b0bacd75c68c6b9ca748c4119434ffcc3a24e6807e0083f494"
+    },
+    {
+      "resource": "pop-dialog/dialog-confirm-tip/image/white-btn",
+      "file": "assets/sprites/pop-dialog/dialog-confirm-tip/image/white-btn.png",
+      "name": "white-btn",
+      "rect": [
+        87,
+        61,
+        75,
+        38
+      ],
+      "originalSize": [
+        75,
+        38
+      ],
+      "rotated": true,
+      "capInsets": [
+        28,
+        17,
+        29,
+        16
+      ],
+      "texture": "1d9548546",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/08/08934a742.39202.json",
+      "source_sha256": "00ea1893053698b0bacd75c68c6b9ca748c4119434ffcc3a24e6807e0083f494"
+    },
+    {
+      "resource": "pop-dialog/dialog-confirm-tip/image/small-white-rect",
+      "file": "assets/sprites/pop-dialog/dialog-confirm-tip/image/small-white-rect.png",
+      "name": "small-white-rect",
+      "rect": [
+        100,
+        3,
+        10,
+        10
+      ],
+      "originalSize": [
+        10,
+        10
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1d9548546",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/08/08934a742.39202.json",
+      "source_sha256": "00ea1893053698b0bacd75c68c6b9ca748c4119434ffcc3a24e6807e0083f494"
+    },
+    {
+      "resource": "common/icon/collection-btn",
+      "file": "assets/sprites/common/icon/collection-btn.png",
+      "name": "collection-btn",
+      "rect": [
+        615,
+        3,
+        125,
+        132
+      ],
+      "originalSize": [
+        125,
+        132
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/9f/9fddc5d6-9d67-494b-be65-37f55d149ddc.2f970.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "common/icon/new-red-dot",
+      "file": "assets/sprites/common/icon/new-red-dot.png",
+      "name": "new-red-dot",
+      "rect": [
+        733,
+        265,
+        41,
+        43
+      ],
+      "originalSize": [
+        41,
+        43
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/c1/c1d96c67-bc70-4cf1-ad65-de07a490da1d.78745.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "resources/public-tip-bg-blue",
+      "file": "assets/sprites/resources/public-tip-bg-blue.png",
+      "name": "public-tip-bg-blue",
+      "rect": [
+        988,
+        416,
+        4,
+        4
+      ],
+      "originalSize": [
+        4,
+        4
+      ],
+      "rotated": false,
+      "capInsets": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/6b/6bb93b5f-64d0-43ca-9ac0-6c1abb012f39.ac237.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/play_game_btn",
+      "file": "assets/sprites/resources/play_game_btn.png",
+      "name": "play_game_btn",
+      "rect": [
+        3,
+        325,
+        407,
+        162
+      ],
+      "originalSize": [
+        407,
+        162
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/de/de56594e-ae19-406e-ac20-3374c6ce9d97.465a3.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "pop-dialog/dialog-race-rank/image/icon",
+      "file": "assets/sprites/pop-dialog/dialog-race-rank/image/icon.png",
+      "name": "icon",
+      "rect": [
+        82,
+        275,
+        31,
+        32
+      ],
+      "originalSize": [
+        31,
+        32
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "13c872a42",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/02/0283025d1.613fb.json",
+      "source_sha256": "2e8318a681782ab97f881e2e4c8e98cf7a1e8df242cea1da71f821acebc03b0d"
+    },
+    {
+      "resource": "pop-dialog/dialog-linkage-game/image/p-icon",
+      "file": "assets/sprites/pop-dialog/dialog-linkage-game/image/p-icon.png",
+      "name": "p-icon",
+      "rect": [
+        0,
+        0,
+        90,
+        90
+      ],
+      "originalSize": [
+        90,
+        90
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "3b81cbed-85ce-45bb-95b7-ee48c73bb106",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/05/050e3f751.b4914.json",
+      "source_sha256": "98baa81d4dd50c2a41299c4b283da3bd126a16e9be809707b7e5cea5e4be65b0"
+    },
+    {
+      "resource": "resources/ttSidebar",
+      "file": "assets/sprites/resources/ttSidebar.png",
+      "name": "ttSidebar",
+      "rect": [
+        303,
+        724,
+        93,
+        104
+      ],
+      "originalSize": [
+        93,
+        104
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/05/050e3f751.b4914.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "pop-dialog/dialog-nothingPop/image/itembg",
+      "file": "assets/sprites/pop-dialog/dialog-nothingPop/image/itembg.png",
+      "name": "itembg",
+      "rect": [
+        86,
+        381,
+        73,
+        77
+      ],
+      "originalSize": [
+        73,
+        77
+      ],
+      "rotated": true,
+      "capInsets": [
+        24,
+        24,
+        26,
+        32
+      ],
+      "texture": "1979afb57",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/3e/3e1b4c9a-346c-4c99-a18e-6d982806bf56.f7cb8.json",
+      "source_sha256": "5ad523623f364f870f1d9aac44845373f3887d8ca7692c1aea950d0c1611160f"
+    },
+    {
+      "resource": "resources/public_share_icon",
+      "file": "assets/sprites/resources/public_share_icon.png",
+      "name": "public_share_icon",
+      "rect": [
+        696,
+        989,
+        94,
+        99
+      ],
+      "originalSize": [
+        94,
+        99
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/fd/fd4d6730-01d4-4427-85d1-989fa7e8c53a.83db2.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/main_btn_corner_block",
+      "file": "assets/sprites/resources/main_btn_corner_block.png",
+      "name": "main_btn_corner_block",
+      "rect": [
+        834,
+        774,
+        48,
+        28
+      ],
+      "originalSize": [
+        48,
+        28
+      ],
+      "rotated": false,
+      "capInsets": [
+        10,
+        11,
+        10,
+        11
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/05/05c817d5-2bba-40a9-8062-f4d2de2004f3.178a2.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "pop-dialog/dialog-nothingPop/image/itembg1",
+      "file": "assets/sprites/pop-dialog/dialog-nothingPop/image/itembg1.png",
+      "name": "itembg1",
+      "rect": [
+        3,
+        381,
+        73,
+        77
+      ],
+      "originalSize": [
+        73,
+        77
+      ],
+      "rotated": true,
+      "capInsets": [
+        24,
+        24,
+        26,
+        31
+      ],
+      "texture": "1979afb57",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0a/0a2e44767.803a1.json",
+      "source_sha256": "5ad523623f364f870f1d9aac44845373f3887d8ca7692c1aea950d0c1611160f"
+    },
+    {
+      "resource": "pop-dialog/dialog-nothingPop/image/select",
+      "file": "assets/sprites/pop-dialog/dialog-nothingPop/image/select.png",
+      "name": "select",
+      "rect": [
+        169,
+        381,
+        24,
+        28
+      ],
+      "originalSize": [
+        24,
+        28
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1979afb57",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0a/0a2e44767.803a1.json",
+      "source_sha256": "5ad523623f364f870f1d9aac44845373f3887d8ca7692c1aea950d0c1611160f"
+    },
+    {
+      "resource": "pop-dialog/dialog-race-rank/image/赛道纹理",
+      "file": "assets/sprites/pop-dialog/dialog-race-rank/image/赛道纹理.png",
+      "name": "赛道纹理",
+      "rect": [
+        66,
+        693,
+        19,
+        55
+      ],
+      "originalSize": [
+        19,
+        55
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "13c872a42",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/04/04ea8b0a9.b36a7.json",
+      "source_sha256": "2e8318a681782ab97f881e2e4c8e98cf7a1e8df242cea1da71f821acebc03b0d"
+    },
+    {
+      "resource": "pop-dialog/dialog-race-rank/image/田径跑道底",
+      "file": "assets/sprites/pop-dialog/dialog-race-rank/image/田径跑道底.png",
+      "name": "田径跑道底",
+      "rect": [
+        3,
+        712,
+        16,
+        16
+      ],
+      "originalSize": [
+        16,
+        16
+      ],
+      "rotated": false,
+      "capInsets": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "texture": "13c872a42",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/04/04ea8b0a9.b36a7.json",
+      "source_sha256": "2e8318a681782ab97f881e2e4c8e98cf7a1e8df242cea1da71f821acebc03b0d"
+    },
+    {
+      "resource": "pop-dialog/dialog-race-rank/image/singleColor",
+      "file": "assets/sprites/pop-dialog/dialog-race-rank/image/singleColor.png",
+      "name": "singleColor",
+      "rect": [
+        83,
+        97,
+        2,
+        2
+      ],
+      "originalSize": [
+        2,
+        2
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "13c872a42",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/04/04ea8b0a9.b36a7.json",
+      "source_sha256": "2e8318a681782ab97f881e2e4c8e98cf7a1e8df242cea1da71f821acebc03b0d"
+    },
+    {
+      "resource": "pop-dialog/dialog-race-rank/image/对勾",
+      "file": "assets/sprites/pop-dialog/dialog-race-rank/image/对勾.png",
+      "name": "对勾",
+      "rect": [
+        82,
+        189,
+        36,
+        38
+      ],
+      "originalSize": [
+        36,
+        38
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "13c872a42",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/24/24e2d4af-66ef-4cf4-bd63-8959ee6b6d29.638aa.json",
+      "source_sha256": "2e8318a681782ab97f881e2e4c8e98cf7a1e8df242cea1da71f821acebc03b0d"
+    },
+    {
+      "resource": "pop-dialog/dialog-race-start/image/玩法规则按钮",
+      "file": "assets/sprites/pop-dialog/dialog-race-start/image/玩法规则按钮.png",
+      "name": "玩法规则按钮",
+      "rect": [
+        0,
+        0,
+        50,
+        53
+      ],
+      "originalSize": [
+        50,
+        53
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "7f346310-3c42-44fb-b0c0-5f4b748456d6",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/d2/d26685c0-bdc1-4c71-bc01-383e7ad6aff2.5aebe.json",
+      "source_sha256": "6b9e2e7e663ee6cac9294cc82e289397a8e08c60cb37d65bf4669ecc64024597"
+    },
+    {
+      "resource": "pop-dialog/dialog-race-rank/image/时钟",
+      "file": "assets/sprites/pop-dialog/dialog-race-rank/image/时钟.png",
+      "name": "时钟",
+      "rect": [
+        83,
+        109,
+        40,
+        40
+      ],
+      "originalSize": [
+        40,
+        40
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "13c872a42",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/d7/d7891053-5680-4938-8dbb-8d4278273245.57030.json",
+      "source_sha256": "2e8318a681782ab97f881e2e4c8e98cf7a1e8df242cea1da71f821acebc03b0d"
+    },
+    {
+      "resource": "sheep/dynamicAtlasSpine/Sheeps",
+      "file": "assets/sprites/sheep/dynamicAtlasSpine/Sheeps.png",
+      "name": "Sheeps",
+      "rect": [
+        1,
+        1,
+        127,
+        9
+      ],
+      "originalSize": [
+        129,
+        11
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "d706c094-46f6-43e9-8dc3-d317d067bc9e",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/2c/2c4d16cb-61a4-44f9-9a82-578f9e494712.55e32.json",
+      "source_sha256": "7ed30744596bbb20d10ebcfdddf00d66718a32d8f5f674b85d13262106a6625d"
+    },
+    {
+      "resource": "race-car/spine/Kart",
+      "file": "assets/sprites/race-car/spine/Kart.png",
+      "name": "Kart",
+      "rect": [
+        2,
+        2,
+        205,
+        146
+      ],
+      "originalSize": [
+        209,
+        150
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "10b00fbb-802a-4434-8392-1e3955a4e32b",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/bc/bcbea109-255f-4466-a60f-4beee89f6f50.91f48.json",
+      "source_sha256": "945cae2112b4cdb0f3ffe769fed01d3175c445c737ba77052914561a0c7c174d"
+    },
+    {
+      "resource": "sheep/Dead1",
+      "file": "assets/sprites/sheep/Dead1.png",
+      "name": "Dead1",
+      "rect": [
+        2,
+        2,
+        365,
+        374
+      ],
+      "originalSize": [
+        378,
+        378
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "77d900af-7d1b-4833-830a-aa834d69ac9d",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/01/01273887-c1e8-4491-8a37-e94e045cc169.c04ea.json",
+      "source_sha256": "d86d51986c8a1f1900c68c0a772a87f94894654600c17648e95ee031d9ca06c1"
+    },
+    {
+      "resource": "resources/BG2",
+      "file": "assets/sprites/resources/BG2.png",
+      "name": "BG2",
+      "rect": [
+        3,
+        777,
+        3,
+        444
+      ],
+      "originalSize": [
+        3,
+        444
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1ed3f1b60",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0b/0bd5e1735.0c11a.json",
+      "source_sha256": "1a1280f524c110b312e82edef87e23c4cca2c5e75a5f3c3f14d8ea050bf7d2b1"
+    },
+    {
+      "resource": "resources/air-sheep",
+      "file": "assets/sprites/resources/air-sheep.png",
+      "name": "air-sheep",
+      "rect": [
+        3,
+        3,
+        160,
+        134
+      ],
+      "originalSize": [
+        160,
+        134
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1ff2b976a",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0b/0bd5e1735.0c11a.json",
+      "source_sha256": "a6f5901d03f805c0e5de45d8ffe73cc7fa45d189c332680c510cc86e0bb19a75"
+    },
+    {
+      "resource": "resources/山",
+      "file": "assets/sprites/resources/山.png",
+      "name": "山",
+      "rect": [
+        3,
+        794,
+        375,
+        47
+      ],
+      "originalSize": [
+        375,
+        47
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        44,
+        0,
+        2
+      ],
+      "texture": "1ed3f1b60",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/02/022a7ea04.3a0e5.json",
+      "source_sha256": "1a1280f524c110b312e82edef87e23c4cca2c5e75a5f3c3f14d8ea050bf7d2b1"
+    },
+    {
+      "resource": "planet/image/topPlanets/2",
+      "file": "assets/sprites/planet/image/topPlanets/2.png",
+      "name": "2",
+      "rect": [
+        3,
+        183,
+        88,
+        49
+      ],
+      "originalSize": [
+        88,
+        49
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "121e246ea",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/02/022a7ea04.3a0e5.json",
+      "source_sha256": "70011f16456a975aaf43eea67977e9a7c3821e069fabf86b19dba1d189162b5c"
+    },
+    {
+      "resource": "planet/image/topPlanets/1",
+      "file": "assets/sprites/planet/image/topPlanets/1.png",
+      "name": "1",
+      "rect": [
+        162,
+        3,
+        67,
+        49
+      ],
+      "originalSize": [
+        67,
+        49
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "121e246ea",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/02/022a7ea04.3a0e5.json",
+      "source_sha256": "70011f16456a975aaf43eea67977e9a7c3821e069fabf86b19dba1d189162b5c"
+    },
+    {
+      "resource": "planet/image/topPlanets/3",
+      "file": "assets/sprites/planet/image/topPlanets/3.png",
+      "name": "3",
+      "rect": [
+        3,
+        3,
+        63,
+        84
+      ],
+      "originalSize": [
+        63,
+        84
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "121e246ea",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/02/022a7ea04.3a0e5.json",
+      "source_sha256": "70011f16456a975aaf43eea67977e9a7c3821e069fabf86b19dba1d189162b5c"
+    },
+    {
+      "resource": "planet/image/topPlanets/8",
+      "file": "assets/sprites/planet/image/topPlanets/8.png",
+      "name": "8",
+      "rect": [
+        190,
+        138,
+        67,
+        49
+      ],
+      "originalSize": [
+        67,
+        49
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "121e246ea",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/02/022a7ea04.3a0e5.json",
+      "source_sha256": "70011f16456a975aaf43eea67977e9a7c3821e069fabf86b19dba1d189162b5c"
+    },
+    {
+      "resource": "planet/image/topPlanets/6",
+      "file": "assets/sprites/planet/image/topPlanets/6.png",
+      "name": "6",
+      "rect": [
+        72,
+        72,
+        88,
+        49
+      ],
+      "originalSize": [
+        88,
+        49
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "121e246ea",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/02/022a7ea04.3a0e5.json",
+      "source_sha256": "70011f16456a975aaf43eea67977e9a7c3821e069fabf86b19dba1d189162b5c"
+    },
+    {
+      "resource": "planet/image/topPlanets/9",
+      "file": "assets/sprites/planet/image/topPlanets/9.png",
+      "name": "9",
+      "rect": [
+        97,
+        166,
+        87,
+        48
+      ],
+      "originalSize": [
+        87,
+        48
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "121e246ea",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/02/022a7ea04.3a0e5.json",
+      "source_sha256": "70011f16456a975aaf43eea67977e9a7c3821e069fabf86b19dba1d189162b5c"
+    },
+    {
+      "resource": "resources/彩虹云",
+      "file": "assets/sprites/resources/彩虹云.png",
+      "name": "彩虹云",
+      "rect": [
+        181,
+        3,
+        375,
+        291
+      ],
+      "originalSize": [
+        375,
+        291
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1ed3f1b60",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/02/022a7ea04.3a0e5.json",
+      "source_sha256": "1a1280f524c110b312e82edef87e23c4cca2c5e75a5f3c3f14d8ea050bf7d2b1"
+    },
+    {
+      "resource": "planet/image/topPlanets/5",
+      "file": "assets/sprites/planet/image/topPlanets/5.png",
+      "name": "5",
+      "rect": [
+        193,
+        58,
+        67,
+        49
+      ],
+      "originalSize": [
+        67,
+        49
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "121e246ea",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/02/022a7ea04.3a0e5.json",
+      "source_sha256": "70011f16456a975aaf43eea67977e9a7c3821e069fabf86b19dba1d189162b5c"
+    },
+    {
+      "resource": "planet/image/topPlanets/4",
+      "file": "assets/sprites/planet/image/topPlanets/4.png",
+      "name": "4",
+      "rect": [
+        127,
+        72,
+        60,
+        60
+      ],
+      "originalSize": [
+        60,
+        60
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "121e246ea",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/02/022a7ea04.3a0e5.json",
+      "source_sha256": "70011f16456a975aaf43eea67977e9a7c3821e069fabf86b19dba1d189162b5c"
+    },
+    {
+      "resource": "planet/image/topPlanets/10",
+      "file": "assets/sprites/planet/image/topPlanets/10.png",
+      "name": "10",
+      "rect": [
+        3,
+        93,
+        63,
+        84
+      ],
+      "originalSize": [
+        63,
+        84
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "121e246ea",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/02/022a7ea04.3a0e5.json",
+      "source_sha256": "70011f16456a975aaf43eea67977e9a7c3821e069fabf86b19dba1d189162b5c"
+    },
+    {
+      "resource": "resources/Sky",
+      "file": "assets/sprites/resources/Sky.png",
+      "name": "Sky",
+      "rect": [
+        3,
+        759,
+        12,
+        477
+      ],
+      "originalSize": [
+        12,
+        477
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1ed3f1b60",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/02/022a7ea04.3a0e5.json",
+      "source_sha256": "1a1280f524c110b312e82edef87e23c4cca2c5e75a5f3c3f14d8ea050bf7d2b1"
+    },
+    {
+      "resource": "planet/image/topPlanets/7",
+      "file": "assets/sprites/planet/image/topPlanets/7.png",
+      "name": "7",
+      "rect": [
+        72,
+        3,
+        63,
+        84
+      ],
+      "originalSize": [
+        63,
+        84
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "121e246ea",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/02/022a7ea04.3a0e5.json",
+      "source_sha256": "70011f16456a975aaf43eea67977e9a7c3821e069fabf86b19dba1d189162b5c"
+    },
+    {
+      "resource": "block/daily/blackMask",
+      "file": "assets/sprites/block/daily/blackMask.png",
+      "name": "blackMask",
+      "rect": [
+        1,
+        1,
+        117,
+        133
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "04b433f0-13b1-4942-a599-0a6f574a3c7a",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/23/23540c76-cfc3-471c-944d-db64eaed9a5c.3d373.json",
+      "source_sha256": "a696b21629ad52345a6429218b1d7191aa3cc0aa1e8376f5a4322fb5e1241654"
+    },
+    {
+      "resource": "resources/stage-light",
+      "file": "assets/sprites/resources/stage-light.png",
+      "name": "stage-light",
+      "rect": [
+        278,
+        384,
+        50,
+        79
+      ],
+      "originalSize": [
+        50,
+        79
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1ed3f1b60",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/06/068fc04ec.6620c.json",
+      "source_sha256": "1a1280f524c110b312e82edef87e23c4cca2c5e75a5f3c3f14d8ea050bf7d2b1"
+    },
+    {
+      "resource": "resources/Rainbow",
+      "file": "assets/sprites/resources/Rainbow.png",
+      "name": "Rainbow",
+      "rect": [
+        181,
+        384,
+        186,
+        91
+      ],
+      "originalSize": [
+        186,
+        91
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1ed3f1b60",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/06/068fc04ec.6620c.json",
+      "source_sha256": "1a1280f524c110b312e82edef87e23c4cca2c5e75a5f3c3f14d8ea050bf7d2b1"
+    },
+    {
+      "resource": "resources/BG",
+      "file": "assets/sprites/resources/BG.png",
+      "name": "BG",
+      "rect": [
+        3,
+        786,
+        2,
+        444
+      ],
+      "originalSize": [
+        2,
+        444
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1ed3f1b60",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/06/068fc04ec.6620c.json",
+      "source_sha256": "1a1280f524c110b312e82edef87e23c4cca2c5e75a5f3c3f14d8ea050bf7d2b1"
+    },
+    {
+      "resource": "resources/stage-dark",
+      "file": "assets/sprites/resources/stage-dark.png",
+      "name": "stage-dark",
+      "rect": [
+        278,
+        440,
+        50,
+        79
+      ],
+      "originalSize": [
+        50,
+        79
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1ed3f1b60",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/06/068fc04ec.6620c.json",
+      "source_sha256": "1a1280f524c110b312e82edef87e23c4cca2c5e75a5f3c3f14d8ea050bf7d2b1"
+    },
+    {
+      "resource": "resources/跑马灯",
+      "file": "assets/sprites/resources/跑马灯.png",
+      "name": "跑马灯",
+      "rect": [
+        453,
+        777,
+        11,
+        57
+      ],
+      "originalSize": [
+        11,
+        57
+      ],
+      "rotated": false,
+      "capInsets": [
+        5,
+        5,
+        5,
+        13
+      ],
+      "texture": "1ed3f1b60",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/06/068fc04ec.6620c.json",
+      "source_sha256": "1a1280f524c110b312e82edef87e23c4cca2c5e75a5f3c3f14d8ea050bf7d2b1"
+    },
+    {
+      "resource": "sheep-move/image/fly_bg",
+      "file": "assets/sprites/sheep-move/image/fly_bg.png",
+      "name": "fly_bg",
+      "rect": [
+        1,
+        1,
+        148,
+        148
+      ],
+      "originalSize": [
+        150,
+        150
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "83c87df6-e1ee-4700-9d07-45bb3cbca4fb",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/4c/4c612489-5aea-462b-b384-0262b90f4750.ff2da.json",
+      "source_sha256": "04c3f5dbcc4d0be7a33ae8d8de155b7b9d35e726ea295f2276431ca222d0d944"
+    },
+    {
+      "resource": "texture/明信片",
+      "file": "assets/sprites/texture/明信片.png",
+      "name": "明信片",
+      "rect": [
+        0,
+        0,
+        125,
+        132
+      ],
+      "originalSize": [
+        125,
+        132
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "e9437a6b-b482-4725-aab3-80354c3576d2",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/postcard-bundle/import/01/01dfa9eeb.8f433.json",
+      "source_sha256": "015a51adfafc2882cfe3b0f891f40545451e4d3e3295c6d6ce09e4fba29418b3"
+    },
+    {
+      "resource": "resources/栏杆（竖）",
+      "file": "assets/sprites/resources/栏杆（竖）.png",
+      "name": "栏杆（竖）",
+      "rect": [
+        0,
+        0,
+        10,
+        50
+      ],
+      "originalSize": [
+        10,
+        50
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "24ac4b51-d6a5-4736-9025-8a970491b048",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/04/04be0a112.be68a.json",
+      "source_sha256": "9cd9ebb6d5f24c1fb2ec50bccaf75aa9b7dbb6032b0fd98ede7d7143874f89d6"
+    },
+    {
+      "resource": "resources/绿色阴影",
+      "file": "assets/sprites/resources/绿色阴影.png",
+      "name": "绿色阴影",
+      "rect": [
+        0,
+        0,
+        42,
+        36
+      ],
+      "originalSize": [
+        42,
+        36
+      ],
+      "rotated": false,
+      "capInsets": [
+        20,
+        17,
+        20,
+        17
+      ],
+      "texture": "93b93b31-ef8e-4b81-a878-7f8458d73b4f",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/04/04be0a112.be68a.json",
+      "source_sha256": "e1af643735ed8324ac3a5931768976cc60747cb284d7d994107bef418b1615fb"
+    },
+    {
+      "resource": "resources/栏杆（横）",
+      "file": "assets/sprites/resources/栏杆（横）.png",
+      "name": "栏杆（横）",
+      "rect": [
+        0,
+        0,
+        50,
+        83
+      ],
+      "originalSize": [
+        50,
+        83
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "f712ea97-2edb-447f-80ea-62a330c5a46f",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/04/04be0a112.be68a.json",
+      "source_sha256": "d427a450aec3e078ffc5465bcdfb8aff9cff20d238da02a4482c1a0df7d97a7b"
+    },
+    {
+      "resource": "spokesperson-resource/spine/UI_daiyanren",
+      "file": "assets/sprites/spokesperson-resource/spine/UI_daiyanren.png",
+      "name": "UI_daiyanren",
+      "rect": [
+        2,
+        2,
+        534,
+        519
+      ],
+      "originalSize": [
+        538,
+        523
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "83d2323e-d55d-4482-9ae1-6280005a1831",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/spokesperson-bundle/import/06/0604abf78.f757d.json",
+      "source_sha256": "f2d0f6338b81f77f3721d9aea5979dd0e7c659d7570cd951cc3a2cc0faffde00"
+    },
+    {
+      "resource": "block/daily/ref1",
+      "file": "assets/sprites/block/daily/ref1.png",
+      "name": "ref1",
+      "rect": [
+        48,
+        87,
+        69,
+        30
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "b3b12f7f-cf09-49ba-ae10-0e153584b1a7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/8d/8d02c304-fc3b-400a-84d4-2bfe44e7775c.efe5b.json",
+      "source_sha256": "c08d3f0e45a8777f69cbb53204d1108013662c150620481ada55de781c29952b"
+    },
+    {
+      "resource": "common/image/pop/white-bg",
+      "file": "assets/sprites/common/image/pop/white-bg.png",
+      "name": "white-bg",
+      "rect": [
+        181,
+        595,
+        25,
+        25
+      ],
+      "originalSize": [
+        25,
+        25
+      ],
+      "rotated": false,
+      "capInsets": [
+        11,
+        11,
+        11,
+        11
+      ],
+      "texture": "15f5d8b1a",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/c1/c1bf6f82-63c9-4855-a345-efa21828f255.90446.json",
+      "source_sha256": "14ebf996d372fd2d35389524ca33d98a4b11a129689322c7b0516861c19f3a4b"
+    },
+    {
+      "resource": "common/icon/red_dot",
+      "file": "assets/sprites/common/icon/red_dot.png",
+      "name": "red_dot",
+      "rect": [
+        753,
+        39,
+        24,
+        24
+      ],
+      "originalSize": [
+        24,
+        24
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/07/07dbe1ed-b9d4-4533-b051-db5365cd5a8c.d3f10.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "pop-dialog/dialog-nothingPop/image/强势开局",
+      "file": "assets/sprites/pop-dialog/dialog-nothingPop/image/强势开局.png",
+      "name": "强势开局",
+      "rect": [
+        3,
+        3,
+        372,
+        236
+      ],
+      "originalSize": [
+        372,
+        236
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1979afb57",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0a/0a1e214f0.34dd5.json",
+      "source_sha256": "5ad523623f364f870f1d9aac44845373f3887d8ca7692c1aea950d0c1611160f"
+    },
+    {
+      "resource": "resources/begin_game_desc",
+      "file": "assets/sprites/resources/begin_game_desc.png",
+      "name": "begin_game_desc",
+      "rect": [
+        485,
+        71,
+        372,
+        236
+      ],
+      "originalSize": [
+        372,
+        236
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0a/0a1e214f0.34dd5.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "block/daily/ref4",
+      "file": "assets/sprites/block/daily/ref4.png",
+      "name": "ref4",
+      "rect": [
+        3,
+        48,
+        114,
+        69
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "fa95ce62-8808-4100-9c67-e87c4e3ad548",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/75/75f38afc-f3ec-4498-8414-6fb8c138b1f5.00cff.json",
+      "source_sha256": "948e2cedb78dd41009d3cbafe8ad8296e26969fb933a2f293968c7c0aab97220"
+    },
+    {
+      "resource": "block/daily/ref3",
+      "file": "assets/sprites/block/daily/ref3.png",
+      "name": "ref3",
+      "rect": [
+        3,
+        61,
+        114,
+        56
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "93c70db6-db68-4977-bac9-31aff6f75e2a",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/9e/9e6c1813-d059-4b39-b79d-76f054a48e8d.b16fe.json",
+      "source_sha256": "06d473ad393a77d6bb35239b3d4adf884deff8d15f0ed701b2bd912816aaa89a"
+    },
+    {
+      "resource": "block/daily/ref2",
+      "file": "assets/sprites/block/daily/ref2.png",
+      "name": "ref2",
+      "rect": [
+        18,
+        74,
+        99,
+        43
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "5b4aadbf-a46a-4025-aeb6-5b278eefd1e4",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/fa/fa02635b-9269-4a41-a48c-b9569ab3a80e.ab4f9.json",
+      "source_sha256": "69261b49e1a9a5274517d94e66c589653efa06d190873f966c8c1dabea76fda6"
+    },
+    {
+      "resource": "resources/Base_Title1",
+      "file": "assets/sprites/resources/Base_Title1.png",
+      "name": "Base_Title1",
+      "rect": [
+        3,
+        818,
+        52,
+        91
+      ],
+      "originalSize": [
+        52,
+        91
+      ],
+      "rotated": true,
+      "capInsets": [
+        21,
+        36,
+        21,
+        35
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/96/9644fb53-32a3-4774-a7c8-3e6f5c7ace12.9d6c1.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/Base_Gen1",
+      "file": "assets/sprites/resources/Base_Gen1.png",
+      "name": "Base_Gen1",
+      "rect": [
+        928,
+        970,
+        78,
+        78
+      ],
+      "originalSize": [
+        78,
+        78
+      ],
+      "rotated": false,
+      "capInsets": [
+        35,
+        35,
+        35,
+        35
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/6e/6e166136-1249-4458-9007-9d726f260a79.4b30e.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "block/daily/ref8",
+      "file": "assets/sprites/block/daily/ref8.png",
+      "name": "ref8",
+      "rect": [
+        3,
+        3,
+        114,
+        67
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "57f75b9a-adf7-4956-8676-2fe75b69f3a1",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/6d/6d3c4772-8223-483d-a33f-99aa69b8adc6.cf9ec.json",
+      "source_sha256": "c1e7db98b926fd721518cc7a00d2b0bc51c4ad78a33de39e41487d44f89d058a"
+    },
+    {
+      "resource": "resources/main_btn_red",
+      "file": "assets/sprites/resources/main_btn_red.png",
+      "name": "main_btn_red",
+      "rect": [
+        3,
+        493,
+        306,
+        99
+      ],
+      "originalSize": [
+        306,
+        99
+      ],
+      "rotated": false,
+      "capInsets": [
+        21,
+        20,
+        23,
+        33
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/cc/cca77fad-ec25-463f-9aae-49f3a4b7a77b.f4e7a.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "resources/Button_Close1",
+      "file": "assets/sprites/resources/Button_Close1.png",
+      "name": "Button_Close1",
+      "rect": [
+        833,
+        1039,
+        69,
+        76
+      ],
+      "originalSize": [
+        69,
+        76
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c7b869c-4f43-4da0-adef-4d17c72f0411.38d39.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "block/daily/ref5",
+      "file": "assets/sprites/block/daily/ref5.png",
+      "name": "ref5",
+      "rect": [
+        3,
+        35,
+        114,
+        74
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "a98c677d-de3e-418d-8838-7319a6a20664",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/6a/6a75f6c8-63d6-4db8-a95f-669f23851ad2.32833.json",
+      "source_sha256": "2b996bdd2d5ebcb635b8f79758e449d4f4ebab81b48d0b252a39c96756586b80"
+    },
+    {
+      "resource": "block/daily/ref6",
+      "file": "assets/sprites/block/daily/ref6.png",
+      "name": "ref6",
+      "rect": [
+        3,
+        22,
+        114,
+        74
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "9fcf5fae-112f-4aee-948b-0e490aeeaee4",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/17/17753220-0af1-4587-80e9-1d0caf10d97a.d9e43.json",
+      "source_sha256": "01af21b5b5da59e1de4e4941b0fee0766cf7217a960ea225d0a39a4e2e32ad89"
+    },
+    {
+      "resource": "block/daily/ref7",
+      "file": "assets/sprites/block/daily/ref7.png",
+      "name": "ref7",
+      "rect": [
+        3,
+        9,
+        114,
+        74
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "cb5156d8-d812-496c-97f7-a21c7f740e82",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/f0/f06a4478-6392-4604-ab30-7099b54b5c10.d43b7.json",
+      "source_sha256": "416ec558a5364d86304a642e52630571e20a2018dc304a58f77f3b5e67fba218"
+    },
+    {
+      "resource": "block/daily/ref10",
+      "file": "assets/sprites/block/daily/ref10.png",
+      "name": "ref10",
+      "rect": [
+        3,
+        3,
+        94,
+        41
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "a70ba45b-a779-4f4f-b5de-c8d316a0b665",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/f0/f0171834-c91b-4fce-8a4e-569b7c8f4f6f.9b02e.json",
+      "source_sha256": "63d3cbb643f778033c045ec72d95ef8acc47ea954f23dd0131b5a0a6ff2305e9"
+    },
+    {
+      "resource": "item/image-big/2001",
+      "file": "assets/sprites/item/image-big/2001.png",
+      "name": "2001",
+      "rect": [
+        29,
+        23,
+        90,
+        105
+      ],
+      "originalSize": [
+        150,
+        150
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "5ad53853-0f15-4e3b-9c89-f18a10624cab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/aa/aa59b88d-c6a2-468b-b470-6946bc0c6dff.da2c2.json",
+      "source_sha256": "471107c81c2121613a85870bdb3586dd0605d442876917969fefee49ccb2be9a"
+    },
+    {
+      "resource": "block/daily/ref9",
+      "file": "assets/sprites/block/daily/ref9.png",
+      "name": "ref9",
+      "rect": [
+        3,
+        3,
+        113,
+        54
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "3e1277fe-2a4f-4b5f-89e1-53708237358b",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/46/46c9950c-13fb-439e-92ce-f93ebad0d36a.479cc.json",
+      "source_sha256": "04580d78f32d275ff62b18e7284da034f1de9965024edeb11b48daa27ac98f9c"
+    },
+    {
+      "resource": "block/daily/ref11",
+      "file": "assets/sprites/block/daily/ref11.png",
+      "name": "ref11",
+      "rect": [
+        3,
+        3,
+        64,
+        28
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "5b1c557c-03c9-4210-ba11-97814d0e852d",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/39/397c3b16-f49b-4615-a30d-defda316220c.d2f73.json",
+      "source_sha256": "e2e6808743035621d1a2c79d98608c3268475ae41e6b3c13cfe1d2cbabbc81cf"
+    },
+    {
+      "resource": "block/daily/block_1",
+      "file": "assets/sprites/block/daily/block_1.png",
+      "name": "block_1",
+      "rect": [
+        10,
+        17,
+        98,
+        89
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "a83c6631-caac-4314-b250-010a08e8666a",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/40/4062e2b3-5e75-4b9d-983e-7f2803d5969b.d0de7.json",
+      "source_sha256": "0cec0e15af758fd9e68e9ea754cbb733ddd9e953f94a187dd4fb702160ef1080"
+    },
+    {
+      "resource": "block/daily/block_2",
+      "file": "assets/sprites/block/daily/block_2.png",
+      "name": "block_2",
+      "rect": [
+        19,
+        14,
+        92,
+        92
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1d16f94b-6beb-44da-b342-cfe14c4aadc4",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/36/36b05d71-13fb-4775-9cd2-a5d2f9e8687c.02ac1.json",
+      "source_sha256": "41008ebdab9f7f2eba00dc63c1e44b948360db46f4408020589c47a965983d07"
+    },
+    {
+      "resource": "block/daily/block_3",
+      "file": "assets/sprites/block/daily/block_3.png",
+      "name": "block_3",
+      "rect": [
+        14,
+        13,
+        91,
+        93
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "78623e59-a225-4e4d-91c6-01ad3525bb39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/3e/3ec77f07-9ecb-465c-957d-483feceba1d5.74fc1.json",
+      "source_sha256": "a1551ba28b5af134ac81a6772b7197e291f1f9601b5511d4e65aaefa826ae611"
+    },
+    {
+      "resource": "resources/椭圆 678",
+      "file": "assets/sprites/resources/椭圆 678.png",
+      "name": "椭圆 678",
+      "rect": [
+        0,
+        0,
+        330,
+        275
+      ],
+      "originalSize": [
+        330,
+        275
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "7e1ac7c0-63b1-4d09-a4f3-86e2d41bfefe",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/08/08bd04787.2b4e7.json",
+      "source_sha256": "a231496a18cead63adee45d803a5255a7125b319fb18592d065dfcbb4db069ec"
+    },
+    {
+      "resource": "resources/chat_bubble",
+      "file": "assets/sprites/resources/chat_bubble.png",
+      "name": "chat_bubble",
+      "rect": [
+        0,
+        0,
+        49,
+        49
+      ],
+      "originalSize": [
+        49,
+        49
+      ],
+      "rotated": false,
+      "capInsets": [
+        23,
+        23,
+        23,
+        23
+      ],
+      "texture": "05923e1f-862b-4ea6-9e87-1244f922a2c7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/08/08bd04787.2b4e7.json",
+      "source_sha256": "839792e64f8f1dd4ab33e85094a1d44a67e5312d29b1e01981f83accb3aa7ced"
+    },
+    {
+      "resource": "resources/chat_bubble_arrow",
+      "file": "assets/sprites/resources/chat_bubble_arrow.png",
+      "name": "chat_bubble_arrow",
+      "rect": [
+        0,
+        1,
+        18,
+        23
+      ],
+      "originalSize": [
+        18,
+        24
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "c3dd1a45-873d-41b5-9776-10522f8eb1cd",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/08/08bd04787.2b4e7.json",
+      "source_sha256": "559834b3d65dd9c2c85f910427560c6f70b59e1883a0e05c3a837f31b838e629"
+    },
+    {
+      "resource": "resources/畜棚",
+      "file": "assets/sprites/resources/畜棚.png",
+      "name": "畜棚",
+      "rect": [
+        0,
+        0,
+        232,
+        165
+      ],
+      "originalSize": [
+        232,
+        165
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "b78503da-3c5b-4df0-b903-1d91fe911305",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/08/08bd04787.2b4e7.json",
+      "source_sha256": "5f9183323aeb6cf994799d1525f859450279fe8215d8457c8a9af326fff43fc1"
+    },
+    {
+      "resource": "common/icon/splice-map-icon",
+      "file": "assets/sprites/common/icon/splice-map-icon.png",
+      "name": "splice-map-icon",
+      "rect": [
+        114,
+        914,
+        107,
+        104
+      ],
+      "originalSize": [
+        146,
+        144
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/08/08446fc61.58a6d.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "block/daily/block_4",
+      "file": "assets/sprites/block/daily/block_4.png",
+      "name": "block_4",
+      "rect": [
+        13,
+        23,
+        98,
+        87
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "3df2e837-8170-42c9-a9d2-e5e0ff3bd16d",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/77/772d088f-fdc2-463c-9ef4-afc384971ffa.e1110.json",
+      "source_sha256": "ab101aedc38143fc977aa0d1841fd7ca2385c0d0a6f60e018ee678ed6dbb2bbf"
+    },
+    {
+      "resource": "common/icon/star-fleet-rank-race-icon",
+      "file": "assets/sprites/common/icon/star-fleet-rank-race-icon.png",
+      "name": "star-fleet-rank-race-icon",
+      "rect": [
+        313,
+        3,
+        146,
+        108
+      ],
+      "originalSize": [
+        146,
+        144
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c93b5610.56554.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "block/daily/block_5",
+      "file": "assets/sprites/block/daily/block_5.png",
+      "name": "block_5",
+      "rect": [
+        14,
+        10,
+        92,
+        99
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "6b6198b0-0ece-460f-940d-9bd4834d5d75",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/b7/b788aef0-113a-45fd-9046-6d67e8a4e81f.8a02c.json",
+      "source_sha256": "49f29875b892b626b22a73cd8428925d1f9c164438fbd7d39cfd8a6d3b38918a"
+    },
+    {
+      "resource": "common/icon/planet/4",
+      "file": "assets/sprites/common/icon/planet/4.png",
+      "name": "4",
+      "rect": [
+        142,
+        330,
+        132,
+        101
+      ],
+      "originalSize": [
+        177,
+        154
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c0f65d11.e1ce8.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "common/icon/planet/5",
+      "file": "assets/sprites/common/icon/planet/5.png",
+      "name": "5",
+      "rect": [
+        295,
+        247,
+        132,
+        105
+      ],
+      "originalSize": [
+        177,
+        154
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c0f65d11.e1ce8.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "common/icon/planet/1",
+      "file": "assets/sprites/common/icon/planet/1.png",
+      "name": "1",
+      "rect": [
+        3,
+        388,
+        132,
+        101
+      ],
+      "originalSize": [
+        177,
+        154
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c0f65d11.e1ce8.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "common/icon/planet/2",
+      "file": "assets/sprites/common/icon/planet/2.png",
+      "name": "2",
+      "rect": [
+        595,
+        265,
+        132,
+        101
+      ],
+      "originalSize": [
+        177,
+        154
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c0f65d11.e1ce8.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "common/icon/planet/3",
+      "file": "assets/sprites/common/icon/planet/3.png",
+      "name": "3",
+      "rect": [
+        433,
+        280,
+        132,
+        101
+      ],
+      "originalSize": [
+        177,
+        154
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0c/0c0f65d11.e1ce8.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "star-fleet/rank/texture/reward/red_dot",
+      "file": "assets/sprites/star-fleet/rank/texture/reward/red_dot.png",
+      "name": "red_dot",
+      "rect": [
+        322,
+        359,
+        24,
+        24
+      ],
+      "originalSize": [
+        24,
+        24
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1246a537e",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/90/901d4500-a200-4266-b8f6-ff67451cf1a0.59287.json",
+      "source_sha256": "67a12a73565f8b9ab323d2a0f015a0134f8202f8abe8d09df1d083e22acb104d"
+    },
+    {
+      "resource": "resources/particle/blockTail/tailing_0001_001",
+      "file": "assets/sprites/resources/particle/blockTail/tailing_0001_001.png",
+      "name": "tailing_0001_001",
+      "rect": [
+        73,
+        3,
+        48,
+        39
+      ],
+      "originalSize": [
+        50,
+        50
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "182de51c4",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "f398a36b8c9b30fbcfc5b33e1c61c9d64384d991a3248bf2d2b0c746e4e13654"
+    },
+    {
+      "resource": "resources/particle/encourageTip/道具",
+      "file": "assets/sprites/resources/particle/encourageTip/道具.png",
+      "name": "道具",
+      "rect": [
+        6,
+        6,
+        98,
+        56
+      ],
+      "originalSize": [
+        110,
+        68
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "367cd255-48f3-4762-b56c-c023624b8ee9",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "ca92065d055983b252adb31acd453a67b3d53022d2cdc7599230468fe6d8d969"
+    },
+    {
+      "resource": "resources/particle/encourageTip/base",
+      "file": "assets/sprites/resources/particle/encourageTip/base.png",
+      "name": "base",
+      "rect": [
+        0,
+        0,
+        139,
+        141
+      ],
+      "originalSize": [
+        139,
+        141
+      ],
+      "rotated": false,
+      "capInsets": [
+        68,
+        69,
+        68,
+        69
+      ],
+      "texture": "c2114367-f1cd-42d8-8122-6040339ae5d5",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "9bddbea51129562f310ddcba99b9ddcf801face30a80df2613a67da06b755767"
+    },
+    {
+      "resource": "resources/particle/blast/star2",
+      "file": "assets/sprites/resources/particle/blast/star2.png",
+      "name": "star2",
+      "rect": [
+        3,
+        43,
+        34,
+        33
+      ],
+      "originalSize": [
+        34,
+        33
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1c95ef56f",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "da63a8a871df61d6d755a193e8b2739cd59ec02de8f09345bbbfe823dcec0d3c"
+    },
+    {
+      "resource": "resources/particle/blast/dot2",
+      "file": "assets/sprites/resources/particle/blast/dot2.png",
+      "name": "dot2",
+      "rect": [
+        43,
+        3,
+        18,
+        18
+      ],
+      "originalSize": [
+        18,
+        18
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1c95ef56f",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "da63a8a871df61d6d755a193e8b2739cd59ec02de8f09345bbbfe823dcec0d3c"
+    },
+    {
+      "resource": "resources/particle/blast/dot1",
+      "file": "assets/sprites/resources/particle/blast/dot1.png",
+      "name": "dot1",
+      "rect": [
+        43,
+        27,
+        18,
+        18
+      ],
+      "originalSize": [
+        18,
+        18
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1c95ef56f",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "da63a8a871df61d6d755a193e8b2739cd59ec02de8f09345bbbfe823dcec0d3c"
+    },
+    {
+      "resource": "resources/res/spine/Gameoptimize",
+      "file": "assets/sprites/resources/res/spine/Gameoptimize.png",
+      "name": "Gameoptimize",
+      "rect": [
+        2,
+        2,
+        776,
+        1010
+      ],
+      "originalSize": [
+        780,
+        1014
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "9a748e14-d745-4762-a5a1-911a6e929d0f",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "fb34eb029f9184dee5132e0c9e74d39031b8bf742924ee89557aaa702639567d"
+    },
+    {
+      "resource": "resources/particle/blast/star1",
+      "file": "assets/sprites/resources/particle/blast/star1.png",
+      "name": "star1",
+      "rect": [
+        3,
+        3,
+        34,
+        34
+      ],
+      "originalSize": [
+        34,
+        34
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1c95ef56f",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "da63a8a871df61d6d755a193e8b2739cd59ec02de8f09345bbbfe823dcec0d3c"
+    },
+    {
+      "resource": "resources/res/spine/Appear",
+      "file": "assets/sprites/resources/res/spine/Appear.png",
+      "name": "Appear",
+      "rect": [
+        2,
+        2,
+        833,
+        309
+      ],
+      "originalSize": [
+        837,
+        313
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "e2dab378-d440-48d2-95bc-ca53831a51ce",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "f2e2818323fdc2195ae1ed3e0bce2bbc66938dc98d2768cfa18790d01dc4b07a"
+    },
+    {
+      "resource": "resources/particle/blast/star3",
+      "file": "assets/sprites/resources/particle/blast/star3.png",
+      "name": "star3",
+      "rect": [
+        3,
+        82,
+        34,
+        33
+      ],
+      "originalSize": [
+        34,
+        33
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1c95ef56f",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "da63a8a871df61d6d755a193e8b2739cd59ec02de8f09345bbbfe823dcec0d3c"
+    },
+    {
+      "resource": "resources/particle/comboo/lianji",
+      "file": "assets/sprites/resources/particle/comboo/lianji.png",
+      "name": "lianji",
+      "rect": [
+        3,
+        3,
+        467,
+        150
+      ],
+      "originalSize": [
+        472,
+        155
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "5aa7a92e-0f9c-4527-83ed-1a8545bdb2fb",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "13b9ecac3730d53a3a496b9805f850a213bf158f8a57a5d171156e9cffb4968a"
+    },
+    {
+      "resource": "resources/particle/prop/skeleton",
+      "file": "assets/sprites/resources/particle/prop/skeleton.png",
+      "name": "skeleton",
+      "rect": [
+        3,
+        2,
+        65,
+        232
+      ],
+      "originalSize": [
+        70,
+        237
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "50a640c4-dcaa-4e7f-bebe-d793eaac935b",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "b17fa9257ec3996832a9a071fd832d3d7775d23212dce0aac11cd51f2f3b4a06"
+    },
+    {
+      "resource": "resources/particle/encourageTip/感叹",
+      "file": "assets/sprites/resources/particle/encourageTip/感叹.png",
+      "name": "感叹",
+      "rect": [
+        0,
+        0,
+        10,
+        28
+      ],
+      "originalSize": [
+        10,
+        28
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "4523a827-e1ca-4789-bd50-0859a6b7262f",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "a109da62bf6b07be9909a4e86fc1f01d9181c0ff752563c32ba1a7baf0f9101e"
+    },
+    {
+      "resource": "resources/particle/encourageTip/一半",
+      "file": "assets/sprites/resources/particle/encourageTip/一半.png",
+      "name": "一半",
+      "rect": [
+        6,
+        5,
+        97,
+        52
+      ],
+      "originalSize": [
+        110,
+        63
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "2eaea3f2-8ec0-411e-9fa2-ce6aaf034baa",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "11424c9d50f3482d54e5f95c8ce9b7f2d08999ee709a61d3cf0416feac13b6cc"
+    },
+    {
+      "resource": "resources/particle/prop/chehui+yichu",
+      "file": "assets/sprites/resources/particle/prop/chehui+yichu.png",
+      "name": "chehui+yichu",
+      "rect": [
+        2,
+        3,
+        329,
+        276
+      ],
+      "originalSize": [
+        333,
+        281
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "778f23e0-7d9c-4b66-b0a2-5b0a88ba4754",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "439e5f1a0e43369956d769bf262b19c8077046967ede8b764defee513b394b8b"
+    },
+    {
+      "resource": "resources/particle/smoke/smoke6",
+      "file": "assets/sprites/resources/particle/smoke/smoke6.png",
+      "name": "smoke6",
+      "rect": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "originalSize": [
+        64,
+        64
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "f94015b7-b1f5-454e-92dd-d91c0ab25ba7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "07a5a73562c3e66f03f6c163b342e44a20f98c349ef383b02616a1e4b4864e52"
+    },
+    {
+      "resource": "resources/Texture/game/气泡",
+      "file": "assets/sprites/resources/Texture/game/气泡.png",
+      "name": "气泡",
+      "rect": [
+        0,
+        0,
+        293,
+        159
+      ],
+      "originalSize": [
+        293,
+        159
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "5fde5d21-c0f1-4efa-be28-82cde2635cef",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "9f337e39138a05d8f166fb990a68738c4175bc0a965c5000ac7dfde1c731c3db"
+    },
+    {
+      "resource": "resources/particle/encourageTip/通关",
+      "file": "assets/sprites/resources/particle/encourageTip/通关.png",
+      "name": "通关",
+      "rect": [
+        6,
+        6,
+        99,
+        54
+      ],
+      "originalSize": [
+        111,
+        67
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "15523a1f-0205-4382-80f9-ad49e4a52113",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "b8f2c25f9baaa6d7d674ba65c62decdb8ab5fc00b686e17a1030d207dcc8b086"
+    },
+    {
+      "resource": "resources/particle/blockTail/tailing_0001",
+      "file": "assets/sprites/resources/particle/blockTail/tailing_0001.png",
+      "name": "tailing_0001",
+      "rect": [
+        3,
+        73,
+        50,
+        50
+      ],
+      "originalSize": [
+        50,
+        50
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "182de51c4",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "f398a36b8c9b30fbcfc5b33e1c61c9d64384d991a3248bf2d2b0c746e4e13654"
+    },
+    {
+      "resource": "resources/particle/encourageTip/1",
+      "file": "assets/sprites/resources/particle/encourageTip/1.png",
+      "name": "1",
+      "rect": [
+        0,
+        0,
+        42,
+        40
+      ],
+      "originalSize": [
+        42,
+        40
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "3fc3fb9c-9437-4e3b-8f64-a0a6880d70f7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "e210296a3462d038272280acf1572ed109d98bffb97dc0640dd41f93ce729594"
+    },
+    {
+      "resource": "resources/particle/blockTail/tailing_0002",
+      "file": "assets/sprites/resources/particle/blockTail/tailing_0002.png",
+      "name": "tailing_0002",
+      "rect": [
+        59,
+        73,
+        50,
+        50
+      ],
+      "originalSize": [
+        50,
+        50
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "182de51c4",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "f398a36b8c9b30fbcfc5b33e1c61c9d64384d991a3248bf2d2b0c746e4e13654"
+    },
+    {
+      "resource": "resources/particle/blast/dot3",
+      "file": "assets/sprites/resources/particle/blast/dot3.png",
+      "name": "dot3",
+      "rect": [
+        43,
+        51,
+        18,
+        18
+      ],
+      "originalSize": [
+        18,
+        18
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1c95ef56f",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "da63a8a871df61d6d755a193e8b2739cd59ec02de8f09345bbbfe823dcec0d3c"
+    },
+    {
+      "resource": "resources/res/spine/great",
+      "file": "assets/sprites/resources/res/spine/great.png",
+      "name": "great",
+      "rect": [
+        2,
+        2,
+        629,
+        106
+      ],
+      "originalSize": [
+        633,
+        110
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "ca100300-1f14-4bb4-a80a-625a83a2a44e",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "1a1f9583eb41130dc1b73230d15a2b6a9f80d04e0000d3b3cba2f9a7ab2f8116"
+    },
+    {
+      "resource": "resources/resources/ab-test/auxiliary-area/spine/dabian",
+      "file": "assets/sprites/resources/resources/ab-test/auxiliary-area/spine/dabian.png",
+      "name": "dabian",
+      "rect": [
+        2,
+        2,
+        221,
+        84
+      ],
+      "originalSize": [
+        225,
+        88
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "37ef6a74-0e87-4e1c-b4b8-f03dab07c2af",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "497af9c40aa7548df73f052af981956344d27188dc37a9a650b3520e11d07172"
+    },
+    {
+      "resource": "resources/particle/encourageTip/最好",
+      "file": "assets/sprites/resources/particle/encourageTip/最好.png",
+      "name": "最好",
+      "rect": [
+        6,
+        6,
+        100,
+        54
+      ],
+      "originalSize": [
+        112,
+        67
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "acfff54b-4b0e-49ca-bb99-4fb544132df5",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "f08842c946a9342735687aca9a847d634d131a3804452f5bfc457f8345b65503"
+    },
+    {
+      "resource": "resources/particle/comboo/block_effect",
+      "file": "assets/sprites/resources/particle/comboo/block_effect.png",
+      "name": "block_effect",
+      "rect": [
+        2,
+        2,
+        503,
+        74
+      ],
+      "originalSize": [
+        507,
+        78
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "d3478ffb-32e1-46bc-8abd-b224c32cf3d8",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "e7745af4b145787b8615eb36dd6e8bb946c7741abd293857e759782130290e1b"
+    },
+    {
+      "resource": "resources/particle/blockTail/flash4",
+      "file": "assets/sprites/resources/particle/blockTail/flash4.png",
+      "name": "flash4",
+      "rect": [
+        3,
+        3,
+        64,
+        64
+      ],
+      "originalSize": [
+        64,
+        64
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "182de51c4",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/game-effects-bundle/import/03/03a9bc743.63118.json",
+      "source_sha256": "f398a36b8c9b30fbcfc5b33e1c61c9d64384d991a3248bf2d2b0c746e4e13654"
+    },
+    {
+      "resource": "block/daily/block_7",
+      "file": "assets/sprites/block/daily/block_7.png",
+      "name": "block_7",
+      "rect": [
+        15,
+        12,
+        94,
+        96
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "ba36c6cd-98ce-4519-ac59-13e08c755f76",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/86/86fe43a4-dfe1-4862-970a-83b81ea39869.038f7.json",
+      "source_sha256": "2c400353f028c85c06124a92a1873df51c275e2b97674bdb13076e62e58855a8"
+    },
+    {
+      "resource": "block/daily/block_6",
+      "file": "assets/sprites/block/daily/block_6.png",
+      "name": "block_6",
+      "rect": [
+        15,
+        14,
+        87,
+        96
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "4fac48d1-ba51-4a13-a98d-7857fee383aa",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/95/95d1303a-1923-4abe-92b6-e380b9c3b64a.e5fc5.json",
+      "source_sha256": "8a8e04639dbe30d4a8a3e336816f4bd1452c89c2493e4c6b07f8019eb0dd8777"
+    },
+    {
+      "resource": "common/icon/big-world/3",
+      "file": "assets/sprites/common/icon/big-world/3.png",
+      "name": "3",
+      "rect": [
+        159,
+        3,
+        148,
+        114
+      ],
+      "originalSize": [
+        177,
+        154
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0a/0a294b3f5.c86a6.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "common/icon/big-world/5",
+      "file": "assets/sprites/common/icon/big-world/5.png",
+      "name": "5",
+      "rect": [
+        416,
+        387,
+        126,
+        115
+      ],
+      "originalSize": [
+        177,
+        154
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0a/0a294b3f5.c86a6.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "common/icon/big-world/6",
+      "file": "assets/sprites/common/icon/big-world/6.png",
+      "name": "6",
+      "rect": [
+        3,
+        3,
+        150,
+        109
+      ],
+      "originalSize": [
+        177,
+        154
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0a/0a294b3f5.c86a6.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "common/icon/big-world/7",
+      "file": "assets/sprites/common/icon/big-world/7.png",
+      "name": "7",
+      "rect": [
+        280,
+        358,
+        130,
+        106
+      ],
+      "originalSize": [
+        177,
+        154
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0a/0a294b3f5.c86a6.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "common/icon/big-world/2",
+      "file": "assets/sprites/common/icon/big-world/2.png",
+      "name": "2",
+      "rect": [
+        141,
+        437,
+        129,
+        115
+      ],
+      "originalSize": [
+        177,
+        154
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0a/0a294b3f5.c86a6.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "common/icon/big-world/1",
+      "file": "assets/sprites/common/icon/big-world/1.png",
+      "name": "1",
+      "rect": [
+        276,
+        470,
+        126,
+        114
+      ],
+      "originalSize": [
+        177,
+        154
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0a/0a294b3f5.c86a6.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "common/icon/big-world/4",
+      "file": "assets/sprites/common/icon/big-world/4.png",
+      "name": "4",
+      "rect": [
+        138,
+        558,
+        126,
+        106
+      ],
+      "originalSize": [
+        177,
+        154
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0a/0a294b3f5.c86a6.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "block/daily/block_8",
+      "file": "assets/sprites/block/daily/block_8.png",
+      "name": "block_8",
+      "rect": [
+        13,
+        14,
+        94,
+        95
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "2866503c-5568-44df-9a03-04e88b1e6aab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/1a/1a77d12e-5b4d-4015-bee3-9c28d47aa03d.1267d.json",
+      "source_sha256": "c6821a39d4087ab8a8d0c6a6b105bb187e52ba2a598e5c057a66edaf83669cb9"
+    },
+    {
+      "resource": "common/icon/play-play/2",
+      "file": "assets/sprites/common/icon/play-play/2.png",
+      "name": "2",
+      "rect": [
+        3,
+        609,
+        126,
+        95
+      ],
+      "originalSize": [
+        152,
+        119
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/09/09467f485.ac76c.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "common/icon/play-play/1",
+      "file": "assets/sprites/common/icon/play-play/1.png",
+      "name": "1",
+      "rect": [
+        367,
+        811,
+        108,
+        95
+      ],
+      "originalSize": [
+        152,
+        119
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/09/09467f485.ac76c.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "common/icon/play-play/3",
+      "file": "assets/sprites/common/icon/play-play/3.png",
+      "name": "3",
+      "rect": [
+        224,
+        914,
+        109,
+        106
+      ],
+      "originalSize": [
+        152,
+        119
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/09/09467f485.ac76c.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "common/icon/play-play/5",
+      "file": "assets/sprites/common/icon/play-play/5.png",
+      "name": "5",
+      "rect": [
+        155,
+        229,
+        134,
+        95
+      ],
+      "originalSize": [
+        152,
+        119
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/09/09467f485.ac76c.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "common/icon/play-play/6",
+      "file": "assets/sprites/common/icon/play-play/6.png",
+      "name": "6",
+      "rect": [
+        400,
+        632,
+        116,
+        99
+      ],
+      "originalSize": [
+        152,
+        119
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/09/09467f485.ac76c.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "common/icon/play-play/4",
+      "file": "assets/sprites/common/icon/play-play/4.png",
+      "name": "4",
+      "rect": [
+        3,
+        710,
+        120,
+        115
+      ],
+      "originalSize": [
+        152,
+        119
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/09/09467f485.ac76c.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "block/daily/block_9",
+      "file": "assets/sprites/block/daily/block_9.png",
+      "name": "block_9",
+      "rect": [
+        13,
+        12,
+        94,
+        97
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "748d6b2c-4503-4a83-9ec9-37260cbc01fa",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/d8/d80f3b47-04da-4466-a808-f4a9f0e5aa6b.2691b.json",
+      "source_sha256": "58d48335c5278a669d82606bd6685139ef5795bad099e4810094be3edf691625"
+    },
+    {
+      "resource": "common/icon/menu-icon",
+      "file": "assets/sprites/common/icon/menu-icon.png",
+      "name": "menu-icon",
+      "rect": [
+        248,
+        811,
+        97,
+        113
+      ],
+      "originalSize": [
+        97,
+        113
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "136fa0e39",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/15/1598962e-0499-4067-bce2-f2557026b944.2ed02.json",
+      "source_sha256": "9ffe600ab2f5983f28a968a5514cbb6af68344be073b10c8d195e18c34cd5f75"
+    },
+    {
+      "resource": "resources/x",
+      "file": "assets/sprites/resources/x.png",
+      "name": "x",
+      "rect": [
+        762,
+        774,
+        30,
+        30
+      ],
+      "originalSize": [
+        30,
+        30
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "1467aabb7",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/c3/c3bd6f83-9069-4b62-b34a-64324fd34fe2.8608f.json",
+      "source_sha256": "2e7e9ce97927423ae59a3911045f494489f06eedf094454c59636324c0767703"
+    },
+    {
+      "resource": "block/daily/block_10",
+      "file": "assets/sprites/block/daily/block_10.png",
+      "name": "block_10",
+      "rect": [
+        29,
+        12,
+        62,
+        96
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "b7668089-e879-48fe-8389-9104dd3f93df",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/32/32a27af2-3d88-4cf6-b4a2-ca1443c4f3c6.77bfb.json",
+      "source_sha256": "05816c5786e74f04589ace344cc6820a9fa610aecbcbc5b2d468fb52466681e4"
+    },
+    {
+      "resource": "block/daily/block_11",
+      "file": "assets/sprites/block/daily/block_11.png",
+      "name": "block_11",
+      "rect": [
+        12,
+        15,
+        96,
+        95
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "f854438e-5ff9-4598-ae3b-9bbf9b27f516",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0f/0f627908b.0c4f6.json",
+      "source_sha256": "103c99b14c51e27aba60c302159f9ed64bde725910159d799bb769c4d5526f27"
+    },
+    {
+      "resource": "block/daily/block_12",
+      "file": "assets/sprites/block/daily/block_12.png",
+      "name": "block_12",
+      "rect": [
+        17,
+        10,
+        88,
+        100
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "77b2cb1a-41dc-4f10-a6a3-2fc37996ca7d",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/52/52f42d3f-cdf5-4446-9a57-6c9917811c8f.8ce0c.json",
+      "source_sha256": "dbd3c6341ea106afaa173f0f329daa566980189f4bec0aa7e811f0cbe125f3ce"
+    },
+    {
+      "resource": "block/daily/block_13",
+      "file": "assets/sprites/block/daily/block_13.png",
+      "name": "block_13",
+      "rect": [
+        12,
+        18,
+        96,
+        86
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "fb61edf4-141f-4f35-a808-fd6d613178a5",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/4d/4d908ac2-e64c-4108-b069-95f5cfa92246.a658e.json",
+      "source_sha256": "3f020eb06e2430604db5d399344f06f790c7d8b17601deb22ccd1dd14783e46a"
+    },
+    {
+      "resource": "block/daily/block_14",
+      "file": "assets/sprites/block/daily/block_14.png",
+      "name": "block_14",
+      "rect": [
+        16,
+        10,
+        86,
+        105
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "7990979d-37c9-46d6-8156-6a59262e3f51",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/ff/ff23e274-e6fe-4d87-b0d6-5a5c857d6411.d0439.json",
+      "source_sha256": "12833247f4b18d578195811ddb704a735862a76ab20841113db6fe62f27537c1"
+    },
+    {
+      "resource": "block/daily/block_15",
+      "file": "assets/sprites/block/daily/block_15.png",
+      "name": "block_15",
+      "rect": [
+        13,
+        15,
+        93,
+        92
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "7d8e3906-c907-4da5-a5ad-92adf805cd1b",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/e2/e2158a8c-b32f-4e03-bec2-bc7c2e2cb44d.c30a0.json",
+      "source_sha256": "e79276cd5d3cb1962d5e8e0138601240a74570953e6dce4872499e2b82c303fc"
+    },
+    {
+      "resource": "block/daily/block_16",
+      "file": "assets/sprites/block/daily/block_16.png",
+      "name": "block_16",
+      "rect": [
+        22,
+        8,
+        74,
+        104
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "b572abf0-3b85-463c-9a3b-e0158b143939",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/82/8272770c-a9b8-4ec4-9670-18cacc9c9dbf.d495c.json",
+      "source_sha256": "25d0aeb937be1e24b058e1408c1ec362dfa2b2bf6d2d020e3cb7ece4aacf115a"
+    },
+    {
+      "resource": "common/font/rainbow-bit/back/9",
+      "file": "assets/sprites/common/font/rainbow-bit/back/9.png",
+      "name": "9",
+      "rect": [
+        3,
+        407,
+        114,
+        146
+      ],
+      "originalSize": [
+        147,
+        160
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "150be2eab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/1e/1e363a1c-e106-4867-a1aa-f2afc6ec648d.26fc1.json",
+      "source_sha256": "75cc37857436f709da83f7212f4b1288c7e7184b084742c3f9c67e82522f8639"
+    },
+    {
+      "resource": "common/font/rainbow-bit/back/8",
+      "file": "assets/sprites/common/font/rainbow-bit/back/8.png",
+      "name": "8",
+      "rect": [
+        3,
+        3,
+        119,
+        149
+      ],
+      "originalSize": [
+        147,
+        160
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "150be2eab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/90/900a3980-723b-4075-b5d5-1d2c210e4e58.0e8cb.json",
+      "source_sha256": "75cc37857436f709da83f7212f4b1288c7e7184b084742c3f9c67e82522f8639"
+    },
+    {
+      "resource": "common/font/rainbow-bit/back/7",
+      "file": "assets/sprites/common/font/rainbow-bit/back/7.png",
+      "name": "7",
+      "rect": [
+        155,
+        528,
+        125,
+        143
+      ],
+      "originalSize": [
+        147,
+        160
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "150be2eab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/7c/7c47638e-9b48-4fec-8e7b-3057a8841c29.c4008.json",
+      "source_sha256": "75cc37857436f709da83f7212f4b1288c7e7184b084742c3f9c67e82522f8639"
+    },
+    {
+      "resource": "common/font/rainbow-bit/back/6",
+      "file": "assets/sprites/common/font/rainbow-bit/back/6.png",
+      "name": "6",
+      "rect": [
+        3,
+        527,
+        114,
+        146
+      ],
+      "originalSize": [
+        147,
+        160
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "150be2eab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/a7/a7cbc452-a669-4934-b34c-305f86b7dda7.5c38c.json",
+      "source_sha256": "75cc37857436f709da83f7212f4b1288c7e7184b084742c3f9c67e82522f8639"
+    },
+    {
+      "resource": "common/font/rainbow-bit/back/5",
+      "file": "assets/sprites/common/font/rainbow-bit/back/5.png",
+      "name": "5",
+      "rect": [
+        156,
+        278,
+        120,
+        146
+      ],
+      "originalSize": [
+        147,
+        160
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "150be2eab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/fa/fa25f22e-2bc8-463f-b357-e60478ddee8e.0ded2.json",
+      "source_sha256": "75cc37857436f709da83f7212f4b1288c7e7184b084742c3f9c67e82522f8639"
+    },
+    {
+      "resource": "common/font/rainbow-bit/back/3",
+      "file": "assets/sprites/common/font/rainbow-bit/back/3.png",
+      "name": "3",
+      "rect": [
+        156,
+        145,
+        127,
+        147
+      ],
+      "originalSize": [
+        147,
+        160
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "150be2eab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/9c/9c16fc5d-a6bc-4402-8b5f-68d3cd5b14f1.b1ea2.json",
+      "source_sha256": "75cc37857436f709da83f7212f4b1288c7e7184b084742c3f9c67e82522f8639"
+    },
+    {
+      "resource": "common/font/rainbow-bit/back/4",
+      "file": "assets/sprites/common/font/rainbow-bit/back/4.png",
+      "name": "4",
+      "rect": [
+        156,
+        404,
+        118,
+        146
+      ],
+      "originalSize": [
+        147,
+        160
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "150be2eab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/7a/7a42316b-79fa-4173-9a46-149cee7e9faa.bf5a1.json",
+      "source_sha256": "75cc37857436f709da83f7212f4b1288c7e7184b084742c3f9c67e82522f8639"
+    },
+    {
+      "resource": "common/font/rainbow-bit/back/2",
+      "file": "assets/sprites/common/font/rainbow-bit/back/2.png",
+      "name": "2",
+      "rect": [
+        3,
+        277,
+        124,
+        147
+      ],
+      "originalSize": [
+        147,
+        160
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "150be2eab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/77/7747f7a2-8bd2-43df-b1e4-68692fbf7d17.50e09.json",
+      "source_sha256": "75cc37857436f709da83f7212f4b1288c7e7184b084742c3f9c67e82522f8639"
+    },
+    {
+      "resource": "common/font/rainbow-bit/back/1",
+      "file": "assets/sprites/common/font/rainbow-bit/back/1.png",
+      "name": "1",
+      "rect": [
+        3,
+        647,
+        87,
+        143
+      ],
+      "originalSize": [
+        147,
+        160
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "150be2eab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0b/0b50e493-ae79-430c-acc6-520579a4fb85.4d1dc.json",
+      "source_sha256": "75cc37857436f709da83f7212f4b1288c7e7184b084742c3f9c67e82522f8639"
+    },
+    {
+      "resource": "common/font/rainbow-bit/back/0",
+      "file": "assets/sprites/common/font/rainbow-bit/back/0.png",
+      "name": "0",
+      "rect": [
+        158,
+        3,
+        136,
+        148
+      ],
+      "originalSize": [
+        147,
+        160
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "150be2eab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/e1/e1908806-1a36-40fe-93bb-65ffc1ce5ee3.09745.json",
+      "source_sha256": "75cc37857436f709da83f7212f4b1288c7e7184b084742c3f9c67e82522f8639"
+    },
+    {
+      "resource": "common/font/rainbow-bit/front/9",
+      "file": "assets/sprites/common/font/rainbow-bit/front/9.png",
+      "name": "9",
+      "rect": [
+        309,
+        273,
+        73,
+        106
+      ],
+      "originalSize": [
+        75,
+        160
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "150be2eab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/e5/e52e38c6-0805-4752-97e9-343a53db1b6e.38fc8.json",
+      "source_sha256": "75cc37857436f709da83f7212f4b1288c7e7184b084742c3f9c67e82522f8639"
+    },
+    {
+      "resource": "common/font/rainbow-bit/front/8",
+      "file": "assets/sprites/common/font/rainbow-bit/front/8.png",
+      "name": "8",
+      "rect": [
+        3,
+        740,
+        77,
+        108
+      ],
+      "originalSize": [
+        79,
+        160
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "150be2eab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/f4/f4903609-f626-4564-85c2-9c3997d3334d.0e815.json",
+      "source_sha256": "75cc37857436f709da83f7212f4b1288c7e7184b084742c3f9c67e82522f8639"
+    },
+    {
+      "resource": "common/font/rainbow-bit/front/7",
+      "file": "assets/sprites/common/font/rainbow-bit/front/7.png",
+      "name": "7",
+      "rect": [
+        206,
+        903,
+        84,
+        103
+      ],
+      "originalSize": [
+        85,
+        160
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "150be2eab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/3a/3a64c4d2-eebf-4699-873c-081a751582d2.e7f9a.json",
+      "source_sha256": "75cc37857436f709da83f7212f4b1288c7e7184b084742c3f9c67e82522f8639"
+    },
+    {
+      "resource": "common/font/rainbow-bit/front/6",
+      "file": "assets/sprites/common/font/rainbow-bit/front/6.png",
+      "name": "6",
+      "rect": [
+        309,
+        162,
+        74,
+        105
+      ],
+      "originalSize": [
+        75,
+        160
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "150be2eab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/b0/b0919ae7-6220-458a-8461-ffbb3e16ba40.4422e.json",
+      "source_sha256": "75cc37857436f709da83f7212f4b1288c7e7184b084742c3f9c67e82522f8639"
+    },
+    {
+      "resource": "common/font/rainbow-bit/front/5",
+      "file": "assets/sprites/common/font/rainbow-bit/front/5.png",
+      "name": "5",
+      "rect": [
+        304,
+        528,
+        79,
+        104
+      ],
+      "originalSize": [
+        79,
+        160
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "150be2eab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/15/1515ee0b-d2a2-4391-b27d-2e85318f8b65.6f347.json",
+      "source_sha256": "75cc37857436f709da83f7212f4b1288c7e7184b084742c3f9c67e82522f8639"
+    },
+    {
+      "resource": "common/font/rainbow-bit/front/4",
+      "file": "assets/sprites/common/font/rainbow-bit/front/4.png",
+      "name": "4",
+      "rect": [
+        304,
+        638,
+        78,
+        106
+      ],
+      "originalSize": [
+        79,
+        160
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "150be2eab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/bb/bb77ea37-ef79-43bd-be45-f98850ddcb21.e90b7.json",
+      "source_sha256": "75cc37857436f709da83f7212f4b1288c7e7184b084742c3f9c67e82522f8639"
+    },
+    {
+      "resource": "common/font/rainbow-bit/front/3",
+      "file": "assets/sprites/common/font/rainbow-bit/front/3.png",
+      "name": "3",
+      "rect": [
+        3,
+        924,
+        87,
+        106
+      ],
+      "originalSize": [
+        87,
+        160
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "150be2eab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/bb/bb58139c-9e9c-4c6c-90dd-c350acf3af93.c931f.json",
+      "source_sha256": "75cc37857436f709da83f7212f4b1288c7e7184b084742c3f9c67e82522f8639"
+    },
+    {
+      "resource": "common/font/rainbow-bit/front/2",
+      "file": "assets/sprites/common/font/rainbow-bit/front/2.png",
+      "name": "2",
+      "rect": [
+        116,
+        903,
+        84,
+        106
+      ],
+      "originalSize": [
+        85,
+        160
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "150be2eab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/51/51a7a387-207e-4f49-893f-09e48d58eb3a.707c7.json",
+      "source_sha256": "75cc37857436f709da83f7212f4b1288c7e7184b084742c3f9c67e82522f8639"
+    },
+    {
+      "resource": "common/font/rainbow-bit/front/1",
+      "file": "assets/sprites/common/font/rainbow-bit/front/1.png",
+      "name": "1",
+      "rect": [
+        312,
+        3,
+        46,
+        103
+      ],
+      "originalSize": [
+        47,
+        160
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "150be2eab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/57/57426569-c13d-41fd-8fb3-be8cbc96e0fc.9eaf2.json",
+      "source_sha256": "75cc37857436f709da83f7212f4b1288c7e7184b084742c3f9c67e82522f8639"
+    },
+    {
+      "resource": "common/font/rainbow-bit/front/0",
+      "file": "assets/sprites/common/font/rainbow-bit/front/0.png",
+      "name": "0",
+      "rect": [
+        3,
+        823,
+        95,
+        107
+      ],
+      "originalSize": [
+        95,
+        160
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "150be2eab",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/3b/3b7213de-488b-4f0c-8bc7-0d8721deb8d0.e886e.json",
+      "source_sha256": "75cc37857436f709da83f7212f4b1288c7e7184b084742c3f9c67e82522f8639"
+    },
+    {
+      "resource": "resources/particle/caidai/黄彩带",
+      "file": "assets/sprites/resources/particle/caidai/黄彩带.png",
+      "name": "黄彩带",
+      "rect": [
+        3,
+        49,
+        16,
+        9
+      ],
+      "originalSize": [
+        16,
+        9
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "18bb45d50",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/shared-effects-bundle/import/0e/0ea4bac24.8affc.json",
+      "source_sha256": "5ecae4d8b96011012ce16047458ad3f6147061ba51a30a8db18fe2560f647219"
+    },
+    {
+      "resource": "resources/particle/smoke/smoke2",
+      "file": "assets/sprites/resources/particle/smoke/smoke2.png",
+      "name": "smoke2",
+      "rect": [
+        0,
+        0,
+        128,
+        128
+      ],
+      "originalSize": [
+        128,
+        128
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "3f62bb33-0720-4369-b147-33c010accb62",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/shared-effects-bundle/import/0e/0ea4bac24.8affc.json",
+      "source_sha256": "3863fd1a767e0d3c39df6f8ecee1e11c0b7e5600eff61738c7bce59a5cb5496a"
+    },
+    {
+      "resource": "resources/particle/randomTail/flash",
+      "file": "assets/sprites/resources/particle/randomTail/flash.png",
+      "name": "flash",
+      "rect": [
+        0,
+        0,
+        73,
+        73
+      ],
+      "originalSize": [
+        73,
+        73
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "118d4d54-d313-4f52-b49f-593effa13423",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/shared-effects-bundle/import/0e/0ea4bac24.8affc.json",
+      "source_sha256": "d2a4e8267539956dc5acc0561580596139d38c2a7fe15b9bb6edab6aeb14331e"
+    },
+    {
+      "resource": "resources/particle/caidai/蓝彩带",
+      "file": "assets/sprites/resources/particle/caidai/蓝彩带.png",
+      "name": "蓝彩带",
+      "rect": [
+        3,
+        3,
+        16,
+        21
+      ],
+      "originalSize": [
+        16,
+        21
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "18bb45d50",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/shared-effects-bundle/import/0e/0ea4bac24.8affc.json",
+      "source_sha256": "5ecae4d8b96011012ce16047458ad3f6147061ba51a30a8db18fe2560f647219"
+    },
+    {
+      "resource": "resources/particle/caidai/粉彩带",
+      "file": "assets/sprites/resources/particle/caidai/粉彩带.png",
+      "name": "粉彩带",
+      "rect": [
+        3,
+        30,
+        13,
+        14
+      ],
+      "originalSize": [
+        13,
+        14
+      ],
+      "rotated": true,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "18bb45d50",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/shared-effects-bundle/import/0e/0ea4bac24.8affc.json",
+      "source_sha256": "5ecae4d8b96011012ce16047458ad3f6147061ba51a30a8db18fe2560f647219"
+    },
+    {
+      "resource": "experience/main-btn-image/礼盒3@2x",
+      "file": "assets/sprites/experience/main-btn-image/礼盒3@2x.png",
+      "name": "礼盒3@2x",
+      "rect": [
+        0,
+        0,
+        69,
+        75
+      ],
+      "originalSize": [
+        69,
+        75
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "fbae6ee7-4379-4464-b727-7574723fd19a",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/09/097f85f6f.ce009.json",
+      "source_sha256": "0ba09c221f96a04119b4c3b1850c02a2afab6f704b124d83ad8c6ce3025d9474"
+    },
+    {
+      "resource": "experience/main-btn-image/进度条2@2x",
+      "file": "assets/sprites/experience/main-btn-image/进度条2@2x.png",
+      "name": "进度条2@2x",
+      "rect": [
+        0,
+        0,
+        60,
+        36
+      ],
+      "originalSize": [
+        60,
+        36
+      ],
+      "rotated": false,
+      "capInsets": [
+        28,
+        0,
+        28,
+        0
+      ],
+      "texture": "a1a663bc-b384-40e0-8599-98d122bff38a",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/09/097f85f6f.ce009.json",
+      "source_sha256": "c5f6e0e5058477ad6a22d6381334ceb9d5e45924d6f1f5c0e944ecaa5b2c8916"
+    },
+    {
+      "resource": "experience/main-btn-image/礼盒1@2x",
+      "file": "assets/sprites/experience/main-btn-image/礼盒1@2x.png",
+      "name": "礼盒1@2x",
+      "rect": [
+        0,
+        0,
+        69,
+        75
+      ],
+      "originalSize": [
+        69,
+        75
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "cbf4a38a-5c11-475a-9fdc-32a352a298af",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/09/097f85f6f.ce009.json",
+      "source_sha256": "c3d0843a638b1518ef1e619291ebaa8326b747e184754cd2fcae2b22003d39f9"
+    },
+    {
+      "resource": "experience/main-btn-image/进度条1@2x",
+      "file": "assets/sprites/experience/main-btn-image/进度条1@2x.png",
+      "name": "进度条1@2x",
+      "rect": [
+        0,
+        0,
+        68,
+        44
+      ],
+      "originalSize": [
+        68,
+        44
+      ],
+      "rotated": false,
+      "capInsets": [
+        32,
+        0,
+        31,
+        0
+      ],
+      "texture": "65cf437e-95fd-408a-8b84-ec336aaf4e4f",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/09/097f85f6f.ce009.json",
+      "source_sha256": "4dc598ea48de2bc568f213fadf466c5dc4f91fef3c49fe7a54d079f6ca4705a9"
+    },
+    {
+      "resource": "experience/main-btn-image/red_dot",
+      "file": "assets/sprites/experience/main-btn-image/red_dot.png",
+      "name": "red_dot",
+      "rect": [
+        0,
+        0,
+        24,
+        24
+      ],
+      "originalSize": [
+        24,
+        24
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "08d0076e-ecec-4b69-824f-bbccac66a29a",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/09/097f85f6f.ce009.json",
+      "source_sha256": "b1c49d56264d0153a113291c13a1ecde4759a8d4714a5152455fb41b3183988b"
+    },
+    {
+      "resource": "block/daily/block_bg_change",
+      "file": "assets/sprites/block/daily/block_bg_change.png",
+      "name": "block_bg_change",
+      "rect": [
+        0,
+        0,
+        120,
+        135
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "da5c259a-8289-4074-a152-4c829ff8c21d",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/72/7286a453-f5aa-49d0-b5c2-a1b9a091b58f.649c5.json",
+      "source_sha256": "9f6ec880790ab6b8759940aa5b4136f7dd4eb703ab04ffb66e8c778875e0a972"
+    },
+    {
+      "resource": "block/daily/block_bg_top",
+      "file": "assets/sprites/block/daily/block_bg_top.png",
+      "name": "block_bg_top",
+      "rect": [
+        0,
+        0,
+        120,
+        121
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "09effa85-30e4-4781-b630-5c3101b8a2e3",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/c6/c64a96d1-02e9-4f6e-8f0f-84f180744bae.48177.json",
+      "source_sha256": "41a5a803841e9c3e5294be08b7c7d64431ffa80217f00872beb1357f4d07815d"
+    },
+    {
+      "resource": "block/daily/block_bg",
+      "file": "assets/sprites/block/daily/block_bg.png",
+      "name": "block_bg",
+      "rect": [
+        0,
+        0,
+        120,
+        135
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "3ae56e33-4a8b-4603-9885-da36192da139",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/0e/0ee62fc0-9c59-47ac-9fc2-b5618e170ab1.1368f.json",
+      "source_sha256": "006fcb3475a1f47751c6304ba06780adc94db24637bfe93d5f9381e33adccd6b"
+    },
+    {
+      "resource": "experience/main-btn-image/铃铛 拷贝 4@2x",
+      "file": "assets/sprites/experience/main-btn-image/铃铛 拷贝 4@2x.png",
+      "name": "铃铛 拷贝 4@2x",
+      "rect": [
+        0,
+        0,
+        53,
+        49
+      ],
+      "originalSize": [
+        53,
+        49
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "c22aa396-72fb-4be5-a27d-4675ffb7832d",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/36/36fc6886-b964-4d18-8018-d30a30a7b896.056a7.json",
+      "source_sha256": "e2783131693a154357641c8b7afe7fd59b716f03bd1a883192dbaded00b40491"
+    },
+    {
+      "resource": "block/daily/gold_pro",
+      "file": "assets/sprites/block/daily/gold_pro.png",
+      "name": "gold_pro",
+      "rect": [
+        0,
+        0,
+        14,
+        14
+      ],
+      "originalSize": [
+        14,
+        14
+      ],
+      "rotated": false,
+      "capInsets": [
+        5,
+        6,
+        5,
+        6
+      ],
+      "texture": "5e808dd6-8cc8-4281-8e8d-b730be91500e",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/7f/7fc79a8e-2a48-4f76-b32c-5105db7c0a36.4014b.json",
+      "source_sha256": "5b6dfca703755ccb286765fb86c4255d37c2db4e6ad20ad258ae91ddadb0c3ca"
+    },
+    {
+      "resource": "block/daily/gold_line",
+      "file": "assets/sprites/block/daily/gold_line.png",
+      "name": "gold_line",
+      "rect": [
+        0,
+        0,
+        102,
+        2
+      ],
+      "originalSize": [
+        102,
+        2
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "cb9c5c1e-a509-4a32-98e6-3ad26d38e0ec",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/37/37ed9189-12a6-4582-a15f-cfe2092cf827.80e05.json",
+      "source_sha256": "d7f92a43842086d44fc5c25c91460061325b476eb75a38dd0808dc5e81b62dfe"
+    },
+    {
+      "resource": "block/daily/cake0",
+      "file": "assets/sprites/block/daily/cake0.png",
+      "name": "cake0",
+      "rect": [
+        0,
+        0,
+        120,
+        135
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "37d46f15-6369-4d82-90d7-9de1a1e9079a",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/dc/dc43e9af-ed19-4449-bf70-e437587e7ec1.eb58c.json",
+      "source_sha256": "28b2726a831cc5c1372415ab9426efd7dac49c506ac304bb8292ee97a19bec8f"
+    },
+    {
+      "resource": "block/daily/cake1",
+      "file": "assets/sprites/block/daily/cake1.png",
+      "name": "cake1",
+      "rect": [
+        0,
+        0,
+        120,
+        135
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "96be8ade-312b-49c9-8846-c5793ed3ec35",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/51/5110f884-e43a-4c8f-84ec-943f6258633a.b4b8c.json",
+      "source_sha256": "59954d126c08792f9e88dce2150d5a36e4fee0c32f29607e93552bd9087d7f5a"
+    },
+    {
+      "resource": "common/image/pop/small-white-rect",
+      "file": "assets/sprites/common/image/pop/small-white-rect.png",
+      "name": "small-white-rect",
+      "rect": [
+        752,
+        165,
+        10,
+        10
+      ],
+      "originalSize": [
+        10,
+        10
+      ],
+      "rotated": false,
+      "capInsets": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "texture": "15f5d8b1a",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/9c/9c88d927-0ef6-4bb0-bc0c-58a41cc54379.7e39a.json",
+      "source_sha256": "14ebf996d372fd2d35389524ca33d98a4b11a129689322c7b0516861c19f3a4b"
+    },
+    {
+      "resource": "block/daily/cake2",
+      "file": "assets/sprites/block/daily/cake2.png",
+      "name": "cake2",
+      "rect": [
+        0,
+        0,
+        120,
+        135
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "3ada41d2-0b8d-4b2d-9df5-6b86336bc78a",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/50/50ce3129-0b6d-4b1f-abaf-4d30f14106e7.c16d8.json",
+      "source_sha256": "038f82e35dee13a84fa9e8ed4eb32a26605901e0437ab664694468bbce391b18"
+    },
+    {
+      "resource": "block/daily/cake3",
+      "file": "assets/sprites/block/daily/cake3.png",
+      "name": "cake3",
+      "rect": [
+        0,
+        0,
+        120,
+        135
+      ],
+      "originalSize": [
+        120,
+        135
+      ],
+      "rotated": false,
+      "capInsets": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "texture": "a6ecfea0-1713-4d6f-b270-7b50cbdf84a9",
+      "source": "https://cat-match-static.easygame2021.com/catMatch/sheep_wx/remote/resources/import/9e/9eedcae3-7d64-45cc-875a-7b2eeab8ed2e.d4a6f.json",
+      "source_sha256": "7cf367613a8892878a6c3a862c6eafd3d8543b4a02bca64ad064153171f5f0a4"
+    }
+  ],
+  "missing": [
+    {
+      "name": "egg",
+      "texture": "f1fa421b-481f-46e2-a388-f879706e1e8a"
+    },
+    {
+      "name": "BG_up@2x",
+      "texture": "3b2b5dee-61e4-49a1-b2b4-401a1cae7d2d"
+    },
+    {
+      "name": "cup",
+      "texture": "5643fe49-da48-4fa8-be17-34d1b9d94123"
+    },
+    {
+      "name": "sky2",
+      "texture": "0fb3033b-43c7-4f19-aef2-70bb7e462953"
+    },
+    {
+      "name": "Cake_top",
+      "texture": "0cb71cb8-2985-47b1-8c41-057018eeaa83"
+    },
+    {
+      "name": "sky1",
+      "texture": "9844b13f-32db-450b-a164-7aa69c4f1997"
+    },
+    {
+      "name": "Cake_middle2",
+      "texture": "c375b4d0-5aa2-4357-a4c2-d68179a95b7d"
+    },
+    {
+      "name": "Balloon2@2x",
+      "texture": "5eb0d806-00ee-48b6-946a-31b3222885ad"
+    },
+    {
+      "name": "Handle@2x",
+      "texture": "ac2c251a-cd0c-4d80-9ae4-66102ca6f85c"
+    },
+    {
+      "name": "tablecloth@2x",
+      "texture": "c85a0897-3691-4caf-b85e-7b155e9489da"
+    },
+    {
+      "name": "cloud1@2x",
+      "texture": "5bb0912b-2953-412f-933a-34a034cfed19"
+    },
+    {
+      "name": "Balloon1@2x",
+      "texture": "90940fe1-5b84-45c8-a3b2-af88bfd68ef8"
+    },
+    {
+      "name": "Balloon4@2x",
+      "texture": "11e3dfdf-3e4b-479c-b8ce-32b39d9d42de"
+    },
+    {
+      "name": "Cake_middle1",
+      "texture": "1e62b29b-a1f8-4163-83ef-3077de6915c8"
+    },
+    {
+      "name": "cloud2@2x",
+      "texture": "1f5e8971-ae17-45f7-b594-fd2335e33bfe"
+    },
+    {
+      "name": "midBg",
+      "texture": "ba492e37-91ac-4451-ae83-aaf378b7200d"
+    },
+    {
+      "name": "window",
+      "texture": "d8d414b3-0c5a-47b7-9307-6d6309482227"
+    },
+    {
+      "name": "biaohuadai",
+      "texture": "513f857e-25d3-4b65-a21b-761c35031562"
+    },
+    {
+      "name": "Balloon3@2x",
+      "texture": "3657f630-08b9-45b1-87df-e61dbe47a0dc"
+    },
+    {
+      "name": "Cake_bottom",
+      "texture": "46cd4bbf-ec52-41fb-987f-9b88038f1dd9"
+    },
+    {
+      "name": "椭圆1",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "270002",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "箭头",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "btn",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "bell_0_l",
+      "texture": "1a8a6735f"
+    },
+    {
+      "name": "x",
+      "texture": "c81743db-cd45-414f-8a9f-789410c83265"
+    },
+    {
+      "name": "rate_1",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "share_1",
+      "texture": "89f233ed-6645-4f76-baca-08d3d2aaa865"
+    },
+    {
+      "name": "270003",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "fuselage",
+      "texture": "b2c609d3-5572-4cd0-aa9b-57165c8907ce"
+    },
+    {
+      "name": "图",
+      "texture": "413a3ba6-e242-46d7-bad6-c78963358c32"
+    },
+    {
+      "name": "glass",
+      "texture": "4b802c88-e95c-4a08-8300-aed693ef9402"
+    },
+    {
+      "name": "bell_icon_1",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "bg",
+      "texture": "8b363dfe-f595-4454-a588-bbdda7a5fa1a"
+    },
+    {
+      "name": "bell_1_l_l",
+      "texture": "1d25a5acf"
+    },
+    {
+      "name": "矩形 840@2x",
+      "texture": "db967349-f397-41d6-90fc-6f0ac9f67045"
+    },
+    {
+      "name": "star_coin",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "flag-got",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "领取",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "bg",
+      "texture": "a1a3d4d9-eb00-4405-a48b-b0e0b288019a"
+    },
+    {
+      "name": "icon",
+      "texture": "9aef63ae-e100-4b41-852f-8ab551861ece"
+    },
+    {
+      "name": "title",
+      "texture": "2c7811a6-30b8-4d6e-8775-b78d4b9b7069"
+    },
+    {
+      "name": "screen",
+      "texture": "b0450bd9-b0a6-441b-a4b4-e399c448b2e9"
+    },
+    {
+      "name": "main_title",
+      "texture": "c626cb08-953f-4a8c-a897-64481f682ca0"
+    },
+    {
+      "name": "blind-box2",
+      "texture": "e95cc7ed-3c3b-4388-b12b-17d8a170ea57"
+    },
+    {
+      "name": "frame_2",
+      "texture": "1a8a6735f"
+    },
+    {
+      "name": "Base1",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "locked_icon",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "yellow-star",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "frame_3",
+      "texture": "0250db41-2e12-41c2-837a-41fe3c86bf12"
+    },
+    {
+      "name": "280153",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "name-bg",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "frame",
+      "texture": "1a8a6735f"
+    },
+    {
+      "name": "bg_bell_count",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "介绍",
+      "texture": "4e08d0ea-69f4-4ff8-984b-ee6568260134"
+    },
+    {
+      "name": "BG",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "frame_4",
+      "texture": "8de98301-349a-4f19-9e2c-f10c0a58c9ff"
+    },
+    {
+      "name": "share_2",
+      "texture": "11340c4e-cf9a-47c3-99ba-7731078f3315"
+    },
+    {
+      "name": "frame_s",
+      "texture": "1a8a6735f"
+    },
+    {
+      "name": "sheep",
+      "texture": "cdff5ca8-2d71-4837-aa35-6a8da959f468"
+    },
+    {
+      "name": "pic_2",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "btn_1",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "bg_title",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "btn-1@2x",
+      "texture": "1df6b2bb-04c7-4306-8b47-fb91f743e3af"
+    },
+    {
+      "name": "Button_Close1",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "mxp",
+      "texture": "c2a1a59a-cca8-480a-ba27-6c9aa13e633d"
+    },
+    {
+      "name": "frame_5",
+      "texture": "822889fc-f6ce-457e-bcae-4e285e45e3d3"
+    },
+    {
+      "name": "椭圆 2",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "bell_icon_m",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "gift_box",
+      "texture": "f7fe4f0d-fd85-4b9e-8488-59a22c27323a"
+    },
+    {
+      "name": "frame_1",
+      "texture": "1a8a6735f"
+    },
+    {
+      "name": "frame_1",
+      "texture": "7cb9f409-63c4-424d-a078-217d56d7b7e6"
+    },
+    {
+      "name": "new-red-dot",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "frame",
+      "texture": "1d25a5acf"
+    },
+    {
+      "name": "btn-r10",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "spot2",
+      "texture": "afe68a8d-1b16-4deb-9a6c-19b9be663b47"
+    },
+    {
+      "name": "preview_bubble_arrow",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "frame_2",
+      "texture": "131a3fec-071b-41b4-8650-254702e3c167"
+    },
+    {
+      "name": "share_4",
+      "texture": "894af746-5461-4adb-b852-194d141b397e"
+    },
+    {
+      "name": "icon_m",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "bell_icon_2",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "pic_1",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "bell_1_l_s",
+      "texture": "1d25a5acf"
+    },
+    {
+      "name": "bg_gray",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "rate_3",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "小箭头",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "share_5",
+      "texture": "082caa3c-ba4b-45ef-bd5e-59e0c443536a"
+    },
+    {
+      "name": "back_btn",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "bell_1_l",
+      "texture": "1a8a6735f"
+    },
+    {
+      "name": "blind-box1",
+      "texture": "a9b6a98a-dc96-4d8b-a143-b9b2a569976b"
+    },
+    {
+      "name": "close",
+      "texture": "af277473-7afc-4316-aefc-a084a048fda1"
+    },
+    {
+      "name": "flag-got-board-2",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "帘子",
+      "texture": "f794aca4-e9cc-4e67-926a-548d863d65a3"
+    },
+    {
+      "name": "flag",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "pangmei_btn",
+      "texture": "1bc7b015-9fef-4949-9623-a7c2ea033201"
+    },
+    {
+      "name": "btn_arrow",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "矩形",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "text-background",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "share_3",
+      "texture": "36aad3de-7c1c-4d48-a9c9-95df7c37d998"
+    },
+    {
+      "name": "chest_1",
+      "texture": "928bf808-2114-48df-ad06-f08ac5d853f0"
+    },
+    {
+      "name": "icon_s",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "title",
+      "texture": "8c2376c9-2f89-42eb-a1b0-52704d3a34cc"
+    },
+    {
+      "name": "bell_0_s",
+      "texture": "1a8a6735f"
+    },
+    {
+      "name": "pic_3",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "bell_0_l_s",
+      "texture": "1d25a5acf"
+    },
+    {
+      "name": "Postcard_5",
+      "texture": "1332b664-2dda-401b-a65b-cd7fcae67638"
+    },
+    {
+      "name": "frame_4",
+      "texture": "1a8a6735f"
+    },
+    {
+      "name": "chest_3",
+      "texture": "ce609066-0c52-4c36-bca2-a84ce3a22b71"
+    },
+    {
+      "name": "progress_fill",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "好友",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "frame_3",
+      "texture": "1a8a6735f"
+    },
+    {
+      "name": "lamp",
+      "texture": "740e2c56-e78b-467f-a769-edb7be9629d4"
+    },
+    {
+      "name": "bell_1_s",
+      "texture": "1a8a6735f"
+    },
+    {
+      "name": "frame_5",
+      "texture": "1a8a6735f"
+    },
+    {
+      "name": "hook-shadow",
+      "texture": "f934a24c-508e-4972-a87d-faf8d8244b75"
+    },
+    {
+      "name": "preview-bubble",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "bg_bell",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "chest_2",
+      "texture": "e7fcb9b6-6789-4601-a81d-92335fc68868"
+    },
+    {
+      "name": "hook",
+      "texture": "ce9a34a2-01b1-4450-aee4-b091e4bb24e8"
+    },
+    {
+      "name": "圆底",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "赠送",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "red_dot",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "270001",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "chest_box",
+      "texture": "bda4edad-562f-420f-8448-16bfdbd2da0b"
+    },
+    {
+      "name": "icon_m",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "small-white-rect",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "了解更多",
+      "texture": "886094ea-612a-420a-9dd8-2df3d1ac4dc6"
+    },
+    {
+      "name": "rule-btn",
+      "texture": "82b90b85-735a-453e-8a45-b3b16f4ee01a"
+    },
+    {
+      "name": "spot1",
+      "texture": "62e01259-df9c-4695-8370-be265c88420f"
+    },
+    {
+      "name": "progress_bg",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "bell_0_l_l",
+      "texture": "1d25a5acf"
+    },
+    {
+      "name": "theme_frame",
+      "texture": "16d989d52"
+    },
+    {
+      "name": "rate_2",
+      "texture": "188fc452a"
+    },
+    {
+      "name": "mine_color_sample_pink",
+      "texture": "10df135c-7546-47f2-a1dd-6b3445d63d7b"
+    },
+    {
+      "name": "intro-register-btn-white",
+      "texture": "26481764-fd73-4bcc-8709-dc8a8c120059"
+    },
+    {
+      "name": "intro-title",
+      "texture": "551f1ece-9d99-4624-8f4e-0ed6f7abc552"
+    },
+    {
+      "name": "intro-hero",
+      "texture": "efb31c7c-bdc4-41b6-a54b-eb3aaad8a6b0"
+    },
+    {
+      "name": "3",
+      "texture": "286c49e0-41f4-4df9-a14d-fed908c4be99"
+    },
+    {
+      "name": "gallery-title",
+      "texture": "2bdb9196-10db-482f-b155-fb744e16794a"
+    },
+    {
+      "name": "intro-step-icon",
+      "texture": "5ebfe6b2-9bdb-4e3e-a24c-4006b75b9e1f"
+    },
+    {
+      "name": "title-bg",
+      "texture": "28773d76-fd1b-4950-9dca-ffc8c5c5dee0"
+    },
+    {
+      "name": "title",
+      "texture": "32cdb3e4-972f-4abf-99eb-57b9ab63a109"
+    },
+    {
+      "name": "intro-register-btn",
+      "texture": "7dccb50e-cbcb-4227-a3bd-340969858807"
+    },
+    {
+      "name": "mine_color_sample_blue",
+      "texture": "71586cef-6419-4458-a820-e04a99b43274"
+    },
+    {
+      "name": "dot-gry",
+      "texture": "70bba6f3-9302-4cf2-ade5-520b896186ee"
+    },
+    {
+      "name": "2",
+      "texture": "db9795c9-f71d-42cc-8327-c4a123d10ff5"
+    },
+    {
+      "name": "line",
+      "texture": "bc83457c-62c6-4085-a51f-0ba7d07ef862"
+    },
+    {
+      "name": "heart",
+      "texture": "bf6161f2-73db-4430-9f9b-838d2b62bdfb"
+    },
+    {
+      "name": "dot",
+      "texture": "ef04a006-912f-45fd-bab7-4f41a075babe"
+    },
+    {
+      "name": "mine_media_badge",
+      "texture": "9e509224-9ea9-4db9-9d9f-d9411c3e2604"
+    },
+    {
+      "name": "mine_stat_view_sheep",
+      "texture": "13732681-fbc9-461b-8c6b-184b3706dc3f"
+    },
+    {
+      "name": "intro-tip-bar",
+      "texture": "42e99ed0-8490-460b-a761-1cfcaaae8c27"
+    },
+    {
+      "name": "gallery-close",
+      "texture": "a5bef92c-e034-468a-aa5b-57b75dc0709d"
+    },
+    {
+      "name": "gallery-button",
+      "texture": "ff79d964-b6c5-45d7-aeeb-81c4332142b5"
+    },
+    {
+      "name": "add",
+      "texture": "b9bfe38b-560f-4d35-9c4b-761eaef1792b"
+    },
+    {
+      "name": "mine_stat_comment_sheep",
+      "texture": "5d7f3e9e-ffb2-4f30-b371-c95c89244344"
+    },
+    {
+      "name": "intro-green",
+      "texture": "54b47505-d508-4c94-964b-5d5971c42a90"
+    },
+    {
+      "name": "comment",
+      "texture": "9a41aad8-4115-4703-a787-0c112a7b8a12"
+    },
+    {
+      "name": "add2",
+      "texture": "ab7027e8-8d6a-4cce-a102-68ccf11f81a1"
+    },
+    {
+      "name": "share",
+      "texture": "6bb17e0b-6de9-48ed-b56e-cb188b561d67"
+    },
+    {
+      "name": "1",
+      "texture": "92504727-3c04-4921-a604-9a1878859a64"
+    },
+    {
+      "name": "intro-agree-box",
+      "texture": "9f36eb8c-16a5-4503-93f7-84b8f2895065"
+    },
+    {
+      "name": "frame",
+      "texture": "4b66ad86-b5fe-413b-8ea9-1225525ad874"
+    },
+    {
+      "name": "x",
+      "texture": "e345c9d4-3291-4397-b10c-dd76d7ab7aa5"
+    },
+    {
+      "name": "mine_selfie_ribbon",
+      "texture": "c63a78d9-2dfa-4798-a90f-efebfd1d35e4"
+    },
+    {
+      "name": "mine_color_sample_green",
+      "texture": "87a72845-f5c2-436d-b86f-98d7ed2002f2"
+    },
+    {
+      "name": "edit-box",
+      "texture": "47861e33-b61d-4e4e-be49-67ae91ae78b6"
+    },
+    {
+      "name": "mine_stat_like_sheep",
+      "texture": "e95e1d5b-9c1e-44ef-93cc-43f8be3f00df"
+    },
+    {
+      "name": "mine_empty_sheep",
+      "texture": "21b760f0-27e5-4cb6-8cb5-d76d8b7b5d72"
+    },
+    {
+      "name": "circle",
+      "texture": "c2520fd6-f3ce-420e-b21a-fced4f6f74d6"
+    },
+    {
+      "name": "Hide",
+      "texture": "d8a55149-e88e-4e24-b3c9-0a5e986795ba"
+    }
+  ]
+}

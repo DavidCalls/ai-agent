@@ -1,0 +1,28 @@
+---
+title: "座头鲸幼崽学气泡网"
+---
+stateDiagram-v2
+  [*] --> surface
+  surface: 1 海面换气
+  dark: 2 下潜
+  school: 3 发现鱼群
+  circle: 4 开始吐气泡
+  call: 5 母亲发信号
+  early: 6 冲得太早
+  net: 7 气泡网合拢
+  lunge: 8 向上吞鱼
+  blow: 9 吃饱再换气
+  state choose <<choice>>
+  surface --> dark: 下一步
+  dark --> school: 下一步
+  school --> circle: 下一步
+  circle --> circle: 等气泡圈
+  circle --> call: 下一步 [气泡圈已合上]
+  call --> call: 标出鱼群
+  call --> choose: 冲
+  choose --> net: [鱼群已标出]
+  choose --> early: [else]
+  early --> call: 再试一次
+  net --> lunge: 下一步
+  lunge --> blow: 下一步
+  blow --> surface: 再猎一次

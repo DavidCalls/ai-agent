@@ -1,0 +1,7 @@
+墨笺编辑器页面、样式和 Markdown 处理是本程序自己的代码。
+
+公式排版使用 KaTeX 0.16.22，MIT 许可证，版权归 KaTeX 作者所有。
+许可证全文见 vendor/katex/LICENSE。
+
+图表使用 Mermaid 10.9.3，MIT 许可证，版权归 Mermaid 作者所有。
+许可证全文见 vendor/mermaid/LICENSE。

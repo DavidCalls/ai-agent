@@ -1,0 +1,38 @@
+{
+  "type": "architecture",
+  "title": "直播事件中台 · 后端架构",
+  "subtitle": "一条评论从直播平台到小程序舞台要穿过的六个服务",
+  "eyebrow": "ARCHITECTURE",
+  "lang": "zh-CN",
+  "skin": "light",
+  "size": "auto",
+  "dir": "TB",
+  "motion": "trace",
+  "budget": "faithful",
+  "legend": { "title": "图例" },
+  "out": "../live-backend-console/architecture.html",
+  "nodes": [
+    { "id": "platform", "label": "直播平台", "sub": "抖音 / 视频号 / 快手", "kind": "external", "row": 0, "col": 1 },
+    { "id": "ingest", "label": "接入层", "sub": "WS 订阅", "focal": true, "row": 1, "col": 1 },
+    { "id": "dedupe", "label": "去重层", "sub": "msg_id 环", "row": 2, "col": 1 },
+    { "id": "aggregate", "label": "聚合层", "sub": "点赞门槛", "row": 3, "col": 1 },
+    { "id": "orchestrate", "label": "编排队列", "sub": "效果队列", "focal": true, "row": 4, "col": 1 },
+    { "id": "dispatch", "label": "下发网关", "sub": "seq / 幂等", "row": 5, "col": 1 },
+    { "id": "stage", "label": "小程序舞台", "sub": "高光 / 舞蹈 / 搞笑", "kind": "external", "row": 6, "col": 1 },
+    { "id": "redis", "label": "Redis", "sub": "总线 / 窗口", "kind": "store", "row": 2, "col": 0 },
+    { "id": "pg", "label": "PostgreSQL", "sub": "事件 / 配置", "kind": "store", "row": 3, "col": 0 },
+    { "id": "console", "label": "运营控制台", "sub": "配置 / 指标", "row": 4, "col": 0 }
+  ],
+  "edges": [
+    ["platform", "ingest", "订阅", "primary"],
+    ["ingest", "dedupe", "事件", "primary"],
+    ["dedupe", "aggregate", "去重后", "primary"],
+    ["aggregate", "orchestrate", "门槛触发", "primary"],
+    ["orchestrate", "dispatch", "出队", "primary"],
+    ["dispatch", "stage", "指令 + ACK", "primary"],
+    ["ingest", "redis", "写入", "link"],
+    ["redis", "dedupe", "窗口", "async"],
+    ["aggregate", "pg", "落库", "link"],
+    ["console", "orchestrate", "配置", "link"]
+  ]
+}

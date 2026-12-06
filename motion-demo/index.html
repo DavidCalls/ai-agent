@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXON.. 动效日志</title>
+<meta name="description" content="AXON 动效研究台。按 frontend-motion 词表把缓动、弹簧、入场、文字、交互和滚动逐项演完。">
+<style>
+  :root {
+    --accent: #aa88ff;
+    --text: #dddddd;
+    --muted: #8a8a8a;
+    --chip: #1c1c1c;
+    --line: #2a2a2a;
+    --bg: #000;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --mono: "SF Mono", "Menlo", "Consolas", "Liberation Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: auto; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+  button, a { font: inherit; color: inherit; }
+  button { background: none; border: 0; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+  .progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    background: var(--accent);
+    z-index: 40;
+    pointer-events: none;
+  }
+  .topbar {
+    position: fixed;
+    top: 14px; left: 20px; right: 20px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    pointer-events: none;
+  }
+  .topbar > * { pointer-events: auto; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand svg { display: block; }
+  .brand b { font-weight: 500; font-size: 14px; letter-spacing: 0.14em; }
+  .brand small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .now { color: var(--muted); font-size: 11px; }
+  .now em { color: var(--accent); font-style: normal; }
+  .icon-btn {
+    width: 40px; height: 40px;
+    border: 1px solid var(--line);
+    background: #0a0a0a;
+    border-radius: 50%;
+  }
+  .stage { position: relative; }
+  .label {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+  }
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    padding: 108px 28px 64px;
+    overflow: hidden;
+  }
+  #field {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+  .hero-copy { position: relative; z-index: 1; max-width: 760px; }
+  .shine {
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+    padding: 5px 9px;
+    background: var(--chip);
+    color: #cfcfcf;
+    font-size: 11px;
+  }
+  .shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.75) 50%, transparent 65%);
+    transform: translateX(-120%);
+    animation: sheen 2.6s var(--ease-out) 0.4s infinite;
+  }
+  @keyframes sheen { 40%, 100% { transform: translateX(120%); } }
+  .chars { display: flex; gap: 0.04em; margin: 22px 0 8px; font-size: clamp(56px, 12vw, 120px); line-height: 0.9; letter-spacing: -0.04em; }
+  .char {
+    display: inline-block;
+    transform: translateY(110%);
+    animation: rise 0.28s var(--ease-out) forwards;
+  }
+  .lines { margin: 8px 0 18px; }
+  .line-mask { overflow: hidden; }
+  .line {
+    display: block;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.15;
+    transform: translateY(110%);
+    animation: rise 0.28s var(--ease-out) forwards;
+  }
+  @keyframes rise { to { transform: translateY(0); } }
+  .morph { position: relative; height: 1.4em; margin: 8px 0 16px; font-size: 22px; }
+  .morph-word {
+    position: absolute;
+    left: 0; top: 0;
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale(1.06);
+  }
+  .morph-word.on {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+    transition: opacity .4s var(--ease-out), filter .4s var(--ease-out), transform .4s var(--ease-out);
+  }
+  .type { min-height: 1.4em; color: var(--text); font-size: 15px; }
+  .caret {
+    display: inline-block;
+    width: 8px; height: 1em;
+    background: var(--accent);
+    margin-left: 3px;
+    vertical-align: -2px;
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .blur-in {
+    max-width: 42em;
+    color: var(--muted);
+    opacity: 0;
+    filter: blur(12px);
+    animation: focus .55s var(--ease-out) .35s forwards;
+  }
+  @keyframes focus { to { opacity: 1; filter: blur(0); } }
+  .reveal {
+    margin-top: 14px;
+    max-width: 36em;
+    clip-path: inset(0 50% 0 50%);
+    animation: wipe .3s var(--ease-out) .7s forwards;
+  }
+  @keyframes wipe { to { clip-path: inset(0 0 0 0); } }
+  .stagger { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0; }
+  .chip {
+    background: var(--chip);
+    color: #cfcfcf;
+    padding: 6px 10px;
+    font-size: 11px;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: chip-in .22s var(--ease-out) forwards;
+  }
+  @keyframes chip-in { to { opacity: 1; transform: translateY(0); } }
+  .basics { display: flex; gap: 18px; flex-wrap: wrap; margin: 8px 0 22px; }
+  .basic {
+    min-width: 92px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 11px;
+    opacity: 0;
+  }
+  .basic.fade { animation: fade .24s var(--ease-out) .15s forwards; }
+  .basic.slide { transform: translateY(16px); animation: slide .24s var(--ease-out) .21s forwards; }
+  .basic.scale { transform: scale(.92); animation: pop .24s var(--ease-out) .27s forwards; }
+  @keyframes fade { to { opacity: 1; } }
+  @keyframes slide { to { opacity: 1; transform: translateY(0); } }
+  @keyframes pop { to { opacity: 1; transform: scale(1); } }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .mag, .ghost {
+    border: 1px solid var(--line);
+    padding: 12px 16px;
+    background: #0a0a0a;
+    transition: transform .18s var(--ease-out), background .18s var(--ease-out);
+  }
+  .mag { background: var(--accent); color: #000; border-color: var(--accent); }
+  .pad { padding: 0 28px 80px; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .stat { padding: 28px 8px 22px; }
+  .stat + .stat { border-left: 1px solid var(--line); }
+  .stat b {
+    display: block;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .stat span { color: var(--muted); font-size: 11px; }
+  .quartet {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 14px;
+  }
+  .card {
+    position: relative;
+    background: #070707;
+    border: 1px solid var(--line);
+    min-height: 180px;
+    padding: 20px;
+    overflow: hidden;
+  }
+  .card p { color: var(--muted); max-width: 36em; }
+  .beam { grid-row: span 2; }
+  .beam-spin {
+    position: absolute;
+    inset: -60%;
+    background: conic-gradient(from 0deg, transparent 0 78%, #aa88ff 88%, #fff 92%, transparent 100%);
+    animation: spin 2.8s linear infinite;
+    z-index: 0;
+  }
+  @keyframes spin { to { transform: rotate(1turn); } }
+  .beam-inner {
+    position: absolute;
+    inset: 1px;
+    background: #070707;
+    padding: 20px;
+    z-index: 1;
+  }
+  .spot {
+    background:
+      radial-gradient(160px circle at var(--x, 50%) var(--y, 40%), rgba(170,136,255,.28), transparent 62%),
+      #070707;
+  }
+  .spot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    background: radial-gradient(140px circle at var(--x, 50%) var(--y, 40%), #fff, transparent 68%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .tilt-wrap { perspective: 800px; }
+  .tilt { transform-style: preserve-3d; transition: transform .12s var(--ease-out); height: 100%; }
+  .lift { transition: transform .22s var(--ease-out), box-shadow .22s var(--ease-out); }
+  .lift:hover { transform: translateY(-8px); box-shadow: 0 22px 40px rgba(0,0,0,.55); }
+  .story { height: 300vh; position: relative; }
+  .story-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+    padding: 80px 28px 40px;
+  }
+  .step { opacity: 0.28; transform: translateY(8px); transition: opacity .22s var(--ease-out), transform .22s var(--ease-out); padding: 16px 0; border-top: 1px solid var(--line); }
+  .step.on { opacity: 1; transform: translateY(0); }
+  .step h3 { margin: 0 0 6px; font-size: 18px; font-weight: 500; }
+  .step p { margin: 0; color: var(--muted); }
+  .ring {
+    width: min(420px, 100%);
+    aspect-ratio: 1;
+    margin-inline: auto;
+    position: relative;
+  }
+  .ring svg { width: 100%; height: 100%; display: block; }
+  .part { opacity: .25; transition: opacity .22s var(--ease-out); }
+  .part.on { opacity: 1; }
+  .zoom-sec { height: 220vh; position: relative; }
+  .zoom-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .zoom-obj {
+    width: min(520px, 78vw);
+    transform: scale(.72);
+    transform-origin: 50% 45%;
+    will-change: transform;
+  }
+  .zoom-obj svg { width: 100%; height: auto; display: block; }
+  .seq-sec { height: 240vh; position: relative; }
+  .seq-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 72px 20px 24px;
+  }
+  .film {
+    width: min(640px, 92vw);
+    background: #050505;
+    border: 1px solid var(--line);
+    padding: 18px 18px 12px;
+  }
+  .film img { width: 100%; height: auto; display: block; background: #000; }
+  .h-sec { height: 320vh; position: relative; }
+  .h-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding-top: 48px;
+  }
+  .h-track { display: flex; gap: 14px; padding-left: 28px; will-change: transform; }
+  .plate {
+    flex: 0 0 68vw;
+    min-height: 46vh;
+    border: 1px solid var(--line);
+    background: #070707;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .plate strong { font-size: 28px; font-weight: 500; }
+  .snap-sec { padding: 20px 0 80px; }
+  .snap-row {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 10px 28px 20px;
+    scrollbar-width: none;
+  }
+  .snap-row::-webkit-scrollbar { display: none; }
+  .snap-card {
+    flex: 0 0 78%;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    min-height: 240px;
+    border-top: 1px solid var(--accent);
+    background: #070707;
+    padding: 22px;
+  }
+  .para { height: 160vh; position: relative; overflow: hidden; }
+  .layer { position: absolute; left: 0; right: 0; will-change: transform; }
+  .layer.back { top: 10vh; height: 70vh; background:
+    radial-gradient(circle at 20% 40%, rgba(170,136,255,.18), transparent 42%),
+    repeating-linear-gradient(90deg, transparent 0 46px, #161616 46px 47px); }
+  .layer.title { top: 28vh; padding: 0 28px; font-size: clamp(40px, 8vw, 88px); line-height: .95; }
+  .keys { top: 58vh; padding: 0 8vw; display: grid; gap: 6px; }
+  .keyrow { display: flex; gap: 6px; }
+  .key { height: 28px; flex: 1; background: #141414; border: 1px solid #2c2c2c; }
+  .key.wide { flex: 1.6; }
+  .marquee { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; }
+  .marquee-track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .mq { padding: 0 28px; color: var(--muted); white-space: nowrap; }
+  .log { display: grid; gap: 12px; }
+  .log article {
+    border-left: 1px solid var(--line);
+    padding: 16px 18px;
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .log article.in { opacity: 1; transform: translateY(0); transition: opacity .24s var(--ease-out), transform .24s var(--ease-out); }
+  .veil, .drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+  }
+  .veil { background: rgba(0,0,0,.62); opacity: 0; pointer-events: none; transition: opacity .16s linear; }
+  .veil.show { opacity: 1; pointer-events: auto; }
+  .modal {
+    position: fixed;
+    z-index: 60;
+    left: 50%; top: 50%;
+    width: min(440px, calc(100% - 32px));
+    background: #0a0a0a;
+    border: 1px solid var(--line);
+    padding: 22px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(.95);
+  }
+  .modal.open {
+    pointer-events: auto;
+    animation: spring-in .28s cubic-bezier(.2, 1.45, .36, 1) forwards;
+  }
+  .modal.leave {
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.98);
+    transition: opacity .14s var(--ease-in), transform .14s var(--ease-in);
+    animation: none;
+  }
+  @keyframes spring-in {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(.95); }
+    62% { opacity: 1; transform: translate(-50%, -50%) scale(1.025); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+  .drawer {
+    left: auto;
+    width: min(360px, 92vw);
+    background: #070707;
+    border-left: 1px solid var(--line);
+    padding: 28px 20px;
+    transform: translateX(100%);
+    transition: transform .14s var(--ease-in);
+    overflow: auto;
+  }
+  .drawer.open { transform: translateX(0); transition: transform .24s var(--ease-out); }
+  .drawer a { display: block; padding: 8px 0; text-decoration: none; border-bottom: 1px solid var(--line); color: var(--text); }
+  .drawer a:hover { color: var(--accent); }
+  .foot { padding: 28px; color: var(--muted); border-top: 1px solid var(--line); }
+  @media (max-width: 760px) {
+    .quartet, .story-sticky, .stats { grid-template-columns: 1fr; }
+    .beam { grid-row: auto; }
+    .story { height: 240vh; }
+    .story-sticky { align-items: start; padding-top: 78px; gap: 12px; }
+    .ring { width: 168px; }
+    .step { padding: 10px 0; }
+    .plate { flex-basis: 86vw; }
+    .snap-card { flex-basis: 86%; }
+    .now { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    .char, .line, .basic, .chip, .blur-in, .reveal, .morph-word, .log article {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      clip-path: none !important;
+    }
+    .morph-word { position: static; display: none; }
+    .morph-word.on { display: inline; }
+    .modal.open { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    .drawer.open { transform: none; }
+    .h-sec, .zoom-sec, .seq-sec, .story, .para { height: auto; }
+    .h-sticky, .zoom-sticky, .seq-sticky, .story-sticky { position: relative; height: auto; }
+    .h-sticky { overflow-x: auto; }
+    .zoom-obj { transform: none; }
+    .step, .part { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#top">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="18.5" fill="none" stroke="#fff" stroke-width="1.6"/>
+      <polygon fill="#fff" points="20,6 22.2,16.2 32,14.5 24.2,20.8 30.5,29 20,24.2 9.5,29 15.8,20.8 8,14.5 17.8,16.2"/>
+    </svg>
+    <span><b>AXON</b><small>Motion research</small></span>
+  </a>
+  <div class="now">当前 <em id="now">缓动</em></div>
+  <button class="icon-btn" id="open-drawer" type="button" aria-label="打开目录">目</button>
+</header>
+
+<main id="top">
+  <section class="hero stage" id="hero" data-name="缓动">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <span class="shine">流光文字 · 新品研究</span>
+      <div class="chars" aria-label="AXON">
+        <span class="char" style="animation-delay:.05s">A</span>
+        <span class="char" style="animation-delay:.10s">X</span>
+        <span class="char" style="animation-delay:.15s">O</span>
+        <span class="char" style="animation-delay:.20s">N</span>
+      </div>
+      <div class="lines">
+        <div class="line-mask"><span class="line" style="animation-delay:.18s">按行显现，粒子先到</span></div>
+        <div class="line-mask"><span class="line" style="animation-delay:.26s">字后一步落到台面上</span></div>
+      </div>
+      <div class="morph" id="morph" aria-live="polite">
+        <span class="morph-word on">Particles</span>
+        <span class="morph-word">Fluids</span>
+        <span class="morph-word">Volumes</span>
+        <span class="morph-word">Lattices</span>
+      </div>
+      <p class="type"><span id="typed"></span><i class="caret" aria-hidden="true"></i></p>
+      <p class="blur-in">模糊显现。AXON 原来是一块不滚动的粒子台，这里把它铺成研究日志，每一段只做词表里的一个名字。</p>
+      <p class="reveal">揭示。这句话从中间往两边展开，刷开之后就停住。</p>
+      <div class="stagger">
+        <span class="chip" style="animation-delay:.40s">交错出现</span>
+        <span class="chip" style="animation-delay:.46s">Light</span>
+        <span class="chip" style="animation-delay:.52s">Fluids</span>
+        <span class="chip" style="animation-delay:.58s">Particles</span>
+      </div>
+      <div class="basics" aria-label="基础款">
+        <div class="basic fade">淡入</div>
+        <div class="basic slide">滑入</div>
+        <div class="basic scale">缩放</div>
+      </div>
+      <div class="actions">
+        <button class="mag" id="mag" type="button">磁吸 · 打开笔记</button>
+        <button class="ghost" id="smooth-jump" type="button">平滑滚动到序列</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" id="stats" data-name="乱码解码">
+    <p class="label">乱码解码</p>
+    <div class="stats">
+      <div class="stat"><b data-decode="26">00</b><span>项动效</span></div>
+      <div class="stat"><b data-decode="24">00</b><span>帧序列</span></div>
+      <div class="stat"><b data-decode="60">00</b><span>采样率</span></div>
+    </div>
+  </section>
+
+  <section class="pad" id="cards" data-name="边缘流光">
+    <p class="label">交互</p>
+    <div class="quartet">
+      <article class="card beam">
+        <div class="beam-spin" aria-hidden="true"></div>
+        <div class="beam-inner">
+          <p class="label">边缘流光</p>
+          <h2>重点研究卡</h2>
+          <p>一道光沿边框转。里面的字不动，只有那圈光在走。</p>
+        </div>
+      </article>
+      <article class="card spot" id="spot">
+        <p class="label">聚光</p>
+        <h2>光跟着指针</h2>
+        <p>移到卡片上，光斑照亮表面和边。</p>
+      </article>
+      <div class="tilt-wrap">
+        <article class="card tilt" id="tilt">
+          <p class="label">3D倾斜</p>
+          <h2>拿在手里转</h2>
+          <p>指针偏到哪边，卡片就微微倒向那边。</p>
+        </article>
+      </div>
+      <article class="card lift">
+        <p class="label">悬停上浮</p>
+        <h2>可点的那一张</h2>
+        <p>悬停时抬起，影子变深。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="story" id="story" data-name="固定式滚动叙事">
+    <div class="story-sticky">
+      <div>
+        <p class="label">固定式滚动叙事</p>
+        <article class="step on" data-part="shell">
+          <h3>外壳</h3>
+          <p>右边的环固定在视口里，左边这一节滚过时只点亮外圈。</p>
+        </article>
+        <article class="step" data-part="flow">
+          <h3>流体</h3>
+          <p>下一节把高亮交给内圈，环本身不换位置。</p>
+        </article>
+        <article class="step" data-part="sample">
+          <h3>采样</h3>
+          <p>最后一节点亮中心的采样点。往回滚，高亮退回上一节。</p>
+        </article>
+      </div>
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <g class="part on" data-part="shell">
+            <ellipse cx="200" cy="200" rx="160" ry="62" fill="none" stroke="#ddd" stroke-width="1.4"/>
+          </g>
+          <g class="part" data-part="flow">
+            <ellipse cx="200" cy="200" rx="98" ry="38" fill="none" stroke="#aa88ff" stroke-width="1.4" transform="rotate(16 200 200)"/>
+          </g>
+          <g class="part" data-part="sample">
+            <circle cx="200" cy="200" r="10" fill="#aa88ff"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="zoom-sec" id="zoom" data-name="滚动缩放">
+    <div class="zoom-sticky">
+      <div>
+        <p class="label">滚动缩放</p>
+        <div class="zoom-obj" id="zoom-obj">
+          <svg viewBox="0 0 520 360">
+            <rect width="520" height="360" fill="#050505"/>
+            <ellipse cx="260" cy="180" rx="180" ry="70" fill="none" stroke="#2a2a2a" stroke-width="8"/>
+            <ellipse cx="260" cy="180" rx="180" ry="70" fill="none" stroke="#ddd" stroke-width="1.2"/>
+            <ellipse cx="260" cy="180" rx="90" ry="34" fill="none" stroke="#aa88ff" stroke-width="1.2" transform="rotate(14 260 180)"/>
+            <circle cx="260" cy="180" r="5" fill="#fff"/>
+            <text x="24" y="36" fill="#8a8a8a" font-size="13" font-family="ui-monospace, monospace">推进到采样点</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seq-sec" id="seq" data-name="图片序列">
+    <div class="seq-sticky">
+      <div class="film">
+        <p class="label">图片序列</p>
+        <img id="seq-img" alt="预先画好的环，随滚动换帧" width="960" height="960" src="assets/seq/frame-00.svg">
+      </div>
+    </div>
+  </section>
+
+  <section class="h-sec" id="horizontal" data-name="横向滚动">
+    <div class="h-sticky">
+      <div>
+        <p class="label" style="padding-left:28px">横向滚动</p>
+        <div class="h-track" id="h-track">
+          <article class="plate"><span>01</span><strong>Lattices</strong><p>竖着滚，这一排横着走。</p></article>
+          <article class="plate"><span>02</span><strong>Prism</strong><p>并排放，用来对照四份研究。</p></article>
+          <article class="plate"><span>03</span><strong>Nebular</strong><p>进度跟页面滚动绑在一起。</p></article>
+          <article class="plate"><span>04</span><strong>Fall</strong><p>滚回去，轨道退回左侧。</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="snap-sec" id="snap" data-name="滚动吸附">
+    <p class="label" style="padding-left:28px">滚动吸附</p>
+    <div class="snap-row">
+      <article class="snap-card"><p class="label">v0.1</p><h2>外壳</h2><p>松手后停在这一张，不会卡在两张中间。</p></article>
+      <article class="snap-card"><p class="label">v0.2</p><h2>流体</h2><p>下一次滑动再停到下一张。</p></article>
+      <article class="snap-card"><p class="label">v0.3</p><h2>采样</h2><p>版本卡一次一张。</p></article>
+    </div>
+  </section>
+
+  <section class="para" id="para" data-name="视差">
+    <div class="layer back" data-speed="0.15"></div>
+    <div class="layer title" data-speed="0.45">视差<br>三层速度</div>
+    <div class="layer keys" data-speed="0.8" aria-hidden="true">
+      <div class="keyrow"><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i></div>
+      <div class="keyrow"><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i></div>
+      <div class="keyrow"><i class="key wide"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key"></i><i class="key wide"></i></div>
+    </div>
+  </section>
+
+  <section id="marquee" data-name="跑马灯">
+    <p class="label" style="padding:28px 28px 0">跑马灯</p>
+    <div class="marquee">
+      <div class="marquee-track">
+        <span class="mq">Lattices 还在算</span><span class="mq">Prism 色散稳定</span><span class="mq">Nebular 循环可用</span><span class="mq">Fall 轨道已记</span>
+        <span class="mq">Lattices 还在算</span><span class="mq">Prism 色散稳定</span><span class="mq">Nebular 循环可用</span><span class="mq">Fall 轨道已记</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" id="trigger" data-name="滚动触发">
+    <p class="label">滚动触发</p>
+    <div class="log">
+      <article><h2>进入视口才播</h2><p>这段播完就停，再滚不重播，跟滚动速度无关。</p></article>
+      <article><h2>第二行</h2><p>同样只进场一次。</p></article>
+      <article><h2>第三行</h2><p>离开视口之后保持终态。</p></article>
+    </div>
+  </section>
+
+  <footer class="foot">AXON 动效日志。模板视觉来自 MotionSites 的 axon，动效按词表逐项落地。减弱动态效果开启时，进场直接停在终态。</footer>
+</main>
+
+<div class="veil" id="veil"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <p class="label">弹簧</p>
+  <h2 id="modal-title">研究笔记</h2>
+  <p>弹窗从 95% 放大，冲过一点点再回到原大。关掉时更快、更轻。</p>
+  <button class="ghost" id="close-modal" type="button">关闭</button>
+</div>
+<aside class="drawer" id="drawer" aria-label="动效目录" hidden>
+  <p class="label">缓动 · 抽屉</p>
+  <a href="#hero">缓动 / 按字符显现 / 按行显现</a>
+  <a href="#hero">文字变形 / 打字机 / 模糊显现 / 揭示</a>
+  <a href="#hero">流光文字 / 交错出现 / 淡入 / 滑入 / 缩放</a>
+  <a href="#hero">磁吸 / 平滑滚动</a>
+  <a href="#stats">乱码解码</a>
+  <a href="#cards">边缘流光 / 聚光 / 3D倾斜 / 悬停上浮</a>
+  <a href="#story">固定式滚动叙事</a>
+  <a href="#zoom">滚动缩放</a>
+  <a href="#seq">图片序列</a>
+  <a href="#horizontal">横向滚动</a>
+  <a href="#snap">滚动吸附</a>
+  <a href="#para">视差</a>
+  <a href="#marquee">跑马灯</a>
+  <a href="#trigger">滚动触发 / 跟着滚动走</a>
+</aside>
+
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) document.documentElement.classList.add("reduce");
+
+  var progress = document.getElementById("progress");
+  var nowEl = document.getElementById("now");
+  var sections = Array.prototype.slice.call(document.querySelectorAll("[data-name]"));
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  function onScroll() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var y = window.scrollY;
+    var p = max > 0 ? y / max : 0;
+    progress.style.transform = "scaleX(" + p + ")";
+
+    var name = "缓动";
+    sections.forEach(function (sec) {
+      var top = sec.getBoundingClientRect().top;
+      if (top < window.innerHeight * 0.45) name = sec.getAttribute("data-name");
+    });
+    nowEl.textContent = name;
+
+    if (reduce) return;
+
+    scrub(document.getElementById("story"), function (t) {
+      var steps = document.querySelectorAll(".step");
+      var idx = Math.min(steps.length - 1, Math.floor(t * steps.length));
+      steps.forEach(function (step, i) {
+        step.classList.toggle("on", i === idx);
+      });
+      var part = steps[idx].getAttribute("data-part");
+      document.querySelectorAll(".ring .part").forEach(function (node) {
+        node.classList.toggle("on", node.getAttribute("data-part") === part);
+      });
+    });
+
+    scrub(document.getElementById("zoom"), function (t) {
+      var z = 0.72 + t * 0.9;
+      document.getElementById("zoom-obj").style.transform = "scale(" + z + ")";
+    });
+
+    scrub(document.getElementById("seq"), function (t) {
+      var i = Math.round(t * (frames.length - 1));
+      if (i !== seqIndex) {
+        seqIndex = i;
+        seqImg.src = frames[i];
+      }
+    });
+
+    scrub(document.getElementById("horizontal"), function (t) {
+      var track = document.getElementById("h-track");
+      var maxX = Math.max(0, track.scrollWidth - window.innerWidth + 28);
+      track.style.transform = "translate3d(" + (-t * maxX) + "px,0,0)";
+    });
+
+    var para = document.getElementById("para");
+    var rect = para.getBoundingClientRect();
+    var local = -rect.top;
+    para.querySelectorAll(".layer").forEach(function (layer) {
+      var speed = parseFloat(layer.getAttribute("data-speed"));
+      layer.style.transform = "translate3d(0," + (local * speed) + "px,0)";
+    });
+  }
+
+  function scrub(sec, fn) {
+    var rect = sec.getBoundingClientRect();
+    var range = sec.offsetHeight - window.innerHeight;
+    var passed = -rect.top;
+    fn(clamp(range > 0 ? passed / range : 0, 0, 1));
+  }
+
+  var frames = [];
+  for (var f = 0; f < 24; f++) {
+    frames.push("assets/seq/frame-" + String(f).padStart(2, "0") + ".svg");
+  }
+  var seqImg = document.getElementById("seq-img");
+  var seqIndex = 0;
+  frames.forEach(function (src) { var im = new Image(); im.src = src; });
+
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { onScroll(); ticking = false; });
+  }, { passive: true });
+  onScroll();
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("in");
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.35 });
+  document.querySelectorAll(".log article").forEach(function (el) { io.observe(el); });
+
+  var decodeIO = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      document.querySelectorAll("[data-decode]").forEach(function (el) { decode(el); });
+      decodeIO.disconnect();
+    });
+  }, { threshold: 0.4 });
+  decodeIO.observe(document.getElementById("stats"));
+
+  function decode(el) {
+    var finalText = el.getAttribute("data-decode");
+    if (reduce) { el.textContent = finalText; return; }
+    var glyphs = "0123456789ABCDEF";
+    var step = 0;
+    var timer = setInterval(function () {
+      var out = "";
+      for (var i = 0; i < finalText.length; i++) {
+        out += step > i * 4 ? finalText[i] : glyphs[Math.floor(Math.random() * glyphs.length)];
+      }
+      el.textContent = out;
+      step++;
+      if (step > finalText.length * 4 + 3) { clearInterval(timer); el.textContent = finalText; }
+    }, 36);
+  }
+
+  var typed = document.getElementById("typed");
+  var sentence = "打字机。光标还在这团云边上闪。";
+  if (reduce) {
+    typed.textContent = sentence;
+  } else {
+    var ti = 0;
+    (function type() {
+      typed.textContent = sentence.slice(0, ti);
+      ti++;
+      if (ti <= sentence.length) setTimeout(type, 58);
+    })();
+  }
+
+  var words = document.querySelectorAll(".morph-word");
+  var wi = 0;
+  if (!reduce) {
+    setInterval(function () {
+      words[wi].classList.remove("on");
+      wi = (wi + 1) % words.length;
+      words[wi].classList.add("on");
+    }, 2200);
+  }
+
+  var mag = document.getElementById("mag");
+  if (!reduce) {
+    window.addEventListener("pointermove", function (e) {
+      var prev = mag.style.transform;
+      mag.style.transform = "none";
+      var r = mag.getBoundingClientRect();
+      mag.style.transform = prev;
+      var cx = r.left + r.width / 2;
+      var cy = r.top + r.height / 2;
+      var dx = e.clientX - cx;
+      var dy = e.clientY - cy;
+      var dist = Math.hypot(dx, dy);
+      if (dist < 110) {
+        var tx = Math.max(-22, Math.min(22, dx * 0.28));
+        var ty = Math.max(-14, Math.min(14, dy * 0.28));
+        mag.style.transform = "translate(" + tx + "px," + ty + "px)";
+      } else {
+        mag.style.transform = "translate(0,0)";
+      }
+    });
+    mag.addEventListener("pointerdown", function () {
+      mag.animate([
+        { transform: getComputedStyle(mag).transform },
+        { transform: "scale(0.94)", offset: 0.35 },
+        { transform: "scale(1.04)", offset: 0.7 },
+        { transform: "scale(1)" }
+      ], { duration: 280, easing: "cubic-bezier(.16,1,.3,1)" });
+    });
+  }
+
+  var spot = document.getElementById("spot");
+  spot.addEventListener("pointermove", function (e) {
+    var r = spot.getBoundingClientRect();
+    spot.style.setProperty("--x", (e.clientX - r.left) + "px");
+    spot.style.setProperty("--y", (e.clientY - r.top) + "px");
+  });
+
+  var tilt = document.getElementById("tilt");
+  if (!reduce) {
+    tilt.addEventListener("pointermove", function (e) {
+      var r = tilt.getBoundingClientRect();
+      var rx = ((e.clientY - r.top) / r.height - 0.5) * -8;
+      var ry = ((e.clientX - r.left) / r.width - 0.5) * 10;
+      tilt.style.transform = "rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
+    });
+    tilt.addEventListener("pointerleave", function () { tilt.style.transform = "rotateX(0) rotateY(0)"; });
+  }
+
+  var modal = document.getElementById("modal");
+  var veil = document.getElementById("veil");
+  function openModal() {
+    modal.hidden = false;
+    modal.classList.remove("leave");
+    veil.classList.add("show");
+    requestAnimationFrame(function () { modal.classList.add("open"); });
+    document.getElementById("close-modal").focus();
+  }
+  function closeModal() {
+    modal.classList.remove("open");
+    modal.classList.add("leave");
+    veil.classList.remove("show");
+    setTimeout(function () { modal.hidden = true; modal.classList.remove("leave"); }, reduce ? 0 : 150);
+  }
+  mag.addEventListener("click", openModal);
+  document.getElementById("close-modal").addEventListener("click", closeModal);
+  veil.addEventListener("click", function () { closeModal(); closeDrawer(); });
+  window.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeModal(); closeDrawer(); } });
+
+  var drawer = document.getElementById("drawer");
+  function openDrawer() {
+    drawer.hidden = false;
+    veil.classList.add("show");
+    requestAnimationFrame(function () { drawer.classList.add("open"); });
+  }
+  function closeDrawer() {
+    drawer.classList.remove("open");
+    if (modal.hidden) veil.classList.remove("show");
+    setTimeout(function () { if (!drawer.classList.contains("open")) drawer.hidden = true; }, reduce ? 0 : 150);
+  }
+  document.getElementById("open-drawer").addEventListener("click", openDrawer);
+  drawer.querySelectorAll("a").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      closeDrawer();
+      var id = a.getAttribute("href");
+      smoothTo(document.querySelector(id));
+    });
+  });
+
+  function smoothTo(el) {
+    var target = el.getBoundingClientRect().top + window.scrollY;
+    if (reduce) { window.scrollTo(0, target); return; }
+    var start = window.scrollY;
+    var dist = target - start;
+    var dur = 680;
+    var t0 = performance.now();
+    function frame(now) {
+      var t = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - t, 3);
+      var tail = Math.sin(t * Math.PI) * Math.sign(dist) * 18 * (1 - t);
+      window.scrollTo(0, start + dist * e + tail);
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  document.getElementById("smooth-jump").addEventListener("click", function () {
+    smoothTo(document.getElementById("seq"));
+  });
+
+  var canvas = document.getElementById("field");
+  var ctx = canvas.getContext("2d");
+  var dots = [];
+  var mouse = { x: 0.5, y: 0.45 };
+  function resize() {
+    canvas.width = canvas.clientWidth * Math.min(devicePixelRatio || 1, 2);
+    canvas.height = canvas.clientHeight * Math.min(devicePixelRatio || 1, 2);
+  }
+  function seed() {
+    dots = [];
+    var count = reduce ? 400 : 1100;
+    for (var i = 0; i < count; i++) {
+      var a = Math.random() * Math.PI * 2;
+      var ring = 0.62 + Math.random() * 0.28;
+      dots.push({
+        a: a,
+        ring: ring,
+        s: 0.4 + Math.random() * 1.3,
+        lavender: Math.random() > 0.92
+      });
+    }
+  }
+  window.addEventListener("pointermove", function (e) {
+    mouse.x = e.clientX / window.innerWidth;
+    mouse.y = e.clientY / window.innerHeight;
+  });
+  function draw(time) {
+    var w = canvas.width;
+    var h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    var cx = w * (0.62 + (mouse.x - 0.5) * 0.04);
+    var cy = h * (0.48 + (mouse.y - 0.5) * 0.04);
+    var rx = Math.min(w, h) * 0.28;
+    var ry = rx * 0.38;
+    dots.forEach(function (d) {
+      var ang = d.a + (reduce ? 0 : time * 0.00008);
+      var x = cx + Math.cos(ang) * rx * d.ring;
+      var y = cy + Math.sin(ang) * ry * d.ring;
+      ctx.fillStyle = d.lavender ? "rgba(170,136,255,0.9)" : "rgba(220,220,220,0.75)";
+      ctx.fillRect(x, y, d.s, d.s);
+    });
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  resize();
+  seed();
+  window.addEventListener("resize", function () { resize(); onScroll(); });
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+
+bear.png
+size: 176,140
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+arm
+  rotate: true
+  xy: 84, 37
+  size: 32, 65
+  orig: 32, 75
+  offset: 0, 5
+  index: -1
+belly
+  rotate: true
+  xy: 2, 8
+  size: 74, 42
+  orig: 74, 42
+  offset: 0, 0
+  index: -1
+body
+  rotate: false
+  xy: 2, 84
+  size: 82, 53
+  orig: 84, 56
+  offset: 1, 0
+  index: -1
+eye2
+  rotate: true
+  xy: 46, 2
+  size: 40, 35
+  orig: 65, 36
+  offset: 11, 1
+  index: -1
+eye3
+  rotate: true
+  xy: 86, 71
+  size: 66, 51
+  orig: 66, 56
+  offset: 0, 5
+  index: -1
+feet
+  rotate: false
+  xy: 139, 90
+  size: 34, 47
+  orig: 34, 48
+  offset: 0, 1
+  index: -1
+guard
+  rotate: true
+  xy: 83, 4
+  size: 31, 38
+  orig: 31, 38
+  offset: 0, 0
+  index: -1
+hp
+  rotate: true
+  xy: 151, 23
+  size: 37, 19
+  orig: 43, 21
+  offset: 3, 0
+  index: -1
+mouth
+  rotate: true
+  xy: 151, 62
+  size: 26, 21
+  orig: 34, 22
+  offset: 4, 1
+  index: -1
+pip
+  rotate: true
+  xy: 139, 72
+  size: 16, 8
+  orig: 18, 8
+  offset: 1, 0
+  index: -1
+x
+  rotate: true
+  xy: 46, 44
+  size: 38, 36
+  orig: 38, 36
+  offset: 0, 0
+  index: -1

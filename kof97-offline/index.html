@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>《拳皇&#39;97》离线版 - OnlineClassicGame</title>
+    <meta name="keywords" content="拳皇97,街机,KOF97,离线版"/>
+    <meta name="description" content="《拳皇'97》完全离线单机版：与 onlineclassicgame.com 在线版使用完全相同的 EmulatorJS 运行时与 FBNeo 核心、同样的 ROM 数据、同样的玩家逻辑，断网也能玩。"/>
+    <meta name="applicable-device" content="pc,mobile"/>
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/img/apple-touch-icon.png"/>
+    <link rel="stylesheet" href="/static/css/main.min.css"/>
+    <link rel="stylesheet" href="/static/css/style.css"/>
+    <script src="/i18n/cn.js"></script>
+    <script src="/static/js/player.js"></script>
+    <script src="/static/js/offline-fixes.js"></script>
+</head>
+<body class="min-h-screen">
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4 xl:space-x-8">
+                    <a class="logo" href="/index.html"><span class="text-xl md:text-2xl font-bold text-blue-600">OnlineClassicGame</span></a>
+                    <nav class="hidden lg:flex space-x-4 xl:space-x-6">
+                        <span class="text-gray-700">离线单机版</span>
+                        <span class="text-gray-700">断网可玩</span>
+                    </nav>
+                </div>
+                <div class="flex items-center space-x-2 xl:space-x-4">
+                    <span class="text-sm text-gray-600">本地实例</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 py-3 md:py-4">
+        <div class="flex items-center text-xs md:text-sm text-gray-600 overflow-x-auto">
+            <a href="/index.html" class="hover:text-blue-600 whitespace-nowrap">游戏</a>
+            <span class="mx-2">/</span>
+            <span class="text-gray-600">战斗</span>
+            <span class="mx-2">/</span>
+            <span class="text-gray-800 truncate">拳皇&#39;97</span>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 pb-6 md:pb-8">
+        <div class="bg-white rounded-lg shadow-sm p-4 md:p-6 mb-4 md:mb-6" id="game-header">
+            <div class="flex flex-col md:flex-row gap-4 md:gap-6">
+                <div class="flex-shrink-0 mx-auto md:mx-0">
+                    <div class="rounded-lg w-48 h-64 sm:w-56 sm:h-72 md:w-64 md:h-80">
+                        <img src="/games/logo/ba5418a5816e310c72b39135944fe3ea.png" alt="拳皇&#39;97 游戏截图" fetchpriority="high" class="w-full h-full"/>
+                    </div>
+                </div>
+                <div class="flex-1">
+                    <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 mb-3">拳皇&#39;97 <span class="text-sm font-normal text-gray-500">（离线复刻版）</span></h1>
+                    <div class="flex flex-wrap gap-1.5 md:gap-2 mb-3 md:mb-4">
+                        <span class="px-2 md:px-3 py-1 bg-blue-100 text-blue-700 text-xs md:text-sm rounded-full">动作</span>
+                        <span class="px-2 md:px-3 py-1 bg-green-100 text-green-700 text-xs md:text-sm rounded-full">战斗</span>
+                        <span class="px-2 md:px-3 py-1 bg-purple-100 text-purple-700 text-xs md:text-sm rounded-full">街机</span>
+                    </div>
+                    <p class="text-sm md:text-base text-gray-700 leading-relaxed mb-4 md:mb-6">SNK于1997年发布的经典格斗游戏，《拳皇》系列的巅峰之作。本作引入了Advance和Extra两种操作模式，剧情围绕“大蛇篇”的终极对决展开，是全球街机厅普及率最高、影响力最深的格斗游戏之一。</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-4 mb-4 md:mb-6 text-xs md:text-sm">
+                        <div class="flex">
+                            <span class="text-gray-600 w-28 md:w-32 flex-shrink-0">模拟器</span>
+                            <span class="text-gray-800">街机</span>
+                        </div>
+                        <div class="flex">
+                            <span class="text-gray-600 w-28 md:w-32 flex-shrink-0">运行方式</span>
+                            <span class="text-gray-800">离线单机（本地静态服务）</span>
+                        </div>
+                        <div class="flex">
+                            <span class="text-gray-600 w-28 md:w-32 flex-shrink-0">核心</span>
+                            <span class="text-gray-800">EmulatorJS v4.2.3 / FBNeo</span>
+                        </div>
+                        <div class="flex">
+                            <span class="text-gray-600 w-28 md:w-32 flex-shrink-0">联网需求</span>
+                            <span class="text-gray-800">无</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2 md:gap-4">
+                        <button class="px-4 md:px-6 py-2.5 md:py-3 filter-btn active rounded-lg bg-gray-100 hover:bg-blue-600 hover:text-white transition-colors whitespace-nowrap text-sm md:text-base" id="play-game">开始游戏</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-sm">
+            <div class="border-b border-gray-200 overflow-x-auto">
+                <nav class="flex gap-4 md:gap-8 px-4 md:px-6 whitespace-nowrap">
+                    <button class="tab-btn active py-3 md:py-4 text-xs md:text-sm font-medium transition-colors" onclick="switchTab(0)">游戏详情</button>
+                    <button class="tab-btn py-3 md:py-4 text-xs md:text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors hidden" onclick="switchTab(1)" id="tab-btn-play-game">开始游戏</button>
+                    <div class="game-tab-actions">
+                        <div class="game-play-fallback hidden" id="game-play-fallback">
+                            <span>无法加载游戏？</span>
+                            <a class="game-play-fallback__link" href="/index.html" target="_blank" rel="noopener">
+                                <span>试试新页面打开玩游戏</span>
+                                <svg class="game-play-fallback__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M15 3h6v6"></path>
+                                    <path d="M10 14 21 3"></path>
+                                    <path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h6"></path>
+                                </svg>
+                            </a>
+                        </div>
+                        <button class="hidden tab-btn py-3 md:py-4 text-xs md:text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors" id="btn-return">返回</button>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="md:p-6">
+                <div id="tab0" class="tab-content active">
+                    <article class="game-description">
+                        <h2><span style="color: rgb(99, 99, 99);">游戏介绍：</span></h2>
+                        <ul>
+                            <li><p><span style="color: rgb(99, 99, 99);">大蛇篇最终章，SNK 于 1997 年推出的《拳皇》系列巅峰之作。</span></p></li>
+                            <li><p><span style="color: rgb(99, 99, 99);">引入“双模式”系统：<strong>Advanced Mode</strong>（进阶模式）与 <strong>Extra Mode</strong>（传统模式）。</span></p></li>
+                            <li><p><span style="color: rgb(99, 99, 99);">多位隐藏角色登场，包括暴走八神、暴走莉安娜，以及最终Boss：大蛇（Orochi）。</span></p></li>
+                            <li><p><span style="color: rgb(99, 99, 99);">系统更流畅，能量条机制、超必杀释放更具策略性。</span></p></li>
+                            <li><p><span style="color: rgb(99, 99, 99);">场景、音乐、配音全面升级，营造出浓厚战斗氛围。</span></p></li>
+                        </ul>
+                    </article>
+                </div>
+                <div id="tab1" class="tab-content">
+                    <div class="space-y-3 md:space-y-4">
+                        <div class="flex justify-center items-center">
+                            <input type="range" id="widthSlider" min="400" max="1000" value="900" step="10" class="w-80 h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600 hidden md:block mx-auto"/>
+
+<div id="node-select-bar" class="mt-3 flex flex-wrap items-center gap-2 text-sm text-gray-700">
+  <span class="shrink-0">📍 离线运行中，资源全部来自本地</span>
+  <select id="node-select" class="rounded-md border border-gray-300 bg-white px-2 py-1 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
+    <option value="">本地</option>
+  </select>
+</div>
+
+                        </div>
+                        <div class="w-full max-w-[900px] h-[530px] md:h-full md:aspect-[4/3] bg-black mx-auto flex items-center justify-center overflow-hidden" id="game-container">
+                            <div id="game" class="w-full h-full object-contain"></div>
+                        </div>
+                        <p class="text-center text-xs md:text-sm text-gray-500">
+                            提示：模拟器把键盘事件绑定在游戏画面上，操作前先用鼠标在画面里点一下；首次加载需解压核心并载入 30MB ROM，请耐心等待标题画面出现。
+                        </p>
+                        <div class="flex justify-center">
+                            <button type="button" id="fix-keyboard" class="px-3 md:px-4 py-1.5 rounded-lg bg-gray-100 hover:bg-blue-600 hover:text-white transition-colors text-xs md:text-sm">
+                                🎹 键盘没反应？点这里（关闭菜单并把焦点还给游戏画面）
+                            </button>
+                        </div>
+                        <p id="game-status" class="text-center text-xs md:text-sm text-gray-500"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+            <h3 class="mb-4 text-lg font-semibold text-gray-800">操作说明（离线版）</h3>
+            <div class="whitespace-pre-line indent-0 text-sm leading-relaxed text-gray-600">拳皇97电脑版无需下载，用浏览器打开本页、点击“开始游戏”就能玩，键盘直接操作。
+
+一、开始游戏的三步
+点击 开始游戏，等待画面出现标题（THE KING OF FIGHTERS '97 / INSERT COIN）。首次启动要解压核心并载入 30MB ROM，可能要 20~90 秒，期间出现 NEO-GEO 标志、黑屏或花屏都属于正常现象。
+按 V 键 投币，再按 Enter 键 开始。
+紧接着出现的是模式选择画面「SELECT FROM TWO MODES: ADVANCED OR EXTRA」——注意：模式是在选角色之前选的。用 ← / →（按 V 键也能移动光标）把光标移到 ADVANCED 或 EXTRA，按 Enter 确认。
+然后才是 ORDER SELECT 选人界面（10 秒倒计时）：方向键移动光标，按 Z（或 X）选中第 1 人，再依次选第 2、第 3 人；选满 3 人后必须按 Enter 确认队伍，否则倒计时结束会自动退回标题画面。
+最后是 COMMAND 画面（给队伍分配出招顺序），按提示操作就进入对战。新手推荐 ADVANCED 进阶模式。
+
+二、键盘按键说明（按键为实测值）
+功能	游戏按钮	键盘按键
+移动	摇杆	↑ ↓ ← →
+轻拳	A	Z
+轻脚	B	X
+重拳	C	A
+重脚	D	S
+投币 / 移动光标	—	V
+开始 / 确认	—	Enter
+
+后面的出招表都用 A/B/C/D 表示，请对照这张表换算成键盘按键。键位可以在游戏菜单的按键设置里修改。
+提示：模拟器把键盘事件绑定在游戏画面容器上，如果按键没反应，先用鼠标在游戏画面里点一下再按。
+
+三、常见「按键没反应」
+1. 所有按键都没反应（含 Enter）→ 模拟器的设置菜单/弹窗开着时会整体禁用键盘输入，点下方「🎹 键盘没反应？点这里」一键复位。
+2. 焦点不在游戏区 → 先用鼠标在游戏画面里点一下。
+3. 还在加载 → 等标题画面（INSERT COIN）出现再操作。
+4. 找不到选人画面 → 模式选择在上一步，「SELECT FROM TWO MODES」按 Enter 确认后才会进选人。
+5. 选人界面卡住 → 选满 3 人后按 Enter 确认队伍。
+6. 选人界面自动退回标题 → 10 秒倒计时超时，选人动作要快。
+7. 方向键变成调滑杆 → 焦点在「宽度」滑杆上，点一下游戏画面即可。
+
+四、基本操作
+防御：按住和对手相反的方向。按住 ← 防上段和中段，按住 ↙ 防下段。
+小跳：轻点一下 ↑，比普通跳跃更低更快，适合近身压制。
+跑步 / 后撤：快速按两次 →→ 冲向对手，按两次 ←← 后撤步。
+投技：贴近对手时，按 ← 或 → 加 C 或 D。
+吹飞攻击：C+D 同时按，把对手击飞拉开距离。
+闪避：A+B 同时按。进阶模式下加方向键是前后翻滚，翻滚过程中可以穿过飞行道具。
+
+五、两种模式的区别
+    进阶模式	传统模式
+能量槽	打击和被打时自动积累，最多存 3 格	按住 A+B+C 手动蓄气
+超必杀技	消耗 1 格能量	能量蓄满时可用，血量见红时可以无限使用
+爆气	A+B+C 进入 MAX 状态，攻击力提升	蓄满能量后自动进入 MAX 状态
+
+六、新手常用招式（以两位人气角色为例）
+
+假设角色面向右，面向左时方向键左右反过来。
+
+草薙京
+百式·鬼烧：→↓↘ + A 或 C（升龙类对空技）
+七十五式改：↓↘→ + B 或 D
+里百八式·大蛇薙（超必杀技）：↓↙←↙↓↘→ + A 或 C
+
+八神庵
+百八式·暗払：↓↘→ + A 或 C（地面飞行道具）
+百式·鬼烧：→↓↘ + A 或 C
+禁千弐百十壱式·八稚女（超必杀技）：↓↘→↘↓↙ + A 或 C
+
+七、小技巧
+新手先练一个角色的“轻攻击接必杀技”连招，比背很多招式更有用。
+被压制时可以用翻滚或吹飞攻击脱身，不要一直防御。
+输掉一局后，在倒计时结束前按 V 投币，就能继续挑战。
+可以点击页面上的全屏按钮，体验更接近街机。</div>
+        </div>
+
+        <div class="mobile-play-warning" id="mobile-play-warning" role="status" aria-live="polite">
+            <button type="button" class="mobile-play-warning__close" id="mobile-play-warning-close" aria-label="关闭提示">×</button>
+            <div class="mobile-play-warning__content">
+                <span>⚠️ 受部分移动设备系统限制，游戏运行过程中可能出现意外退出，请优先使用电脑端浏览器体验。</span>
+            </div>
+        </div>
+    </div>
+
+<script>
+    /*
+     * 玩家逻辑 —— 逐字复刻 onlineclassicgame.com 在线版的内联脚本，
+     * 唯一改动：gameDomain 由远程 CDN 改为空字符串（同源本地），背景图改为本地路径，
+     * 并移除评论提交 / 浏览量上报 / 广告等纯网络功能。
+     */
+    const gameType = "arcade";
+        var gameDomain = '';
+        const gameFile = decodeURIComponent("%2Fgames%2From%2F%E6%8B%B3%E7%9A%8797%2Fkof97.zip");;
+        const game = document.getElementById('game');
+        const header = document.getElementById('game-header');
+        const tabBtnPlayGame = document.getElementById('tab-btn-play-game');
+        const tabBtnReturn = document.getElementById('btn-return');
+        const gamePlayFallback = document.getElementById('game-play-fallback');
+        const navheader = document.getElementsByTagName('header')[0];
+        var started = false;
+
+
+  const KEY = '__selected_node__';
+  const select = document.getElementById('node-select');
+
+  function setCookie(name, value, days) {
+    const d = new Date();
+    d.setTime(d.getTime() + days * 86400000);
+    document.cookie =
+      name + '=' + encodeURIComponent(value) +
+      ';path=/;expires=' + d.toUTCString();
+  }
+
+  if (select) {
+    const saved = getCookie(KEY);
+    if (saved) {
+        select.value = decodeURIComponent(saved);
+        gameDomain = select.value;
+    }
+
+    select.addEventListener('change', function () {
+        const domain = this.value;
+        if (!domain) return;
+
+        setCookie(KEY, domain, 365);
+
+        window.location.reload();
+    });
+    }
+
+
+        tabBtnReturn.addEventListener('click', function() {
+            if (isMobileDeviceAdvanced()) {
+                navheader.classList.toggle('hidden');
+            }
+            header.classList.toggle('hidden');
+            tabBtnReturn.classList.add('hidden');
+            if (gamePlayFallback) {
+                gamePlayFallback.classList.add('hidden');
+            }
+            switchTab(0);
+        });
+        function addRecentGame(game) {
+            const key = "__recentGames__";
+            let list = JSON.parse(localStorage.getItem(key)) || [];
+            list = list.filter(item => item.name !== game.name);
+            list.unshift({
+                name: game.name,
+                cover: game.cover,
+                url: game.url,
+                playedAt: Date.now()
+            });
+            list = list.slice(0, 10);
+            localStorage.setItem(key, JSON.stringify(list));
+        }
+    document.getElementById('play-game').addEventListener('click', function() {
+        header.classList.toggle('hidden');
+        if (isMobileDeviceAdvanced()) {
+            navheader.classList.toggle('hidden');
+        }
+        if (tabBtnPlayGame.classList.contains('hidden')) {
+            tabBtnPlayGame.classList.toggle('hidden');
+        }
+
+        tabBtnReturn.classList.remove('hidden');
+        if (gamePlayFallback) {
+            gamePlayFallback.classList.remove('hidden');
+        }
+        switchTab(1);
+        if (started) {
+            return;
+        }
+
+        if (gameType === 'dos') {
+            loadCSS('https:\/\/g.onlineclassicgame.com/js/jsdos8.4.0/js-dos.css', function() {
+                loadScript('https:\/\/g.onlineclassicgame.com/js/jsdos8.4.0/js-dos.js', function() {
+                    if (typeof Dos === 'undefined') {
+                        console.error('js-dos failed to load.');
+                        return;
+                    }
+                    if (window.android !== undefined && window.android.startHardwareService !== undefined) {
+                        window.backendHardware = (emulator) => {
+                            return new Promise((resolve) => {
+                                window.backendResolve = resolve;
+                                window.android.startHardwareService(emulator);
+                            });
+                        };
+                    }
+                    const params = new URLSearchParams(location.search);
+                    const startIpxServer = params.get("startIpxServer") === "1";
+                    const connectIpxAddress = params.get("connectIpxAddress") === "1" ? "js-dos-dev-room" : undefined;
+                    Dos(document.getElementById("game"), {
+                        url: gameDomain+gameFile,
+                        autoStart: true,
+                        noCloud: true,
+                        theme: "dark",
+
+
+                        pathPrefix: 'https:\/\/g.onlineclassicgame.com/js/jsdos8.4.0/emulators/',
+                        startIpxServer,
+                        connectIpxAddress,
+
+                        softKeyboardLayout: [
+                            [
+                                [
+                                "y n i e m",
+                                "{left} {up} {down} {right}",
+                                "{esc} {space} {bksp} {enter}",
+                                "{f1} c {ctrl} {alt} {layout}"
+                                ],
+                            ],
+                            [
+                                [
+                                "0 1 2 3 4",
+                                "5 6 7 8 9",
+                                "{f2} {f3} {f4} {f5} {f9}",
+                                "{layout}",
+                                ],
+                            ],
+                        ],
+                        renderBackend: isMobileDeviceAdvanced() ? "canvas" : "webgl",
+                    });
+                    started = true;
+                });
+            });
+        } else {
+
+            EJS_language = 'zh-CN';
+
+            EJS_backgroundImage='/games/logo/ba5418a5816e310c72b39135944fe3ea.png';
+            EJS_player = "#game";
+            EJS_core = gameType;
+            EJS_pathtodata = gameDomain+"/data/";
+            EJS_gameUrl = gameDomain+gameFile;
+            EJS_Buttons = false;
+            if (!isMobileIOS()) {
+                EJS_startOnLoaded = true;
+            }
+            showToast('游戏加载中,请稍候...');
+            loadScript(gameDomain+"/data/loader.js",function(){
+
+            });
+            started = true;
+        }
+        addRecentGame({
+            name: "拳皇'97",
+            url: "/index.html",
+            cover: "/games/logo/ba5418a5816e310c72b39135944fe3ea.png",
+        });
+    });
+
+
+function getCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+    return null;
+}
+
+    const slider = document.getElementById('widthSlider');
+    const targetDiv = document.getElementById('game-container');
+
+
+    slider.addEventListener('input', function() {
+        const width = this.value;
+        targetDiv.style.maxWidth = width + 'px';
+    });
+
+document.addEventListener('DOMContentLoaded', function () {
+  const warning = document.getElementById('mobile-play-warning');
+  const closeButton = document.getElementById('mobile-play-warning-close');
+  const storageKey = '__mobilePlayWarningClosed__';
+
+  if (!warning || !closeButton) {
+    return;
+  }
+
+  closeButton.addEventListener('click', function () {
+    warning.classList.add('mobile-play-warning--hidden');
+    sessionStorage.setItem(storageKey, '1');
+  });
+});
+</script>
+</body>
+</html>

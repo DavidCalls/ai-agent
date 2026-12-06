@@ -1,0 +1,69 @@
+
+gate.png
+size: 512,128
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: true
+  xy: 105, 35
+  size: 21, 56
+  orig: 23, 58
+  offset: 1, 1
+  index: -1
+flare
+  rotate: true
+  xy: 105, 10
+  size: 23, 44
+  orig: 27, 46
+  offset: 1, 1
+  index: -1
+gate
+  rotate: true
+  xy: 43, 2
+  size: 19, 56
+  orig: 20, 58
+  offset: 1, 1
+  index: -1
+gatex-under
+  rotate: false
+  xy: 137, 58
+  size: 65, 67
+  orig: 65, 67
+  offset: 0, 0
+  index: -1
+gatexside
+  rotate: false
+  xy: 2, 55
+  size: 66, 70
+  orig: 66, 73
+  offset: 0, 1
+  index: -1
+homex-under
+  rotate: false
+  xy: 70, 58
+  size: 65, 67
+  orig: 65, 67
+  offset: 0, 0
+  index: -1
+homexside
+  rotate: false
+  xy: 204, 58
+  size: 60, 67
+  orig: 60, 67
+  offset: 0, 0
+  index: -1
+light1
+  rotate: true
+  xy: 43, 23
+  size: 30, 60
+  orig: 32, 62
+  offset: 1, 1
+  index: -1
+light2
+  rotate: false
+  xy: 2, 5
+  size: 39, 48
+  orig: 41, 50
+  offset: 1, 1
+  index: -1

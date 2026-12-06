@@ -1,0 +1,206 @@
+{
+  "source_cache": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/local/wx141bfb9b73c970a9/temp/1a1fc862cd4_b3d",
+  "sha256": "16869ea25d31427bac7794ef12bf7644914afa172972f28ee70eaf11d4d4d030",
+  "header_hex": "2e6d61700a00000001000000010000000063c128a3",
+  "bytes": 423,
+  "protobuf_offset": 21,
+  "decoded": {
+    "widthNum": 8,
+    "heightNum": 10,
+    "levelKey": 80001,
+    "blockTypeData": {
+      "1": 1,
+      "2": 2,
+      "3": 2
+    },
+    "levelData": {
+      "1": [
+        {
+          "id": "1-16-16",
+          "type": 0,
+          "rolNum": 16,
+          "rowNum": 16,
+          "layerNum": 1,
+          "moldType": 1,
+          "metaType": 0,
+          "metaData": 0
+        },
+        {
+          "id": "1-28-16",
+          "type": 0,
+          "rolNum": 28,
+          "rowNum": 16,
+          "layerNum": 1,
+          "moldType": 1,
+          "metaType": 0,
+          "metaData": 0
+        },
+        {
+          "id": "1-40-16",
+          "type": 0,
+          "rolNum": 40,
+          "rowNum": 16,
+          "layerNum": 1,
+          "moldType": 1,
+          "metaType": 0,
+          "metaData": 0
+        },
+        {
+          "id": "1-16-32",
+          "type": 0,
+          "rolNum": 16,
+          "rowNum": 32,
+          "layerNum": 1,
+          "moldType": 1,
+          "metaType": 0,
+          "metaData": 0
+        },
+        {
+          "id": "1-28-32",
+          "type": 0,
+          "rolNum": 28,
+          "rowNum": 32,
+          "layerNum": 1,
+          "moldType": 1,
+          "metaType": 0,
+          "metaData": 0
+        },
+        {
+          "id": "1-40-32",
+          "type": 0,
+          "rolNum": 40,
+          "rowNum": 32,
+          "layerNum": 1,
+          "moldType": 1,
+          "metaType": 0,
+          "metaData": 0
+        },
+        {
+          "id": "1-16-48",
+          "type": 0,
+          "rolNum": 16,
+          "rowNum": 48,
+          "layerNum": 1,
+          "moldType": 2,
+          "metaType": 0,
+          "metaData": 0
+        },
+        {
+          "id": "1-28-48",
+          "type": 0,
+          "rolNum": 28,
+          "rowNum": 48,
+          "layerNum": 1,
+          "moldType": 2,
+          "metaType": 0,
+          "metaData": 0
+        },
+        {
+          "id": "1-40-48",
+          "type": 0,
+          "rolNum": 40,
+          "rowNum": 48,
+          "layerNum": 1,
+          "moldType": 2,
+          "metaType": 0,
+          "metaData": 0
+        }
+      ],
+      "2": [
+        {
+          "id": "2-16-36",
+          "type": 0,
+          "rolNum": 16,
+          "rowNum": 36,
+          "layerNum": 2,
+          "moldType": 1,
+          "metaType": 0,
+          "metaData": 0
+        },
+        {
+          "id": "2-28-36",
+          "type": 0,
+          "rolNum": 28,
+          "rowNum": 36,
+          "layerNum": 2,
+          "moldType": 1,
+          "metaType": 0,
+          "metaData": 0
+        },
+        {
+          "id": "2-40-36",
+          "type": 0,
+          "rolNum": 40,
+          "rowNum": 36,
+          "layerNum": 2,
+          "moldType": 1,
+          "metaType": 0,
+          "metaData": 0
+        },
+        {
+          "id": "2-16-20",
+          "type": 1,
+          "rolNum": 16,
+          "rowNum": 20,
+          "layerNum": 2,
+          "moldType": 1,
+          "metaType": 0,
+          "metaData": 0
+        },
+        {
+          "id": "2-28-20",
+          "type": 1,
+          "rolNum": 28,
+          "rowNum": 20,
+          "layerNum": 2,
+          "moldType": 1,
+          "metaType": 0,
+          "metaData": 0
+        },
+        {
+          "id": "2-40-20",
+          "type": 1,
+          "rolNum": 40,
+          "rowNum": 20,
+          "layerNum": 2,
+          "moldType": 1,
+          "metaType": 0,
+          "metaData": 0
+        },
+        {
+          "id": "2-16-49",
+          "type": 0,
+          "rolNum": 16,
+          "rowNum": 49,
+          "layerNum": 2,
+          "moldType": 2,
+          "metaType": 0,
+          "metaData": 0
+        },
+        {
+          "id": "2-28-49",
+          "type": 0,
+          "rolNum": 28,
+          "rowNum": 49,
+          "layerNum": 2,
+          "moldType": 2,
+          "metaType": 0,
+          "metaData": 0
+        },
+        {
+          "id": "2-40-49",
+          "type": 0,
+          "rolNum": 40,
+          "rowNum": 49,
+          "layerNum": 2,
+          "moldType": 2,
+          "metaType": 0,
+          "metaData": 0
+        }
+      ],
+      "3": []
+    },
+    "blockTypeCfg": {},
+    "cdNum": 0
+  }
+}

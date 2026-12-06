@@ -1,0 +1,337 @@
+{
+ "Worker": {
+  "atlas": "Worker.atlas",
+  "skeleton": "Worker.json",
+  "texture": "Worker.png"
+ },
+ "Worker2": {
+  "atlas": "Worker2.atlas",
+  "skeleton": "Worker2.json",
+  "texture": "Worker2.png"
+ },
+ "aura": {
+  "atlas": "aura.atlas",
+  "skeleton": "aura.json",
+  "texture": "aura.png"
+ },
+ "bear1": {
+  "atlas": "bear1.atlas",
+  "skeleton": "bear1.json",
+  "texture": "bear1.png"
+ },
+ "blu-chill-12": {
+  "atlas": "blu-chill-12.atlas",
+  "skeleton": "blu-chill-12.json",
+  "texture": "blu-chill-12.png"
+ },
+ "blu-chill-34": {
+  "atlas": "blu-chill-34.atlas",
+  "skeleton": "blu-chill-34.json",
+  "texture": "blu-chill-34.png"
+ },
+ "blu2-frozen-12": {
+  "atlas": "blu2-frozen-12.atlas",
+  "skeleton": "blu2-frozen-12.json",
+  "texture": "blu2-frozen-12.png"
+ },
+ "blu2-frozen-34": {
+  "atlas": "blu2-frozen-34.atlas",
+  "skeleton": "blu2-frozen-34.json",
+  "texture": "blu2-frozen-34.png"
+ },
+ "blux3-12": {
+  "atlas": "blux3-12.atlas",
+  "skeleton": "blux3-12.json",
+  "texture": "blux3-12.png"
+ },
+ "blux3-34": {
+  "atlas": "blux3-34.atlas",
+  "skeleton": "blux3-34.json",
+  "texture": "blux3-34.png"
+ },
+ "boss2": {
+  "atlas": "boss2.atlas",
+  "skeleton": "boss2.json",
+  "texture": "boss2.png"
+ },
+ "boss3": {
+  "atlas": "boss3.atlas",
+  "skeleton": "boss3.json",
+  "texture": "boss3.png"
+ },
+ "coalbot": {
+  "atlas": "coalbot.atlas",
+  "skeleton": "coalbot.json",
+  "texture": "coalbot.png"
+ },
+ "coalbot2": {
+  "atlas": "coalbot2.atlas",
+  "skeleton": "coalbot2.json",
+  "texture": "coalbot2.png"
+ },
+ "coalbot3": {
+  "atlas": "coalbot3.atlas",
+  "skeleton": "coalbot3.json",
+  "texture": "coalbot3.png"
+ },
+ "coalbot4": {
+  "atlas": "coalbot4.atlas",
+  "skeleton": "coalbot4.json",
+  "texture": "coalbot4.png"
+ },
+ "dbot": {
+  "atlas": "dbot.atlas",
+  "skeleton": "dbot.json",
+  "texture": "dbot.png"
+ },
+ "dbot2": {
+  "atlas": "dbot2.atlas",
+  "skeleton": "dbot2.json",
+  "texture": "dbot2.png"
+ },
+ "dbot3": {
+  "atlas": "dbot3.atlas",
+  "skeleton": "dbot3.json",
+  "texture": "dbot3.png"
+ },
+ "droid-blue": {
+  "atlas": "droid-blue.atlas",
+  "skeleton": "droid-blue.json",
+  "texture": "droid-blue.png"
+ },
+ "droid-blue-minor": {
+  "atlas": "droid-blue-minor.atlas",
+  "skeleton": "droid-blue-minor.json",
+  "texture": "droid-blue-minor.png"
+ },
+ "droid-green": {
+  "atlas": "droid-green.atlas",
+  "skeleton": "droid-green.json",
+  "texture": "droid-green.png"
+ },
+ "droid-green-minor": {
+  "atlas": "droid-green-minor.atlas",
+  "skeleton": "droid-green-minor.json",
+  "texture": "droid-green-minor.png"
+ },
+ "droid-purple": {
+  "atlas": "droid-purple.atlas",
+  "skeleton": "droid-purple.json",
+  "texture": "droid-purple.png"
+ },
+ "droid-purple-spark": {
+  "atlas": "droid-purple-spark.atlas",
+  "skeleton": "droid-purple-spark.json",
+  "texture": "droid-purple-spark.png"
+ },
+ "droid-red": {
+  "atlas": "droid-red.atlas",
+  "skeleton": "droid-red.json",
+  "texture": "droid-red.png"
+ },
+ "droid-red-bomb": {
+  "atlas": "droid-red-bomb.atlas",
+  "skeleton": "droid-red-bomb.json",
+  "texture": "droid-red-bomb.png"
+ },
+ "droid-yellow": {
+  "atlas": "droid-yellow.atlas",
+  "skeleton": "droid-yellow.json",
+  "texture": "droid-yellow.png"
+ },
+ "effect_shouji_00": {
+  "atlas": "effect_shouji_00.atlas",
+  "skeleton": "effect_shouji_00.json",
+  "texture": "effect_shouji_00.png"
+ },
+ "fan": {
+  "atlas": "fan.atlas",
+  "skeleton": "fan.json",
+  "texture": "fan.png"
+ },
+ "gate": {
+  "atlas": "gate.atlas",
+  "skeleton": "gate.json",
+  "texture": "gate.png"
+ },
+ "gre-poison-12": {
+  "atlas": "gre-poison-12.atlas",
+  "skeleton": "gre-poison-12.json",
+  "texture": "gre-poison-12.png"
+ },
+ "gre-poison-34": {
+  "atlas": "gre-poison-34.atlas",
+  "skeleton": "gre-poison-34.json",
+  "texture": "gre-poison-34.png"
+ },
+ "gre2-acid-12": {
+  "atlas": "gre2-acid-12.atlas",
+  "skeleton": "gre2-acid-12.json",
+  "texture": "gre2-acid-12.png"
+ },
+ "gre2-acid-34": {
+  "atlas": "gre2-acid-34.atlas",
+  "skeleton": "gre2-acid-34.json",
+  "texture": "gre2-acid-34.png"
+ },
+ "gre31": {
+  "atlas": "gre31.atlas",
+  "skeleton": "gre31.json",
+  "texture": "gre31.png"
+ },
+ "gre32": {
+  "atlas": "gre32.atlas",
+  "skeleton": "gre32.json",
+  "texture": "gre32.png"
+ },
+ "item-slow": {
+  "atlas": "item-slow.atlas",
+  "skeleton": "item-slow.json",
+  "texture": "item-slow.png"
+ },
+ "lootbox": {
+  "atlas": "lootbox.atlas",
+  "skeleton": "lootbox.json",
+  "texture": "lootbox.png"
+ },
+ "magnus": {
+  "atlas": "magnus.atlas",
+  "skeleton": "magnus.json",
+  "texture": "magnus.png"
+ },
+ "magnus2": {
+  "atlas": "magnus2.atlas",
+  "skeleton": "magnus2.json",
+  "texture": "magnus2.png"
+ },
+ "mega1": {
+  "atlas": "mega1.atlas",
+  "skeleton": "mega1.json",
+  "texture": "mega1.png"
+ },
+ "mega2": {
+  "atlas": "mega2.atlas",
+  "skeleton": "mega2.json",
+  "texture": "mega2.png"
+ },
+ "minibot": {
+  "atlas": "minibot.atlas",
+  "skeleton": "minibot.json",
+  "texture": "minibot.png"
+ },
+ "minibot2": {
+  "atlas": "minibot2.atlas",
+  "skeleton": "minibot2.json",
+  "texture": "minibot2.png"
+ },
+ "minibot3": {
+  "atlas": "minibot3.atlas",
+  "skeleton": "minibot3.json",
+  "texture": "minibot3.png"
+ },
+ "penguini1": {
+  "atlas": "penguini1.atlas",
+  "skeleton": "penguini1.json",
+  "texture": "penguini1.png"
+ },
+ "pur-chargee-12": {
+  "atlas": "pur-chargee-12.atlas",
+  "skeleton": "pur-chargee-12.json",
+  "texture": "pur-chargee-12.png"
+ },
+ "pur-chargee-34": {
+  "atlas": "pur-chargee-34.atlas",
+  "skeleton": "pur-chargee-34.json",
+  "texture": "pur-chargee-34.png"
+ },
+ "pur21-deadray": {
+  "atlas": "pur21-deadray.atlas",
+  "skeleton": "pur21-deadray.json",
+  "texture": "pur21-deadray.png"
+ },
+ "pur22-deadray": {
+  "atlas": "pur22-deadray.atlas",
+  "skeleton": "pur22-deadray.json",
+  "texture": "pur22-deadray.png"
+ },
+ "red-boom-12": {
+  "atlas": "red-boom-12.atlas",
+  "skeleton": "red-boom-12.json",
+  "texture": "red-boom-12.png"
+ },
+ "red-boom-34": {
+  "atlas": "red-boom-34.atlas",
+  "skeleton": "red-boom-34.json",
+  "texture": "red-boom-34.png"
+ },
+ "red2-mattress-12": {
+  "atlas": "red2-mattress-12.atlas",
+  "skeleton": "red2-mattress-12.json",
+  "texture": "red2-mattress-12.png"
+ },
+ "red2-mattress-34": {
+  "atlas": "red2-mattress-34.atlas",
+  "skeleton": "red2-mattress-34.json",
+  "texture": "red2-mattress-34.png"
+ },
+ "redx3-12": {
+  "atlas": "redx3-12.atlas",
+  "skeleton": "redx3-12.json",
+  "texture": "redx3-12.png"
+ },
+ "redx3-34": {
+  "atlas": "redx3-34.atlas",
+  "skeleton": "redx3-34.json",
+  "texture": "redx3-34.png"
+ },
+ "skeleton": {
+  "atlas": "skeleton.atlas",
+  "skeleton": "skeleton.json",
+  "texture": "skeleton.png"
+ },
+ "tut": {
+  "atlas": "tut.atlas",
+  "skeleton": "tut.json",
+  "texture": "tut.png"
+ },
+ "ui-eff": {
+  "atlas": "ui-eff.atlas",
+  "skeleton": "ui-eff.json",
+  "texture": "ui-eff.png"
+ },
+ "wolf": {
+  "atlas": "wolf.atlas",
+  "skeleton": "wolf.json",
+  "texture": "wolf.png"
+ },
+ "wolf2": {
+  "atlas": "wolf2.atlas",
+  "skeleton": "wolf2.json",
+  "texture": "wolf2.png"
+ },
+ "yel-bunker-12": {
+  "atlas": "yel-bunker-12.atlas",
+  "skeleton": "yel-bunker-12.json",
+  "texture": "yel-bunker-12.png"
+ },
+ "yel-bunker-34": {
+  "atlas": "yel-bunker-34.atlas",
+  "skeleton": "yel-bunker-34.json",
+  "texture": "yel-bunker-34.png"
+ },
+ "yel-flashfire-12": {
+  "atlas": "yel-flashfire-12.atlas",
+  "skeleton": "yel-flashfire-12.json",
+  "texture": "yel-flashfire-12.png"
+ },
+ "yel-flashfire-34": {
+  "atlas": "yel-flashfire-34.atlas",
+  "skeleton": "yel-flashfire-34.json",
+  "texture": "yel-flashfire-34.png"
+ },
+ "yel-turret-34": {
+  "atlas": "yel-turret-34.atlas",
+  "skeleton": "yel-turret-34.json",
+  "texture": "yel-turret-34.png"
+ }
+}

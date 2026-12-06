@@ -1,0 +1,28 @@
+const assert=require('node:assert/strict'),path=require('node:path');const {pathToFileURL}=require('node:url');const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+(async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH});try{
+ const p=await b.newPage();await p.goto(process.env.EDITOR_URL||pathToFileURL(path.resolve(__dirname,'../Resources/Editor/index.html')).href);
+ await p.evaluate(()=>{window.__clock=Date.UTC(2026,10,22,12,0,0);window.__mono=100;Date.now=()=>__clock;Object.defineProperty(performance,'now',{value:()=>__mono,configurable:true});window.__requests=[];window.webkit={messageHandlers:{mojian:{postMessage(body){if(body.name==='polish')__requests.push(body.data)}}}};mojian.setAI({model:'model-A'});mojian.load({markdown:'完整正文'});mojian.command('polish');});
+ assert.equal(await p.locator('[data-turn-model]').count(),1,'each round must show its model');
+ assert.match(await p.locator('[data-turn-model]').innerText(),/model-A/);
+ assert.match(await p.locator('[data-turn-start]').innerText(),/2026-11-22 20:00:00/);
+ await p.evaluate(()=>{__clock+=2500;__mono+=2500;mojian.polishProgress({id:__requests[0].id,phase:'waiting',model:'actual-model-A'});});
+ assert.match(await p.locator('[data-turn-model]').innerText(),/actual-model-A/);
+ assert.match(await p.locator('[data-turn-elapsed]').innerText(),/2\.5 秒/);
+ await p.evaluate(()=>mojian.polishResult({id:__requests[0].id,error:'测试失败'}));
+ const first=await p.locator('.turn-head').first().innerText();
+ await p.evaluate(()=>{__clock+=10000;__mono+=10000;mojian.setAI({model:'model-B'});});
+ await p.locator('#polish-retry').click();
+ assert.equal(await p.locator('.turn-head').count(),2);
+ assert.equal(await p.locator('.turn-head').first().innerText(),first,'historical metadata must stay frozen');
+ assert.match(await p.locator('[data-turn-model]').last().innerText(),/model-B/);
+ assert.match(await p.locator('[data-turn-start]').last().innerText(),/20:00:12/);
+ await p.evaluate(()=>{__clock+=3500;__mono+=3500;mojian.polishProgress({id:__requests[1].id,phase:'waiting',model:'actual-model-B'});mojian.polishResult({id:__requests[1].id,text:'<<<MARKDOWN>>>\n完整正文新版\n<<<NOTES>>>\n- 已调整'});});
+ await p.waitForFunction(()=>mojian.debugState().polish.done);
+ assert.match(await p.locator('.turn-round').last().innerText(),/第 2 轮/);
+ assert.match(await p.locator('[data-turn-model]').last().innerText(),/actual-model-B/);
+ assert.match(await p.locator('[data-turn-elapsed]').last().innerText(),/3\.5 秒/);
+ const second=await p.locator('.turn-head').last().innerText();
+ await p.evaluate(()=>{__clock+=10000;__mono+=10000;mojian.setAI({model:'later-model'});});
+ assert.equal(await p.locator('.turn-head').last().innerText(),second);
+ console.log('ok round model, start time, live duration, fixed error/success durations and historical snapshots');
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,28 @@
+<view class="container">
+    <view class="page login">
+        <view class="header-ctn">
+            <view class="header sprite login-home-logo"></view>
+        </view>
+        <view class="main">
+            <view bindtap="onBtnClicked" class="btn xm-account appeal-smscode" data-url="/smscode" wx:if="{{!ignoreWay.smscode}}">
+        手机验证码登录
+      </view>
+            <block wx:if="{{!ignoreWay.thirdparty}}">
+                <button bindtap="onBtnClicked" class="btn wechat-account" data-open-type="getUserProfile" data-type="wechat-account" wx:if="{{canIUseGetUserProfile&&!noAuth&&RUN_ENV==='wx'}}">
+          快捷授权登录
+        </button>
+                <button bindgetuserinfo="onBtnClicked" class="btn wechat-account" data-open-type="getUserInfo" data-type="wechat-account" openType="getUserInfo" wx:elif="{{!canIUseGetUserProfile&&!noAuth&&RUN_ENV==='wx'}}">
+          快捷授权登录
+        </button>
+                <view bindtap="onBtnClicked" class="btn qq-account" data-type="qq-account" wx:elif="{{RUN_ENV==='qq'}}">
+          QQ账号登录
+        </view>
+                <view bindtap="onBtnClicked" class="btn alipay-account" data-type="alipay-account" wx:elif="{{RUN_ENV==='my'}}">
+          支付宝账号登录
+        </view>
+            </block>
+        </view>
+        <view bindtap="goToAudit" class="btn no-login" data-type="nologin">游客模式</view>
+    </view>
+    <agreement-modal bind:cancel="cancelAgreementModal" bind:confirm="confirmAgreement" show="{{showAgreementModal}}"></agreement-modal>
+</view>

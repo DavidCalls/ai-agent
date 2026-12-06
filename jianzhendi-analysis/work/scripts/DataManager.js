@@ -1,0 +1,5 @@
+// module: DataManager
+// uuid: 8fa84j3BbNPpL1hUWIcuqxq
+// label: DataManager
+// deps: ./Data":"Data
+{cc._RF.push(t,"8fa84j3BbNPpL1hUWIcuqxq","DataManager"),Object.defineProperty(a,"__esModule",{value:!0});var n=e("./Data"),o=[];function i(e,t){o.push(t)}var c=function(){function e(){this.signdays=0,this.signtime=0,this.share_count=0,this.share_count_total=0,this.watch_ad_count=0,this.watch_ad_count_total=0,this.savedatatime=0,this.signinfo={sign_index:0,sign_time:0,sign_beisu:0}}return e.Instance=function(){return null==e.instance&&(e.instance=new e),e.instance},e.prototype.getUserData=function(){return n.default.user},e.prototype.getUploadData=function(){for(var e={},t=0;t<o.length;++t)e[o[t]]=this[o[t]];return e},e.instance=null,__decorate([i],e.prototype,"signdays",void 0),__decorate([i],e.prototype,"signtime",void 0),__decorate([i],e.prototype,"share_count",void 0),__decorate([i],e.prototype,"savedatatime",void 0),__decorate([i],e.prototype,"signinfo",void 0),e}();a.default=c,cc._RF.pop()}

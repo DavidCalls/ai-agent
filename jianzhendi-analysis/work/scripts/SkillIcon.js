@@ -1,0 +1,5 @@
+// module: SkillIcon
+// uuid: 243c9CnfCFOzIYnUYklvBCy
+// label: SkillIcon
+// deps: ../../core/common/GameConst":"GameConst, ../../core/component/BaseUI":"BaseUI
+{cc._RF.push(t,"243c9CnfCFOzIYnUYklvBCy","SkillIcon"),Object.defineProperty(a,"__esModule",{value:!0});var n=e("../../core/common/GameConst"),o=e("../../core/component/BaseUI"),i=cc._decorator,c=i.ccclass,s=(i.property,function(e){function t(){var t=null!==e&&e.apply(this,arguments)||this;return t.info=null,t.rollindex=-1,t}return __extends(t,e),t.prototype.start=function(){this.GetSprite("icon").spriteFrame=null},t.prototype.setRollIndex=function(e){this.rollindex=e},t.prototype.setCfg=function(e){this.info=e,this.SetSprite("icon","texture:skills/"+e.icon)},t.prototype.onBtnClicked=function(){this.dispatch(n.default.CHOOSE_SKILL,this.info,this.rollindex)},__decorate([c],t)}(o.default));a.default=s,cc._RF.pop()}

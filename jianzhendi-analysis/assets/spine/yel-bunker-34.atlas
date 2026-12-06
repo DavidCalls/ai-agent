@@ -1,0 +1,104 @@
+
+yel-bunker-34.png
+size: 208,348
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body2
+  rotate: true
+  xy: 106, 150
+  size: 92, 96
+  orig: 92, 97
+  offset: 0, 1
+  index: -1
+body2base
+  rotate: false
+  xy: 2, 298
+  size: 118, 45
+  orig: 118, 45
+  offset: 0, 0
+  index: -1
+body2x
+  rotate: false
+  xy: 2, 199
+  size: 102, 97
+  orig: 109, 97
+  offset: 3, 0
+  index: -1
+body2xbase
+  rotate: false
+  xy: 106, 244
+  size: 99, 44
+  orig: 99, 44
+  offset: 0, 0
+  index: -1
+bodyx2
+  rotate: false
+  xy: 72, 21
+  size: 19, 40
+  orig: 21, 48
+  offset: 0, 5
+  index: -1
+deco2
+  rotate: false
+  xy: 122, 290
+  size: 70, 53
+  orig: 90, 62
+  offset: 10, 3
+  index: -1
+eye1
+  rotate: false
+  xy: 72, 2
+  size: 18, 17
+  orig: 24, 24
+  offset: 3, 4
+  index: -1
+eyex2
+  rotate: true
+  xy: 194, 329
+  size: 14, 9
+  orig: 16, 12
+  offset: 1, 2
+  index: -1
+fire2
+  rotate: false
+  xy: 158, 24
+  size: 48, 29
+  orig: 48, 29
+  offset: 0, 0
+  index: -1
+firex2
+  rotate: true
+  xy: 93, 18
+  size: 35, 63
+  orig: 37, 65
+  offset: 1, 1
+  index: -1
+gun2
+  rotate: true
+  xy: 2, 153
+  size: 44, 102
+  orig: 44, 102
+  offset: 0, 0
+  index: -1
+guna2
+  rotate: true
+  xy: 2, 17
+  size: 44, 68
+  orig: 44, 68
+  offset: 0, 0
+  index: -1
+light2
+  rotate: true
+  xy: 2, 63
+  size: 88, 96
+  orig: 93, 97
+  offset: 3, 1
+  index: -1
+up2
+  rotate: false
+  xy: 100, 55
+  size: 95, 93
+  orig: 95, 94
+  offset: 0, 1
+  index: -1

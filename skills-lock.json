@@ -1,0 +1,47 @@
+{
+  "skills": {
+    "apple-design": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "163ba8b42c7d9d5ccb08674266d4727c9ec610b9d876c906b1f29ce5e0d933da",
+      "skillPath": "skills/apple-design/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "motion-prompt-zh": {
+      "commit": "e5e16dbe9c6a036719e3caad872ea0cb56e2926e",
+      "computedHash": "2495daf1273129d42fcdd4859b66c24bdda85083097b186fbdc45096551f1234",
+      "skillPath": "skills/motion-prompt-zh/SKILL.md",
+      "source": "sadjjk/motion-prompt-zh",
+      "sourceType": "github"
+    },
+    "reverse-engineer-anything": {
+      "commit": "e1ad87ba88d6fd7dd2a9d27a6fa08ac071bbed08",
+      "computedHash": "2312bcf1db8915f29155b211d0a0b2932e7c8da2ec1c9f24cad6e11efa7c3b5e",
+      "skillPath": ".agents/skills/reverse-engineer-anything/SKILL.md",
+      "source": "morluto/rea",
+      "sourceType": "github"
+    },
+    "seecode": {
+      "commit": "99252b42731e049fc1bbe093c4e508450750b0c7",
+      "computedHash": "89fc704a18c3738cbb018abee62643573fc37deb63a24292b7b77ab868f62242",
+      "skillPath": "skills/seecode/SKILL.md",
+      "source": "aryanutkarsh/seecode",
+      "sourceType": "github"
+    },
+    "tinycharts": {
+      "commit": "be8a26ff3dd01be8416884047e01d65ecf230905",
+      "computedHash": "45cbde3e59565eef56c31dd88dec2dce20d64d82cc6e48e03661b088e5d9ef3d",
+      "skillPath": "tinycharts/SKILL.md",
+      "source": "tunglt1810/tinycharts",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "d13dcbe5d2ebc8c31b9bc140614fe3ca55e2634f",
+      "computedHash": "8d403d1d53310c6d3066e2395a1a2598c83855cafc6f3b61d56308bfb6d30e0e",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

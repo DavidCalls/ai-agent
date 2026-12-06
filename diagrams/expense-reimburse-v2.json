@@ -1,0 +1,31 @@
+{
+  "type": "sequence",
+  "lang": "zh-CN",
+  "title": "费用报销",
+  "subtitle": "一次申请的来回",
+  "eyebrow": "示例 v2",
+  "caption": "主路径是提交、转交、打款。缺票先补交再转交，驳回则退回员工再提交。",
+  "motion": "step",
+  "watermark": false,
+  "numbered": true,
+  "participants": [
+    {"id":"emp","label":"员工","sub":"报销人","kind":"external","icon":"person"},
+    {"id":"mgr","label":"主管","sub":"直属上级","icon":"person"},
+    {"id":"fin","label":"财务","sub":"复核打款","focal":true,"icon":"money"}
+  ],
+  "messages": [
+    ["emp","mgr","提交申请","primary"],
+    ["mgr","emp","发票不全","reply"],
+    ["emp","mgr","补交票据"],
+    ["mgr","fin","转交审批","primary"],
+    ["fin","mgr","要求补正","reply"],
+    ["mgr","emp","退回修改"],
+    ["emp","fin","重新提交"],
+    ["fin","emp","财务打款","primary"],
+    ["emp","fin","确认到账","reply"]
+  ],
+  "fragments": [
+    {"kind":"alt","label":"缺票","from":1,"to":3,"else":3,"elseLabel":"齐全"},
+    {"kind":"alt","label":"驳回","from":4,"to":8,"else":7,"elseLabel":"通过"}
+  ]
+}

@@ -1,0 +1,97 @@
+
+gre2-acid-34.png
+size: 488,112
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body2
+  rotate: true
+  xy: 135, 3
+  size: 107, 85
+  orig: 107, 85
+  offset: 0, 0
+  index: -1
+body22
+  rotate: false
+  xy: 2, 22
+  size: 131, 88
+  orig: 131, 88
+  offset: 0, 0
+  index: -1
+bodyx2
+  rotate: false
+  xy: 437, 64
+  size: 46, 46
+  orig: 46, 46
+  offset: 0, 0
+  index: -1
+cannon
+  rotate: true
+  xy: 398, 44
+  size: 66, 37
+  orig: 66, 37
+  offset: 0, 0
+  index: -1
+deco2
+  rotate: true
+  xy: 358, 13
+  size: 97, 38
+  orig: 97, 38
+  offset: 0, 0
+  index: -1
+eye2
+  rotate: false
+  xy: 27, 9
+  size: 25, 11
+  orig: 25, 11
+  offset: 0, 0
+  index: -1
+fire2
+  rotate: false
+  xy: 398, 7
+  size: 50, 35
+  orig: 50, 35
+  offset: 0, 0
+  index: -1
+firex2
+  rotate: false
+  xy: 222, 6
+  size: 39, 23
+  orig: 41, 25
+  offset: 1, 1
+  index: -1
+firexx2
+  rotate: false
+  xy: 2, 6
+  size: 23, 14
+  orig: 24, 16
+  offset: 0, 1
+  index: -1
+gun2
+  rotate: false
+  xy: 450, 5
+  size: 30, 57
+  orig: 30, 57
+  offset: 0, 0
+  index: -1
+gun2x
+  rotate: true
+  xy: 290, 2
+  size: 29, 56
+  orig: 29, 56
+  offset: 0, 0
+  index: -1
+light2
+  rotate: true
+  xy: 222, 31
+  size: 79, 66
+  orig: 103, 84
+  offset: 12, 9
+  index: -1
+xxxx
+  rotate: false
+  xy: 290, 33
+  size: 66, 77
+  orig: 68, 77
+  offset: 0, 0
+  index: -1

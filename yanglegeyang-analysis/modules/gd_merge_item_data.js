@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"7b541GzWAhObbjmr5ktRMsk","gd_merge_item_data"),Object.defineProperty(n,"__esModule",{value:!0}),n.GDMergeItemData=void 0,n.GDMergeItemData=class{constructor(e,t){this._store=e,this._idx=t}get id(){return this._store.getNumber(this._idx,"id")}get type(){return this._store.getNumber(this._idx,"type")}get board(){return this._store.getJson(this._idx,"board")}},cc._RF.pop()};

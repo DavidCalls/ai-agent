@@ -1,0 +1,5 @@
+,,是否可叠加,是否可驱散,特殊状态,生效条件,生效参数,buff效果,多久变化一次,持续时间,执行方式,执行参数
+id:number,备注,overlab:number,dispel:number,abnormalFlag:number,validCond:number,validParam:number,ani:number,interval:number,lasttime:number,excute:number,excuteArgs:list
+100,黄色英雄技能cd减小,1,0,,1,,,1,4,2,6_0.4
+101,,1,0,,1,,,,,,
+400,紫色英雄使敌人晕眩,1,0,4,1,,,1,3,,

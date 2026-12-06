@@ -1,0 +1,257 @@
+{
+ "passive": {
+  "file": "passive.csv",
+  "bytes": 93,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/66/66abc5aa-fd96-49ec-a868-fc608bff963e.json"
+ },
+ "buff": {
+  "file": "buff.csv",
+  "bytes": 317,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/04/04db54d2-e0a3-45ee-9b87-8b31f185a735.json"
+ },
+ "exp": {
+  "file": "exp.csv",
+  "bytes": 98,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/69/69da8c6e-dbaf-4d99-88f7-5940cc823735.json"
+ },
+ "Level2": {
+  "file": "Level2.csv",
+  "bytes": 3981,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/0b/0beb1669-cc94-4986-b775-3b66d9c91463.json"
+ },
+ "droid": {
+  "file": "droid.csv",
+  "bytes": 495,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/5a/5a556576-f64a-4256-a4ef-d51ea28367f8.json"
+ },
+ "drone": {
+  "file": "drone.csv",
+  "bytes": 821,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/05/058c6f81-1b10-4d69-82c6-a068485829c0.json"
+ },
+ "heroSkill": {
+  "file": "heroSkill.csv",
+  "bytes": 1130,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/9d/9dbdbe9c-e918-425a-8891-d85157bc1d62.json"
+ },
+ "Level5": {
+  "file": "Level5.csv",
+  "bytes": 4131,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/b2/b2463591-ca48-40ba-850f-6a3c070fb629.json"
+ },
+ "Level0": {
+  "file": "Level0.csv",
+  "bytes": 3957,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/bb/bb21b246-60b0-4020-b0ef-a53cbd5519d8.json"
+ },
+ "version": {
+  "file": "version.csv",
+  "bytes": 5,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/d8/d872f837-094b-4339-9a15-23c9cdb1ca16.json"
+ },
+ "event": {
+  "file": "event.csv",
+  "bytes": 242,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/c9/c9d75108-55c3-4594-8bab-178f9302403a.json"
+ },
+ "Skill": {
+  "file": "Skill.csv",
+  "bytes": 1488,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/e3/e36e8764-2502-437a-8201-440592a0c32a.json"
+ },
+ "counter_buy": {
+  "file": "counter_buy.csv",
+  "bytes": 2893,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/c6/c66b3ffc-8447-4a90-8829-befaf5eb0afc.json"
+ },
+ "gskill": {
+  "file": "gskill.csv",
+  "bytes": 1185,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/26/26759763-d440-4a39-b2b5-2b83f8e0d130.json"
+ },
+ "reward_box": {
+  "file": "reward_box.csv",
+  "bytes": 386,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/4d/4dd412cb-2770-4391-a853-289e6b95a33d.json"
+ },
+ "level_data": {
+  "file": "level_data.csv",
+  "bytes": 4500,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/44/443b6c93-6df9-4658-b745-1122ffe85cb8.json"
+ },
+ "lootbox_config": {
+  "file": "lootbox_config.csv",
+  "bytes": 569,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/43/438903e6-5023-4576-b8cf-13bf61edf6b3.json"
+ },
+ "enemy": {
+  "file": "enemy.csv",
+  "bytes": 1958,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/43/43037f3d-4f55-414c-a129-c7b51728c1bf.json"
+ },
+ "daily_quest": {
+  "file": "daily_quest.csv",
+  "bytes": 863,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/5d/5d0004a8-bba0-43db-93e5-8f333acac4e3.json"
+ },
+ "bomb_upgrade": {
+  "file": "bomb_upgrade.csv",
+  "bytes": 1632,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/91/917f8060-4e71-4e81-b0af-370b072f9906.json"
+ },
+ "economy": {
+  "file": "economy.csv",
+  "bytes": 2313,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/65/6528a20d-f334-4269-b40c-7c799763e604.json"
+ },
+ "tower_upgrade": {
+  "file": "tower_upgrade.csv",
+  "bytes": 1349,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/62/62cb1512-61f5-4d37-9fd9-75dd98f51e5c.json"
+ },
+ "item": {
+  "file": "item.csv",
+  "bytes": 379,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/96/96a2d581-fa1f-4a46-bada-c171b32a5889.json"
+ },
+ "hero": {
+  "file": "hero.csv",
+  "bytes": 327,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/54/54244d98-4646-486d-a523-847d44c17c5a.json"
+ },
+ "Level3": {
+  "file": "Level3.csv",
+  "bytes": 4192,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/5e/5e2375d2-f707-44c3-afb9-ac89c5b89a84.json"
+ },
+ "wave_data_level": {
+  "file": "wave_data_level.csv",
+  "bytes": 20192,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/52/52f7236b-d88d-4392-92d0-0e3ae5b0db5f.json"
+ },
+ "Level4": {
+  "file": "Level4.csv",
+  "bytes": 4037,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/d2/d22f84ea-5769-4b67-a37d-1d99e7bdf190.json"
+ },
+ "tower": {
+  "file": "tower.csv",
+  "bytes": 2051,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/aa/aa84b211-0aba-4570-81ea-3a0fcbcc2d93.json"
+ },
+ "Level1": {
+  "file": "Level1.csv",
+  "bytes": 3979,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/b9/b9e54982-1462-4d7b-b99a-16fadc35f940.json"
+ },
+ "towercfg": {
+  "file": "towercfg.csv",
+  "bytes": 6270,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/__APP__/assets/resources/import/48/48eb08e8-c8a4-45cb-a291-ae1826270203.json"
+ },
+ "aura": {
+  "file": "aura.csv",
+  "bytes": 987,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_prefab_/subpackages/prefab/import/03/03513a38-fd67-43e8-abef-5a9b4fee90e4.json"
+ },
+ "droid-blue": {
+  "file": "droid-blue.csv",
+  "bytes": 2283,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_prefab_/subpackages/prefab/import/ad/ad38119f-7a75-45a7-b42a-e0c69c39415a.json"
+ },
+ "default": {
+  "file": "default.csv",
+  "bytes": 3,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_prefab_/subpackages/prefab/import/b3/b3804a71-35bd-4fe6-8bc7-32f48193ba13.json"
+ },
+ "tut": {
+  "file": "tut.csv",
+  "bytes": 3844,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_prefab_/subpackages/prefab/import/df/dfae2f53-b006-43e5-8ac2-7b628b69de64.json"
+ },
+ "droid-yellow": {
+  "file": "droid-yellow.csv",
+  "bytes": 1579,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_prefab_/subpackages/prefab/import/ab/ab6d9251-24fe-4b68-9787-fd839a623390.json"
+ },
+ "mega1": {
+  "file": "mega1.csv",
+  "bytes": 1154,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_prefab_/subpackages/prefab/import/f3/f3f1dfba-c458-4ca3-bd16-562f8b6f9838.json"
+ },
+ "gate": {
+  "file": "gate.csv",
+  "bytes": 986,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_prefab_/subpackages/prefab/import/42/42059c06-b1c3-45fd-94f6-c047b8ad4b73.json"
+ },
+ "blu-chill-12": {
+  "file": "blu-chill-12.csv",
+  "bytes": 1172,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_prefab_/subpackages/prefab/import/89/89f37bfd-f3e1-4c0d-a34f-cfedd82ee4ec.json"
+ },
+ "droid-green": {
+  "file": "droid-green.csv",
+  "bytes": 1399,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_prefab_/subpackages/prefab/import/74/74404035-1b52-43d0-9356-3837196c264d.json"
+ },
+ "fan": {
+  "file": "fan.csv",
+  "bytes": 670,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_prefab_/subpackages/prefab/import/d5/d5338661-c09a-44c8-9314-2ace95827fb0.json"
+ },
+ "lootbox": {
+  "file": "lootbox.csv",
+  "bytes": 7312,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_prefab_/subpackages/prefab/import/b7/b7896696-4c88-49ec-b2e0-6128e78f0bd8.json"
+ },
+ "minibot": {
+  "file": "minibot.csv",
+  "bytes": 1155,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_prefab_/subpackages/prefab/import/b0/b0c231fd-9efc-4c35-95ca-8a75a4596bd9.json"
+ },
+ "item-slow": {
+  "file": "item-slow.csv",
+  "bytes": 2303,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_prefab_/subpackages/prefab/import/c5/c50f2c4f-6652-4550-abc5-cac4ea7097d4.json"
+ },
+ "effect_shouji_00": {
+  "file": "effect_shouji_00.csv",
+  "bytes": 660,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_prefab_/subpackages/prefab/import/46/4694996b-2e58-4352-a117-5a523eeabe0a.json"
+ },
+ "droid-red": {
+  "file": "droid-red.csv",
+  "bytes": 1709,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_prefab_/subpackages/prefab/import/79/79b7da06-7b09-4250-911a-dec73cf21518.json"
+ },
+ "droid-purple": {
+  "file": "droid-purple.csv",
+  "bytes": 2599,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_prefab_/subpackages/prefab/import/15/15b6e573-e1a4-4948-8e08-4b52cef69646.json"
+ },
+ "effect_11": {
+  "file": "effect_11.csv",
+  "bytes": 853,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_texture_/subpackages/texture/import/3c/3c7f6a8c-2423-428b-b539-b8f00eb64fae.json"
+ },
+ "ZiBao.atlas": {
+  "file": "ZiBao.atlas.csv",
+  "bytes": 2081,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_texture_/subpackages/texture/import/b2/b210d8d7-762a-40ff-afe8-0035fab138bd.json"
+ },
+ "ZiBao": {
+  "file": "ZiBao.csv",
+  "bytes": 2081,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_texture_/subpackages/texture/import/d1/d1166ba7-51d1-4a9d-8626-0cd8c3938950.json"
+ },
+ "effect_34": {
+  "file": "effect_34.csv",
+  "bytes": 679,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_texture_/subpackages/texture/import/e4/e4725a28-fff4-4bca-abbb-9a121dbd09fa.json"
+ },
+ "zhongdu": {
+  "file": "zhongdu.csv",
+  "bytes": 6,
+  "source": "/Users/longjianwei/Desktop/ai-agent/jianzhendi-analysis/extracted/wx3222101f683f9d10/2/_subpackages_texture_/subpackages/texture/import/fe/fec7848f-3a8d-497e-93c6-fe0b6832cbbd.json"
+ }
+}

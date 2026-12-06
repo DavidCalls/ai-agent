@@ -1,0 +1,5 @@
+123
+box:string,vir_chance:number,tower_chance:number,drone_chance:number,virtualium:number,vir_hs:number,tower_min:number,hs_tower_min:number,tower_max:number,hs_tower_max:number,drone_min:number,hs_drone_min:number,drone_max:number,hs_drone_max:number
+easy,40,40,20,500,25,1,0.2,2,0.3,4,1,8,1
+medium,40,40,20,625,25,2,0.2,3,0.3,9,1,13,1
+hard,40,40,20,750,25,3,0.2,5,0.3,14,1,18,1

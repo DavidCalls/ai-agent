@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"51f4fTdwelH2KmUelX5xJTJ","second-game-theme"),Object.defineProperty(n,"__esModule",{value:!0}),n.prepareSecondGameTheme=void 0;const i=e("./level-theme-policy");n.prepareSecondGameTheme=function(e,t,n){const o=((null==e?void 0:e.date)===t&&Number.isSafeInteger(e.count)&&e.count>0?e.count:0)+1;return{date:t,roundNumber:o,intent:o<2?null:i.resolveLevelThemeIntent({gameTypeSupported:!0,testIdList:[304]},n)}},cc._RF.pop()};

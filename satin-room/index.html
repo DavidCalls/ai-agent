@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>缎间 — 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @property --edge {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+    html, body { min-height: 100%; background: #14110e; color: #f3eee6; }
+    body { font-family: "Noto Sans SC", sans-serif; }
+    button, a { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; }
+    .story { height: 380vh; position: relative; scroll-snap-align: none; }
+    .stage {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      font-family: "Noto Sans SC", sans-serif;
+      background-color: #2a211c;
+      color: #fff;
+      transition: background-color 650ms cubic-bezier(0.4, 0, 0.2, 1), color 650ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .stage.light { color: #1a1614; }
+    .viewport { position: relative; width: 100%; height: 100vh; height: 100svh; overflow: hidden; }
+    .grain {
+      position: absolute; inset: 0; pointer-events: none; z-index: 50; opacity: 0.35;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/></svg>");
+      background-size: 200px 200px;
+    }
+    .ghost {
+      position: absolute; left: 0; right: 0; top: 6%; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none; user-select: none;
+      font-family: Anton, sans-serif;
+      font-size: clamp(88px, 26vw, 360px);
+      line-height: 0.85; letter-spacing: -0.03em;
+      color: #fff; white-space: nowrap;
+    }
+    .ghost span {
+      display: inline-block;
+      opacity: 0;
+      filter: blur(14px);
+      transform: translateY(24%);
+    }
+    body.play .ghost span {
+      animation: charIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    body.play .ghost span:nth-child(1) { animation-delay: 0.05s; }
+    body.play .ghost span:nth-child(2) { animation-delay: 0.13s; }
+    body.play .ghost span:nth-child(3) { animation-delay: 0.21s; }
+    body.play .ghost span:nth-child(4) { animation-delay: 0.29s; }
+    body.play .ghost span:nth-child(5) { animation-delay: 0.37s; }
+    .sheen {
+      position: absolute; inset: 8% 0 auto; height: 34%; z-index: 4; pointer-events: none;
+      background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.55) 50%, transparent 65%);
+      transform: translateX(-130%);
+      mix-blend-mode: screen;
+    }
+    body.play .sheen { animation: sheen 1.3s 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes charIn { to { opacity: 1; filter: blur(0); transform: none; } }
+    @keyframes sheen { to { transform: translateX(130%); } }
+    .brand { clip-path: inset(0 100% 0 0); }
+    body.play .brand { animation: wipe 0.8s 0.15s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes wipe { to { clip-path: inset(0 0 0 0); } }
+    .copy > * { opacity: 0; transform: translateY(16px); }
+    body.play .copy > * { animation: lineIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    body.play .copy > *:nth-child(1) { animation-delay: 0.25s; }
+    body.play .copy > *:nth-child(2) { animation-delay: 0.4s; }
+    body.play .copy > *:nth-child(3) { animation-delay: 0.55s; }
+    @keyframes lineIn { to { opacity: 1; transform: none; } }
+    .stage.light .ghost { color: rgba(26, 22, 20, 0.16); }
+    .brand, .bag {
+      position: absolute; top: 1.5rem; z-index: 60;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.22em;
+    }
+    .brand { left: 1rem; }
+    .bag { right: 1rem; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+    .carousel {
+      position: absolute; inset: 0; z-index: 3;
+      perspective: 1400px;
+      perspective-origin: 50% 42%;
+      transform-style: preserve-3d;
+      isolation: isolate;
+    }
+    .figure {
+      position: absolute; aspect-ratio: 0.7 / 1; overflow: hidden;
+      background: transparent;
+      transform-style: preserve-3d;
+      transform-origin: center center;
+      backface-visibility: hidden;
+      box-shadow: 0 28px 50px rgba(0, 0, 0, 0.38);
+      will-change: transform, filter, opacity, left;
+      transition: transform 650ms cubic-bezier(0.4, 0, 0.2, 1), filter 650ms cubic-bezier(0.4, 0, 0.2, 1), opacity 650ms cubic-bezier(0.4, 0, 0.2, 1), left 650ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .figure img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .figure::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 3px;
+      background: conic-gradient(from var(--edge), transparent 0 68%, rgba(255, 246, 220, 0.15) 76%, #fff6df 84%, #e8c27a 89%, transparent 96%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .figure.is-center::before {
+      opacity: 1;
+      animation: edgeSpin 2.6s linear infinite;
+      filter: drop-shadow(0 0 8px rgba(255, 220, 160, 0.9));
+    }
+    @keyframes edgeSpin { to { --edge: 360deg; } }
+    .spot {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: min(46vw, 520px);
+      height: 92%;
+      transform: translateX(-50%);
+      z-index: 4;
+      pointer-events: none;
+      background: linear-gradient(to bottom, rgba(255, 244, 214, 0.62), rgba(255, 236, 200, 0.16) 48%, transparent 76%);
+      clip-path: polygon(40% 0, 60% 0, 92% 100%, 8% 100%);
+      filter: blur(16px);
+      mix-blend-mode: screen;
+    }
+    .spot::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 34%;
+      width: 78%;
+      height: 42%;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(255, 250, 236, 0.95), rgba(255, 236, 200, 0.28) 42%, transparent 70%);
+      filter: blur(6px);
+    }
+    .stage.light .spot { opacity: 0.72; }
+    .copy { position: absolute; bottom: 1.5rem; left: 1rem; z-index: 70; max-width: 280px; transform: translateZ(0); }
+    .kicker { margin-bottom: 0.45rem; font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; }
+    .blurb { display: none; margin-bottom: 1rem; font-size: 0.82rem; line-height: 1.65; opacity: 0.84; }
+    .nav { display: flex; gap: 0.75rem; }
+    .nav button {
+      width: 3rem; height: 3rem; border-radius: 999px;
+      border: 2px solid currentColor; display: grid; place-items: center;
+      transition: transform 520ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms;
+    }
+    .nav button:hover { transform: scale(1.08); background: rgba(255, 255, 255, 0.12); }
+    .nav button:active { transform: scale(0.84); }
+    .stage.light .nav button:hover { background: rgba(0, 0, 0, 0.06); }
+    .discover {
+      position: absolute; right: 1rem; bottom: 1.5rem; z-index: 70; transform: translateZ(0);
+      display: flex; align-items: center; gap: 0.35rem;
+      font-family: Anton, sans-serif; font-size: clamp(22px, 4vw, 52px);
+      letter-spacing: -0.02em; line-height: 1; text-decoration: none;
+      transition: letter-spacing 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .discover:hover { letter-spacing: 0.12em; transform: translateZ(0) scale(1.06); }
+    .band, .rail-wrap, .close { scroll-snap-align: start; }
+    .band { overflow: hidden; border-top: 1px solid rgba(243,238,230,0.14); border-bottom: 1px solid rgba(243,238,230,0.14); }
+    .track { display: flex; gap: 2.5rem; width: max-content; padding: 18px 0; font-family: Anton, sans-serif; letter-spacing: 0.18em; font-size: 14px; animation: ticker 22s linear infinite; }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+    .rail-wrap { padding: 72px 0 48px; }
+    .rail-wrap h2 { padding: 0 28px 18px; font-weight: 400; font-size: clamp(28px, 4vw, 48px); }
+    .rail { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 0 8vw 28px; }
+    .rail article { flex: 0 0 min(72vw, 460px); scroll-snap-align: center; cursor: pointer; text-align: left; }
+    .rail .frame { aspect-ratio: 3/4; overflow: hidden; position: relative; }
+    .rail article.on .frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 2px;
+      background: conic-gradient(from var(--edge), transparent 0 68%, #fff6df 84%, transparent 96%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      animation: edgeSpin 2.6s linear infinite;
+      pointer-events: none;
+    }
+    .rail img { width: 100%; height: 100%; object-fit: cover; transform: scale(0.94); transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .rail article.on img { transform: scale(1); }
+    .rail p { margin-top: 12px; }
+    .close { min-height: 80vh; display: grid; align-content: center; padding: 12vh 8vw; gap: 18px; }
+    .close p { font-size: clamp(28px, 5vw, 64px); line-height: 1.15; opacity: 0; filter: blur(10px); transform: translateY(28px); transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    .close p.in { opacity: 1; filter: none; transform: none; }
+    .close p:nth-child(2).in { transition-delay: 0.12s; }
+    .close p:nth-child(3).in { transition-delay: 0.24s; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .track, .sheen, .ghost span, .brand, .copy > *, .figure.is-center::before, .rail article.on .frame::after { animation: none !important; }
+      .ghost span, .copy > *, .brand { opacity: 1; filter: none; transform: none; clip-path: none; }
+    }
+    .gate, .sheet-wrap, .drawer {
+      position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 20px;
+      background: rgba(12, 9, 8, 0.62);
+    }
+    .gate[hidden], .sheet-wrap[hidden], .drawer[hidden] { display: none; }
+    .panel { width: min(440px, 100%); background: #f4efe8; color: #1a1614; padding: 28px; }
+    .sheet { width: min(860px, 100%); display: grid; grid-template-columns: 1fr 1fr; background: #f4efe8; color: #1a1614; }
+    .sheet img { width: 100%; height: 100%; object-fit: cover; min-height: 280px; }
+    .sheet .body { padding: 28px; }
+    h2 { font-weight: 700; font-size: 32px; margin: 8px 0 10px; }
+    .note { line-height: 1.7; color: #5e564e; font-size: 14px; }
+    .price { font-family: Anton, sans-serif; font-size: 32px; margin: 14px 0; letter-spacing: 0.02em; }
+    .sizes { display: flex; gap: 8px; margin-bottom: 16px; }
+    .sizes button { border: 1px solid rgba(26, 22, 20, 0.3); color: #1a1614; border-radius: 999px; padding: 8px 14px; }
+    .sizes button.on { background: #1a1614; color: #f4efe8; }
+    .buy { width: 100%; background: #1a1614; color: #f4efe8; padding: 14px; }
+    .buy:disabled { opacity: 0.35; }
+    .line { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(26, 22, 20, 0.12); }
+    @media (min-width: 640px) {
+      .brand { left: 2rem; }
+      .bag { right: 2rem; }
+      .copy { bottom: 4.5rem; left: 5rem; }
+      .blurb { display: block; }
+      .nav button { width: 4rem; height: 4rem; }
+      .discover { right: 2.5rem; bottom: 4.5rem; }
+    }
+    @media (max-width: 720px) {
+      .sheet { grid-template-columns: 1fr; }
+      .sheet img { max-height: 42vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="story" id="story">
+  <div class="stage" id="stage">
+    <div class="viewport">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="ghost" id="ghost"><span>S</span><span>A</span><span>T</span><span>I</span><span>N</span></div>
+      <div class="sheen" aria-hidden="true"></div>
+      <div class="brand">缎间</div>
+      <button class="bag" id="open-bag" type="button">购物袋 0</button>
+      <div class="carousel" id="carousel"></div>
+      <div class="spot" aria-hidden="true"></div>
+      <div class="copy">
+        <p class="kicker"><span id="kicker"></span> <span id="price-tag"></span></p>
+        <p class="blurb" id="blurb"></p>
+        <div class="nav">
+          <button type="button" id="prev" aria-label="上一件">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          </button>
+          <button type="button" id="next" aria-label="下一件">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <button class="discover" id="discover" type="button">选这件 →</button>
+    </div>
+  </div>
+  </div>
+
+  <div class="band" aria-hidden="true">
+    <div class="track">夜缎 · 蕾丝 · 真丝 · 睡袍 · 私享 · 石榴 · 月白 · 雾绒 · 夜缎 · 蕾丝 · 真丝 · 睡袍 · 私享 · 石榴 · 月白 · 雾绒 · </div>
+  </div>
+
+  <section class="rail-wrap">
+    <h2>横向看完这一季</h2>
+    <div class="rail" id="rail"></div>
+  </section>
+
+  <section class="close">
+    <p>外箱不印店名。</p>
+    <p>面单只写收件人。</p>
+    <p>七天内未拆封可退。</p>
+  </section>
+
+  <div class="gate" id="gate">
+    <div class="panel">
+      <p style="letter-spacing:0.22em;color:#8d3040;font-size:12px">18+</p>
+      <h2>成人展厅</h2>
+      <p class="note">内衣、家居与私密器具。未满十八岁请离开。</p>
+      <button class="buy" id="enter" type="button" style="margin-top:18px">我已满十八岁</button>
+    </div>
+  </div>
+
+  <div class="sheet-wrap" id="sheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true">
+      <img id="sheet-img" alt="" />
+      <div class="body">
+        <p id="sheet-kind" style="letter-spacing:0.16em;font-size:12px;color:#8d3040"></p>
+        <h2 id="sheet-title"></h2>
+        <p class="note" id="sheet-note"></p>
+        <p class="price" id="sheet-price"></p>
+        <div class="sizes" id="sizes"></div>
+        <button class="buy" id="add" type="button" disabled>先选尺码</button>
+        <button id="close-sheet" type="button" style="margin-top:12px;color:#5e564e">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawer" hidden>
+    <div class="panel">
+      <h2>购物袋</h2>
+      <div id="lines"></div>
+      <p class="price" id="total"></p>
+      <p class="note">这里只记账，不收款。</p>
+      <button id="close-bag" type="button" style="margin-top:10px">关闭</button>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      { id: "shirt", name: "夜缎衬衫裙", cat: "家居", price: 1280, src: "assets/satin-hero.jpg", bg: "#2a211c", light: false, kind: "上身效果", note: "黑缎长衬衫裙，扣到领口。灯在身后，布料自己会反光。", sizes: ["S", "M", "L"] },
+      { id: "robe", name: "雾绒长睡袍", cat: "睡袍", price: 980, src: "assets/satin-robe.jpg", bg: "#3d3834", light: false, kind: "上身效果", note: "炭灰丝绒外袍，里面是黑色真丝吊带和短裤。", sizes: ["S", "M", "L"] },
+      { id: "pajama", name: "月白家居套装", cat: "家居", price: 1160, src: "assets/satin-pajama.jpg", bg: "#efe4d4", light: true, kind: "上身效果", note: "象牙真丝长袖配阔腿裤，给白天留在房间里的时候。", sizes: ["S", "M", "L"] },
+      { id: "garnet", name: "石榴缎袍", cat: "睡袍", price: 1480, src: "assets/satin-garnet.jpg", bg: "#7a2433", light: false, kind: "上身效果", note: "酒红缎面系带长袍，镜子里能看见整条背。", sizes: ["S", "M", "L"] },
+      { id: "lace", name: "夜莺蕾丝", cat: "内衣", price: 680, src: "assets/satin-still.jpg", bg: "#f3eee6", light: true, kind: "平铺效果", note: "黑蕾丝、香槟缎带、石榴绒盒。这一件只有平铺。", sizes: ["S", "M", "L"] },
+      { id: "quiet", name: "夜眠私享组", cat: "器具", price: 468, src: "assets/satin-object.jpg", bg: "#2a2426", light: false, kind: "静物效果", note: "哑光酒红按摩器与黑缎眼罩，放在同一块绸上。", sizes: ["均码"] }
+    ];
+
+    const stage = document.getElementById("stage");
+    const story = document.getElementById("story");
+    const ghost = document.getElementById("ghost");
+    const carousel = document.getElementById("carousel");
+    const rail = document.getElementById("rail");
+    let activeIndex = 0;
+    let isMobile = window.innerWidth < 640;
+    let cart = [];
+    let size = "";
+    let seqScale = 1;
+    let scrambleTimer = 0;
+    let typeTimer = 0;
+    const glyphs = "缎间夜雾绒蕾丝真丝ABCDEFGHJKLMNPQRSTUVWXYZ0123456789";
+
+    ITEMS.forEach((item) => {
+      const preload = new Image();
+      preload.src = item.src;
+      const figure = document.createElement("button");
+      figure.type = "button";
+      figure.className = "figure";
+      figure.dataset.id = item.id;
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.name;
+      img.draggable = false;
+      figure.appendChild(img);
+      carousel.appendChild(figure);
+    });
+    const figures = [...carousel.children];
+
+    function roleOf(index) {
+      const n = ITEMS.length;
+      const delta = (index - activeIndex + n) % n;
+      if (delta === 0) return "center";
+      if (delta === 1) return "right";
+      if (delta === n - 1) return "left";
+      if (delta === 2) return "rightBack";
+      if (delta === n - 2) return "leftBack";
+      return "back";
+    }
+
+    function roleStyle(role) {
+      const pose = {
+        center: { left: "50%", z: "24", h: isMobile ? "48%" : "58%", bottom: isMobile ? "18%" : "12%", ty: 0, tz: 180, scale: (isMobile ? 1 : 1.04) * seqScale, blur: 0, opacity: 1, hit: "auto" },
+        left: { left: isMobile ? "18%" : "20%", z: "16", h: isMobile ? "30%" : "42%", bottom: "28%", ty: 50, tz: 40, scale: 0.96, blur: 0, opacity: 1, hit: "auto" },
+        right: { left: isMobile ? "82%" : "80%", z: "16", h: isMobile ? "30%" : "42%", bottom: "28%", ty: -50, tz: 40, scale: 0.96, blur: 0, opacity: 1, hit: "auto" },
+        leftBack: { left: isMobile ? "6%" : "8%", z: "8", h: isMobile ? "20%" : "28%", bottom: "34%", ty: 64, tz: -140, scale: 0.8, blur: 1.5, opacity: 0.7, hit: "none" },
+        rightBack: { left: isMobile ? "94%" : "92%", z: "8", h: isMobile ? "20%" : "28%", bottom: "34%", ty: -64, tz: -140, scale: 0.8, blur: 1.5, opacity: 0.7, hit: "none" },
+        back: { left: "50%", z: "4", h: isMobile ? "18%" : "26%", bottom: "30%", ty: 0, tz: -340, scale: 0.7, blur: 4, opacity: 0.28, hit: "none" }
+      }[role];
+      return {
+        left: pose.left,
+        height: pose.h,
+        bottom: pose.bottom,
+        zIndex: pose.z,
+        opacity: String(pose.opacity),
+        filter: `blur(${pose.blur}px)`,
+        pointerEvents: pose.hit,
+        transform: `translateX(-50%) translateZ(${pose.tz}px) rotateY(${pose.ty}deg) scale(${pose.scale})`
+      };
+    }
+
+    function yuan(n) { return "¥" + n.toLocaleString("zh-CN"); }
+
+    function scramble(el, text) {
+      clearInterval(scrambleTimer);
+      let frame = 0;
+      scrambleTimer = setInterval(() => {
+        el.textContent = [...text].map((ch, i) => {
+          if (ch === " " || ch === "·" || i < frame) return ch;
+          return glyphs[Math.floor(Math.random() * glyphs.length)];
+        }).join("");
+        frame += 0.7;
+        if (frame > text.length + 1) {
+          el.textContent = text;
+          clearInterval(scrambleTimer);
+        }
+      }, 32);
+    }
+
+    function typewrite(el, text) {
+      clearInterval(typeTimer);
+      el.textContent = "";
+      let i = 0;
+      typeTimer = setInterval(() => {
+        i += 1;
+        el.textContent = text.slice(0, i);
+        if (i >= text.length) clearInterval(typeTimer);
+      }, 26);
+    }
+
+    function render() {
+      const item = ITEMS[activeIndex];
+      stage.style.backgroundColor = item.bg;
+      stage.classList.toggle("light", item.light);
+      document.getElementById("price-tag").textContent = "·  " + yuan(item.price);
+      scramble(document.getElementById("kicker"), item.name);
+      typewrite(document.getElementById("blurb"), item.note);
+      figures.forEach((figure, index) => {
+        const role = roleOf(index);
+        figure.classList.toggle("is-center", role === "center");
+        Object.assign(figure.style, roleStyle(role));
+      });
+      [...rail.children].forEach((card, index) => card.classList.toggle("on", index === activeIndex));
+    }
+
+    function scrollToIndex(index) {
+      const n = ITEMS.length;
+      const total = story.offsetHeight - window.innerHeight;
+      const top = story.offsetTop + ((index + 0.5) / n) * total;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+
+    function navigate(direction) {
+      const n = ITEMS.length;
+      const next = direction === "next" ? (activeIndex + 1) % n : (activeIndex + n - 1) % n;
+      scrollToIndex(next);
+    }
+
+    function onScroll() {
+      const total = story.offsetHeight - window.innerHeight;
+      const passed = Math.min(Math.max(-story.getBoundingClientRect().top, 0), Math.max(total, 0));
+      const p = total > 0 ? passed / total : 0;
+      ghost.style.transform = `translate3d(0, ${(-28 * p).toFixed(1)}px, 0)`;
+      const local = (p * ITEMS.length) % 1;
+      seqScale = 1 + Math.sin(local * Math.PI) * 0.045;
+      const index = Math.min(ITEMS.length - 1, Math.floor(p * ITEMS.length - 0.0001));
+      if (index !== activeIndex) {
+        activeIndex = index;
+        render();
+      }
+    }
+
+    function renderBag() {
+      const count = cart.reduce((sum, line) => sum + line.qty, 0);
+      document.getElementById("open-bag").textContent = "购物袋 " + count;
+      const lines = document.getElementById("lines");
+      lines.innerHTML = cart.length ? cart.map((line) => {
+        const item = ITEMS.find((product) => product.id === line.id);
+        return `<div class="line"><span>${item.name} · ${line.size} × ${line.qty}</span><span>${yuan(item.price * line.qty)}</span></div>`;
+      }).join("") : `<p class="note">还是空的。</p>`;
+      const total = cart.reduce((sum, line) => sum + ITEMS.find((product) => product.id === line.id).price * line.qty, 0);
+      document.getElementById("total").textContent = yuan(total);
+    }
+
+    function openSheet() {
+      const item = ITEMS[activeIndex];
+      size = "";
+      document.getElementById("sheet-img").src = item.src;
+      document.getElementById("sheet-img").alt = item.name;
+      document.getElementById("sheet-kind").textContent = item.cat + " · " + item.kind;
+      document.getElementById("sheet-title").textContent = item.name;
+      document.getElementById("sheet-note").textContent = item.note;
+      document.getElementById("sheet-price").textContent = yuan(item.price);
+      document.getElementById("sizes").innerHTML = item.sizes.map((value) => `<button type="button" data-size="${value}">${value}</button>`).join("");
+      const add = document.getElementById("add");
+      add.disabled = true;
+      add.textContent = "先选尺码";
+      document.getElementById("sheet").hidden = false;
+    }
+
+    carousel.addEventListener("click", (event) => {
+      const figure = event.target.closest(".figure");
+      if (!figure) return;
+      const role = roleOf(ITEMS.findIndex((item) => item.id === figure.dataset.id));
+      if (role === "center") openSheet();
+      else if (role === "left") navigate("prev");
+      else if (role === "right") navigate("next");
+    });
+    document.getElementById("prev").addEventListener("click", () => navigate("prev"));
+    document.getElementById("next").addEventListener("click", () => navigate("next"));
+    document.getElementById("discover").addEventListener("click", openSheet);
+    document.getElementById("sizes").addEventListener("click", (event) => {
+      if (!event.target.dataset.size) return;
+      size = event.target.dataset.size;
+      [...event.currentTarget.children].forEach((button) => button.classList.toggle("on", button.dataset.size === size));
+      const add = document.getElementById("add");
+      add.disabled = false;
+      add.textContent = "放入购物袋";
+    });
+    document.getElementById("add").addEventListener("click", () => {
+      if (!size) return;
+      const id = ITEMS[activeIndex].id;
+      const line = cart.find((item) => item.id === id && item.size === size);
+      if (line) line.qty += 1;
+      else cart.push({ id, size, qty: 1 });
+      renderBag();
+      document.getElementById("sheet").hidden = true;
+      document.getElementById("drawer").hidden = false;
+    });
+    document.getElementById("close-sheet").addEventListener("click", () => { document.getElementById("sheet").hidden = true; });
+    document.getElementById("sheet").addEventListener("click", (event) => { if (event.target.id === "sheet") event.currentTarget.hidden = true; });
+    document.getElementById("open-bag").addEventListener("click", () => { document.getElementById("drawer").hidden = false; });
+    document.getElementById("close-bag").addEventListener("click", () => { document.getElementById("drawer").hidden = true; });
+    document.getElementById("drawer").addEventListener("click", (event) => { if (event.target.id === "drawer") event.currentTarget.hidden = true; });
+    document.getElementById("enter").addEventListener("click", () => {
+      document.getElementById("gate").hidden = true;
+      sessionStorage.setItem("satin-room-18", "1");
+      document.body.classList.add("play");
+    });
+    window.addEventListener("resize", () => {
+      const nextMobile = window.innerWidth < 640;
+      if (nextMobile === isMobile) return;
+      isMobile = nextMobile;
+      render();
+    });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    rail.innerHTML = ITEMS.map((item) => `
+      <article data-id="${item.id}">
+        <div class="frame"><img src="${item.src}" alt="${item.name}"></div>
+        <p>${item.name}<br><span class="price" style="font-size:22px">${yuan(item.price)}</span></p>
+      </article>
+    `).join("");
+    rail.addEventListener("click", (event) => {
+      const card = event.target.closest("[data-id]");
+      if (!card) return;
+      scrollToIndex(ITEMS.findIndex((item) => item.id === card.dataset.id));
+    });
+    rail.addEventListener("scroll", () => {
+      const mid = rail.scrollLeft + rail.clientWidth / 2;
+      [...rail.children].forEach((card) => {
+        const center = card.offsetLeft + card.offsetWidth / 2;
+        card.classList.toggle("on", Math.abs(center - mid) < card.offsetWidth * 0.45);
+      });
+    }, { passive: true });
+    const seen = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) entry.target.classList.add("in"); });
+    }, { threshold: 0.45 });
+    document.querySelectorAll(".close p").forEach((line) => seen.observe(line));
+    if (sessionStorage.getItem("satin-room-18") === "1") {
+      document.getElementById("gate").hidden = true;
+      document.body.classList.add("play");
+    }
+    render();
+    renderBag();
+    onScroll();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"fb23aVA33RGr6ZHmuTj7S3A","gd_gacha_machine_skin_data"),Object.defineProperty(n,"__esModule",{value:!0}),n.GDGachaMachineSkinData=void 0,n.GDGachaMachineSkinData=class{constructor(e,t){this._store=e,this._idx=t}get id(){return this._store.getNumber(this._idx,"id")}get clothesId(){return this._store.getNumber(this._idx,"clothesId")}get weight(){return this._store.getNumber(this._idx,"weight")}},cc._RF.pop()};

@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"20aedqu4axJ97waH77LZhVc","gd_event_map_data"),Object.defineProperty(n,"__esModule",{value:!0}),n.GDEventMapData=void 0,n.GDEventMapData=class{constructor(e,t){this._store=e,this._idx=t}get id(){return this._store.getNumber(this._idx,"id")}get posX(){return this._store.getNumber(this._idx,"posX")}get posY(){return this._store.getNumber(this._idx,"posY")}get eventId(){return this._store.getNumber(this._idx,"eventId")}},cc._RF.pop()};

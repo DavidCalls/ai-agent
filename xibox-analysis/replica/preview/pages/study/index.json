@@ -1,0 +1,8 @@
+{
+  "window": {
+    "navigationStyle": "custom",
+    "enablePullDownRefresh": false,
+    "backgroundTextStyle": "dark",
+    "backgroundColor": "#F9F5F2"
+  }
+}

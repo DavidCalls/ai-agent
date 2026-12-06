@@ -1,0 +1,18 @@
+<button bindtap="getUserProfile" class="c-class open-btn" wx:if="{{canIUseGetUserProfile}}">
+    {{text}}
+    <slot></slot>
+</button>
+<button bindgetphonenumber="getPhoneNumber" bindgetuserinfo="getUserInfo" class="c-class open-btn" data-type="quick-phone" openType="{{RUN_ENV!=='wx'&&RUN_ENV!=='swan'?'getPhoneNumber':'getUserInfo'}}" wx:else>
+    {{text}}
+    <slot></slot>
+</button>
+<view class="auth-pop_container" wx:if="{{showPop}}">
+    <view class="auth-pop">
+        <view bind:tap="closePop" class="close-btn"></view>
+        <view class="auth-pop__title tc">绑定手机号</view>
+        <view class="auth-pop__subtitle tc">请先绑定手机号再进行此操作</view>
+        <button bindgetphonenumber="onPermitBtnClick" class="auth-phone-btn" openType="getPhoneNumber" style="background:{{RUN_ENV==='wx'?'rgba(9, 187, 7, 1)':'rgba(248, 100, 66, 1)'}}">
+            {{RUN_ENV==='wx'?'微信':'百度'}}用户一键绑定
+        </button>
+    </view>
+</view>

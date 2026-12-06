@@ -1,0 +1,90 @@
+{
+  "appid": "wx104a1a20c3f81ec2",
+  "records": [
+    {
+      "file": "__PLUGINCODE__.wxapkg",
+      "source": "/Users/longjianwei/Library/Containers/com.tencent.xinWeChat/Data/Documents/app_data/radium/users/e5b937c7412eb3a342542f5a56c777ae/applet/packages/wx104a1a20c3f81ec2/15/__PLUGINCODE__.wxapkg",
+      "source_sha256": "50573d9be71997cde71df3b269fc10e65985b8087c8cc451ef396ae76bfa6f25",
+      "entries": [
+        {
+          "name": "/assets/arrow.png",
+          "offset": 511,
+          "size": 549,
+          "sha256": "01a685028931ae3df35461002b8211f200b8facf79c65f51065828b5579949f4"
+        },
+        {
+          "name": "/assets/chat_group_circle_2x.png",
+          "offset": 1060,
+          "size": 2088,
+          "sha256": "ab5674b00cbc1988e017cd926e274faef3daad2c720e238e570f62cabb3ad09d"
+        },
+        {
+          "name": "/assets/chat_group_rect_2x.png",
+          "offset": 3148,
+          "size": 1528,
+          "sha256": "4c39acb58459723e7a16a7ee60fba3457b07bc8bf6497bce27c3c336a9f8d41a"
+        },
+        {
+          "name": "/assets/light_with_border.png",
+          "offset": 4676,
+          "size": 765,
+          "sha256": "8e2c811dba446d6dcc7b83ab60cf7d842a4e1d14c0d630cd5fd1be01fca6d3d4"
+        },
+        {
+          "name": "/assets/light_without_border.png",
+          "offset": 5441,
+          "size": 868,
+          "sha256": "5e486af8fe781f3fef5dccb0d1d454faa2ac857e3810131acea14a5870455a92"
+        },
+        {
+          "name": "/assets/people_icon_big.png",
+          "offset": 6309,
+          "size": 1542,
+          "sha256": "9252905dc37908a6b0530cc5709cfce303a6f389dcb465f7da65fc8732eb5e4a"
+        },
+        {
+          "name": "/assets/primary_without_border.png",
+          "offset": 7851,
+          "size": 675,
+          "sha256": "7d85803711104c1f1de3b74e2185b7d41d7e78580a2c22bdcc810633852fa878"
+        },
+        {
+          "name": "/assets/primary_without_border_small.png",
+          "offset": 8526,
+          "size": 1025,
+          "sha256": "de703e2158cf9ded4f66bb59b20ef1b3e0d9835bcd16259f1736810bb26e69f8"
+        },
+        {
+          "name": "/assets/service_with_avator.png",
+          "offset": 9551,
+          "size": 5999,
+          "sha256": "95b15dc0169b598ae8bb5ea29730cffd1a9266647bf62fe043cefcdd505c67da"
+        },
+        {
+          "name": "/plugin.json",
+          "offset": 15550,
+          "size": 22,
+          "sha256": "61764b71656c06083946deeab6b68dff6eeb3c7cc4ba1112ad8d37097480ff92"
+        },
+        {
+          "name": "/components/cell/cell.html",
+          "offset": 15572,
+          "size": 518,
+          "sha256": "2cee2486a138100d97cbf00d5dea973db0335f671461835ba95b77e739ff752c"
+        },
+        {
+          "name": "/pageframe.js",
+          "offset": 16090,
+          "size": 57494,
+          "sha256": "aa55757e6b491bfc3e9c5fa2e758f52e8804ad23ab2cda7b4940177fc177e52b"
+        },
+        {
+          "name": "/appservice.js",
+          "offset": 73584,
+          "size": 52809,
+          "sha256": "6ddc0d71ad3c2cfd6052f7ee725e86e44af02790d4c8bdd7696d25d95d064588"
+        }
+      ]
+    }
+  ]
+}

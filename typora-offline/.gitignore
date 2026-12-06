@@ -1,0 +1,11 @@
+.DS_Store
+evidence/
+build/*
+!build/Mojian-*.app/
+!build/Mojian-*.app/**
+!build/Mojian-Windows-x64-*/
+!build/Mojian-Windows-x64-*/**
+!build/Mojian-Windows-x64-*.zip
+**/.DS_Store
+
+!build/Mojian-macOS-universal-*.zip

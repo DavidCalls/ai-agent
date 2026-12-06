@@ -1,0 +1,5 @@
+// module: LightningController
+// uuid: 2b4cbAqqtVPkaopqm8kzW9j
+// label: LightningController
+// deps: ../../../core/manager/PoolMgr":"PoolMgr, ../entity/Lightning":"Lightning, ./GameController":"GameController
+{cc._RF.push(t,"2b4cbAqqtVPkaopqm8kzW9j","LightningController"),Object.defineProperty(a,"__esModule",{value:!0});var n=e("../../../core/manager/PoolMgr"),o=e("../entity/Lightning"),i=e("./GameController"),c=cc._decorator,s=c.ccclass,r=(c.property,function(){function e(){this.currentTime=0,this.enemyIndex=0}var t;return t=e,Object.defineProperty(e,"Instance",{get:function(){return null==t._instance&&(t._instance=new t),t._instance},enumerable:!1,configurable:!0}),e.prototype.createLightning3=function(e,t,a){var c=n.default.Instance().get("lightning");c.parent=i.default.Instance.effect_container,c.getComponent(o.default).setData4(e,t,a)},e.prototype.createLightningChain=function(e,t,a,c){var s=n.default.Instance().get("lightning");s.parent=i.default.Instance.effect_container;var r=s.getComponent(o.default);return r.setData(e,t,a,c),r},t=__decorate([s],e)}());a.default=r,cc._RF.pop()}

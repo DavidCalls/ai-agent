@@ -1,0 +1,22 @@
+[
+ {"endpoint":"https://api.deepseek.com/v1/chat/completions","model":"deepseek-v4-pro","params":{"thinking":{"type":"disabled"}}},
+ {"endpoint":"https://gateway.test/chat/completions","model":"vendor/qwen3.6-plus","params":{"enable_thinking":false}},
+ {"endpoint":"https://gateway.test/chat/completions","model":"glm-5.2","params":{"thinking":{"type":"disabled"}}},
+ {"endpoint":"https://gateway.test/chat/completions","model":"doubao-seed-2-1-pro","params":{"thinking":{"type":"disabled"}}},
+ {"endpoint":"https://api.openai.com/v1/chat/completions","model":"gpt-5.2","params":{"reasoning_effort":"none"}},
+ {"endpoint":"https://gateway.test/chat/completions","model":"gemini-2.5-flash","params":{"reasoning_effort":"none"}},
+ {"endpoint":"https://openrouter.ai/api/v1/chat/completions","model":"anthropic/claude-sonnet-4.6","params":{"reasoning":{"enabled":false}}},
+ {"endpoint":"https://gateway.test/chat/completions","model":"claude-sonnet-5-5","params":{"thinking":{"type":"between_tools"}}},
+ {"endpoint":"https://api.openai.com/v1/chat/completions","model":"gpt-4.1","params":{}},
+ {"endpoint":"https://gateway.test/chat/completions","model":"custom-model","params":{}},
+ {"endpoint":"https://gateway.test/chat/completions","model":"o3","blocked":true},
+ {"endpoint":"https://gateway.test/chat/completions","model":"glm-5.3","blocked":true},
+ {"endpoint":"https://gateway.test/chat/completions","model":"gemini-3-pro","blocked":true},
+ {"endpoint":"https://gateway.test/chat/completions","model":"MiniMax-M3.1-Flash","blocked":true},
+  {"endpoint":"https://gateway.test/chat/completions","model":"MiniMax-M4","blocked":true},
+  {"endpoint":"https://api.minimaxi.com/v1/chat/completions","model":"MiniMax-M3","params":{"thinking":{"type":"disabled"},"reasoning_split":true}},
+  {"endpoint":"https://api.minimaxi.com/v1/chat/completions","model":"MiniMax-M2.7","params":{"thinking":{"type":"disabled"},"reasoning_split":true}},
+  {"endpoint":"https://api.minimaxi.com/v1/chat/completions","model":"MiniMax-M2.5-highspeed","params":{"thinking":{"type":"disabled"},"reasoning_split":true}},
+ {"endpoint":"https://gateway.test/chat/completions","model":"kimi-k3.1-pro","blocked":true},
+ {"endpoint":"https://openrouter.ai/api/v1/chat/completions","model":"anthropic/claude-opus-5-5","blocked":true}
+]

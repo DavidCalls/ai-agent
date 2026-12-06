@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"59795DWVmZITYl7qF/3PBbX","alipay-task-button-style"),Object.defineProperty(n,"__esModule",{value:!0}),n.applyAlipayTaskButtonStyle=void 0,n.applyAlipayTaskButtonStyle=function(e,t,n,i,o){const a=i&&!o;e.getComponent(cc.Sprite).spriteFrame=a?n:t,e.color=cc.Color.WHITE,e.opacity=255;const s=e.getComponentInChildren(cc.Label);s.node.color=a?cc.Color.WHITE:cc.Color.BLACK,s.node.opacity=o?200:255},cc._RF.pop()};

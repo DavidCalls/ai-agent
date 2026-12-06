@@ -1,0 +1,2 @@
+// Static factory extracted from packaged bundle; never executed.
+module.exports = function(e,t,n){"use strict";cc._RF.push(t,"f621bN5TS9FEJVU6qY3gRvV","CommonScrollRewardTypes"),Object.defineProperty(n,"__esModule",{value:!0}),n.ECommonSvRewardState=void 0,function(e){e[e.NotReached=0]="NotReached",e[e.Claimable=1]="Claimable",e[e.Claimed=2]="Claimed"}(n.ECommonSvRewardState||(n.ECommonSvRewardState={})),cc._RF.pop()};

@@ -1,0 +1,97 @@
+
+pur22-deadray.png
+size: 528,144
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body2
+  rotate: false
+  xy: 229, 32
+  size: 95, 109
+  orig: 96, 118
+  offset: 1, 8
+  index: -1
+body2m
+  rotate: false
+  xy: 229, 2
+  size: 87, 28
+  orig: 95, 28
+  offset: 4, 0
+  index: -1
+body2x
+  rotate: true
+  xy: 2, 24
+  size: 117, 156
+  orig: 117, 156
+  offset: 0, 0
+  index: -1
+bodyx2
+  rotate: false
+  xy: 160, 24
+  size: 67, 117
+  orig: 67, 117
+  offset: 0, 0
+  index: -1
+bodyx3
+  rotate: true
+  xy: 2, 4
+  size: 18, 75
+  orig: 18, 78
+  offset: 0, 3
+  index: -1
+bodyx5
+  rotate: false
+  xy: 403, 44
+  size: 40, 97
+  orig: 67, 100
+  offset: 20, 3
+  index: -1
+eye2
+  rotate: false
+  xy: 189, 12
+  size: 9, 10
+  orig: 19, 18
+  offset: 4, 4
+  index: -1
+fire1
+  rotate: true
+  xy: 326, 40
+  size: 101, 75
+  orig: 103, 77
+  offset: 1, 1
+  index: -1
+firex1
+  rotate: false
+  xy: 462, 3
+  size: 42, 47
+  orig: 44, 49
+  offset: 1, 1
+  index: -1
+firexx1
+  rotate: true
+  xy: 79, 5
+  size: 17, 108
+  orig: 19, 110
+  offset: 1, 1
+  index: -1
+gun2
+  rotate: true
+  xy: 326, 4
+  size: 34, 66
+  orig: 34, 66
+  offset: 0, 0
+  index: -1
+guna2
+  rotate: true
+  xy: 394, 4
+  size: 34, 66
+  orig: 34, 66
+  offset: 0, 0
+  index: -1
+light2
+  rotate: true
+  xy: 445, 52
+  size: 89, 80
+  orig: 97, 87
+  offset: 4, 7
+  index: -1

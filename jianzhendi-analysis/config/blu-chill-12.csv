@@ -1,0 +1,83 @@
+
+blu-chill-12.png
+size: 284,112
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body1
+  rotate: true
+  xy: 40, 20
+  size: 90, 83
+  orig: 92, 85
+  offset: 1, 1
+  index: -1
+body1x
+  rotate: true
+  xy: 125, 20
+  size: 90, 83
+  orig: 92, 85
+  offset: 1, 1
+  index: -1
+deco1
+  rotate: false
+  xy: 108, 4
+  size: 42, 14
+  orig: 44, 16
+  offset: 1, 1
+  index: -1
+eye1
+  rotate: false
+  xy: 210, 26
+  size: 7, 7
+  orig: 9, 9
+  offset: 1, 1
+  index: -1
+fire1
+  rotate: false
+  xy: 152, 5
+  size: 52, 13
+  orig: 54, 15
+  offset: 1, 1
+  index: -1
+firex1
+  rotate: true
+  xy: 257, 5
+  size: 28, 23
+  orig: 30, 25
+  offset: 1, 1
+  index: -1
+firexx1
+  rotate: false
+  xy: 206, 5
+  size: 49, 13
+  orig: 51, 15
+  offset: 1, 1
+  index: -1
+gun1
+  rotate: false
+  xy: 2, 2
+  size: 51, 14
+  orig: 53, 16
+  offset: 1, 1
+  index: -1
+guna1
+  rotate: false
+  xy: 55, 4
+  size: 51, 14
+  orig: 53, 16
+  offset: 1, 1
+  index: -1
+gunx1
+  rotate: true
+  xy: 2, 18
+  size: 92, 36
+  orig: 94, 38
+  offset: 1, 1
+  index: -1
+light1
+  rotate: true
+  xy: 210, 35
+  size: 75, 70
+  orig: 77, 72
+  offset: 1, 1
+  index: -1

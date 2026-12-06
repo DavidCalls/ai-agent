@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<title>直播事件中台 · 后端控制台（演示）</title>
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+<script>
+  // 首屏前定好主题，避免闪烁
+  (function () {
+    var mode = 'auto';
+    try { mode = localStorage.getItem('lbc-theme') || 'auto'; } catch (e) {}
+    var dark = mode === 'dark' || (mode === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  })();
+</script>
+</head>
+<body>
+
+<!-- 跟着滚动走：Safari 式细进度线 -->
+<div class="scroll-progress" aria-hidden="true"><i id="scrollProgress"></i></div>
+
+<!-- 工具栏：半透明材质，内容在其下滚动 -->
+<header class="toolbar">
+  <div class="toolbar__lead">
+    <img class="toolbar__logo" src="assets/logo.png" alt="直播事件中台">
+    <span class="toolbar__title">直播事件中台</span>
+  </div>
+
+  <nav class="segmented toolbar__nav" aria-label="页面导航">
+    <button class="segmented__btn is-active" data-jump="top">概览</button>
+    <button class="segmented__btn" data-jump="stage">舞台</button>
+    <button class="segmented__btn" data-jump="pipeline">管线</button>
+    <button class="segmented__btn" data-jump="runtime">运行时</button>
+    <button class="segmented__btn" data-jump="config">配置</button>
+  </nav>
+
+  <div class="toolbar__trail">
+    <div class="segmented segmented--sm" role="group" aria-label="外观">
+      <button class="segmented__btn is-active" data-theme-mode="auto">自动</button>
+      <button class="segmented__btn" data-theme-mode="light">浅色</button>
+      <button class="segmented__btn" data-theme-mode="dark">深色</button>
+    </div>
+    <span class="status"><i aria-hidden="true"></i>直播中</span>
+    <span class="toolbar__time" id="statClock">--:--:--</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- 首屏 -->
+  <section class="hero" id="top">
+    <p class="eyebrow" data-reveal="blur">后端系统设计演示</p>
+    <h1 class="display">
+      <span class="line" data-reveal="line">一条评论从产生到舞台特效</span>
+      <span class="line" data-reveal="line">要穿过六个服务</span>
+    </h1>
+    <p class="lead" data-reveal="blur">
+      下面是一个<b>纯前端模拟</b>：事件、去重、编排队列、下发网关与指标全部在浏览器里实时演算，
+      用来看清这套后端的形状与节奏。真实部署时，把 <code>app.js</code> 里的事件源换成 WebSocket 即可。
+    </p>
+    <div class="hero__actions" data-reveal="stagger">
+      <button class="btn btn--primary" id="btnToggle">暂停事件流</button>
+      <button class="btn" id="btnBurst">注入一次礼物洪峰</button>
+    </div>
+  </section>
+
+  <!-- 舞台 -->
+  <section class="section" id="stage">
+    <h2 class="section__title">舞台</h2>
+    <p class="section__sub">三段舞段轮播；指令与观众消息从这里进入管线。</p>
+
+    <section class="group group--stage" data-spotlight>
+      <div class="group__head">
+        <h3>直播间画面</h3>
+        <span class="chip chip--blue" id="tagCurrent">空闲</span>
+      </div>
+      <div class="stage" id="stage">
+        <video id="stageVideoA" class="is-on" src="assets/dance.mp4" playsinline loop autoplay muted preload="auto"></video>
+        <video id="stageVideoB" src="assets/dance-b.mp4" playsinline loop autoplay muted preload="auto"></video>
+        <video id="stageVideoC" src="assets/dance-c.mp4" playsinline loop autoplay muted preload="auto"></video>
+        <canvas id="stageCanvas" width="640" height="360" aria-label="小程序舞台预览"></canvas>
+        <div class="stage__spot" id="stageSpot" aria-hidden="true"></div>
+        <div class="danmaku" id="danmaku" aria-live="polite"></div>
+        <div class="stage__ring" aria-hidden="true"></div>
+        <div class="stage__badge" id="stageCaption">待命中</div>
+        <button class="stage__audio" id="stageAudio" type="button">点击开启声音</button>
+      </div>
+      <div class="composer">
+        <input class="composer__input" id="userInput" type="text" maxlength="60"
+               placeholder="输入 1 / 2 / 3 切换舞段，或输入一条观众消息送入管线" aria-label="指令与观众消息输入">
+        <button class="btn btn--primary composer__send" id="btnSend">发送</button>
+      </div>
+    </section>
+  </section>
+
+  <!-- 处理管线 -->
+  <section class="section" id="pipeline">
+    <h2 class="section__title">处理管线</h2>
+    <p class="section__sub">每个事件在这条链路上依次流转，右下角数字是各段的实时队列深度。</p>
+    <p class="typewriter" id="typeLine"></p>
+
+    <div class="pipeline" data-tilt-card>
+      <ol class="flow" id="pipe">
+        <li class="stage-card" data-stage="ingest">
+          <span class="stage-card__idx">01</span>
+          <h3>接入层</h3>
+          <p>长连接订阅 <code>live_comment</code> / <code>live_like</code> / <code>live_gift</code>，写入事件总线</p>
+          <b class="stage-card__depth" data-depth="ingest">0</b>
+        </li>
+        <li class="stage-card" data-stage="dedupe">
+          <span class="stage-card__idx">02</span>
+          <h3>去重层</h3>
+          <p>按 <code>msg_id</code> 环形去重，窗口内重复事件直接丢弃</p>
+          <b class="stage-card__depth" data-depth="dedupe">0</b>
+        </li>
+        <li class="stage-card" data-stage="aggregate">
+          <span class="stage-card__idx">03</span>
+          <h3>聚合层</h3>
+          <p>点赞计数、门槛判定、同类同源合并，带余数回填</p>
+          <b class="stage-card__depth" data-depth="aggregate">0</b>
+        </li>
+        <li class="stage-card" data-stage="orchestrate">
+          <span class="stage-card__idx">04</span>
+          <h3>编排队列</h3>
+          <p>进行中的效果不打断，新效果入队等待，超限丢弃最旧</p>
+          <b class="stage-card__depth" data-depth="orchestrate">0</b>
+        </li>
+        <li class="stage-card" data-stage="dispatch">
+          <span class="stage-card__idx">05</span>
+          <h3>下发网关</h3>
+          <p>WebSocket 广播指令，携带幂等键与序号</p>
+          <b class="stage-card__depth" data-depth="dispatch">0</b>
+        </li>
+        <li class="stage-card" data-stage="stage">
+          <span class="stage-card__idx">06</span>
+          <h3>小程序舞台</h3>
+          <p>收到指令后播放动画，高光、舞蹈、搞笑动作</p>
+          <b class="stage-card__depth" data-depth="stage">0</b>
+        </li>
+      </ol>
+    </div>
+
+    <!-- 跑马灯：最近触发 -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="marqueeTrack"></div>
+    </div>
+  </section>
+
+  <!-- 运行时 -->
+  <section class="section" id="runtime">
+    <h2 class="section__title">运行时</h2>
+    <p class="section__sub">左：原始事件流；右：编排队列。</p>
+
+    <div class="split">
+      <section class="group" data-spotlight>
+        <div class="group__head">
+          <h3>实时事件流</h3>
+          <span class="chip" id="tagEventRate">0 条/秒</span>
+        </div>
+        <ul class="rows" id="eventList" aria-live="polite" aria-label="实时事件"></ul>
+        <div class="group__foot">
+          <span id="eventTotal">已处理 0 条</span>
+          <span id="eventDedup">去重 0 条</span>
+        </div>
+      </section>
+
+      <div class="stack">
+        <section class="group" data-spotlight>
+          <div class="group__head">
+            <h3>等待队列</h3>
+            <span class="chip" id="queueCount">0 / 8</span>
+          </div>
+          <ul class="rows" id="queueList"></ul>
+        </section>
+      </div>
+    </div>
+
+    <!-- 指标 -->
+    <section class="group" style="margin-top:16px" data-spotlight>
+      <div class="group__head">
+        <h3>服务端指标</h3>
+        <span class="chip" id="tagHealth">健康</span>
+      </div>
+      <div class="metrics">
+        <div class="metric" data-beam>
+          <span class="metric__label">事件吞吐</span>
+          <b class="metric__value" data-scramble>0</b>
+          <span class="metric__unit">条/秒</span>
+        </div>
+        <div class="metric" data-beam>
+          <span class="metric__label">去重命中率</span>
+          <b class="metric__value" data-scramble>0</b>
+          <span class="metric__unit">msg_id</span>
+        </div>
+        <div class="metric" data-beam>
+          <span class="metric__label">下发延迟 P95</span>
+          <b class="metric__value" data-scramble>0</b>
+          <span class="metric__unit">毫秒</span>
+        </div>
+        <div class="metric" data-beam>
+          <span class="metric__label">队列深度</span>
+          <b class="metric__value" data-scramble>0</b>
+          <span class="metric__unit">个</span>
+        </div>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><span>接入连接</span><i><b id="barConn"></b></i></div>
+        <div class="bar-row"><span>编排吞吐</span><i><b id="barOrch"></b></i></div>
+        <div class="bar-row"><span>网关缓冲</span><i><b id="barBuf"></b></i></div>
+      </div>
+    </section>
+  </section>
+
+  <!-- 配置下发 -->
+  <section class="section" id="config">
+    <h2 class="section__title">配置下发</h2>
+    <p class="section__sub">改这里的参数等价于后端 <code>PATCH /api/rooms/{roomId}/config</code>，配置经网关推送到小程序。</p>
+
+    <section class="group" data-spotlight>
+      <div class="setting">
+        <span class="setting__label">点赞触发门槛</span>
+        <input class="slider" type="range" id="cfgThreshold" min="5" max="120" step="5" value="30">
+        <span class="setting__value" id="valThreshold">30</span>
+      </div>
+      <div class="setting">
+        <span class="setting__label">单次演出时长</span>
+        <input class="slider" type="range" id="cfgDuration" min="2" max="20" step="1" value="8">
+        <span class="setting__value" id="valDuration">8 秒</span>
+      </div>
+      <div class="setting">
+        <span class="setting__label">队列上限</span>
+        <input class="slider" type="range" id="cfgQueue" min="1" max="20" step="1" value="8">
+        <span class="setting__value" id="valQueue">8 个</span>
+      </div>
+      <div class="setting">
+        <span class="setting__label">同类同源合并</span>
+        <input type="checkbox" id="cfgMerge" checked>
+        <i class="switch" aria-hidden="true"></i>
+      </div>
+      <div class="group__foot" style="border-top:0.5px solid var(--separator)">
+        <span id="cfgHint">配置已同步 · 12:04:11</span>
+        <span style="display:flex;gap:8px">
+          <button class="btn" id="btnTest">手动试播</button>
+          <button class="btn btn--primary" id="btnSave">保存并下发</button>
+        </span>
+      </div>
+    </section>
+  </section>
+
+  <!-- 日志 -->
+  <section class="section">
+    <h2 class="section__title">原始事件日志</h2>
+    <p class="section__sub">服务端落库的原始报文，字段与真实接入层一致。</p>
+    <section class="group" data-spotlight>
+      <pre class="log" id="logBox"></pre>
+    </section>
+  </section>
+
+  <!-- 架构说明 -->
+  <section class="section" id="architecture">
+    <h2 class="section__title">架构说明</h2>
+    <p class="section__sub">整条链路上的组件与连接。图形可交互：点节点看职责，点连线看协议。</p>
+    <div class="diagram-frame">
+      <iframe src="architecture.html" title="直播事件中台 · 后端架构" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <footer class="foot"></footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

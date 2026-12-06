@@ -1,0 +1,118 @@
+
+droid-red.png
+size: 240,516
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+body
+  rotate: false
+  xy: 2, 115
+  size: 129, 104
+  orig: 130, 109
+  offset: 0, 1
+  index: -1
+cap
+  rotate: true
+  xy: 155, 206
+  size: 92, 72
+  orig: 94, 74
+  offset: 1, 1
+  index: -1
+cap2
+  rotate: false
+  xy: 2, 35
+  size: 108, 78
+  orig: 110, 82
+  offset: 1, 4
+  index: -1
+eye
+  rotate: true
+  xy: 181, 18
+  size: 35, 31
+  orig: 48, 35
+  offset: 8, 2
+  index: -1
+eye1
+  rotate: false
+  xy: 184, 397
+  size: 52, 37
+  orig: 54, 39
+  offset: 1, 1
+  index: -1
+face
+  rotate: false
+  xy: 2, 221
+  size: 151, 155
+  orig: 153, 182
+  offset: 1, 1
+  index: -1
+flare
+  rotate: false
+  xy: 112, 35
+  size: 18, 18
+  orig: 20, 20
+  offset: 1, 1
+  index: -1
+launcher
+  rotate: false
+  xy: 184, 436
+  size: 52, 76
+  orig: 57, 76
+  offset: 5, 0
+  index: -1
+lightdot
+  rotate: false
+  xy: 142, 15
+  size: 37, 38
+  orig: 40, 40
+  offset: 1, 1
+  index: -1
+lightslide
+  rotate: true
+  xy: 155, 300
+  size: 76, 83
+  orig: 76, 87
+  offset: 0, 4
+  index: -1
+lightslidex
+  rotate: false
+  xy: 2, 2
+  size: 138, 31
+  orig: 140, 33
+  offset: 1, 1
+  index: -1
+missile
+  rotate: false
+  xy: 211, 79
+  size: 24, 58
+  orig: 26, 59
+  offset: 1, 0
+  index: -1
+rocket
+  rotate: false
+  xy: 2, 378
+  size: 180, 134
+  orig: 180, 136
+  offset: 0, 1
+  index: -1
+shoot
+  rotate: true
+  xy: 133, 139
+  size: 65, 98
+  orig: 67, 100
+  offset: 1, 1
+  index: -1
+shoot1
+  rotate: true
+  xy: 133, 97
+  size: 40, 76
+  orig: 40, 76
+  offset: 0, 0
+  index: -1
+shoot2
+  rotate: true
+  xy: 112, 55
+  size: 40, 76
+  orig: 40, 76
+  offset: 0, 0
+  index: -1

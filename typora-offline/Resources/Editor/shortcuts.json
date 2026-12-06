@@ -1,0 +1,236 @@
+[
+  {
+    "command": "h1",
+    "title": "一级标题",
+    "key": "1",
+    "code": "Digit1",
+    "alt": false,
+    "shift": false,
+    "group": 0
+  },
+  {
+    "command": "h2",
+    "title": "二级标题",
+    "key": "2",
+    "code": "Digit2",
+    "alt": false,
+    "shift": false,
+    "group": 0
+  },
+  {
+    "command": "h3",
+    "title": "三级标题",
+    "key": "3",
+    "code": "Digit3",
+    "alt": false,
+    "shift": false,
+    "group": 0
+  },
+  {
+    "command": "h4",
+    "title": "四级标题",
+    "key": "4",
+    "code": "Digit4",
+    "alt": false,
+    "shift": false,
+    "group": 0
+  },
+  {
+    "command": "h5",
+    "title": "五级标题",
+    "key": "5",
+    "code": "Digit5",
+    "alt": false,
+    "shift": false,
+    "group": 0
+  },
+  {
+    "command": "h6",
+    "title": "六级标题",
+    "key": "6",
+    "code": "Digit6",
+    "alt": false,
+    "shift": false,
+    "group": 0
+  },
+  {
+    "command": "paragraph",
+    "title": "正文",
+    "key": "0",
+    "code": "Digit0",
+    "alt": false,
+    "shift": false,
+    "group": 0
+  },
+  {
+    "command": "headingUp",
+    "title": "提升标题级别",
+    "key": "u",
+    "code": "KeyU",
+    "alt": true,
+    "shift": false,
+    "group": 0
+  },
+  {
+    "command": "headingDown",
+    "title": "降低标题级别",
+    "key": "d",
+    "code": "KeyD",
+    "alt": true,
+    "shift": false,
+    "group": 0
+  },
+  {
+    "command": "quote",
+    "title": "引用",
+    "key": "q",
+    "code": "KeyQ",
+    "alt": true,
+    "shift": false,
+    "group": 1
+  },
+  {
+    "command": "ol",
+    "title": "有序列表",
+    "key": "7",
+    "code": "Digit7",
+    "alt": true,
+    "shift": false,
+    "group": 1
+  },
+  {
+    "command": "ul",
+    "title": "无序列表",
+    "key": "8",
+    "code": "Digit8",
+    "alt": true,
+    "shift": false,
+    "group": 1
+  },
+  {
+    "command": "task",
+    "title": "任务列表",
+    "key": "9",
+    "code": "Digit9",
+    "alt": true,
+    "shift": false,
+    "group": 1
+  },
+  {
+    "command": "toggleTask",
+    "title": "切换任务状态",
+    "key": "x",
+    "code": "KeyX",
+    "alt": true,
+    "shift": false,
+    "group": 1
+  },
+  {
+    "command": "indent",
+    "title": "增加缩进",
+    "key": "]",
+    "code": "BracketRight",
+    "alt": false,
+    "shift": false,
+    "group": 1
+  },
+  {
+    "command": "outdent",
+    "title": "减少缩进",
+    "key": "[",
+    "code": "BracketLeft",
+    "alt": false,
+    "shift": false,
+    "group": 1
+  },
+  {
+    "command": "table",
+    "title": "表格",
+    "key": "t",
+    "code": "KeyT",
+    "alt": true,
+    "shift": false,
+    "group": 2
+  },
+  {
+    "command": "codeFence",
+    "title": "代码块",
+    "key": "c",
+    "code": "KeyC",
+    "alt": true,
+    "shift": false,
+    "group": 2
+  },
+  {
+    "command": "mathBlock",
+    "title": "公式块",
+    "key": "m",
+    "code": "KeyM",
+    "alt": true,
+    "shift": false,
+    "group": 2
+  },
+  {
+    "command": "footnote",
+    "title": "脚注",
+    "key": "f",
+    "code": "KeyF",
+    "alt": true,
+    "shift": false,
+    "group": 2
+  },
+  {
+    "command": "linkRef",
+    "title": "链接引用",
+    "key": "l",
+    "code": "KeyL",
+    "alt": true,
+    "shift": false,
+    "group": 2
+  },
+  {
+    "command": "yaml",
+    "title": "文首属性",
+    "key": "y",
+    "code": "KeyY",
+    "alt": true,
+    "shift": false,
+    "group": 2
+  },
+  {
+    "command": "hr",
+    "title": "分隔线",
+    "key": "h",
+    "code": "KeyH",
+    "alt": true,
+    "shift": false,
+    "group": 2
+  },
+  {
+    "command": "toc",
+    "title": "目录",
+    "key": "o",
+    "code": "KeyO",
+    "alt": true,
+    "shift": false,
+    "group": 2
+  },
+  {
+    "command": "insertBefore",
+    "title": "在前面插入段落",
+    "key": "Enter",
+    "code": "Enter",
+    "alt": true,
+    "shift": false,
+    "group": 3
+  },
+  {
+    "command": "insertAfter",
+    "title": "在后面插入段落",
+    "key": "Enter",
+    "code": "Enter",
+    "alt": false,
+    "shift": true,
+    "group": 3
+  }
+]

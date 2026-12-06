@@ -1,0 +1,104 @@
+
+gre32.png
+size: 424,116
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+antena
+  rotate: true
+  xy: 102, 3
+  size: 6, 33
+  orig: 8, 34
+  offset: 1, 0
+  index: -1
+antena2
+  rotate: true
+  xy: 157, 2
+  size: 13, 39
+  orig: 14, 41
+  offset: 1, 1
+  index: -1
+back
+  rotate: false
+  xy: 336, 55
+  size: 39, 59
+  orig: 40, 59
+  offset: 0, 0
+  index: -1
+body
+  rotate: true
+  xy: 2, 9
+  size: 105, 98
+  orig: 109, 98
+  offset: 2, 0
+  index: -1
+eye1
+  rotate: true
+  xy: 377, 69
+  size: 45, 42
+  orig: 48, 45
+  offset: 1, 0
+  index: -1
+eye2
+  rotate: true
+  xy: 336, 4
+  size: 49, 42
+  orig: 58, 42
+  offset: 6, 0
+  index: -1
+fac32
+  rotate: true
+  xy: 102, 11
+  size: 103, 53
+  orig: 103, 53
+  offset: 0, 0
+  index: -1
+face1
+  rotate: true
+  xy: 157, 17
+  size: 97, 50
+  orig: 97, 50
+  offset: 0, 0
+  index: -1
+head
+  rotate: false
+  xy: 257, 36
+  size: 77, 78
+  orig: 79, 80
+  offset: 1, 1
+  index: -1
+leg
+  rotate: false
+  xy: 209, 6
+  size: 39, 23
+  orig: 41, 25
+  offset: 0, 2
+  index: -1
+light
+  rotate: true
+  xy: 209, 31
+  size: 83, 46
+  orig: 83, 46
+  offset: 0, 0
+  index: -1
+stink
+  rotate: false
+  xy: 380, 24
+  size: 37, 43
+  orig: 39, 46
+  offset: 1, 1
+  index: -1
+teeth
+  rotate: true
+  xy: 250, 9
+  size: 20, 17
+  orig: 21, 18
+  offset: 0, 1
+  index: -1
+wing
+  rotate: true
+  xy: 269, 4
+  size: 30, 40
+  orig: 33, 43
+  offset: 2, 1
+  index: -1

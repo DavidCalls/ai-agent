@@ -1,0 +1,27 @@
+
+shield.png
+size: 256,64
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+lightt
+  rotate: false
+  xy: 121, 33
+  size: 19, 20
+  orig: 19, 20
+  offset: 0, 0
+  index: -1
+shell
+  rotate: false
+  xy: 2, 2
+  size: 63, 51
+  orig: 63, 51
+  offset: 0, 0
+  index: -1
+shieldx
+  rotate: true
+  xy: 67, 2
+  size: 51, 52
+  orig: 51, 52
+  offset: 0, 0
+  index: -1

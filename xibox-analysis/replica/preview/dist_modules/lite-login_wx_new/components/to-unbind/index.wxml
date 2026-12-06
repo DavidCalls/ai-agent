@@ -1,0 +1,1 @@
+<view bindtap="onClick" class="to-unbind">手机号已停用，无法获得验证码？</view>
