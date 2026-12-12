@@ -1,6 +1,0 @@
-# 运行时数据：含私人录音与 API Key，绝不入库
-studio_data/
-# 模型目录（由 SoulX-Podcast 安装脚本放到仓库根的 pretrained_models）
-pretrained_models/
-__pycache__/
-*.pyc

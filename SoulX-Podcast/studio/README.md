@@ -6,51 +6,45 @@
 - 合成：本地 SoulX-Podcast，参考音频克隆音色，支持普通话与方言模型
 - 全部在本机跑，只监听 `127.0.0.1`，API Key 只存本地 SQLite，不进浏览器
 
-![三个阶段](docs/superpowers/specs/2026-12-12-podcast-studio-design.md)
+## 位置
 
-## 目录
+这是 [SoulX-Podcast](https://github.com/Soul-AILab/SoulX-Podcast) 里的一个子应用，
+和 `api/`、`cli/`、`webui.py` 平级：
 
 ```
-studio/            应用本体（FastAPI + 原生 HTML/CSS/JS，无前端框架）
-  app.py           路由与静态服务
-  engine.py        串行推理、采样参数、段间节奏归一
-  llm.py           写稿：提示词、校验、错误分层
-  media.py         上传校验与电平归一
-  store.py         SQLite 持久化
-  static/          前端
-tests/             16 项行为测试 + 录音竞态沙箱测试
-docs/superpowers/  规格与实现台账
-patches/           对 SoulX-Podcast 基础仓库的改动
+SoulX-Podcast/
+  studio/            本应用（FastAPI + 原生 HTML/CSS/JS，无前端框架）
+    app.py           路由与静态服务
+    engine.py        串行推理、采样参数、段间节奏归一
+    llm.py           写稿：提示词、校验、错误分层
+    media.py         上传校验与电平归一
+    store.py         SQLite 持久化
+    static/          前端
+  tests/             16 项行为测试 + 录音竞态沙箱测试
+  docs/superpowers/  规格与实现台账
+  soulxpodcast/      基础模型代码（相对上游改了两处，见下）
 ```
 
-## 依赖与安装
-
-需要一份 SoulX-Podcast 本体（含模型），放在仓库外或同级目录：
-
-```sh
-git clone https://github.com/Soul-AILab/SoulX-Podcast.git
-cd SoulX-Podcast
-
-# 打上本项目的补丁：MPS 设备适配 + 可传入的采样参数
-git apply /path/to/ai-agent/podcast-studio/patches/0001-soulxpodcast-mps-and-sampling-params.patch
-
-# 按 SoulX-Podcast 原生说明装依赖并下载模型
-# 基础模型 pretrained_models/SoulX-Podcast-1.7B
-# 方言模型 pretrained_models/SoulX-Podcast-1.7B-dialect
-```
-
-补丁做了两件事：
+## 相对上游 SoulX-Podcast 改了两处
 
 1. **设备自动选择**（CUDA → MPS → CPU）——原代码硬编码 `.cuda()`，在 Apple Silicon 上跑不起来
 2. **`process_single_input` 可传入采样参数**——让「表现力」这类调节真正传到底层
 
-## 运行
+上游的历史保留在本仓库根目录的 `.git-SoulX-Podcast-backup/`（不入库）。
+
+## 安装与运行
+
+SoulX-Podcast 本体已经在这里，只需要装依赖并下载模型：
 
 ```sh
 cd SoulX-Podcast
-pip install -r /path/to/ai-agent/podcast-studio/studio/requirements.txt
-cp /path/to/ai-agent/podcast-studio/studio -r .
-bash /path/to/ai-agent/podcast-studio/start-studio.command
+pip install -r studio/requirements.txt
+
+# 模型目录（不入库，约 8GB）
+#   pretrained_models/SoulX-Podcast-1.7B
+#   pretrained_models/SoulX-Podcast-1.7B-dialect
+
+bash start-studio.command
 ```
 
 打开 http://localhost:7861 。
@@ -76,7 +70,8 @@ bash /path/to/ai-agent/podcast-studio/start-studio.command
 | **参考音频** | `highpass 70Hz + loudnorm(-20 LUFS)` | 浏览器录音普遍电平低、带低频隆隆声，直接喂克隆模型会又闷又没起伏 |
 | **段间拼接** | 裁掉多余首尾静音，再统一补 160ms 间隔 | 模型自带的静音长短不一（实测 100–620ms），节奏不稳听着又赶又顿 |
 
-详细规格见 [设计文档](docs/superpowers/specs/2026-12-12-podcast-studio-design.md)，实现决策与踩过的坑见 [台账](docs/superpowers/plans/studio-ledger.md)。
+详细规格见 [设计文档](../docs/superpowers/specs/2026-12-12-podcast-studio-design.md)，
+实现决策与踩过的坑见 [台账](../docs/superpowers/plans/studio-ledger.md)。
 
 ## 前端
 
@@ -87,7 +82,7 @@ bash /path/to/ai-agent/podcast-studio/start-studio.command
 - 浅色 / 苹果黑双主题，跟随系统也可手动切换
 - 键盘可达、对比度全部 ≥ 4.5:1、触控目标 ≥ 44px、支持 `prefers-reduced-motion` / `prefers-reduced-transparency`
 
-`studio/static/refraction.js` 来自 [apple-liquid-glass](https://github.com/) 技能包，MIT 许可，许可证见同目录 `refraction.LICENSE`。
+`studio/static/refraction.js` 来自 apple-liquid-glass 技能包，MIT 许可，许可证见同目录 `refraction.LICENSE`。
 
 ## 测试
 
@@ -98,4 +93,4 @@ node tests/recorder-race.cjs studio/static/app.js # 录音竞态（无 DOM 的�
 
 ## 不入库的东西
 
-`studio_data/` 存着私人录音与 API Key，`.gitignore` 已排除。模型目录同样排除。
+`studio_data/` 存着私人录音与 API Key，`outputs/` 是生成的成片，模型目录约 8GB——三者都已在 `.gitignore` 里。
