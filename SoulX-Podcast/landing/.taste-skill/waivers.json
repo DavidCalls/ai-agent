@@ -1,0 +1,22 @@
+[
+  {
+    "check": "hero-lines",
+    "target": "section.hero h1",
+    "reason": "中文标题按字算行：heroes.json 的 45 字预算按拉丁字母计，中文一行只有约 7 个字，44 字会排成 6 行。页面自己的标题是 22 个字，实际排 3 行。"
+  },
+  {
+    "check": "hero-maxchars",
+    "target": "section.hero.hero--split",
+    "reason": "同上，44 字的拉丁预算是套在中文标题上的检查值；页面自己的标题在 390 宽排 3 行，首屏放得下。"
+  },
+  {
+    "check": "cut-text",
+    "target": "mo-cr__col > span.mo-cr__strip > span:nth-of-type(1)",
+    "reason": "counter-rolls 这个 moment 的数字柱是一列 1em 高、overflow:hidden 的滚动条，检查时它正在滚，数字柱看起来被切了；静止时数字完整。kit 自己的说明也把 moment 内的这种裁切列为预期。"
+  },
+  {
+    "check": "cut-text",
+    "target": "mo-cr__col > span.mo-cr__strip > span:nth-of-type(2)",
+    "reason": "同上：counter-rolls 的数字条正在滚动时，检查把它读成文字被裁；静止时数字完整无裁切。"
+  }
+]
