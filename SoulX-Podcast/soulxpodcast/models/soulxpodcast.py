@@ -1,4 +1,5 @@
 import time
+import inspect
 from datetime import datetime
 from contextlib import nullcontext
 
@@ -161,6 +162,18 @@ class SoulXPodcast(torch.nn.Module):
             loop_iter = range(turn_size)
 
         progress_callback = kwargs.get("progress_callback")
+        # 进度回调可能只收两个参数（done, total），这里探测一次它的签名，
+        # 需要时再把本段耗时一并传过去。
+        progress_wants_timing = False
+        if callable(progress_callback):
+            try:
+                progress_wants_timing = len(
+                    inspect.signature(progress_callback).parameters
+                ) >= 3
+            except (TypeError, ValueError):
+                progress_wants_timing = False
+        turn_timings = []
+        run_start = time.time()
         for i in loop_iter:
 
             # # set ratio: reach the reset cache ratio;
@@ -179,6 +192,7 @@ class SoulXPodcast(torch.nn.Module):
             inputs.extend(text_tokens_for_llm[i])
             start_time = time.time()
             llm_outputs = self.llm.generate(inputs, sampling_params, past_key_values=past_key_values)
+            llm_seconds = time.time() - start_time
 
             inputs.extend(llm_outputs['token_ids'])
             prompt_inputs.append(text_tokens_for_llm[i]+llm_outputs['token_ids'])
@@ -198,19 +212,38 @@ class SoulXPodcast(torch.nn.Module):
             spk_emb = spk_emb_for_flow[start_idx:start_idx+1].to(device)
 
             # Flow generation
+            flow_start = time.time()
             with amp_ctx(**amp_kwargs):
                 generated_mels, generated_mels_lens = self.flow(
                     flow_input.to(device), flow_inputs_len.to(device),
                     prompt_mels, prompt_mels_lens, spk_emb,
                     streaming=False, finalize=True
                 )
+            flow_seconds = time.time() - flow_start
 
             # HiFi-GAN generation
+            hift_start = time.time()
             mel = generated_mels[:, :, prompt_mels_lens[0].item():generated_mels_lens[0].item()]
             wav, _ = self.hift(speech_feat=mel)
+            hift_seconds = time.time() - hift_start
             generated_wavs.append(wav.detach().cpu())
+
+            # 本段耗时：哪一段慢，一眼就能看出来。
+            turn_seconds = time.time() - start_time
+            turn_timings.append({
+                "index": i,
+                "llm_s": round(llm_seconds, 3),
+                "flow_s": round(flow_seconds, 3),
+                "hift_s": round(hift_seconds, 3),
+                "total_s": round(turn_seconds, 3),
+                "tokens": len(llm_outputs['token_ids']),
+                "audio_s": round(wav.shape[-1] / 24000.0, 3),
+            })
             if callable(progress_callback):
-                progress_callback(i + 1, turn_size)
+                if progress_wants_timing:
+                    progress_callback(i + 1, turn_size, turn_timings[-1])
+                else:
+                    progress_callback(i + 1, turn_size)
 
             # optionally update description with intermediate info (keeps backward-compatible)
             if self.use_tqdm and isinstance(loop_iter, tqdm):
@@ -220,4 +253,6 @@ class SoulXPodcast(torch.nn.Module):
 
         # Save the generated wav;
         results_dict['generated_wavs'] = generated_wavs
+        results_dict['turn_timings'] = turn_timings
+        results_dict['total_seconds'] = round(time.time() - run_start, 3)
         return results_dict

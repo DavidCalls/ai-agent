@@ -161,6 +161,9 @@ class NativeRunner:
         audio = self._join_turns(result["generated_wavs"])
         path = self.root / "outputs" / (job["id"] + ".wav")
         sf.write(str(path), audio, 24000, subtype="PCM_16")
+        # 每段耗时随任务一起存下来，便于回看哪一段最慢。
+        job["turn_timings"] = result.get("turn_timings", [])
+        job["synthesis_seconds"] = result.get("total_seconds")
         return path
 
     @staticmethod
@@ -248,13 +251,16 @@ class Executor:
             job = self.store.get("jobs", ident)
             try:
                 job.update(status="running", stage="加载模型与准备音色", progress=None)
+                job["turn_timings"] = []
                 self.store.put("jobs", job)
 
-                def progress(done, total):
+                def progress(done, total, timing=None):
                     job.update(
                         stage=f"合成对话 {done}/{total}",
                         progress=round(done / total * 100, 1) if total else None,
                     )
+                    if timing:
+                        job.setdefault("turn_timings", []).append(timing)
                     self.store.put("jobs", job)
 
                 output = Path(self.runner(job, progress)).resolve()

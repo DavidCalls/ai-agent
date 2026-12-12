@@ -282,6 +282,46 @@ function duration(seconds) {
   return n < 60 ? `${n} 秒` : `${Math.floor(n / 60)} 分 ${n % 60} 秒`;
 }
 
+function seconds(value) {
+  const n = Number(value) || 0;
+  return n < 10 ? `${n.toFixed(1)} 秒` : `${Math.round(n)} 秒`;
+}
+
+/* 每段耗时：合成到一半就能看到哪一段最慢 */
+function timingRow(job) {
+  const turns = Array.isArray(job.turn_timings) ? job.turn_timings : [];
+  if (!turns.length) return null;
+  const wrap = node('div', 'timing-row');
+  const total = Number(job.synthesis_seconds) || turns.reduce((sum, t) => sum + (Number(t.total_s) || 0), 0);
+  const head = node('div', 'timing-head');
+  head.append(
+    node('span', '', `合成耗时 ${duration(total)}`),
+    node('span', '', `${turns.length} 段`),
+  );
+  wrap.append(head);
+
+  const list = node('ol', 'timing-list');
+  const legend = node('li', 'timing-item timing-legend');
+  legend.append(
+    node('span', 'timing-label', '段落 · LLM · 声码器'),
+    node('span', 'timing-total', '合计'),
+  );
+  list.append(legend);
+  for (const turn of turns) {
+    const item = node('li', 'timing-item');
+    const parts = [
+      `${Number(turn.index) + 1}`,
+      `LLM ${seconds(turn.llm_s)}`,
+      `声码 ${seconds(turn.flow_s)}`,
+    ];
+    item.append(node('span', 'timing-label', parts.join(' · ')));
+    item.append(node('span', 'timing-total', seconds(turn.total_s)));
+    list.append(item);
+  }
+  wrap.append(list);
+  return wrap;
+}
+
 async function api(path, options = {}) {
   const config = { ...options };
   if (config.body && !(config.body instanceof FormData)) {
@@ -584,6 +624,8 @@ function renderJobs() {
       card.append(progressRow(job), node('p', 'helper', job.stage || statusNames[job.status]));
     }
     if (job.status === 'failed') card.append(node('p', 'job-error-detail', job.error || '生成未完成，请检查本地模型与参考声音后重试。'));
+    const timing = timingRow(job);
+    if (timing) card.append(timing);
     if (job.status === 'completed') {
       const audio = node('audio');
       audio.controls = true;
