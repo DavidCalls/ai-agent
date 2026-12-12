@@ -24,3 +24,6 @@ rea-evidence.json
 
 # 播客工作台的运行时数据：私人录音与 API Key
 **/studio_data/
+
+# 落地页收尾门禁的 Chrome 临时 profile（每次检查都重建）
+**/landing/.taste-skill/chrome-check/

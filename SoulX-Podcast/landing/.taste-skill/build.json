@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "software",
+ "category": "本地双人播客合成工作台",
+ "primary": "下载声间 Studio",
+ "rounds": 3,
+ "start": "2026-12-12T08:08:19.001Z",
+ "by": "gate.mjs --start"
+}

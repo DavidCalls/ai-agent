@@ -28,6 +28,15 @@ cd SoulX-Podcast/landing && python3 -m http.server 8000
 `voice`（录参考音）、`chat`（写稿）、`terminal-run`（合成）、`slider`（表现力）、
 `window`（作品库）这几个片段，都改写成了本产品的名字和真实数字。
 
+## 下载入口还没开
+
+导航、首屏和结尾三处「下载声间 Studio」都指向同一个提示条：**开发中，敬请期待**，
+5 秒后自己收起（也能点 × 或按 Esc 关掉）。不跳任何外部仓库——这一版已经魔改过，
+上游那个仓库不是它。
+
+真正要放下载的时候，把三处 `<button … data-soon>` 换成 `<a href="…">`，删掉页面底部
+那段提示条的脚本即可。
+
 ## 配色是锁死的，不是发牌来的
 
 `design-taste-frontend` 的调色板由 `start.mjs deal` 发牌，而库里 studio / agency /
