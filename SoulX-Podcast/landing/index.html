@@ -159,11 +159,14 @@
   @media (max-width: 639px) {
     /* 手机上这些段落的内容超过一屏，给两屏，段落才落在屏幕网格上 */
     #how, #voice, #local { --hm: 2; }
-    footer.closing { --hm: 2; }
+    footer.closing { --hm: 1; }
+    #start > .wrap { grid-template-rows: auto auto; }
     .hero__media { padding: 14px; }
-    /* 手机上首屏只放得下一样东西，浮标卡让位给流水线 */
+    /* 输入框里的占位字太浅，对比度不够 */
+  #how .ui-chat__ph { color: var(--u-muted); }
+  /* 手机上首屏只放得下一样东西，浮标卡让位给流水线 */
     .hero__media .ly-float { display: none; }
-    #how .panel { --p-h: 210px; }
+    #how .panel { --p-h: 295px; }
     #voice .panel { --p-h: 220px; }
     #local .panel { --p-h: 240px; }
     /* 片段有最小宽度：槽太窄时把它切掉 */
