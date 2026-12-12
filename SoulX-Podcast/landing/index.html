@@ -163,9 +163,16 @@
     #start > .wrap { grid-template-rows: auto auto; }
     .hero__media { padding: 14px; }
     /* 输入框里的占位字太浅，对比度不够 */
-  #how .ui-chat__ph { color: var(--u-muted); }
-  /* 手机上首屏只放得下一样东西，浮标卡让位给流水线 */
+    #how .ui-chat__ph { color: var(--u-muted); }
+    /* 手机上首屏只放得下一样东西，浮标卡让位给流水线 */
     .hero__media .ly-float { display: none; }
+    /* 收尾段要正好一屏：压紧页脚的留白和行距，
+       让最后一行法律文字还在这一屏里，不掉到折线以下 */
+    footer.closing { padding-top: var(--s-6); }
+    footer.closing > .wrap { row-gap: var(--s-5); }
+    footer.closing .closing__links { gap: var(--s-4); }
+    footer.closing .closing__links > .grid { row-gap: var(--s-4); }
+    footer.closing .footer__lede { font-size: var(--t-small); }
     #how .panel { --p-h: 295px; }
     #voice .panel { --p-h: 220px; }
     #local .panel { --p-h: 240px; }
