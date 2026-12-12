@@ -6,6 +6,9 @@
 - 合成：本地 SoulX-Podcast，参考音频克隆音色，支持普通话与方言模型
 - 全部在本机跑，只监听 `127.0.0.1`，API Key 只存本地 SQLite，不进浏览器
 
+> ⚠️ **clone 下来不能直接跑。** 模型权重约 8GB 被排除在版本库外，Python 依赖和 FFmpeg 也要自己装。
+> 完整步骤见下面「安装与运行」。
+
 ## 位置
 
 这是 [SoulX-Podcast](https://github.com/Soul-AILab/SoulX-Podcast) 里的一个子应用，
@@ -34,20 +37,55 @@ SoulX-Podcast/
 
 ## 安装与运行
 
-SoulX-Podcast 本体已经在这里，只需要装依赖并下载模型：
+### 资源需求
+
+| 项 | 大小 | 必须？ |
+|---|---|---|
+| Python 依赖（torch 等） | ~2.5GB | 必须 |
+| 基础模型 `SoulX-Podcast-1.7B` | ~4GB | 必须 |
+| 方言模型 `SoulX-Podcast-1.7B-dialect` | ~4GB | 可选，不用方言就跳过 |
+| FFmpeg | 系统安装 | 必须（录音转码） |
+
+### 四步
 
 ```sh
 cd SoulX-Podcast
-pip install -r studio/requirements.txt
 
-# 模型目录（不入库，约 8GB）
-#   pretrained_models/SoulX-Podcast-1.7B
-#   pretrained_models/SoulX-Podcast-1.7B-dialect
+# 1) Python 依赖
+#    Apple Silicon / macOS 用 requirements-macos.txt（onnxruntime-gpu 在 Mac 装不了）
+#    Linux + CUDA 用 requirements.txt
+pip install -r requirements-macos.txt      # 或 -r requirements.txt
+pip install -r studio/requirements.txt     # FastAPI / uvicorn / httpx / soundfile
 
+# 2) 模型权重（约 8GB，不在版本库里）
+pip install -U huggingface_hub
+huggingface-cli download --resume-download Soul-AILab/SoulX-Podcast-1.7B \
+  --local-dir pretrained_models/SoulX-Podcast-1.7B
+# 需要方言再下这个
+huggingface-cli download --resume-download Soul-AILab/SoulX-Podcast-1.7B-dialect \
+  --local-dir pretrained_models/SoulX-Podcast-1.7B-dialect
+
+# 3) FFmpeg
+brew install ffmpeg          # macOS
+# sudo apt install ffmpeg   # Debian / Ubuntu
+
+# 4) 启动
 bash start-studio.command
+# 或手动：
+#   export PYTORCH_ENABLE_MPS_FALLBACK=1
+#   python -m uvicorn studio.app:app --host 127.0.0.1 --port 7861
 ```
 
 打开 http://localhost:7861 。
+
+### 几个要注意的
+
+- **首次合成会加载模型**，几秒到几十秒；之后常驻内存
+- **写稿 API Key 在界面里配**（文案 API 设置），只存在本机 `studio_data/studio.sqlite3`，不写入代码库
+- **不需要写稿服务也能用**：文案可以自己在「准备对话」里逐段手写
+- macOS 的详细说明见 [`INSTALL-MACOS.md`](../INSTALL-MACOS.md)（含 MPS 注意事项与性能预期）
+- 上游原始的 WebUI 仍在 `webui.py`，与本应用互不影响
+
 
 ## 用法
 
