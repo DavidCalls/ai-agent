@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F7">
+<meta name="color-scheme" content="light dark">
+<title>声间 Studio · 播客创作台</title>
+<link rel="stylesheet" href="/static/style.css">
+<script>
+  // 在首帧之前落定外观，避免暗色用户看到一次白闪
+  (function () {
+    try {
+      var saved = localStorage.getItem('studio-theme');
+      if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved);
+    } catch (e) { /* 隐私模式下忽略 */ }
+  })();
+</script>
+<script src="/static/refraction.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+
+<!-- 图标库：全部为描边 SVG，不使用字符代替图标 -->
+<svg class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6h.09A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.14.63.68 1.09 1.32 1.09H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.6c.62 3.78 2.6 5.76 6.4 6.4-3.8.62-5.78 2.6-6.4 6.4-.62-3.8-2.6-5.78-6.4-6.4 3.8-.64 5.78-2.62 6.4-6.4Z"/><path d="M18.4 15.1c.26 1.5 1.1 2.34 2.6 2.6-1.5.26-2.34 1.1-2.6 2.6-.26-1.5-1.1-2.34-2.6-2.6 1.5-.26 2.34-1.1 2.6-2.6Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.4 4.9v14.2a1 1 0 0 0 1.53.85l10.9-7.1a1 1 0 0 0 0-1.7L8.93 4.05A1 1 0 0 0 7.4 4.9Z"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.2 11.2a6.8 6.8 0 0 0 13.6 0M12 18v3.5"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.5V3.8M7.5 8.3 12 3.8l4.5 4.5M4.5 19.5h15"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6.8h16M9.5 6.8V4.2h5v2.6M6.2 6.8l.9 13.2h9.8l.9-13.2M10.2 10.6v5.6M13.8 10.6v5.6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.6 4.8 4.8L19.5 7.2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v12M7.5 11.5 12 16l4.5-4.5M4.5 20.2h15"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2.5 12h2.2M7.4 6.5v11M12 2.8v18.4M16.6 7.8v8.4M21.3 10.6v2.8"/></symbol>
+    <symbol id="i-voice" viewBox="0 0 24 24"><path d="M4 9.5v5h3.2L12 18.6V5.4L7.2 9.5H4Z"/><path d="M15.8 9a4.2 4.2 0 0 1 0 6M18.4 6.2a8 8 0 0 1 0 11.6"/></symbol>
+    <symbol id="i-load" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar" data-refract data-refract-blur="6" data-refract-bezel="26" data-refract-dispersion="0.06" data-refract-magnify="0.03">
+  <a class="brand" href="/" aria-label="声间 Studio 首页">
+    <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <strong>声间 <span>Studio</span></strong>
+  </a>
+  <span class="local-badge"><span class="badge-dot" aria-hidden="true"></span> 本地创作空间</span>
+  <div class="topbar-actions">
+    <button id="theme-toggle" class="icon-button" type="button" aria-label="切换深浅外观" aria-pressed="false">
+      <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+    </button>
+    <button id="settings-open" class="quiet quiet-button" type="button">
+      <svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg>
+      <span>文案 API 设置</span>
+    </button>
+  </div>
+</header>
+
+<!-- 步骤导航：点一下直接跳到对应阶段 -->
+<nav class="steps" aria-label="创作步骤">
+  <button class="step-link is-active" type="button" data-target="step-voices">
+    <span class="step-dot" aria-hidden="true">1</span><span class="step-name">选好声音</span>
+  </button>
+  <button class="step-link" type="button" data-target="step-script">
+    <span class="step-dot" aria-hidden="true">2</span><span class="step-name">准备对话</span>
+  </button>
+  <button class="step-link" type="button" data-target="step-production">
+    <span class="step-dot" aria-hidden="true">3</span><span class="step-name">开始制作</span>
+  </button>
+</nav>
+
+<main>
+  <section class="intro">
+    <div class="intro-copy">
+      <p class="intro-kicker">让好话题，有来有回。</p>
+      <h1 class="headline">
+        <span class="headline-line"><span>把灵感，</span></span>
+        <span class="headline-line"><span>聊成一期播客。</span></span>
+      </h1>
+      <p class="intro-sub">选好声音，写下对话，让两位主播替你开场。</p>
+    </div>
+    <div class="usage" aria-label="作品统计">
+      <strong id="stat-count" class="usage-number">0</strong>
+      <div class="usage-text">
+        <span>期作品已完成</span>
+        <small id="stat-duration">累计生成 0 分钟</small>
+      </div>
+    </div>
+  </section>
+
+  <div id="connection-error" class="notice error" role="alert" hidden></div>
+
+  <!-- 阶段 1 -->
+  <section class="stage" id="step-voices" aria-labelledby="voices-heading" data-step="1">
+    <header class="stage-head">
+      <span class="step" aria-hidden="true">1</span>
+      <h2 id="voices-heading">选好声音</h2>
+      <span class="stage-caption">两位主播</span>
+    </header>
+    <p class="section-note">用熟悉的声音，开始一场新对话。</p>
+    <div class="voices-row" id="speaker-slots"></div>
+    <div class="voices-foot">
+      <button id="demo-button" class="demo-button" type="button">
+        <span>用示例声音试一试</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+      </button>
+      <p class="privacy-note">
+        <svg class="icon" aria-hidden="true"><use href="#i-voice"/></svg>
+        声音在本机处理，仅用于本地合成。
+      </p>
+    </div>
+  </section>
+
+  <!-- 阶段 2 -->
+  <section class="stage" id="step-script" aria-labelledby="script-heading" data-step="2">
+    <header class="stage-head">
+      <span class="step" aria-hidden="true">2</span>
+      <h2 id="script-heading">准备对话</h2>
+      <span class="stage-caption"><span id="line-count">0 段对话</span> · <span id="char-count">0 字</span></span>
+    </header>
+
+    <div class="topic-form">
+      <div class="topic-main">
+        <label for="topic">这期想聊什么？</label>
+        <textarea id="topic" rows="3" placeholder="例如：忙了一整天，为什么还是觉得什么都没做？聊聊注意力和生活的节奏。"></textarea>
+        <p id="api-hint" class="helper"></p>
+        <p id="script-error" class="error-text" role="alert" hidden></p>
+      </div>
+      <div class="topic-side">
+        <label>预计时长
+          <select id="minutes">
+            <option value="0.5">约 30 秒</option>
+            <option value="1" selected>约 1 分钟</option>
+            <option value="3">约 3 分钟</option>
+            <option value="5">约 5 分钟</option>
+          </select>
+        </label>
+        <label>聊天风格
+          <select id="style">
+            <option value="轻松自然、有来有回">轻松闲聊</option>
+            <option value="知识分享、清晰易懂">知识分享</option>
+            <option value="深入访谈、富有思考">深入访谈</option>
+            <option value="故事叙述、细腻生动">故事叙述</option>
+          </select>
+        </label>
+        <button id="generate-script" class="primary gbtn" type="button" data-refract data-refract-blur="0.5" data-refract-bezel="16" data-refract-dispersion="0.09" data-refract-magnify="0.04">
+          <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
+          <span class="button-label">生成对话</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="editor-heading">
+      <label class="sr-only" for="episode-title">作品标题</label>
+      <input id="episode-title" value="未命名的对话" maxlength="120" aria-label="作品标题">
+      <span class="editor-state">可直接编辑</span>
+    </div>
+    <div id="dialogue-editor" class="dialogue-editor"></div>
+    <p id="script-warning" class="script-warning" role="status" hidden></p>
+    <div class="editor-footer">
+      <button id="add-line" class="quiet quiet-button" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+        <span>添加一段对话</span>
+      </button>
+      <span>每段由一位主播发言</span>
+    </div>
+  </section>
+
+  <!-- 阶段 3 -->
+  <section class="stage" id="step-production" aria-labelledby="production-heading" data-step="3">
+    <header class="stage-head">
+      <span class="step" aria-hidden="true">3</span>
+      <h2 id="production-heading">开始制作</h2>
+      <span class="stage-caption">选好口音，交给本地模型</span>
+    </header>
+
+    <div class="production-row">
+      <div class="accent-grid">
+        <label>主播一 · 口音<select id="accent-s1"></select></label>
+        <label>主播二 · 口音<select id="accent-s2"></select></label>
+        <label>表现力
+          <select id="expressiveness">
+            <option value="0.55">克制</option>
+            <option value="0.75" selected>自然</option>
+            <option value="0.95">生动</option>
+            <option value="1.15">放飞</option>
+          </select>
+        </label>
+      </div>
+      <div class="model-state" id="model-state"></div>
+      <div class="production-cta">
+        <button id="synthesize" class="primary gbtn synthesize" type="button" data-refract data-refract-blur="0.5" data-refract-bezel="16" data-refract-dispersion="0.09" data-refract-magnify="0.04">
+          <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+          <span class="button-label">生成播客</span>
+        </button>
+      </div>
+    </div>
+    <p class="helper production-hint">本地制作可能需要几分钟，完成后即可试听。<kbd class="kbd">⌘↵</kbd> 可直接提交。</p>
+    <p id="job-error" class="error-text" role="alert" hidden></p>
+    <div id="current-job" hidden aria-live="polite"></div>
+  </section>
+
+  <!-- 作品 -->
+  <section class="stage stage-library" aria-labelledby="history-heading">
+    <header class="stage-head">
+      <h2 id="history-heading">我的作品</h2>
+      <span class="stage-caption" id="history-count">0</span>
+    </header>
+    <div id="job-history" class="history-grid"></div>
+  </section>
+
+  <footer class="page-footer">
+    <span>声间 Studio</span>
+    <span>文案通过你配置的 API 生成 · 音频由本地 SoulX-Podcast 合成</span>
+  </footer>
+</main>
+
+<!-- 文案 API 设置 -->
+<dialog id="settings-dialog" data-refract data-refract-blur="1.5" data-refract-bezel="22" data-refract-dispersion="0.07" data-refract-magnify="0.03">
+  <form id="settings-form" method="dialog">
+    <div class="dialog-heading">
+      <div>
+        <p class="dialog-kicker">连接你的写作助手</p>
+        <h2>文案 API 设置</h2>
+      </div>
+      <button type="button" class="icon-button" data-close="settings-dialog" aria-label="关闭设置">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <p class="section-note">支持 MiniMax 和 OpenAI 兼容服务。只有点击「生成对话」时，才会发送话题和写作要求。</p>
+    <label>API 地址<input id="api-base" type="url" placeholder="https://api.openai.com/v1" required></label>
+    <label>模型名称<input id="api-model" placeholder="例如 gpt-4o-mini" required></label>
+    <label>API Key<input id="api-key" type="password" autocomplete="new-password" placeholder="输入 API Key"></label>
+    <p id="key-state" class="helper"></p>
+    <label class="checkbox-label"><input id="clear-key" type="checkbox">清除已保存的 Key</label>
+    <p class="helper">Key 仅保存于本地服务端，不保存在浏览器中。</p>
+    <p id="settings-error" class="error-text" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" class="quiet quiet-button" data-close="settings-dialog">取消</button>
+      <button class="primary gbtn" type="submit" data-refract data-refract-blur="0.5" data-refract-bezel="16" data-refract-dispersion="0.09" data-refract-magnify="0.04"><span class="button-label">保存设置</span></button>
+    </div>
+  </form>
+</dialog>
+
+<!-- 添加参考声音 -->
+<dialog id="voice-dialog" data-refract data-refract-blur="1.5" data-refract-bezel="22" data-refract-dispersion="0.07" data-refract-magnify="0.03">
+  <form id="voice-form" method="dialog">
+    <div class="dialog-heading">
+      <div>
+        <p class="dialog-kicker">一段录音，一个独特的声音</p>
+        <h2>添加参考声音</h2>
+      </div>
+      <button type="button" class="icon-button" data-close="voice-dialog" aria-label="关闭添加声音">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <label>声音名称<input id="voice-name" maxlength="60" placeholder="例如 小林的声音" required></label>
+
+    <div class="recording-box" id="recording-box">
+      <button type="button" id="choose-file" class="file-button">
+        <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>
+        <span>选择音频文件</span>
+      </button>
+      <input id="voice-file" type="file" accept="audio/*" class="sr-only">
+      <span class="recording-or">或</span>
+      <button id="record-button" type="button" class="quiet quiet-button">
+        <svg class="icon icon-mic" aria-hidden="true"><use href="#i-mic"/></svg>
+        <svg class="icon icon-stop" aria-hidden="true"><use href="#i-stop"/></svg>
+        <span class="button-label" id="record-label">开始录音</span>
+      </button>
+    </div>
+
+    <div class="record-meter" id="record-meter" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+
+    <p id="record-state" class="helper" aria-live="polite">上传清晰、连续的人声录音，建议 5–20 秒。</p>
+    <p class="record-timer" id="record-timer" aria-hidden="true">00:00</p>
+
+    <audio id="voice-preview" controls hidden></audio>
+
+    <label>录音中说了什么？<textarea id="voice-transcript" rows="4" placeholder="逐字填写这段录音的内容，文字必须与声音一致。" required></textarea></label>
+    <p class="helper">准确的参考文本是生成自然声音的关键。</p>
+    <p id="voice-error" class="error-text" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" class="quiet quiet-button" data-close="voice-dialog">取消</button>
+      <button class="primary gbtn" id="save-voice" type="submit" data-refract data-refract-blur="0.5" data-refract-bezel="16" data-refract-dispersion="0.09" data-refract-magnify="0.04"><span class="button-label">保存声音</span></button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" data-refract data-refract-blur="1" data-refract-bezel="18" data-refract-dispersion="0.07" data-refract-magnify="0.03" hidden></div>
+<div id="live-status" class="sr-only" role="status" aria-live="polite"></div>
+
+</body>
+</html>

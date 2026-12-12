@@ -21,3 +21,6 @@ rea-evidence.json
 # 日志与临时文件
 *.log
 *.tmp
+
+# 播客工作台的运行时数据：私人录音与 API Key
+**/studio_data/
