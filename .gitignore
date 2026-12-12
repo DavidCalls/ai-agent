@@ -27,3 +27,6 @@ rea-evidence.json
 
 # 落地页收尾门禁的 Chrome 临时 profile（每次检查都重建）
 **/landing/.taste-skill/chrome-check/
+
+# 落地页部署暂存包（上传到服务器/CDN 的构建产物，本地重新构建即可）
+.qiniu-stage/
