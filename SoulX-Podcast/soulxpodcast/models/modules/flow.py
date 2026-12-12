@@ -138,6 +138,7 @@ class CausalMaskedDiffWithXvec(torch.nn.Module):
         pre_lookahead_len: int = 3,
         encoder: torch.nn.Module = None,
         decoder: torch.nn.Module = None,
+        n_timesteps: int = 15,
     ):
         super().__init__()
         self.input_size = input_size
@@ -152,6 +153,8 @@ class CausalMaskedDiffWithXvec(torch.nn.Module):
         self.decoder = CausalConditionalCFM() if decoder is None else decoder
         self.token_mel_ratio = token_mel_ratio
         self.pre_lookahead_len = pre_lookahead_len
+        # 扩散步数：步数越多音质越稳，耗时也线性增长。
+        self.n_timesteps = n_timesteps
 
     @torch.inference_mode()
     def forward(self,
@@ -191,7 +194,7 @@ class CausalMaskedDiffWithXvec(torch.nn.Module):
             mask=mask.unsqueeze(1),
             spks=embedding,
             cond=conds,
-            n_timesteps=15,
+            n_timesteps=self.n_timesteps,
             streaming=streaming
         )  # [B, num_mels, T]
         return feat.float(), h_lengths

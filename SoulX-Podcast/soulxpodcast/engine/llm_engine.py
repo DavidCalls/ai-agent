@@ -29,10 +29,29 @@ class HFLLMEngine:
         
         self.tokenizer = AutoTokenizer.from_pretrained(model, use_fast=True)
         config.eos = config.hf_config.eos_token_id # speech eos token;
-        self.device = "cuda:0" if torch.cuda.is_available() else "cpu"
-        self.model = AutoModelForCausalLM.from_pretrained(model, torch_dtype=torch.bfloat16, device_map=self.device)
+        self.device = self._pick_device()
+        # 先落在 CPU 上再整体搬到加速器：from_pretrained 直接指定 mps 会在权重
+        # 还没实体化时抛 "Placeholder storage has not been allocated on MPS device!"。
+        self.model = AutoModelForCausalLM.from_pretrained(model, dtype=torch.bfloat16, device_map="cpu")
+        if self.device != "cpu":
+            self.model = self.model.to(self.device)
+        self.model = self.model.eval()
         self.config = config
         self.pad_token_id = self.tokenizer.pad_token_id
+
+    @staticmethod
+    def _pick_device():
+        """CUDA 优先，其次 Apple MPS，最后退回 CPU。
+
+        原来这里只认 CUDA，Apple 机器上 LLM 一直跑在 CPU 上——而 flow、hift
+        都在 MPS。合成一段音频时 LLM 占了三分之二的时间，全耗在 CPU 上。
+        """
+        if torch.cuda.is_available():
+            return "cuda:0"
+        mps = getattr(torch.backends, "mps", None)
+        if mps is not None and mps.is_available():
+            return "mps"
+        return "cpu"
 
     def generate(
         self,

@@ -14,11 +14,11 @@ from soulxpodcast.config import SamplingParams
 from soulxpodcast.config import Config, SoulXPodcastLLMConfig, SamplingParams
 
 
-def initiate_model(seed, model_path, llm_engine, fp16_flow):
+def initiate_model(seed, model_path, llm_engine, fp16_flow, flow_timesteps=15):
     set_all_random_seed(seed)
     
     hf_config = SoulXPodcastLLMConfig.from_initial_and_json(
-        initial_values={"fp16_flow": fp16_flow},
+        initial_values={"fp16_flow": fp16_flow, "flow_timesteps": flow_timesteps},
         json_file=f"{model_path}/soulxpodcast_config.json"
     )
     if llm_engine == "vllm":

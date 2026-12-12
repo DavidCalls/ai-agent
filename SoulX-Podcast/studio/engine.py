@@ -3,6 +3,7 @@
 import gc
 import json
 import logging
+import os
 import queue
 import threading
 from pathlib import Path
@@ -81,6 +82,8 @@ class NativeRunner:
     def __init__(self, root):
         self.root = root
         self.model = self.dataset = self.loaded = None
+        # 扩散步数：默认 8（MPS 上的拐点）。设 SOULX_FLOW_TIMESTEPS=15 可回到上游默认值。
+        self.flow_timesteps = int(os.environ.get("SOULX_FLOW_TIMESTEPS", "8"))
 
     def __call__(self, job, progress):
         import torch
@@ -97,7 +100,8 @@ class NativeRunner:
             if torch.backends.mps.is_available():
                 torch.mps.empty_cache()
             self.model, self.dataset = initiate_model(
-                job["seed"], str(MODEL_PATHS[name]), "hf", False
+                job["seed"], str(MODEL_PATHS[name]), "hf", False,
+                self.flow_timesteps,
             )
             self.loaded = name
         set_all_random_seed(job["seed"])

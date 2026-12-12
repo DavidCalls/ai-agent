@@ -39,6 +39,8 @@ class SoulXPodcastLLMConfig:
     lm_head_bias: bool = False
     qkv_bias: bool = False
     fp16_flow: bool = False
+    # 扩散步数。15 是上游默认值；8 在 Apple MPS 上音质几乎无差别但快近一倍。
+    flow_timesteps: int = 15
     speech_token_offset: int = 152927
 
     @classmethod

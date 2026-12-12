@@ -51,7 +51,9 @@ class SoulXPodcast(torch.nn.Module):
         # whether to show progress bars; can be toggled externally
         self.use_tqdm = True
 
-        self.flow = CausalMaskedDiffWithXvec()
+        self.flow = CausalMaskedDiffWithXvec(
+            n_timesteps=getattr(self.config.hf_config, "flow_timesteps", 15)
+        )
         if self.config.hf_config.fp16_flow:
             timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S,%f')[:-3]
             tqdm.write(f"[{timestamp}] - [INFO] - Casting flow to fp16")
