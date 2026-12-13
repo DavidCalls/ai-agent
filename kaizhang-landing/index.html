@@ -427,9 +427,45 @@ html:not([data-motion="off"]) .btn:active { transform: scale(.97); }
    透明度是照着对比度定的：文字底下的色取第 10 百分位仍要守住 4.5:1，
    所以网格最浓处也只有 22%——看得见在动，不吃掉文字的可读性。
    ────────────────────────────────────────────────────────────────────────── */
-/* 网格用 kit 自己的地面类（bg-liquid）：它把网格画在 section 的 ::before/::after 上，
-   所以页面结构还是「一个 .wrap + 背景层」，符合 SR-6 的分层规矩——
-   自己包一个 div 当背景层是不行的：背景层只能是 img/picture/video/canvas。 */
+/* 动效网格：画在 section 自己的 ::before/::after 上。
+   为什么不用 kit 的地面类 bg-liquid：它会连带改掉 section 的内距和排布
+   （padding-block: calc(var(--section) * 1.5) + 垂直居中），页面里两段的缝隙
+   和屏高就跟着不一致了。
+   为什么不用自己套一个 div：kit 的规矩是「背景层」只能是 img/picture/video/canvas，
+   自造的 div 会被判成无效的层。伪元素不算子元素，正好躲开这条。
+   两层渐变只动 transform（漂移 + 斜切），不重绘。 */
+.kz-mesh { position: relative; isolation: isolate; overflow: clip; }
+.kz-mesh::before, .kz-mesh::after {
+  content: ""; position: absolute; inset: 0 -30%; z-index: -1; pointer-events: none; will-change: transform;
+}
+.kz-mesh::before {
+  background:
+    radial-gradient(ellipse 34% 40% at 26% 42%, rgba(0, 113, 227, .26), transparent 70%),
+    radial-gradient(ellipse 26% 30% at 58% 72%, rgba(88, 86, 214, .18), transparent 72%);
+  animation: kz-mesh-a 26s ease-in-out infinite alternate;
+}
+.kz-mesh::after {
+  background:
+    radial-gradient(ellipse 30% 34% at 72% 36%, rgba(124, 58, 237, .15), transparent 72%),
+    radial-gradient(ellipse 22% 24% at 42% 24%, rgba(0, 176, 150, .13), transparent 74%);
+  animation: kz-mesh-b 34s ease-in-out infinite alternate;
+}
+@keyframes kz-mesh-a { from { transform: translate3d(-6%, 0, 0) skewX(-6deg) scaleY(.95); } to { transform: translate3d(7%, 0, 0) skewX(5deg) scaleY(1.04); } }
+@keyframes kz-mesh-b { from { transform: translate3d(7%, 0, 0) skewX(5deg) scaleY(1.03); } to { transform: translate3d(-8%, 0, 0) skewX(-5deg) scaleY(.93); } }
+.kz-mesh.is-held::before, .kz-mesh.is-held::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .kz-mesh::before, .kz-mesh::after { animation: none; } }
+
+/* 暗色带上的网格：光更淡，色更冷 */
+.kz-mesh--dark::before {
+  background:
+    radial-gradient(ellipse 34% 40% at 26% 42%, rgba(77, 163, 255, .20), transparent 70%),
+    radial-gradient(ellipse 26% 30% at 58% 72%, rgba(139, 92, 246, .16), transparent 72%);
+}
+.kz-mesh--dark::after {
+  background:
+    radial-gradient(ellipse 30% 34% at 72% 36%, rgba(34, 211, 238, .09), transparent 72%),
+    radial-gradient(ellipse 22% 24% at 42% 24%, rgba(120, 90, 255, .11), transparent 74%);
+}
 
 /* 首屏：次要文字压深一档（跟暗色带一个办法），网格最浓处也留得住 4.5:1 */
 .hero--collage {
@@ -437,16 +473,8 @@ html:not([data-motion="off"]) .btn:active { transform: scale(.97); }
 }
 .hero--collage > .wrap { position: relative; z-index: 1; }
 
-/* 暗色带：bg-liquid 默认吃页面浅色 token，这里换回暗色那套，光也收一半 */
-#console.bg-liquid {
-  position: relative;
-  background-color: var(--p-inv-bg);
-  --bg: var(--p-inv-bg); --surface: var(--p-inv-surface); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted);
-  --accent: var(--p-inv-accent); --accent-ink: var(--p-inv-accent-ink);
-  --action: var(--p-inv-action); --action-ink: var(--p-inv-action-ink);
-  --card: var(--p-inv-surface);
-  --g-k: .5;
-}
+/* 暗色带：粒子网是 canvas 层，网格在伪元素上，两者都在内容下面 */
+#console { position: relative; }
 #console > .wrap { position: relative; z-index: 1; }
 
 /* 粒子网络：canvas 是 kit 认的正经背景层（img/picture/video/canvas 四选一），
@@ -468,8 +496,8 @@ html:not([data-motion="off"]) .btn:active { transform: scale(.97); }
    而且不能是 section 的直接孩子——那会被当成一层背景层。 */
 button.loop-pause.kz-pause { position: absolute; right: 0; bottom: 0; z-index: 3; }
 /* 暗色带这一枚要躲开控制台片段自己的暂停键（它在面板右下角），
-   挪到 section 的下内边距里——那里本来就是空的 */
-#console .kz-pause { bottom: -40px; }
+   放进 section 的上内边距里——那里本来就是空的，也不动两段之间的缝 */
+#console .kz-pause { top: -60px; bottom: auto; }
 @media (max-width: 639px) { button.loop-pause.kz-pause { bottom: 0; } }
 </style>
 <script src="assets/backgrounds/backgrounds.js"></script>
@@ -500,7 +528,7 @@ button.loop-pause.kz-pause { position: absolute; right: 0; bottom: 0; z-index: 3
 <main id="top">
 
   <!-- ============ 首屏 ============ -->
-  <section class="hero hero--collage bg-liquid" id="kz-hero" data-no-pause data-enter aria-labelledby="hero-h">
+  <section class="hero hero--collage kz-mesh" id="kz-hero" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <h1 id="hero-h">开张：AI 部署与运维，给写完代码却上不了线的人</h1>
@@ -562,7 +590,7 @@ button.loop-pause.kz-pause { position: absolute; right: 0; bottom: 0; z-index: 3
   </section>
 
   <!-- ============ 01 控制台 ============ -->
-  <section class="section ground-inverse bg-liquid" id="console" data-no-pause aria-labelledby="console-h">
+  <section class="section ground-inverse kz-mesh kz-mesh--dark" id="console" aria-labelledby="console-h">
     <canvas class="kz-field" data-field data-field-mesh="#console" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="grid grid--top">
@@ -1065,7 +1093,7 @@ button.loop-pause.kz-pause { position: absolute; right: 0; bottom: 0; z-index: 3
   </section>
 </main>
 
-<footer class="footer closing footer--dark bg-liquid" id="contact" data-no-pause aria-labelledby="close-h">
+<footer class="footer closing footer--dark kz-mesh" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
