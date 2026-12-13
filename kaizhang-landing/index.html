@@ -491,6 +491,25 @@ html:not([data-motion="off"]) .btn:active { transform: scale(.97); }
 .footer--dark > .wrap { position: relative; z-index: 1; }
 .footer--dark .closing__links { position: relative; }
 
+/* ── 付费专区（0.1 元测试）────────────────────────────────────────── */
+.kz-pay { display: grid; gap: var(--s-5); }
+.kz-pay__top { display: flex; align-items: baseline; gap: var(--s-3); flex-wrap: wrap; }
+.kz-pay__price { font: 600 34px/1.05 var(--font-display); letter-spacing: var(--display-tracking); }
+.kz-pay__price small { font: 400 14px/1 var(--font-text); color: var(--muted); letter-spacing: 0; margin-left: 8px; }
+.kz-pay__qr {
+  display: grid; place-items: center; gap: var(--s-4);
+  min-height: 236px; padding: var(--s-5);
+  border-radius: 12px; background: var(--p-surface);
+  border: 0.5px solid var(--separator);
+}
+.kz-pay__qr svg { width: 214px; height: 214px; max-width: 100%; }
+.kz-pay__hint { font-size: 14px; color: var(--muted); text-align: center; }
+.kz-pay__status { font-size: 14px; color: var(--muted); }
+.kz-pay__status b { color: var(--ink); font-weight: 500; }
+.kz-pay__status.is-paid { color: #0a7d3c; }
+.kz-pay__status.is-paid b { color: #0a7d3c; }
+.kz-pay__id { font: 400 12px/1.4 var(--font-mono); color: var(--muted); word-break: break-all; }
+
 /* 背景自己在动，所以每一处都要能停（WCAG 2.2.2）。
    按钮要落在容器线以内，所以它进 .wrap（首屏）/ .closing__links（收尾段），
    而且不能是 section 的直接孩子——那会被当成一层背景层。 */
@@ -1091,6 +1110,42 @@ button.loop-pause.kz-pause { position: absolute; right: 0; bottom: 0; z-index: 3
       </div>
     </div>
   </section>
+  <!-- ============ 付费专区（0.1 元，真实走一遍） ============ -->
+  <section class="section" id="pay" aria-labelledby="pay-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="pay-h">付费专区：先完整试一次</h2>
+          <p class="t-lead muted">0.1 元，真实的支付宝当面付。扫完码付完钱，这一笔在后台变成「已支付」——和你以后真下单走的是同一条路，没有假流程。</p>
+          <ul class="kz-list">
+            <li><b>下单</b><span>点按钮，立刻生成一笔订单</span><code>POST /api/pay/orders</code></li>
+            <li><b>扫码</b><span>支付宝扫二维码，付 0.1 元</span><code>pay_type=alipay</code></li>
+            <li><b>回调</b><span>付完立刻通知后台，订单变成已支付</span><code>/api/pay/notify</code></li>
+          </ul>
+          <p class="t-small muted">测试价，不开通退款通道；两小时没付的订单自动过期。</p>
+        </div>
+        <div class="span-6 start-7">
+          <div class="panel kz-panel">
+            <div class="kz-pay">
+              <div class="kz-pay__top">
+                <div class="kz-pay__price">¥0.10<small>测试价</small></div>
+                <span class="kz-chip kz-chip--ok">可支付</span>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn--primary" type="button" id="pay-buy">生成付款码</button>
+                <a class="btn btn--secondary" href="https://pay.mrtecn.com/healthz" target="_blank" rel="noopener">看收款服务</a>
+              </div>
+              <div class="kz-pay__qr" id="pay-qr">
+                <p class="kz-pay__hint" id="pay-hint">点上面的按钮，生成一张支付宝付款码</p>
+              </div>
+              <div class="kz-pay__status" id="pay-status">还没下单</div>
+              <div class="kz-pay__id" id="pay-id"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer closing footer--dark kz-mesh" id="contact" aria-labelledby="close-h">
@@ -1127,6 +1182,74 @@ button.loop-pause.kz-pause { position: absolute; right: 0; bottom: 0; z-index: 3
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/moments/kaizhang-boot.js"></script>
+<script src="vendor/qrcode-generator.js"></script>
+<script type="module">
+  /* 付费专区：下单 → 出码 → 等回调（前端自己轮询兜底）。
+     收款服务在另一个域（pay.mrtecn.com），那边已经放行了 deploy.mrtecn.com 的跨域请求。 */
+  const PAY_API = 'https://pay.mrtecn.com/api/pay';
+  const $ = (id) => document.getElementById(id);
+
+  const btn = $('pay-buy');
+  if (btn) {
+    btn.addEventListener('click', async () => {
+      const qrBox = $('pay-qr'), status = $('pay-status'), idBox = $('pay-id'), hint = $('pay-hint');
+      btn.disabled = true;
+      btn.textContent = '正在下单…';
+      status.className = 'kz-pay__status';
+      status.textContent = '正在和收款服务说话…';
+      try {
+        const orderId = 'WEB-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+        const res = await fetch(PAY_API + '/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: '开张 · 标准版（测试）',
+            price: '0.10',
+            orderId,
+            orderUid: 'web-' + orderId,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          status.textContent = (data.message || '下单失败') + (data.action ? ' —— ' + data.action : '');
+          btn.disabled = false;
+          btn.textContent = '再试一次';
+          return;
+        }
+
+        // 出码
+        const qr = qrcode(0, 'M');
+        qr.addData(data.qr);
+        qr.make();
+        qrBox.innerHTML = qr.createSvgTag(6, 8);
+        idBox.textContent = '订单号 ' + data.orderId + ' · 平台单号 ' + data.aoid;
+        status.textContent = '等付款：用支付宝扫上面的码，付 0.1 元';
+        btn.textContent = '重新生成';
+        btn.disabled = false;
+
+        // 轮询兜底（回调可能因为网络收不到）
+        const timer = setInterval(async () => {
+          try {
+            const r = await fetch(PAY_API + '/orders/' + encodeURIComponent(data.orderId));
+            const s = await r.json();
+            if (s.state === 'PAID') {
+              clearInterval(timer);
+              status.className = 'kz-pay__status is-paid';
+              status.innerHTML = '<b>已支付</b> —— 这条链路通了：支付宝 → XorPay → 回调 → 后台记为已支付。';
+            } else if (s.state === 'REFUNDED') {
+              clearInterval(timer);
+              status.textContent = '已退款';
+            }
+          } catch (e) { /* 网络抖一下就等下一轮 */ }
+        }, 2500);
+      } catch (e) {
+        status.textContent = '连不上收款服务：' + e.message;
+        btn.disabled = false;
+        btn.textContent = '再试一次';
+      }
+    });
+  }
+</script>
 <script type="module" src="assets/kz/field.js"></script>
 <script type="module">
   /* 背景自己在动，所以每一处都要能停（WCAG 2.2.2）：按一下，那片背景就按住不动。 */
