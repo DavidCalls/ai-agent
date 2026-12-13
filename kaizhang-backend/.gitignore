@@ -1,0 +1,19 @@
+target/
+out/
+*.class
+*.jar
+*.war
+
+# 本地配置：里面可能有 app secret，绝不能进仓库
+application-local.yml
+application-local.properties
+.env
+.env.*
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
