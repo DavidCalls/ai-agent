@@ -1,5 +1,7 @@
 package com.kaizhang.pay;
 
+import com.kaizhang.pay.alipay.AlipayGatewayTest;
+import com.kaizhang.pay.alipay.AlipaySignTest;
 import com.kaizhang.pay.http.Json;
 import com.kaizhang.pay.service.PayOrderServiceTest;
 import com.kaizhang.pay.xorpay.AmountTest;
@@ -21,6 +23,8 @@ public final class TestRunner {
         failed += run("签名（与 Python 侧交叉验证）", XorpaySignTest::run);
         failed += run("金额规整", AmountTest::run);
         failed += run("回调幂等", PayOrderServiceTest::run);
+        failed += run("支付宝 RSA2 签名（与官方 SDK 规则对齐）", AlipaySignTest::run);
+        failed += run("支付宝回调验签与幂等", AlipayGatewayTest::run);
         failed += run("JSON 解析", TestRunner::jsonTest);
 
         if (failed > 0) {

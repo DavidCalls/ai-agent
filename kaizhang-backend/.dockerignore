@@ -1,0 +1,10 @@
+out/
+target/
+*.class
+*.jar
+.git
+.gitignore
+README.md
+build.sh
+test.sh
+run.sh

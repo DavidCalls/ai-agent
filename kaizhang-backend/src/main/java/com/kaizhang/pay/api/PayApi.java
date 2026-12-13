@@ -6,6 +6,7 @@ import java.util.Map;
 import com.kaizhang.pay.http.Json;
 import com.kaizhang.pay.service.OrderRecord;
 import com.kaizhang.pay.service.PayOrderService;
+import com.kaizhang.pay.alipay.AlipayException;
 import com.kaizhang.pay.xorpay.XorpayException;
 import com.kaizhang.pay.xorpay.XorpaySign;
 
@@ -48,6 +49,16 @@ public final class PayApi {
             body.put("action", e.getAction());
             System.out.println("[开张收款] XorPay 调用失败：" + e.getMessage());
             return Response.json(400, body);
+        } catch (AlipayException e) {
+            // 支付宝同理：code / sub_code 要能直接看出是哪一步错了
+            Map<String, Object> body = new LinkedHashMap<>();
+            body.put("error", "alipay_error");
+            body.put("code", e.getCode());
+            body.put("subCode", e.getSubCode());
+            body.put("message", e.getMeaning());
+            body.put("action", e.getAction());
+            System.out.println("[开张收款] 支付宝调用失败：" + e.getMessage());
+            return Response.json(400, body);
         } catch (IllegalArgumentException e) {
             return Response.json(400, Map.of("error", "bad_request", "message", String.valueOf(e.getMessage())));
         } catch (IllegalStateException e) {
@@ -82,8 +93,9 @@ public final class PayApi {
         // 支付回调
         if ("POST".equals(method) && "/api/pay/notify".equals(path)) {
             service.handleNotify(form);
-            // 必须 200，否则 XorPay 会重投 6 次
-            return Response.text(200, "ok");
+            // 必须 200，且响应体一个字都不能多：支付宝认 "success"（7 个字符），
+            // 多一个空格都会让它判定失败然后重投。
+            return Response.text(200, service.notifyAckBody());
         }
 
         // 查订单 / 兜底确认 / 退款
@@ -108,6 +120,14 @@ public final class PayApi {
                 String price = require(body, "price");
                 service.refund(orderId, price);
                 return Response.json(200, Map.of("orderId", orderId, "price", price, "status", "refunded"));
+            }
+            if ("POST".equals(method) && "close".equals(action)) {
+                Response denied = checkAdmin(headers);
+                if (denied != null) {
+                    return denied;
+                }
+                service.close(orderId);
+                return Response.json(200, Map.of("orderId", orderId, "status", "closed"));
             }
         }
 
