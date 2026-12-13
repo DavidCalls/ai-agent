@@ -1,0 +1,1170 @@
+<!doctype html>
+<!--
+  kind: software (site-kind software). One page, one screen a section.
+  deal: hero collage · palette white-link-blue (Sheet and biro: a white ground and one blue
+        accent, made for SaaS and developer tools) · type geist (Geist + Geist Mono: precise,
+        plain and fast, for developer tools, AI and infrastructure) · radius sharp ·
+        buttons solid · mark stack · nav nav-split (re-dealt: the page has no photographs, so
+        nav-mega's picture card does not fit) · footer footer-dark · close close-type ·
+        rhythm dark-band (the console section holds the strongest visual) ·
+        grounds sky (the collage's lit ground) · moments kaizhang-deploy and
+        kaizhang-guardrail, two of our own, GSAP + ScrollTrigger inside the kit's moment
+        mechanism · effect none.
+  Facts on the page, all of them ours and all of them true: 5 playbooks, 3 guardrails, 6 deploy
+  steps, 3 cloud providers (Alibaba Cloud, Tencent Cloud, Qiniu Cloud), EC256, HTTP-01.
+  No customer, no review, no figure we did not measure.
+  1Panel is our internal adapter, not part of what we sell: it never appears on this page.
+-->
+<html lang="zh-CN" data-theme="light" data-type="software" data-radius="sharp" data-ground="sky" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>开张：AI 部署与运维平台</title>
+<meta name="description" content="域名、证书、端口、开机自启、备份、盯着机器——开张替你做掉。你用 AI 写完代码，6 步上线；出事先诊断，再叫你。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="开张：AI 部署与运维平台">
+<meta property="og:description" content="你用 AI 写完代码，6 步上线；出事先诊断，再叫你。">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/apple/tokens.css">
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/code/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/moments/kaizhang-deploy/moment.css">
+<link rel="stylesheet" href="assets/moments/kaizhang-guardrail/moment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/kaizhang-deploy/moment.js">
+<link rel="modulepreload" href="assets/moments/kaizhang-guardrail/moment.js">
+<script src="vendor/gsap.min.js"></script>
+<script src="assets/apple/refraction.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<style>
+/* ──────────────────────────────────────────────────────────────────────────
+   Apple Liquid Glass —— 视觉层（设计语言：apple-liquid-glass + apple-design）
+
+   两条铁律：
+   1) 玻璃只长在功能层（导航条、浮层控件）。内容层——卡片、控制台窗口、面板——
+      一律不透明，靠留白、字号、字重、颜色分层，绝不靠盒子。
+   2) 颜色是配给的：一条 bar 上只有一个着色的东西（这里只有主按钮），
+      强调落在背景上，不落在字形上。
+
+   Apple 的那条「灰底白卡」反转（grouped background）也在这里落地：
+   页面底色是系统灰，卡片是白的。这是 Apple 布局读起来像 Apple 的一大原因。
+   ────────────────────────────────────────────────────────────────────────── */
+:root {
+  /* 底与面：grouped 反转 —— 页面是灰，卡片是白 */
+  --p-bg: #F2F2F7; --p-surface: #FFFFFF; --p-ink: #1D1D1F; --p-muted: #636366;
+  --p-accent: #0071E3; --p-accent-ink: #FFFFFF; --p-action: #0071E3; --p-action-ink: #FFFFFF;
+  /* 深色带：base 与 elevated 分开，不是一片纯黑 */
+  --p-inv-bg: #131316; --p-inv-surface: #1D1D20; --p-inv-ink: #F5F5F7; --p-inv-muted: #9B9BA1;
+  --p-inv-accent: #4DA3FF; --p-inv-accent-ink: #06213F; --p-inv-action: #4DA3FF; --p-inv-action-ink: #06213F;
+  /* 字体：Apple 硬件上是真 SF，别的机器上是 Geist（两者字形接近） */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Geist", system-ui, sans-serif;
+  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Geist", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Geist Mono", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.022em;
+  --display-tracking-xl: -0.032em;
+  /* 动效：Apple 没公布曲线，这是社区里读起来最像的那一条 */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* 环境光：玻璃要有东西可折射，否则只是灰的。Apple 的做法是页面底上一层多段渐变。 */
+body {
+  background:
+    radial-gradient(900px 620px at 12% -8%, rgba(0, 113, 227, .07), transparent 60%),
+    radial-gradient(760px 560px at 92% 4%, rgba(88, 86, 214, .055), transparent 62%),
+    var(--p-bg);
+  background-attachment: fixed;
+  color: var(--p-ink);
+  font: 400 var(--t-body)/1.55 var(--font-text);
+  letter-spacing: 0;
+}
+
+/* 玻璃：只给功能层 */
+.glass {
+  position: relative; isolation: isolate;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 0.5px 0 var(--glass-rim), inset 0 0 0 0.5px var(--glass-rim-2), var(--glass-shadow);
+}
+
+/* 导航条：一条连续的玻璃带，不是浮岛 */
+.nav {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border-bottom: 0;
+  box-shadow: inset 0 -0.5px 0 var(--glass-rim-2), var(--glass-shadow);
+  isolation: isolate;
+}
+/* 折射边缘：左上最亮，沿边渐弱，右下再亮一次（像厚玻璃的倒角） */
+.nav::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; padding: 0.5px;
+  background: linear-gradient(140deg, var(--rim-1) 0%, var(--rim-2) 34%, transparent 58%, var(--rim-3) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+/* 滚动边缘：条子底缘渐隐，内容从玻璃底下「浮出来」，而不是被一道硬边切断 */
+.nav {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent 100%);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .nav { background: var(--p-bg); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 -0.5px 0 var(--separator); }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav { background: color-mix(in srgb, var(--p-bg) 92%, white); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* 内容层：卡片与面板不玻璃，用白面 + 阴影分层 */
+:root:has(meta[name="site-kind"]:is([content="tech"], [content="software"], [content="gaming"])) .panel:not([data-fx], .panel--device) {
+  background: var(--p-surface); background-image: none;
+  box-shadow: var(--card-shadow); border-radius: 22px;
+}
+.card { box-shadow: var(--card-shadow); border-radius: 18px; }
+
+/* 发丝线：0.5px 低透明，不是 1px 实灰 */
+.kz-list li, .faq__item { border-top-width: 0.5px; border-top-color: var(--separator); }
+.kz-step { border-left-width: 0.5px; }
+.kz-chain li { border-width: 0.5px; border-color: var(--separator); }
+
+/* 深色带里的控制台窗口：一块浅色垫子托着深色窗口（深色面上的 UI 必须抬起来） */
+.ground-inverse .app.ui { background: var(--ground-2, #E9E9EF); padding: 10px; }
+
+/* 按钮：强调落在背景上；次级是 tonal 胶囊（浅填充、无边框），不是描边框。
+   按下有反馈（kit 的 motion 层做，这里只调曲线与按压幅度）。 */
+.btn--primary { background: var(--p-action); }
+.btn--secondary { background: var(--fill); border-color: transparent; color: var(--p-ink); }
+html:not([data-motion="off"]) .btn:active { transform: scale(.97); }
+
+/* 卡片里的芯片：小而克制，颜色只用来表示状态 */
+.kz-chip { font-weight: 500; letter-spacing: .01em; }
+
+/* ---------- 浮层标签栏（Liquid Glass 的功能性浮层） ---------- */
+.kz-caps-bar {
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center; gap: 4px; margin: 0 auto; padding: 5px 5px 5px 6px;
+  border-radius: 30px;
+  /* Apple 的 regular 玻璃本来就偏不透明（0.72），在浅色底上就是一块白板。
+     这里压到 0.5，并让背后的光晕透上来——玻璃要有东西可折射，否则只是灰的。 */
+  background: rgba(252, 252, 254, .5);
+  -webkit-backdrop-filter: saturate(190%) blur(30px); backdrop-filter: saturate(190%) blur(30px);
+  box-shadow: inset 0 0.5px 0 var(--glass-rim), inset 0 0 0 0.5px var(--glass-rim-2), var(--glass-shadow);
+}
+/* 胶囊背后的一层彩色光晕：给玻璃可折射的东西 */
+.kz-caps-bar::before {
+  /* 光晕要留在胶囊里：横向溢出会把整页撑宽，导航条跟着被推出屏幕 */
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background:
+    radial-gradient(240px 130px at 26% 50%, rgba(0, 113, 227, .26), transparent 72%),
+    radial-gradient(210px 120px at 64% 46%, rgba(134, 92, 232, .21), transparent 74%),
+    radial-gradient(180px 110px at 46% 64%, rgba(0, 176, 150, .16), transparent 76%);
+}
+.kz-tabs { display: inline-flex; gap: 2px; }
+.kz-caps-pause {
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: transparent; color: var(--p-muted); cursor: pointer;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease), transform 120ms var(--ease);
+}
+.kz-caps-pause:hover { background: rgba(120, 120, 128, .14); color: var(--p-ink); }
+.kz-caps-pause:active { transform: scale(.92); }
+.kz-caps-pause svg { width: 15px; height: 15px; }
+.kz-caps-pause:focus-visible { outline: 2.5px solid var(--p-accent); outline-offset: 2px; }
+.kz-caps-bar::after {   /* 折射边缘：左上最亮，沿边渐弱 */
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; padding: 0.5px;
+  border-radius: inherit;
+  background: linear-gradient(140deg, var(--rim-1) 0%, var(--rim-2) 34%, transparent 58%, var(--rim-3) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.kz-tab {
+  position: relative; z-index: 1;
+  display: inline-flex; flex-direction: column; align-items: center; gap: 5px;
+  min-height: 56px; min-width: 84px; padding: 9px 16px;
+  /* 未选中的标签压在玻璃 + 彩色光晕上，kit 的浅灰只有 4.5:1，压深一档留余量 */
+  border: 0; border-radius: 24px; background: transparent; color: #3B3B41;
+  font: 500 13px/1.2 var(--font-text); letter-spacing: .01em;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-normal, 200ms) var(--ease), color var(--dur-normal, 200ms) var(--ease),
+              box-shadow var(--dur-normal, 200ms) var(--ease), transform 120ms var(--ease);
+}
+.kz-tab svg { width: 24px; height: 24px; flex: none; }
+.kz-tab:hover { color: var(--p-ink); }
+.kz-tab:active { transform: scale(.97); }
+.kz-tab[aria-selected="true"] {
+  background: var(--p-surface); color: var(--p-ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .07), 0 8px 18px -12px rgb(0 0 0 / .30);
+}
+.kz-tab:focus-visible { outline: 2.5px solid var(--p-accent); outline-offset: 2px; }
+@media (prefers-reduced-transparency: reduce) {
+  .kz-caps-bar { background: var(--p-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .kz-caps-bar::before { display: none; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .kz-caps-bar { background: color-mix(in srgb, var(--p-bg) 92%, white); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .kz-caps-bar::before { display: none; }
+}
+
+/* ---------- 零基础那一屏：卡住的事，和被解决的事 ---------- */
+.kz-pain { list-style: none; margin: var(--s-5) 0 0; padding: 0; }
+.kz-pain li { display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: var(--s-3); row-gap: 2px; align-items: start; padding: 11px 0; border-top: 0.5px solid var(--separator); }
+@media (max-width: 639px) {
+  /* 手机上两栏列表都压成一行：图标 | 标题 | 结果。
+     grid 里的元素会被 blockify，所以要改列数，不能只写 display:inline。 */
+  .kz-pain li { grid-template-columns: 22px auto minmax(0, 1fr); column-gap: var(--s-2); row-gap: 0; padding: 6px 0; }
+  .kz-pain li svg { grid-row: auto; width: 20px; height: 20px; margin-top: 0; }
+  .kz-pain li span::before { content: " · "; }
+}
+.kz-pain li svg { width: 22px; height: 22px; grid-row: 1 / span 2; margin-top: 2px; }
+.kz-pain b { font-weight: 500; color: var(--p-ink); }
+.kz-pain span { color: var(--p-muted); font-size: 14px; line-height: 1.5; }
+.kz-pain code { font: 400 13px/1.5 var(--font-mono); color: var(--p-ink); }
+.kz-fix { border-radius: var(--r-panel); background: var(--p-surface); box-shadow: var(--card-shadow); padding: var(--s-6); }
+.kz-fix__head { display: flex; align-items: baseline; gap: 10px; padding-bottom: var(--s-4); }
+.kz-fix__head h3 { margin: 0; font: 500 20px/1.3 var(--font-text); letter-spacing: -0.01em; }
+.kz-fix__head span { color: var(--p-muted); font-size: 14px; }
+.kz-fix__foot { margin: var(--s-4) 0 0; padding-top: var(--s-4); border-top: 0.5px solid var(--separator); color: var(--p-muted); font-size: 14px; line-height: 1.55; }
+
+/* ---------- 能力屏 ---------- */
+.kz-caps { margin-top: var(--s-6); }
+.kz-cap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); row-gap: var(--s-5); align-items: start; min-height: 268px; }
+.kz-cap[hidden] { display: none; }
+.kz-cap__text h3 { margin: 0 0 var(--s-3); font: 500 22px/1.35 var(--font-text); letter-spacing: -0.015em; color: var(--p-ink); }
+.kz-cap__text p { margin: 0 0 var(--s-4); color: var(--p-muted); }
+.kz-cap__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.kz-cap__list li { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 10px; align-items: start; font-size: 15px; line-height: 1.55; }
+.kz-cap__list li svg { width: 20px; height: 20px; margin-top: 3px; }
+/* 列表项里没包元素的裸文本，会被 grid 当成匿名项塞进图标那一列（20px），一个字一行 */
+.kz-cap__list li > :not(svg) { grid-column: 2; }
+.kz-cap__side { border-radius: var(--r-panel); background: var(--p-surface); box-shadow: var(--card-shadow); padding: var(--s-6); }
+.kz-cap__side h4 { margin: 0 0 var(--s-3); font: 500 15px/1.4 var(--font-text); color: var(--p-ink); }
+.kz-cap__side pre { margin: 0; font: 400 13px/1.7 var(--font-mono); color: var(--p-ink); white-space: pre-wrap; }
+.kz-cap__side p { margin: var(--s-4) 0 0; font-size: 14px; line-height: 1.55; color: var(--p-muted); }
+@media (max-width: 1023px) { .kz-cap { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 639px) {
+  /* 整条铺满容器：左边缘正好落在页边（24px），否则就是「off the page margin」 */
+  .kz-caps-bar { width: 100%; }
+  .kz-tabs { flex: 1 1 auto; }
+  .kz-tab { flex: 1 1 0; min-width: 44px; padding: 8px 2px; font-size: 12px; }
+}
+/* 320 宽：五个标签必须挤得进一行，页面不能横向滚 */
+@media (max-width: 359px) {
+  /* 320 宽：六个 44px 的标签刚好铺满容器，暂停键放不下了 —— 所以这里不自动切 */
+  .kz-caps-bar { padding: 4px; gap: 0; }
+  .kz-tabs { gap: 0; }
+  .kz-tab { min-width: 44px; padding: 8px 0; font-size: 11px; }
+  .kz-caps-pause { display: none; }
+  .kz-tab svg { width: 20px; height: 20px; }
+  .faq > .faq__item { padding: 4px 0; }
+  #faq .t-small { display: none; }
+  /* 320 宽：问答那屏只留问题，准备清单在更宽的屏上才排得开 */
+  #faq .kz-panel--checks { display: none; }
+}
+
+
+@media (prefers-contrast: more) {
+  :root { --p-muted: #3A3A3C; }
+  .kz-list li, .faq__item { border-top-color: var(--ink); }
+  .nav { background: var(--p-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* ---------- 开张控制台窗口（首屏画框里的那一个） ---------- */
+.kz-win {
+  position: absolute; inset: var(--s-8) calc(-1 * var(--ly-cut, 28px)) auto var(--s-8);
+  display: grid; grid-template-rows: 40px 1fr; overflow: hidden;
+  background: var(--p-surface); color: var(--p-ink);
+  border: 0.5px solid var(--separator); border-radius: 12px;
+  box-shadow: 0 24px 60px -32px rgb(0 0 0 / .45);
+  font: 400 13px/1.45 var(--font-text);
+}
+.kz-win__bar { display: flex; align-items: center; gap: 10px; padding: 0 64px 0 14px; border-bottom: 0.5px solid var(--separator); background: #F6F6F8; }
+.kz-win__dots { display: flex; gap: 5px; }
+.kz-win__dots i { width: 9px; height: 9px; border-radius: 50%; background: rgb(0 0 0 / .16); }
+.kz-win__name { font-weight: 500; }
+.kz-win__tag { margin-left: auto; font: 400 11px/1 var(--font-mono); color: var(--p-muted); }
+.kz-win__body { display: grid; grid-template-columns: 148px minmax(0, 1fr); min-height: 0; }
+.kz-win__side { padding: 12px 10px; }
+.kz-win__side span { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; color: var(--p-muted); }
+.kz-win__side span b { font-weight: 500; color: var(--p-ink); }
+.kz-win__side span em { margin-left: auto; font-style: normal; font-size: 11px; }
+.kz-win__side span.is-on { background: rgb(26 75 224 / .10); color: var(--p-accent); }
+.kz-win__side span.is-on b { color: var(--p-accent); }
+.kz-win__label { margin: 14px 8px 4px; font: 500 11px/1 var(--font-text); color: var(--p-muted); letter-spacing: .04em; }
+.kz-win__main { padding: 14px 64px 14px 16px; overflow: hidden; }
+.kz-win__head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.kz-win__head h4 { margin: 0; font: 500 15px/1.3 var(--font-display); letter-spacing: -0.01em; }
+.kz-win__head small { margin-left: auto; font: 400 11px/1 var(--font-mono); color: var(--p-muted); }
+.kz-row { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 10px; align-items: center; padding: 12px 0; border-top: 0.5px solid var(--separator); }
+.kz-row:first-of-type { border-top: 0; }
+.kz-row b { display: block; font-weight: 500; }
+.kz-row small { color: var(--p-muted); font: 400 12px/1.4 var(--font-mono); }
+.kz-chip { justify-self: end; padding: 2px 8px; border-radius: 20px; font: 500 11px/1.6 var(--font-text); background: var(--p-surface-2, #F2F2F7); color: var(--p-muted); }
+.kz-chip--ok { background: #DCF0E1; color: #14672C; }
+.kz-chip--warn { background: #F8E6CC; color: #7A4500; }
+.kz-chip--stop { background: #F9DDDA; color: #A81C14; }
+@media (max-width: 639px) {
+  .kz-win { inset: var(--s-4) calc(-1 * var(--ly-cut, 28px)) auto var(--s-4); grid-template-rows: 36px 1fr; }
+  .kz-win__body { grid-template-columns: minmax(0, 1fr); }
+  .kz-win__side { display: none; }
+  .kz-win__bar, .kz-win__main { padding-right: 48px; }
+  .kz-row { grid-template-columns: minmax(0, 1fr) 74px; padding: 4px 0; }
+  .kz-row small { font-size: 11px; }
+}
+
+/* 首屏左下角压着的小卡：一次写操作的审计回执 */
+.kz-card { position: absolute; left: var(--s-6); bottom: var(--s-6); width: 312px; z-index: 2;
+  padding: 14px 16px; border-radius: 14px; background: var(--p-surface);
+  border: 0.5px solid var(--separator); box-shadow: 0 2px 4px rgba(0,0,0,.06), 0 14px 34px rgba(0,0,0,.085);
+  font: 400 12px/1.5 var(--font-text); color: var(--p-ink); }
+.kz-card__row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.kz-card__row h5 { margin: 0; font: 500 12px/1.3 var(--font-display); }
+.kz-card__row .kz-chip { margin-left: auto; }
+.kz-card__line { display: flex; gap: 8px; align-items: baseline; padding: 5px 0; border-top: 0.5px solid var(--separator); }
+.kz-card__line:first-of-type { border-top: 0; }
+.kz-card__line i { width: 14px; height: 14px; flex: none; border-radius: 50%; display: grid; place-items: center; background: rgb(31 139 60 / .12); color: #1f8b3c; font-style: normal; font-size: 10px; font-weight: 700; }
+.kz-card__line i.stop { background: rgb(200 37 28 / .12); color: #c8251c; }
+.kz-card__line span { color: var(--p-muted); }
+.kz-card__line b { font-weight: 500; }
+.kz-card__line code { margin-left: auto; font: 400 11px/1.4 var(--font-mono); color: var(--p-muted); }
+@media (max-width: 1023px) { .kz-card { left: var(--s-4); bottom: var(--s-4); width: 272px; } }
+
+/* ---------- app-frame（控制台那一屏，配方自带） ---------- */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); height: 420px; margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+.ground-inverse .app.ui { background: var(--ground-bg, #d9ccb7); padding: 10px; }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app .ui-win__side { display: none; }
+  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+}
+
+/* ---------- 接入与告警两屏的排版 ---------- */
+.kz-panel { --p-h: 500px; border-radius: var(--r-md); }
+.kz-panel--code { --p-h: 500px; }
+.kz-panel--checks { --p-h: 360px; }
+/* 片段里的占位符用的是 kit 的浅灰，落在画框的渐变底上只有 3.4:1；换深一档的灰 */
+.ui-chat__ph { color: var(--p-muted); }
+.ui-chat__input { background: var(--p-surface); }
+/* 手机上每一屏都要放得下一屏多一点：超过一屏半，下一屏的标题就会从上一屏的框里露出来 */
+@media (max-width: 639px) {
+  .kz-panel { --p-h: 420px; }
+  .kz-panel--code { --p-h: 400px; }
+  .kz-panel--checks { --p-h: 260px; }
+}
+.kz-list { list-style: none; margin: var(--s-5) 0 0; padding: 0; }
+.kz-list li { display: grid; grid-template-columns: 68px minmax(0, 1fr) 186px; column-gap: 16px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); }
+.kz-list li b { font-weight: 500; }
+.kz-list li span { color: var(--muted); }
+.kz-list li code { font: 400 12px/1.4 var(--font-mono); color: var(--muted); }
+.kz-chain { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--s-5) 0 0; padding: 0; list-style: none; }
+.kz-chain li { padding: 6px 12px; border: 1px solid var(--line); border-radius: 20px; font: 400 13px/1.4 var(--font-text); color: var(--muted); }
+.kz-chain li b { font-weight: 500; color: var(--ink); }
+.kz-chain li.is-guard { border-color: color-mix(in oklab, var(--accent) 45%, var(--line)); color: var(--accent); }
+.grid--top > div > h2 { margin-bottom: var(--s-4); }
+#faq .span-5 > .t-small { margin-top: var(--s-4); }
+/* kit 的 .faq > .faq__item 内距 24px（特异性更高，压过 .faq__item），这里用同特异性的写法收一档，
+   问答那屏的内容才不会压到区块底边之外 */
+.faq > .faq__item { padding: 16px 0; border-bottom-width: 0.5px; border-bottom-color: var(--separator); }
+.faq > .faq__item:first-of-type { padding-top: 0; border-top: 0; }
+.faq__item h3 { margin: 0 0 6px; font: 500 20px/1.35 var(--font-text); letter-spacing: -0.01em; color: var(--ink); }
+.faq__item p { margin: 0; max-width: 62ch; }
+
+/* 手机上每一屏都要塞进一屏半以内（门禁在 320 宽按两屏算）：
+   列表里的等宽标识收起来（路径在右边的卡片里还看得到），面板压矮，问答的条目收紧。 */
+@media (max-width: 639px) {
+  /* 列表在手机上只留两列：标识那列整个去掉（列位也要去掉，否则中间那列被挤成一条缝，
+     每行都折成四五行），文字自己占满剩下的一列。 */
+  .kz-list li { grid-template-columns: 76px minmax(0, 1fr); }
+  .kz-list li code { display: none; }
+  .kz-panel { --p-h: 420px; }
+  .kz-panel--code { --p-h: 400px; }
+  .kz-panel--checks { --p-h: 300px; }
+  .faq > .faq__item { padding: 8px 0; }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   动效背景：三层，都不依赖外部资源——不下载视频，不加载图片。
+   1) 首屏一张慢慢流动的彩色网格（只动 transform，不重绘）。
+   2) 暗色带（#console）同样一张网格，换成暗色的一套光。
+   3) 暗色带里再叠一张自己画的粒子网络：点在漂，近邻之间连着线。
+   透明度是照着对比度定的：文字底下的色取第 10 百分位仍要守住 4.5:1，
+   所以网格最浓处也只有 22%——看得见在动，不吃掉文字的可读性。
+   ────────────────────────────────────────────────────────────────────────── */
+.kz-mesh {
+  position: absolute; inset: 0; z-index: 0; overflow: clip; pointer-events: none;
+}
+.kz-mesh::before, .z-mesh::after { content: ""; position: absolute; inset: 0 -30%; will-change: transform; }
+.kz-mesh::before {
+  background:
+    radial-gradient(ellipse 34% 40% at 26% 42%, rgba(0, 113, 227, .26), transparent 70%),
+    radial-gradient(ellipse 26% 30% at 58% 72%, rgba(88, 86, 214, .18), transparent 72%);
+  animation: kz-mesh-a 26s ease-in-out infinite alternate;
+}
+.kz-mesh::after {
+  background:
+    radial-gradient(ellipse 30% 34% at 72% 36%, rgba(124, 58, 237, .15), transparent 72%),
+    radial-gradient(ellipse 22% 24% at 42% 24%, rgba(0, 176, 150, .13), transparent 74%);
+  animation: kz-mesh-b 34s ease-in-out infinite alternate;
+}
+@keyframes kz-mesh-a { from { transform: translate3d(-6%, 0, 0) skewX(-6deg) scaleY(.95); } to { transform: translate3d(7%, 0, 0) skewX(5deg) scaleY(1.04); } }
+@keyframes kz-mesh-b { from { transform: translate3d(7%, 0, 0) skewX(5deg) scaleY(1.03); } to { transform: translate3d(-8%, 0, 0) skewX(-5deg) scaleY(.93); } }
+.kz-mesh.is-held::before, .kz-mesh.is-held::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .kz-mesh::before, .kz-mesh::after { animation: none; } }
+
+/* 暗色带上的网格：光更淡，色更冷 */
+.kz-mesh--dark::before {
+  background:
+    radial-gradient(ellipse 34% 40% at 26% 42%, rgba(77, 163, 255, .22), transparent 70%),
+    radial-gradient(ellipse 26% 30% at 58% 72%, rgba(139, 92, 246, .18), transparent 72%);
+}
+.kz-mesh--dark::after {
+  background:
+    radial-gradient(ellipse 30% 34% at 72% 36%, rgba(34, 211, 238, .11), transparent 72%),
+    radial-gradient(ellipse 22% 24% at 42% 24%, rgba(120, 90, 255, .13), transparent 74%);
+}
+
+/* 首屏：网格在最底下，文字和卡片都在它上面。
+   次要文字压深一档（跟 kit 的深色带一个办法）：网格最浓处也留得住 4.5:1。 */
+.hero--collage {
+  position: relative;
+  --muted: color-mix(in oklab, var(--p-ink) 60%, var(--p-muted));
+}
+.hero--collage > .wrap { position: relative; z-index: 1; }
+
+/* 暗色带：网格 + 粒子网络 */
+#console { position: relative; }
+#console > .wrap { position: relative; z-index: 1; }
+.kz-field {
+  position: absolute; inset: 34% 0 0 0; z-index: 0;
+  width: 100%; height: 66%; pointer-events: none; opacity: .9;
+}
+
+/* 收尾段：一层很淡的网格，页面最后再亮一下 */
+.footer--dark { position: relative; }
+.footer--dark > .wrap { position: relative; z-index: 1; }
+.footer--dark .kz-mesh { z-index: 0; }
+.footer--dark { --muted: color-mix(in oklab, var(--p-ink) 60%, var(--p-muted)); }
+
+/* 背景自己在动，所以每一处都要能停（WCAG 2.2.2） */
+/* 暂停键落在容器的右边线上（kit 的放法），不要悬在页边 */
+.kz-mesh-pause { position: absolute; right: max(var(--pad), calc((100% - var(--container)) / 2)); bottom: 14px; z-index: 3; }
+@media (max-width: 639px) { .kz-mesh-pause { bottom: 10px; } }
+</style>
+</head>
+<body>
+<!-- type: software · hero collage · nav nav-split · footer footer-dark · close close-type ·
+     rhythm dark-band · buttons solid · mark stack · moments kaizhang-deploy, kaizhang-guardrail -->
+<header class="nav nav--split" data-refract>
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">跳到正文</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>开张</a>
+    <nav class="nav__links" aria-label="主导航">
+      <div class="nav__item"><a class="nav__link" href="#console">控制台</a></div>
+      <div class="nav__item"><a class="nav__link" href="#deploy">上线</a></div>
+      <div class="nav__item"><a class="nav__link" href="#guardrail">护栏</a></div>
+      <div class="nav__item"><a class="nav__link" href="#capabilities">能力</a></div>
+      <div class="nav__item"><a class="nav__link" href="#api">接入</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="mailto:onboarding@kaizhang.example">申请接入</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="菜单">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ 首屏 ============ -->
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="kz-mesh" id="kz-mesh-hero" aria-hidden="true"></div>
+    <button class="loop-pause kz-mesh-pause" type="button" data-mesh-pause="#kz-mesh-hero" aria-label="暂停背景动画">
+      <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="pause"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9"/><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9"/></svg>
+      <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="play" hidden><path d="M5.25 3.7v8.6c0 .62.68 1 1.2.66l6.5-4.3c.47-.31.47-1 0-1.32l-6.5-4.3c-.52-.34-1.2.04-1.2.66Z"/></svg>
+    </button>
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">开张：AI 部署与运维，给写完代码却上不了线的人</h1>
+        <p class="hero__lead">域名怎么绑、证书怎么签、端口怎么开、挂了谁来看——你说清楚要做成什么样，剩下的交给我们。从上传到能访问，一共 6 步。</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="mailto:onboarding@kaizhang.example">申请接入</a>
+          <a class="btn btn--secondary" href="#deploy">看部署的六步</a>
+        </div>
+        <dl class="hero-facts">
+          <div><dt>上线</dt><dd>6 步，从上传到能访问</dd></div>
+          <div><dt>守着</dt><dd>7×24，异常先诊断再叫你</dd></div>
+          <div><dt>代码和数据</dt><dd>名字始终在你名下</dd></div>
+        </dl>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="开张控制台：客户空间下的云资源列表，右下角压着一张写操作的审计回执">
+        <div class="kz-win">
+          <div class="kz-win__bar">
+            <span class="kz-win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="kz-win__name">开张控制台</span>
+            <span class="kz-win__tag">tenant_acme</span>
+          </div>
+          <div class="kz-win__body">
+            <div class="kz-win__side">
+              <span class="is-on"><b>我的东西</b><em>128</em></span>
+              <span><b>告警</b><em>3</em></span>
+              <span><b>记录</b></span>
+              <span><b>剧本</b></span>
+              <p class="kz-win__label">客户空间</p>
+              <span><b>星桥工作室</b></span>
+              <span><b>明湖建站</b></span>
+              <span><b>禾下设计</b></span>
+            </div>
+            <div class="kz-win__main">
+              <div class="kz-win__head">
+                <h4>我的东西</h4>
+                <small>128 个 · 多云纳管</small>
+              </div>
+              <div class="kz-row"><div><b>studio.mrtecn.com</b><small>阿里云 · 华北 1</small></div><span class="kz-chip kz-chip--ok">正常</span></div>
+              <div class="kz-row"><div><b>shop.mrtecn.com</b><small>腾讯云 · 广州</small></div><span class="kz-chip kz-chip--warn">证书将到期</span></div>
+              <div class="kz-row"><div><b>docs.mrtecn.com</b><small>七牛云 · 空间</small></div><span class="kz-chip kz-chip--stop">端口不通</span></div>
+              <div class="kz-row"><div><b>blog.mrtecn.com</b><small>阿里云 · 华东 1</small></div><span class="kz-chip kz-chip--ok">正常</span></div>
+              <div class="kz-row"><div><b>api.mrtecn.com</b><small>腾讯云 · 上海</small></div><span class="kz-chip kz-chip--ok">正常</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="kz-card">
+          <div class="kz-card__row"><h5>写操作回执</h5><span class="kz-chip kz-chip--ok">已通过</span></div>
+          <div class="kz-card__line"><i>✓</i><span>查安全</span><b>路径在白名单内</b></div>
+          <div class="kz-card__line"><i>✓</i><span>要改先问</span><b>低风险，免人工</b></div>
+          <div class="kz-card__line"><i>✓</i><span>真的改了</span><b>POST /websites</b></div>
+          <div class="kz-card__line"><i class="stop">!</i><span>记下来了</span><b>audit_01H9K</b><code>已落链</code></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ============ 01 控制台 ============ -->
+  <section class="section ground-inverse" id="console" aria-labelledby="console-h">
+    <div class="kz-mesh kz-mesh--dark" id="kz-mesh-console" aria-hidden="true"></div>
+    <canvas class="kz-field" data-field data-field-mesh="#kz-mesh-console" aria-hidden="true"></canvas>
+    <button class="loop-pause kz-mesh-pause" type="button" data-mesh-pause="#kz-mesh-console" aria-label="暂停背景动画">
+      <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="pause"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9"/><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9"/></svg>
+      <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="play" hidden><path d="M5.25 3.7v8.6c0 .62.68 1 1.2.66l6.5-4.3c.47-.31.47-1 0-1.32l-6.5-4.3c-.52-.34-1.2.04-1.2.66Z"/></svg>
+    </button>
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="console-h">AI 把你的服务器、域名和证书收进一处</h2>
+        </div>
+        <div class="span-6 start-7">
+          <p class="t-lead muted">挑一台机器、传一次代码、绑一个域名、签一张证书——之后它们都在这一页里。你改了什么、现在什么状态，一眼看到。</p>
+          <p><a class="link" href="#guardrail">看写操作要过哪三道闸</a></p>
+        </div>
+      </div>
+      <div class="ui app" role="img" aria-label="开张控制台：左边是你的云资源列表，右边是一次改动的完整记录" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="告警" data-work="诊断中" data-done="已处理">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">开张 <i>/</i> <b>我的东西</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">搜索</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>我的东西<em>128</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>告警<em>3</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>审计</span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>剧本</span>
+                <span class="ui-win__label">客户空间</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>星桥工作室</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>明湖建站</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>禾下设计</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>站点</span><span>在哪</span><span>状态</span><span>运行时长</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">星</span><span class="ui-win__who">studio.mrtecn.com</span><span class="ui-win__sub">阿里云 · 华北 1</span><span class="ui-win__st" data-st>正常</span><span class="ui-win__age">4m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">明</span><span class="ui-win__who">shop.mrtecn.com</span><span class="ui-win__sub">腾讯云 · 广州</span><span class="ui-win__st" data-st>告警</span><span class="ui-win__age">12m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">禾</span><span class="ui-win__who">docs.mrtecn.com</span><span class="ui-win__sub">七牛云 · 空间</span><span class="ui-win__st" data-st>告警</span><span class="ui-win__age">18m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">桥</span><span class="ui-win__who">blog.mrtecn.com</span><span class="ui-win__sub">阿里云 · 华东 1</span><span class="ui-win__st" data-st>正常</span><span class="ui-win__age">1h</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">站</span><span class="ui-win__who">api.mrtecn.com</span><span class="ui-win__sub">腾讯云 · 上海</span><span class="ui-win__st" data-st>正常</span><span class="ui-win__age">2h</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">云</span><span class="ui-win__who">img.mrtecn.com</span><span class="ui-win__sub">七牛云 · 空间</span><span class="ui-win__st" data-st>已处理</span><span class="ui-win__age">3h</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">谷</span><span class="ui-win__who">lab.mrtecn.com</span><span class="ui-win__sub">阿里云 · 华北 1</span><span class="ui-win__st" data-st>已处理</span><span class="ui-win__age">5h</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-panel ui-term" data-ui="terminal-run">
+            <div class="ui-term__head">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-term__title">studio.mrtecn.com · 写操作审计</span>
+              <span class="ui-meta">阿里云 · 华北 1</span>
+              <span class="ui-spacer"></span>
+              <span class="ui-chip ui-chip--plain ui-term__branch"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3.5" r="1.5"/><circle cx="5" cy="12.5" r="1.5"/><circle cx="11" cy="5.5" r="1.5"/><path d="M5 5v6M11 7c0 2.6-6 1.8-6 4"/></svg>audit_01H9K</span>
+            </div>
+            <div class="ui-term__screen" data-term-screen>
+              <div class="ui-term__track" data-term-track>
+                <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">开张/</span>审计</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>tail --host studio</span></div>
+                <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>6 of 6 步</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">确认是你</span><span class="ui-term__n">租户 acme</span><span class="ui-term__t">2ms</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">查这一步安不安全</span><span class="ui-term__n">路径在白名单内</span><span class="ui-term__t">1ms</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">要改先问你</span><span class="ui-term__n">低风险，免人工</span><span class="ui-term__t">0ms</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">真的改了</span><span class="ui-term__n">POST /websites</span><span class="ui-term__t">412ms</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">记下来了</span><span class="ui-term__n">audit_01H9K</span><span class="ui-term__t">已落链</span></div>
+                <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">改动</span><span class="ui-term__val">1 次</span><span class="ui-term__dim">(1)</span></div>
+                <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">闸门</span><span class="ui-term__val">2 道命中</span><span class="ui-term__dim">(2)</span></div>
+                <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>已完成</b><span class="ui-term__dim">耗时 416ms</span></div>
+                <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">开张/</span>审计</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 零基础运维那一屏 ============ -->
+  <section class="section" id="zero" aria-labelledby="zero-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="zero-h">零基础的人，把运维交给 AI</h2>
+          <p class="t-lead muted">不是他不懂服务器，是这六件事本来就不该由他懂。</p>
+          <ul class="kz-pain">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg><b>域名解析忘了加</b><span>站点 502</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg><b>证书不知道去哪申请</b><span>浏览器报红</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg><b>端口没开 80 和 443</b><span>外网连不上</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg><b>服务没配开机自启</b><span>重启就没了</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg><b>备份从没验证过</b><span>恢复是空的</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg><b>没人盯着这台机器</b><span>挂了才知道</span></li>
+          </ul>
+        </div>
+        <div class="span-6 start-7">
+          <div class="kz-fix" role="img" aria-label="用开张，还是这六件事：解析记录一起写好，不再是 502；证书自动签发并续期，浏览器不报红；端口和安全组一起开，外网直接通；服务配好开机自启，重启也在；备份每次都验证能恢复，真恢复得回来；异常先诊断再叫人，不用自己盯。结果：一个能访问的 https 站点，证书自动续期，异常先诊断再叫人。">
+            <div class="kz-fix__head"><h3>用开张，还是这六件事</h3><span>一句话 + 一次部署</span></div>
+            <ul class="kz-pain">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.6 2.6 4.9-5.2"/></svg><b>解析记录一起写好</b><span>不再是 502</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.6 2.6 4.9-5.2"/></svg><b>证书自动签发并续期</b><span>浏览器不报红</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.6 2.6 4.9-5.2"/></svg><b>端口和安全组一起开</b><span>外网直接通</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.6 2.6 4.9-5.2"/></svg><b>服务配好开机自启</b><span>重启也在</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.6 2.6 4.9-5.2"/></svg><b>备份每次都验证能恢复</b><span>真恢复得回来</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.6 2.6 4.9-5.2"/></svg><b>异常先诊断再叫人</b><span>不用自己盯</span></li>
+            </ul>
+            <p class="kz-fix__foot">结果：一个能访问的 https 站点，证书自动续期，异常先诊断再叫人。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 部署（GSAP 场景一） ============ -->
+  <section class="section" id="deploy" data-scroll-moment="kaizhang-deploy" aria-labelledby="deploy-h">
+    <div class="wrap">
+      <div class="kz-deploy">
+        <div class="kz-deploy__text">
+          <h2 id="deploy-h">AI 部署的 6 步</h2>
+          <p class="t-lead muted">从上传到能访问，一共六步。每一步做完都留一份回执，中途失败就停在具体那一步，不会只丢给你一句「部署失败」。</p>
+          <ol class="kz-steps" role="list">
+            <li class="kz-step"><span class="kz-step__n" aria-hidden="true"></span><span class="kz-step__t">域名预检</span><span class="kz-step__d">看看你的域名现在指到哪儿</span></li>
+            <li class="kz-step"><span class="kz-step__n" aria-hidden="true"></span><span class="kz-step__t">选云与规格</span><span class="kz-step__d">挑一台机器：阿里云、腾讯云、七牛云</span></li>
+            <li class="kz-step"><span class="kz-step__n" aria-hidden="true"></span><span class="kz-step__t">部署产物</span><span class="kz-step__d">把你的代码传上去，跑起来，端口开好</span></li>
+            <li class="kz-step"><span class="kz-step__n" aria-hidden="true"></span><span class="kz-step__t">绑定域名</span><span class="kz-step__d">域名绑上去，外面就能访问</span></li>
+            <li class="kz-step"><span class="kz-step__n" aria-hidden="true"></span><span class="kz-step__t">签发证书</span><span class="kz-step__d">证书自动签好，到期前自己续</span></li>
+            <li class="kz-step"><span class="kz-step__n" aria-hidden="true"></span><span class="kz-step__t">强制 HTTPS</span><span class="kz-step__d">http 自动跳 https，你不用管</span></li>
+          </ol>
+        </div>
+        <div class="kz-deploy__site">
+          <div class="kz-site">
+            <div class="kz-site__bar"><span class="kz-win__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>studio.mrtecn.com</span></div>
+            <div class="kz-site__url">https://studio.mrtecn.com</div>
+            <ul class="kz-site__chips">
+              <li class="kz-site__chip">DNS 已解析</li>
+              <li class="kz-site__chip">服务已启动</li>
+              <li class="kz-site__chip">证书已签发</li>
+              <li class="kz-site__chip">强制跳转已开</li>
+            </ul>
+            <div class="kz-site__lock"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>证书链完整</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 护栏（GSAP 场景二） ============ -->
+  <section class="section" id="guardrail" data-scroll-moment="kaizhang-guardrail" aria-labelledby="guardrail-h">
+    <div class="wrap">
+      <div class="kz-guardbox">
+        <div class="kz-guard__head">
+          <h2 id="guardrail-h">AI 的三道护栏</h2>
+          <p class="t-lead muted">你最怕的是它乱动你的东西，或者乱扣你的钱。这三道闸就是为这个设的：每一次改动都要先过一遍预检，够格的才往下走。</p>
+        </div>
+        <div class="kz-guard__stage">
+          <div class="kz-rail" aria-hidden="true"><span class="kz-rail__line"></span></div>
+          <ol class="kz-guards" role="list">
+            <li class="kz-guard">
+              <span class="kz-guard__node"><i class="kz-guard__dot"></i></span>
+              <h3>不替你花钱</h3>
+              <p>续费、扩容、变配、支付，平台一律不代劳。它把控制台链接和能粘贴的命令给你，你自己点、自己确认。</p>
+            </li>
+            <li class="kz-guard">
+              <span class="kz-guard__node"><i class="kz-guard__dot"></i></span>
+              <h3>不乱删东西</h3>
+              <p>删站、删容器、删库之前一定先问你，执行前把要改的东西列出来给你看。你也可以让它硬禁止：谁点都没用。</p>
+            </li>
+            <li class="kz-guard">
+              <span class="kz-guard__node"><i class="kz-guard__dot"></i></span>
+              <h3>不碰你的密钥</h3>
+              <p>你的密钥加密存在我们这儿，明文只在真正执行的那一瞬间出现在内存里，不写日志、不进回执。你自己都看不到原文，我们也回显不出来。</p>
+            </li>
+          </ol>
+        </div>
+        <ul class="kz-chain">
+          <li>1 确认是你</li>
+          <li class="is-guard">2 查安全</li>
+          <li class="is-guard">3 要改先问你</li>
+          <li>4 真的改了</li>
+          <li>5 记下来</li>
+          <li>6 算进账单</li>
+        </ul>
+        <p class="t-small muted kz-guard__note">这三道闸在每一次写操作前面。过了闸，链上才多一条记录；没过闸，链上多的是一条被拦下的记录。</p>
+        <div class="kz-guard__end" aria-hidden="true"><i></i>审计已落链</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 能力那一屏（Liquid Glass 标签栏） ============ -->
+  <section class="section" id="capabilities" aria-labelledby="cap-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="cap-h">AI 能替你做好的六件事</h2>
+        <p>上线、盯着、改动、搬家、存储、接进你自己的产品——六件事，一套规矩。</p>
+      </div>
+      <div class="kz-caps-bar" data-refract>
+        <div class="kz-tabs" role="tablist" aria-label="平台能力">
+        <button class="kz-tab" type="button" role="tab" id="cap-tab-1" aria-controls="cap-1" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+          上线
+        </button>
+        <button class="kz-tab" type="button" role="tab" id="cap-tab-2" aria-controls="cap-2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>
+          守着
+        </button>
+        <button class="kz-tab" type="button" role="tab" id="cap-tab-3" aria-controls="cap-3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>
+          改动
+        </button>
+        <button class="kz-tab" type="button" role="tab" id="cap-tab-4" aria-controls="cap-4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+          接入
+        </button>
+        <button class="kz-tab" type="button" role="tab" id="cap-tab-6" aria-controls="cap-6">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"/><path d="M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+          存储
+        </button>
+        <button class="kz-tab" type="button" role="tab" id="cap-tab-5" aria-controls="cap-5">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>
+          搬走
+        </button>
+        </div>
+        <button class="kz-caps-pause" type="button" aria-label="暂停自动切换" aria-pressed="false" data-pause>
+          <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="pause"><path d="M6.5 3.5v9M9.5 3.5v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+          <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="play" hidden><path d="M5.5 3.5 12 8l-6.5 4.5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <div class="kz-caps">
+      <div class="kz-cap" role="tabpanel" id="cap-1" aria-labelledby="cap-tab-1">
+        <div class="kz-cap__text">
+          <h3>把做好的东西放上去</h3>
+          <p>一句话说清要什么，剩下的交给剧本。</p>
+          <ul class="kz-cap__list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>挑机器、传代码、绑域名、签证书，一次做完</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>先 dry run 给你看计划，确认了才动手</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>失败停在具体哪一步，不是一句「部署失败」</li>
+          </ul>
+        </div>
+        <div class="kz-cap__side" role="img" aria-label="一次部署做了什么：域名预检、选云与规格、部署产物、绑定域名、签发证书、强制 HTTPS。六步跑完，站点能访问，证书链完整，http 跳 https。">
+          <h4>一次部署做了什么</h4>
+          <pre>域名预检
+选云与规格
+部署产物
+绑定域名
+签发证书
+强制 HTTPS</pre>
+          <p>六步跑完，站点能访问，证书链完整，80 跳 443。</p>
+        </div>
+      </div>
+      <div class="kz-cap" role="tabpanel" id="cap-2" aria-labelledby="cap-tab-2">
+        <div class="kz-cap__text">
+          <h3>半夜有人盯着</h3>
+          <p>出事先诊断，再叫醒你。</p>
+          <ul class="kz-cap__list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>端口不通、证书过期、容器退出，都先有结论</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>结论带影响范围和三条候选动作</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>不确定就不动，只报状态给你</li>
+          </ul>
+        </div>
+        <div class="kz-cap__side" role="img" aria-label="平台给你的诊断：结论，443 端口没有监听；影响，只有这个站点；动作，重启容器，等 2 分钟，需要你确认。你只做一次选择：批，或者不批。">
+          <h4>平台给出的诊断</h4>
+          <pre>结论  443 端口没有监听
+影响  只有这个站点
+动作  重启容器，等 2 分钟
+      （需你确认）</pre>
+          <p>你只做一次选择：批，或者不批。</p>
+        </div>
+      </div>
+      <div class="kz-cap" role="tabpanel" id="cap-3" aria-labelledby="cap-tab-3">
+        <div class="kz-cap__text">
+          <h3>要改之前一定先问你</h3>
+          <p>三道闸，替你把关。</p>
+          <ul class="kz-cap__list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>删站、删容器、删库之前一定先问你</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>续费、扩容、支付，平台不代劳</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>每一次改动都记着，谁改的、改了什么</li>
+          </ul>
+        </div>
+        <div class="kz-cap__side" role="img" aria-label="平台不代劳的三件事：不替你花钱，续费、扩容、支付；不乱删东西，删之前一定先问你；不碰你的密钥，加密存，明文不落盘。不是一句承诺，这三条写进了平台的规矩里。">
+          <h4>平台不代劳的三件事</h4>
+          <pre>不替你花钱   续费、扩容、支付
+不乱删东西   删之前一定先问你
+不碰你的密钥   加密存，明文不落盘</pre>
+          <p>不是一句承诺，这三条写进了平台的规矩里。</p>
+        </div>
+      </div>
+      <div class="kz-cap" role="tabpanel" id="cap-4" aria-labelledby="cap-tab-4">
+        <div class="kz-cap__text">
+          <h3>东西始终是你的</h3>
+          <p>代码、数据、静态资源，名字始终在你名下。</p>
+          <ul class="kz-cap__list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>开张只是替你操作，不代管你的代码</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>不用了就停，密钥随时收回</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>换个平台接着跑，站点不受影响</li>
+          </ul>
+        </div>
+        <div class="kz-cap__side" role="img" aria-label="东西在谁手里：你的服务器上跑着你的代码，你的域名上挂着你的证书，你的数据原样不动。不管你在不在，站点照旧跑。">
+          <h4>东西在谁手里</h4>
+          <pre>你的服务器   你的代码
+你的域名     你的证书
+你的数据     原样不动</pre>
+          <p>不管你在不在，站点照旧跑。</p>
+        </div>
+      </div>
+      <div class="kz-cap" role="tabpanel" id="cap-6" aria-labelledby="cap-tab-6">
+        <div class="kz-cap__text">
+          <h3>静态资源和备份，全托管</h3>
+          <p>图片、静态资源、数据库备份、站点快照——放七牛云空间，CDN 加速一起给你开好。</p>
+          <ul class="kz-cap__list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>静态资源、图片、下载走七牛云空间，CDN 已加速</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>备份和快照自动传上去，不占你的服务器磁盘</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>一个空间，国内外都能取，不用自己同步</li>
+          </ul>
+        </div>
+        <div class="kz-cap__side" role="img" aria-label="七牛云空间里有什么：assets 目录放静态资源，CDN 已加速；backups 目录放数据库备份，每天一次；snapshots 目录放站点快照，改动之前自动留一份。这些都不用你自己运维，平台替你看着。">
+          <h4>空间里有什么</h4>
+          <pre>/assets/     静态资源 · CDN 已加速
+/backups/    数据库备份 · 每天一次
+/snapshots/  站点快照 · 改动前自动一份</pre>
+          <p>这些你都不用自己运维，平台替你看着。</p>
+        </div>
+      </div>
+      <div class="kz-cap" role="tabpanel" id="cap-5" aria-labelledby="cap-tab-5">
+        <div class="kz-cap__text">
+          <h3>接进你自己的产品</h3>
+          <p>如果你是给别人做站、做 SaaS 的，同一套能力有 API 和 MCP。</p>
+          <ul class="kz-cap__list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>编程调用和自然语言调用，看到同一套护栏</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>租户 → 客户空间 → 资源，两层隔离</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>明文密钥只在执行的那一瞬间在内存里</li>
+          </ul>
+        </div>
+        <div class="kz-cap__side" role="img" aria-label="一次调用：POST /v1/playbooks/deploy，带上面板和构建产物目录。接进你自己的控制台，用户看到的还是你自己的品牌。">
+          <h4>一次调用</h4>
+          <pre>POST /v1/playbooks/deploy
+{
+  "panel": "studio.mrtecn.com",
+  "webroot": "./dist"
+}</pre>
+          <p>接进你自己的控制台，用户看到的还是你自己的品牌。</p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 告警 ============ -->
+  <section class="section" id="hosting" aria-labelledby="hosting-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="hosting-h">AI 值班：出事先诊断，再叫你</h2>
+          <p class="t-lead muted">机器自己先响，客户电话才打进来。平台把原因、影响范围和三条候选动作写好，你只做一次选择：批，或者不批。</p>
+          <ul class="kz-list">
+            <li><b>哪台机器</b><span>你的站点</span><code>studio.mrtecn.com</code></li>
+            <li><b>为什么</b><span>443 端口没有监听</span><code>OpenResty 已退出</code></li>
+            <li><b>影响谁</b><span>只有这个站点</span><code>同机其它站点正常</code></li>
+            <li><b>怎么办</b><span>重启容器，等 2 分钟</span><code>要你点头</code></li>
+            <li><b>留痕</b><span>审计链上多一条</span><code>audit_01H9K</code></li>
+          </ul>
+          <p class="t-small muted">平台能做的，是把原因和候选动作写清楚。面板本身不出故障这件事，平台不承诺。</p>
+        </div>
+        <div class="span-6 start-7">
+          <div class="panel kz-panel">
+            <div class="stage stage--fade-b">
+              <div class="at-corner to-edge fit" style="--ax:32px; --ay:32px; --fit-max:400px">
+                <div class="ui ui-panel ui-chat" data-ui="chat">
+                  <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">开张</div><span class="ui-chat__online">在线</span><span class="ui-spacer"></span></div>
+                  <div class="ui-chat__body">
+                    <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">网站从早上就打不开了，客户在催</span></div>
+                    <div class="ui-msg ui-msg--bot" data-chat-a>
+                      <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                      <span class="ui-msg__col">
+                        <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="ui-chat__answer">443 端口没有监听，OpenResty 容器已退出。<b>重启后 2 分钟恢复</b>，证书还有 41 天到期。</span>
+                        <span class="ui-chat__srcs">
+                          <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>面板容器日志</span>
+                          <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3.5 8.4 6.3 11.2 12.5 4.8"/></svg>开张审计链</span>
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="ui-chat__input"><span class="ui-chat__ph">再问一句</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 接入 ============ -->
+  <section class="section" id="api" aria-labelledby="api-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <h2 id="api-h">API 接入：接进你自己的产品</h2>
+          <p class="t-lead muted">如果你是给别人做站、做 SaaS 的：注册一个租户，拿一把 Key，就能把部署、诊断和护栏接进你自己的控制台。</p>
+          <ul class="kz-list">
+            <li><b>注册</b><span>建租户和客户空间</span><code>POST /v1/tenants</code></li>
+            <li><b>授权</b><span>拿 Key，绑出口 IP</span><code>POST /v1/keys</code></li>
+            <li><b>调用</b><span>跑剧本，或查面板状态</span><code>POST /v1/playbooks/deploy</code></li>
+            <li><b>取回执</b><span>查这一次写的审计</span><code>GET /v1/audits</code></li>
+          </ul>
+          <p class="t-small muted">剧本先用 dry run 跑一遍，只给计划不改东西；确认之后才落到面板上。</p>
+        </div>
+        <div class="span-6 start-7">
+          <div class="panel kz-panel kz-panel--code">
+            <div class="stage">
+              <div class="at-corner fit" style="--ax:32px; --ay:32px; --fit-max:440px">
+                <div class="ui ui-panel ui-code" data-ui="code">
+                  <div class="ui-code__tabs">
+                    <span class="ui-code__tab is-on"><i class="ui-code__lang">TS</i>deploy.ts</span>
+                    <span class="ui-code__tab"><i class="ui-code__lang">TS</i>playbooks.ts</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>dry run</span>
+                  </div>
+                  <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="1"><span class="k">const</span> kz = <span class="k">new</span> <span class="f">Kz</span>({</span>
+<span class="ui-code__ln" data-n="2" data-note="先在 dry run 里跑一遍，只看计划不改东西。">  apiKey: env.<span class="n">KZ_KEY</span>,</span>
+<span class="ui-code__ln" data-n="3">  dryRun: <span class="k">true</span>,</span>
+<span class="ui-code__ln" data-n="4">});</span>
+<span class="ui-code__ln" data-n="5"></span>
+<span class="ui-code__ln" data-n="6" data-note="计划先给你看：六个部署步骤，影响哪个面板。"><span class="k">const</span> plan = <span class="k">await</span> kz.<span class="f">plan</span>({</span>
+<span class="ui-code__ln" data-n="7">  panel: <span class="s">"panel_8f2a"</span>,</span>
+<span class="ui-code__ln" data-n="8">});</span>
+<span class="ui-code__ln" data-n="9"></span>
+<span class="ui-code__ln is-mark" data-n="10" data-note="六个步骤在服务端跑完，回执落在审计链上。"><span class="k">await</span> kz.<span class="f">deploy</span>({</span>
+<span class="ui-code__ln" data-n="11">  panel: <span class="s">"panel_8f2a"</span>,</span>
+<span class="ui-code__ln" data-n="12">  host: <span class="s">"studio.mrtecn.com"</span>,</span>
+<span class="ui-code__ln" data-n="13">  webroot: <span class="s">"./dist"</span>,</span>
+<span class="ui-code__ln" data-n="14">});</span></code></pre>
+                  <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>先在 dry run 里跑一遍，只看计划不改东西。</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 问答 ============ -->
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6">
+          <h2 id="faq-h">AI 上线前你会问的五件事</h2>
+          <div class="faq">
+            <div class="faq__item">
+              <h3>它会不会把我写好的代码改坏？</h3>
+              <p>改之前一定先问你。删站、删容器、删库这类操作会先把要改的东西列出来给你看，你也可以让它硬禁止：谁点都没用。</p>
+            </div>
+            <div class="faq__item">
+              <h3>半夜挂了怎么办？</h3>
+              <p>平台先诊断，再叫你。你手机上看到的是结论和三条候选动作，不用自己去翻日志。</p>
+            </div>
+            <div class="faq__item">
+              <h3>会不会乱扣我的钱？</h3>
+              <p>不会。续费、扩容、支付平台一律不代劳，只给你控制台链接和能粘贴的命令，你自己点。</p>
+            </div>
+            <div class="faq__item">
+              <h3>我的代码和数据在谁手里？</h3>
+              <p>都在你名下。开张只是替你操作，不代管你的代码；不用了就停，站点照旧跑。</p>
+            </div>
+            <div class="faq__item">
+              <h3>可以先只试一个站点吗？</h3>
+              <p>可以。先拿一把测试 Key，把你手上一个服务试一次，不满意随时停。</p>
+            </div>
+          </div>
+        </div>
+        <div class="span-6 start-7">
+          <div class="panel kz-panel kz-panel--checks">
+            <div class="stage">
+              <div class="at-corner fit" style="--ax:32px; --ay:32px; --fit-max:400px" data-ui-loop>
+                <div class="ui ui-panel ui-checks" data-ui="checklist">
+                  <div class="ui-checks__head">
+                    <div class="ui-title">你只需要准备这几件事</div>
+                    <span class="ui-spacer"></span>
+                    <div class="ui-meta" data-checks-count>2 of 5</div>
+                  </div>
+                  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
+                  <ul class="ui-checks__list">
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">一个域名</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">一个云账号（阿里云 / 腾讯云 / 七牛云）</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">你的构建产物</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">一句话说清你要什么</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">一个预算上限：超过就停</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="t-small muted">这几件事备齐，你这边就能跑第一次部署了。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
+    <div class="kz-mesh" id="kz-mesh-footer" aria-hidden="true"></div>
+    <button class="loop-pause kz-mesh-pause" type="button" data-mesh-pause="#kz-mesh-footer" aria-label="暂停背景动画">
+      <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="pause"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9"/><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9"/></svg>
+      <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="play" hidden><path d="M5.25 3.7v8.6c0 .62.68 1 1.2.66l6.5-4.3c.47-.31.47-1 0-1.32l-6.5-4.3c-.52-.34-1.2.04-1.2.66Z"/></svg>
+    </button>
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">让开张 AI 上线你的第一个服务</h2>
+        <p>先拿一把测试 Key，把你手上一个服务试一次。不满意随时停。</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="mailto:onboarding@kaizhang.example">申请接入<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>开张</a>
+          <p class="footer__lede">你说清楚要什么，我们替你上线，也替你看着。</p>
+        </div>
+        <div class="span-2 footer__col"><h3>产品</h3><ul><li><a href="#console">控制台</a></li><li><a href="#deploy">部署剧本</a></li><li><a href="#guardrail">护栏</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>接入</h3><ul><li><a href="#api">API 文档</a></li><li><a href="#hosting">告警</a></li><li><a href="#faq">常见问题</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>联系</h3><ul><li><a href="mailto:onboarding@kaizhang.example">申请接入</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 开张 &nbsp; <a href="privacy.html">隐私说明</a> &nbsp; <a href="terms.html">使用条款</a></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/moments/kaizhang-boot.js"></script>
+<script type="module" src="assets/kz/field.js"></script>
+<script type="module">
+  /* 背景自己在动，所以每一处都要能停（WCAG 2.2.2）：按一下，那片背景就按住不动。 */
+  document.querySelectorAll('[data-mesh-pause]').forEach(btn => {
+    const mesh = document.querySelector(btn.dataset.meshPause);
+    if (!mesh) return;
+    const show = () => {
+      const held = mesh.classList.contains('is-held');
+      btn.setAttribute('aria-label', held ? '继续背景动画' : '暂停背景动画');
+      btn.querySelector('[data-icon="pause"]').hidden = held;
+      btn.querySelector('[data-icon="play"]').hidden = !held;
+    };
+    btn.addEventListener('click', () => { mesh.classList.toggle('is-held'); show(); });
+    show();
+  });
+</script>
+<script type="module">
+  /* 能力标签栏：每 3 秒自动走一档。指针悬停、键盘聚焦时停下；开了「减少动效」就不自动切。
+     点标签用的是 kit 自带的 tab 行为（点击 + 方向键 + 淡入），这里只是定时点下一个。 */
+  const bar = document.querySelector('.kz-caps-bar');
+  if (bar) {
+    const tabs = [...bar.querySelectorAll('[role="tab"]')];
+    const pause = bar.querySelector('[data-pause]');
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const narrow = matchMedia('(max-width: 359px)');
+    let i = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+    let timer = 0;
+    const step = () => {
+      if (still.matches || narrow.matches || !tabs.length) return;
+      i = (i + 1) % tabs.length;
+      tabs[i].click();
+    };
+    const run = () => { clearInterval(timer); if (!still.matches && !narrow.matches) timer = setInterval(step, 3000); };
+    const stop = () => clearInterval(timer);
+    bar.addEventListener('pointerenter', stop);
+    bar.addEventListener('pointerleave', run);
+    bar.addEventListener('focusin', stop);
+    bar.addEventListener('focusout', run);
+    document.addEventListener('visibilitychange', () => document.hidden ? stop() : run());
+    pause?.addEventListener('click', () => {
+      const on = pause.getAttribute('aria-pressed') === 'true';
+      pause.setAttribute('aria-pressed', String(!on));
+      pause.setAttribute('aria-label', !on ? '继续自动切换' : '暂停自动切换');
+      pause.querySelector('[data-icon="pause"]').hidden = !on;
+      pause.querySelector('[data-icon="play"]').hidden = on;
+      on ? stop() : run();
+    });
+    run();
+  }
+</script>
+</body>
+</html>

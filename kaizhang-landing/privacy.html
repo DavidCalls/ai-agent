@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>隐私说明 · 开张</title>
+<meta name="description" content="开张的隐私说明：面板凭据怎么存，审计记录记什么。">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="index.html"><span class="mark" data-mark="stack" aria-hidden="true"></span>开张</a>
+  </div>
+</header>
+<main id="top">
+  <section class="section" aria-labelledby="h">
+    <div class="wrap">
+      <h1 id="h">隐私说明</h1>
+      <p>开张存两类东西：你交过来的面板凭据，和每次写操作的审计记录。</p>
+      <ul>
+        <li><b>面板凭据</b>：用信封加密存在平台里，密钥由 KMS 托管。明文只在执行写操作的那一瞬间在内存里出现，不写日志、不进回执、不出现在任何接口返回里。</li>
+        <li><b>审计记录</b>：谁、什么时候、哪个面板、哪个接口、结果是什么。只增不改。</li>
+      </ul>
+      <p>开张不收集终端用户的个人信息，也不把数据用于训练模型。</p>
+      <p class="t-small muted"><a class="link" href="index.html">回到开张首页</a></p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "开张",
+  "romanisation": "Kaizhang",
+  "kind": "product brand for the Kaizhang AI deployment and operations platform",
+  "coined": false,
+  "why": "不是模型自己造的词：它是这个需求里定下来的名字。它同时对上两类人——小白把自己的项目「开张」，主机商给客户「开张」。",
+  "searched": true,
+  "searches": [
+    {
+      "query": "\"开张\" SaaS 运维 部署 平台 公司 产品",
+      "date": "2026-12-13",
+      "result": "前十条里没有一个做云运维或部署的产品叫开张。命中的全是别的词义：云商店的套餐页、V2EX 上一条「开张了」的回复、领霄出海的「用 AI 开张」、神策数据的「数据便利店开张了」、华为云 AppStage、百度云原生平台、Websoft9。",
+      "conflict": false
+    },
+    {
+      "query": "Kaizhang 开张 品牌 产品名",
+      "date": "2026-12-13",
+      "result": "开张 = 词典词「开业」（汉语词典义项：to open a business）。同名实体：山西运城开张镇（镇政府、开张初级中学），开装科技（装修，装字，不同写法），一位姓名的设计师 Kai Zhang（kaizhang.io，做计算与工业设计）。没有一个是云运维或部署工具。",
+      "conflict": false,
+      "notes": "词典词，不是生造词——按 copy.md 的规则，词典词做品牌需要「brief 给定」这个理由：这个名字是这次需求里定的，不是我凭空造的。山西开张镇是行政区划，英文写法是 Kaizhang，与品牌的中文写法不同；Kaizhang.io 是个人名，不在运维这个行当里。"
+    }
+  ],
+  "checks": {
+    "same_trade_product": false,
+    "famous_person": false,
+    "dictionary_word": true,
+    "domain": "kaizhang.example —— 正式域名待定，页面里没有出现任何域名"
+  }
+}

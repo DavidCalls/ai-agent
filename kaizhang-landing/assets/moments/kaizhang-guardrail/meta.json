@@ -1,0 +1,18 @@
+{
+  "id": "kaizhang-guardrail",
+  "name": "Kaizhang guardrails",
+  "kind": "scroll",
+  "fits": ["section"],
+  "trigger": "scroll",
+  "cost": "low",
+  "webgl": 0,
+  "pages": ["software"],
+  "look": "A section holds on screen while a rail draws from left to right and three gates light up in turn, each with what the platform refuses to do; the audit badge lands last.",
+  "reduced": "Nothing is held: the rail is drawn, all three gates are lit and the audit badge stands.",
+  "phone": "Nothing is held: the rail is drawn, all three gates are lit and the audit badge stands.",
+  "maxPerPage": 1,
+  "weight": 1,
+  "needs": { "words": "three gates, a title and one line each" },
+  "avoidWith": ["kaizhang-deploy"],
+  "states": { "start": { "p": 0.08, "wait": 900 }, "middle": { "p": 0.5, "wait": 900 }, "end": { "p": 0.92, "wait": 900 } }
+}

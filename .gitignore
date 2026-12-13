@@ -30,3 +30,19 @@ rea-evidence.json
 
 # 落地页部署暂存包（上传到服务器/CDN 的构建产物，本地重新构建即可）
 .qiniu-stage/
+
+# brainstorming 可视化伴侣的临时产物
+.superpowers/
+
+# 落地页门禁的构建产物（截图、门禁状态、Chrome profile）：每次跑都会重建
+# 但豁免表要留——它记的是「哪条检查为什么放过」
+kaizhang-landing/.taste-skill/*
+!kaizhang-landing/.taste-skill/waivers.json
+
+# kit 自带的演示/实验页与样图：页面用不到，也不该进仓库
+kaizhang-landing/assets/layout/img/
+kaizhang-landing/assets/icons/demo/
+kaizhang-landing/assets/ui/_lab/
+kaizhang-landing/assets/**/demo.html
+kaizhang-landing/assets/**/lab.html
+kaizhang-landing/assets/**/check.html

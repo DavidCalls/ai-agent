@@ -1,0 +1,33 @@
+/* kaizhang-deploy: 这一屏的默认态是它的完成态（六步全亮、四盏灯全亮、证书链完整），
+   脚本把 --kz-c 推回 0，再由滚动进度带着走到 1。1024px 以上、屏高 640px 以上才跑；
+   矮屏和手机上不动。文字的灰度不动：压暗的文字读不清，对比度也不合格。 */
+[data-moment="kaizhang-deploy"] { --kz-c: 1; }
+
+.kz-deploy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gutter); row-gap: var(--s-6); align-items: start; }
+.kz-deploy__text { display: grid; gap: var(--s-5); align-content: start; }
+.kz-deploy__text h2 { margin: 0; }
+.kz-deploy__text .t-lead { margin: 0; max-width: 46ch; }
+.kz-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); counter-reset: kzstep; }
+.kz-step { --kz-c: 1; display: grid; grid-template-columns: 26px minmax(0, 1fr); column-gap: var(--s-4); row-gap: 3px; align-items: baseline; padding-left: var(--s-4); border-left: 2px solid color-mix(in oklab, var(--accent) calc(var(--kz-c) * 100%), var(--line)); counter-increment: kzstep; }
+.kz-step__n { grid-row: 1 / span 2; font: 400 13px/1.5 var(--font-mono); color: color-mix(in oklab, var(--accent) calc(var(--kz-c) * 100%), var(--muted)); }
+.kz-step__n::before { content: counter(kzstep); }
+.kz-step__t { font-weight: 500; color: var(--ink); }
+.kz-step__d { font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+/* 右边那张站点窗口：完成态是四盏灯全亮 */
+.kz-site { --kz-c: 1; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); overflow: hidden; }
+.kz-site__bar { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-bottom: 1px solid var(--line); font: 400 12px/1 var(--font-mono); color: var(--muted); }
+.kz-site__url { padding: 22px 20px 14px; font: 400 20px/1.3 var(--font-mono); letter-spacing: -0.01em; color: var(--ink); word-break: break-all; }
+.kz-site__chips { list-style: none; margin: 0; padding: 0 20px 18px; display: grid; gap: 8px; }
+.kz-site__chip { --kz-c: 1; padding: 9px 12px; border: 1px solid color-mix(in oklab, var(--accent) calc(var(--kz-c) * 35%), var(--line)); border-radius: 8px; font: 400 14px/1.4 var(--font-text); color: var(--ink); background: color-mix(in oklab, var(--accent) calc(var(--kz-c) * 8%), var(--bg)); }
+.kz-site__lock { --kz-c: 1; display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--line); font: 400 14px/1.4 var(--font-text); color: color-mix(in oklab, var(--accent) calc(var(--kz-c) * 100%), var(--muted)); }
+.kz-site__lock svg { flex: none; }
+
+/* 平板和手机：竖着排 */
+@media (max-width: 1023px) {
+  .kz-deploy { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 639px) {
+  #deploy { --h: 1; }
+  .kz-site__url { font-size: 17px; }
+}

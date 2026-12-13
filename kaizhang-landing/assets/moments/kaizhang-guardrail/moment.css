@@ -1,0 +1,38 @@
+/* kaizhang-guardrail: 这一屏的默认态是它的完成态（横轨画满、三个闸口全亮、末尾挂着审计回执），
+   脚本把 --kz-c 推回 0，再由滚动进度带着走到 1。1024px 以上、屏高 640px 以上才跑；
+   矮屏和手机上不动。文字的灰度不动：压暗的文字读不清，对比度也不合格。 */
+[data-moment="kaizhang-guardrail"] { --kz-c: 1; }
+
+.kz-guardbox { display: grid; gap: var(--s-5); align-content: start; }
+.kz-guard__head { display: grid; gap: var(--s-4); justify-items: start; }
+.kz-guard__head h2 { margin: 0; }
+.kz-guard__head .t-lead { margin: 0; max-width: 62ch; }
+
+.kz-guard__stage { position: relative; }
+.kz-rail { position: absolute; left: 0; right: 0; top: 10px; height: 2px; }
+.kz-rail__line { --kz-c: 1; display: block; height: 100%; background: color-mix(in oklab, var(--accent) calc(var(--kz-c) * 100%), var(--line-strong)); transform: scaleX(1); transform-origin: 0% 50%; }
+
+.kz-guards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); }
+.kz-guard { --kz-c: 1; display: grid; gap: var(--s-3); align-content: start; }
+.kz-guard__node { display: flex; justify-content: center; height: 22px; }
+.kz-guard__dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid color-mix(in oklab, var(--accent) calc(var(--kz-c) * 100%), var(--line-strong)); background: color-mix(in oklab, var(--accent) calc(var(--kz-c) * 12%), var(--bg)); display: block; }
+.kz-guard h3 { margin: 0; font: 500 20px/1.35 var(--font-text); letter-spacing: -0.01em; color: color-mix(in oklab, var(--accent) calc(var(--kz-c) * 60%), var(--ink)); }
+.kz-guard p { margin: 0; color: var(--muted); }
+
+.kz-guard__end { display: flex; align-items: center; gap: 10px; margin: var(--s-6) 0 0; font: 500 13px/1.4 var(--font-text); color: var(--muted); }
+.kz-guard__end i { width: 16px; height: 16px; border-radius: 50%; background: rgb(31 139 60 / .14); color: #1f8b3c; display: grid; place-items: center; font-style: normal; font-size: 11px; }
+.kz-guard__end i::before { content: "✓"; }
+
+/* 平板和手机：竖着排 */
+@media (max-width: 1023px) {
+  .kz-guards { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-5); }
+  .kz-rail { left: 11px; right: auto; top: 10px; bottom: 10px; width: 2px; height: auto; }
+  .kz-rail__line { width: 100%; height: 100%; transform: scaleY(1); transform-origin: 50% 0; }
+  .kz-guard__node { justify-content: flex-start; }
+}
+@media (max-width: 639px) {
+  #guardrail { --h: 1; }
+  /* 手机上这一屏必须填满自己的高度，否则取景框里会露出下一屏的标题：
+     链路条和那句总结先收起来，末尾的徽章留着当落点 */
+  .kz-chain, .kz-guard__note { display: none; }
+}

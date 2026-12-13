@@ -1,0 +1,18 @@
+{
+  "id": "kaizhang-deploy",
+  "name": "Kaizhang deploy steps",
+  "kind": "scroll",
+  "fits": ["section"],
+  "trigger": "scroll",
+  "cost": "low",
+  "webgl": 0,
+  "pages": ["software"],
+  "look": "A section holds on screen while the six deploy steps light up one by one on the left and the site's four status lamps come on at the right; the last lamp is the certificate chain.",
+  "reduced": "Nothing is held: the six steps stand as a list and the site window shows all four lamps on.",
+  "phone": "Nothing is held: the six steps stand as a list and the site window shows all four lamps on.",
+  "maxPerPage": 1,
+  "weight": 1,
+  "needs": { "words": "six steps, a title and one line each", "pictures": "one drawn window" },
+  "avoidWith": ["kaizhang-guardrail"],
+  "states": { "start": { "p": 0.08, "wait": 900 }, "middle": { "p": 0.5, "wait": 900 }, "end": { "p": 0.92, "wait": 900 } }
+}

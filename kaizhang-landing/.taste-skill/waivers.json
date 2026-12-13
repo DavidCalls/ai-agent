@@ -1,0 +1,12 @@
+[
+  {
+    "check": "hero-lines",
+    "target": "section.hero h1",
+    "reason": "中文标题按字算行：heroes.json 的 48 字预算是按拉丁字母计的，中文一行只有约 8 个字，48 个中文字会排成 6 行。页面自己的标题是 24 个字，实际排 3 行，首屏放得下。"
+  },
+  {
+    "check": "hero-maxchars",
+    "target": "section.hero.hero--collage",
+    "reason": "同上，48 字的拉丁预算是套在中文标题上的检查值：检查会把标题撑到 48 个中文字（6 行），而页面自己的标题是 24 个字（3 行），1440 和 390 宽都在首屏内。"
+  }
+]
