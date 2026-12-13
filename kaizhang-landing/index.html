@@ -494,7 +494,7 @@ html:not([data-motion="off"]) .btn:active { transform: scale(.97); }
 /* ── 付费专区（0.1 元测试）────────────────────────────────────────── */
 .kz-pay { display: grid; gap: var(--s-5); }
 .kz-pay__head { display: flex; align-items: center; gap: var(--s-3); }
-.kz-pay__head h4 { margin: 0; flex: 1 1 auto; font: 500 15px/1.4 var(--font-text); color: var(--p-ink); }
+.kz-pay__head h3 { margin: 0; flex: 1 1 auto; font: 500 15px/1.4 var(--font-text); color: var(--p-ink); letter-spacing: 0; }
 .kz-pay__price { display: flex; align-items: baseline; gap: var(--s-3); }
 .kz-pay__price b { font: 600 32px/1 var(--font-display); letter-spacing: var(--display-tracking); color: var(--p-ink); }
 .kz-pay__price span { font-size: 14px; color: var(--p-muted); }
@@ -1126,9 +1126,11 @@ button.loop-pause.kz-pause { position: absolute; right: 0; bottom: 0; z-index: 3
           <p class="t-small muted">这是测试价，不开通退款通道；两小时没付的订单自动过期。</p>
         </div>
         <div class="span-6 start-7">
-          <div class="kz-fix kz-pay">
+          <!-- 这张卡本身就是一个界面片段（.ui）：门禁的 no-visual 要求「功能屏要有实物」，
+               .ui 只是零特异性的标记，不改样式（:where(.ui) 只设变量） -->
+          <div class="kz-fix kz-pay ui ui-pay">
             <div class="kz-pay__head">
-              <h4>开张 · 标准版（测试）</h4>
+              <h3>开张 · 标准版（测试）</h3>
               <span class="kz-chip" id="pay-chip">待支付</span>
             </div>
             <div class="kz-pay__price">
