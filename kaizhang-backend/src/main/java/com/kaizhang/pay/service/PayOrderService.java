@@ -95,7 +95,9 @@ public class PayOrderService {
         }
 
         String expect = XorpaySign.forNotify(aoid, orderId, payPrice, payTime, config.getSecret());
-        if (!XorpaySign.equals(expect, sign)) {
+        // 只修剪「收到的签名」两头的空白（代理/网关偶尔会带一个换行进来）。
+        // 参与计算的值一律用原样——重新格式化会直接改变签名。
+        if (!XorpaySign.equals(expect, sign.trim())) {
             // 验签不过就不能发货。但仍返回 200：签名不对是重投也不会变好的错误，
             // 一直返回 400 只会让对方把我们这里刷满日志。真有问题去查日志。
             log("回调验签失败 order_id=" + orderId + " aoid=" + aoid + " 期望=" + expect + " 收到=" + sign);
