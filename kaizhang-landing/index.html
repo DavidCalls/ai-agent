@@ -50,7 +50,7 @@
 <link rel="stylesheet" href="assets/moments/kaizhang-guardrail/moment.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<script src="assets/backgrounds/backgrounds.js"></script>
+
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/kaizhang-deploy/moment.js">
@@ -427,66 +427,52 @@ html:not([data-motion="off"]) .btn:active { transform: scale(.97); }
    透明度是照着对比度定的：文字底下的色取第 10 百分位仍要守住 4.5:1，
    所以网格最浓处也只有 22%——看得见在动，不吃掉文字的可读性。
    ────────────────────────────────────────────────────────────────────────── */
-.kz-mesh {
-  position: absolute; inset: 0; z-index: 0; overflow: clip; pointer-events: none;
-}
-.kz-mesh::before, .z-mesh::after { content: ""; position: absolute; inset: 0 -30%; will-change: transform; }
-.kz-mesh::before {
-  background:
-    radial-gradient(ellipse 34% 40% at 26% 42%, rgba(0, 113, 227, .26), transparent 70%),
-    radial-gradient(ellipse 26% 30% at 58% 72%, rgba(88, 86, 214, .18), transparent 72%);
-  animation: kz-mesh-a 26s ease-in-out infinite alternate;
-}
-.kz-mesh::after {
-  background:
-    radial-gradient(ellipse 30% 34% at 72% 36%, rgba(124, 58, 237, .15), transparent 72%),
-    radial-gradient(ellipse 22% 24% at 42% 24%, rgba(0, 176, 150, .13), transparent 74%);
-  animation: kz-mesh-b 34s ease-in-out infinite alternate;
-}
-@keyframes kz-mesh-a { from { transform: translate3d(-6%, 0, 0) skewX(-6deg) scaleY(.95); } to { transform: translate3d(7%, 0, 0) skewX(5deg) scaleY(1.04); } }
-@keyframes kz-mesh-b { from { transform: translate3d(7%, 0, 0) skewX(5deg) scaleY(1.03); } to { transform: translate3d(-8%, 0, 0) skewX(-5deg) scaleY(.93); } }
-.kz-mesh.is-held::before, .kz-mesh.is-held::after { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .kz-mesh::before, .kz-mesh::after { animation: none; } }
+/* 网格用 kit 自己的地面类（bg-liquid）：它把网格画在 section 的 ::before/::after 上，
+   所以页面结构还是「一个 .wrap + 背景层」，符合 SR-6 的分层规矩——
+   自己包一个 div 当背景层是不行的：背景层只能是 img/picture/video/canvas。 */
 
-/* 暗色带上的网格：光更淡，色更冷 */
-.kz-mesh--dark::before {
-  background:
-    radial-gradient(ellipse 34% 40% at 26% 42%, rgba(77, 163, 255, .22), transparent 70%),
-    radial-gradient(ellipse 26% 30% at 58% 72%, rgba(139, 92, 246, .18), transparent 72%);
-}
-.kz-mesh--dark::after {
-  background:
-    radial-gradient(ellipse 30% 34% at 72% 36%, rgba(34, 211, 238, .11), transparent 72%),
-    radial-gradient(ellipse 22% 24% at 42% 24%, rgba(120, 90, 255, .13), transparent 74%);
-}
-
-/* 首屏：网格在最底下，文字和卡片都在它上面。
-   次要文字压深一档（跟 kit 的深色带一个办法）：网格最浓处也留得住 4.5:1。 */
+/* 首屏：次要文字压深一档（跟暗色带一个办法），网格最浓处也留得住 4.5:1 */
 .hero--collage {
-  position: relative;
   --muted: color-mix(in oklab, var(--p-ink) 60%, var(--p-muted));
 }
 .hero--collage > .wrap { position: relative; z-index: 1; }
 
-/* 暗色带：网格 + 粒子网络 */
-#console { position: relative; }
+/* 暗色带：bg-liquid 默认吃页面浅色 token，这里换回暗色那套，光也收一半 */
+#console.bg-liquid {
+  position: relative;
+  background-color: var(--p-inv-bg);
+  --bg: var(--p-inv-bg); --surface: var(--p-inv-surface); --ink: var(--p-inv-ink); --muted: var(--p-inv-muted);
+  --accent: var(--p-inv-accent); --accent-ink: var(--p-inv-accent-ink);
+  --action: var(--p-inv-action); --action-ink: var(--p-inv-action-ink);
+  --card: var(--p-inv-surface);
+  --g-k: .5;
+}
 #console > .wrap { position: relative; z-index: 1; }
+
+/* 粒子网络：canvas 是 kit 认的正经背景层（img/picture/video/canvas 四选一），
+   规矩是：绝对定位、铺满屏宽、z-index 0、盖住 section 的九成高度、aria-hidden */
 .kz-field {
-  position: absolute; inset: 34% 0 0 0; z-index: 0;
-  width: 100%; height: 66%; pointer-events: none; opacity: .9;
+  position: absolute; inset: 0; z-index: 0;
+  width: 100%; height: 100%; pointer-events: none; opacity: .85;
 }
 
 /* 收尾段：一层很淡的网格，页面最后再亮一下 */
-.footer--dark { position: relative; }
+.footer--dark {
+  --muted: color-mix(in oklab, var(--p-ink) 60%, var(--p-muted));
+}
 .footer--dark > .wrap { position: relative; z-index: 1; }
-.footer--dark .kz-mesh { z-index: 0; }
-.footer--dark { --muted: color-mix(in oklab, var(--p-ink) 60%, var(--p-muted)); }
+.footer--dark .closing__links { position: relative; }
 
-/* 背景自己在动，所以每一处都要能停（WCAG 2.2.2） */
-/* 暂停键落在容器的右边线上（kit 的放法），不要悬在页边 */
-.kz-mesh-pause { position: absolute; right: max(var(--pad), calc((100% - var(--container)) / 2)); bottom: 14px; z-index: 3; }
-@media (max-width: 639px) { .kz-mesh-pause { bottom: 10px; } }
+/* 背景自己在动，所以每一处都要能停（WCAG 2.2.2）。
+   按钮要落在容器线以内，所以它进 .wrap（首屏）/ .closing__links（收尾段），
+   而且不能是 section 的直接孩子——那会被当成一层背景层。 */
+button.loop-pause.kz-pause { position: absolute; right: 0; bottom: 0; z-index: 3; }
+/* 暗色带这一枚要躲开控制台片段自己的暂停键（它在面板右下角），
+   挪到 section 的下内边距里——那里本来就是空的 */
+#console .kz-pause { bottom: -40px; }
+@media (max-width: 639px) { button.loop-pause.kz-pause { bottom: 0; } }
 </style>
+<script src="assets/backgrounds/backgrounds.js"></script>
 </head>
 <body>
 <!-- type: software · hero collage · nav nav-split · footer footer-dark · close close-type ·
@@ -503,7 +489,7 @@ html:not([data-motion="off"]) .btn:active { transform: scale(.97); }
       <div class="nav__item"><a class="nav__link" href="#api">接入</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="mailto:onboarding@kaizhang.example">申请接入</a>
+      <a class="btn btn--primary" href="mailto:longjianwei613@163.com">申请接入</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="菜单">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -514,18 +500,13 @@ html:not([data-motion="off"]) .btn:active { transform: scale(.97); }
 <main id="top">
 
   <!-- ============ 首屏 ============ -->
-  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
-    <div class="kz-mesh" id="kz-mesh-hero" aria-hidden="true"></div>
-    <button class="loop-pause kz-mesh-pause" type="button" data-mesh-pause="#kz-mesh-hero" aria-label="暂停背景动画">
-      <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="pause"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9"/><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9"/></svg>
-      <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="play" hidden><path d="M5.25 3.7v8.6c0 .62.68 1 1.2.66l6.5-4.3c.47-.31.47-1 0-1.32l-6.5-4.3c-.52-.34-1.2.04-1.2.66Z"/></svg>
-    </button>
+  <section class="hero hero--collage bg-liquid" id="kz-hero" data-no-pause data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <h1 id="hero-h">开张：AI 部署与运维，给写完代码却上不了线的人</h1>
         <p class="hero__lead">域名怎么绑、证书怎么签、端口怎么开、挂了谁来看——你说清楚要做成什么样，剩下的交给我们。从上传到能访问，一共 6 步。</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="mailto:onboarding@kaizhang.example">申请接入</a>
+          <a class="btn btn--primary" href="mailto:longjianwei613@163.com">申请接入</a>
           <a class="btn btn--secondary" href="#deploy">看部署的六步</a>
         </div>
         <dl class="hero-facts">
@@ -573,17 +554,16 @@ html:not([data-motion="off"]) .btn:active { transform: scale(.97); }
           <div class="kz-card__line"><i class="stop">!</i><span>记下来了</span><b>audit_01H9K</b><code>已落链</code></div>
         </div>
       </div>
+      <button class="loop-pause kz-pause" type="button" data-mesh-pause="#kz-hero" aria-label="暂停背景动画">
+          <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="pause"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9"/><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9"/></svg>
+          <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="play" hidden><path d="M5.25 3.7v8.6c0 .62.68 1 1.2.66l6.5-4.3c.47-.31.47-1 0-1.32l-6.5-4.3c-.52-.34-1.2.04-1.2.66Z"/></svg>
+        </button>
     </div></div>
   </section>
 
   <!-- ============ 01 控制台 ============ -->
-  <section class="section ground-inverse" id="console" aria-labelledby="console-h">
-    <div class="kz-mesh kz-mesh--dark" id="kz-mesh-console" aria-hidden="true"></div>
-    <canvas class="kz-field" data-field data-field-mesh="#kz-mesh-console" aria-hidden="true"></canvas>
-    <button class="loop-pause kz-mesh-pause" type="button" data-mesh-pause="#kz-mesh-console" aria-label="暂停背景动画">
-      <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="pause"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9"/><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9"/></svg>
-      <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="play" hidden><path d="M5.25 3.7v8.6c0 .62.68 1 1.2.66l6.5-4.3c.47-.31.47-1 0-1.32l-6.5-4.3c-.52-.34-1.2.04-1.2.66Z"/></svg>
-    </button>
+  <section class="section ground-inverse bg-liquid" id="console" data-no-pause aria-labelledby="console-h">
+    <canvas class="kz-field" data-field data-field-mesh="#console" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="grid grid--top">
         <div class="span-5">
@@ -657,6 +637,10 @@ html:not([data-motion="off"]) .btn:active { transform: scale(.97); }
           </div>
         </div>
       </div>
+      <button class="loop-pause kz-pause" type="button" data-mesh-pause="#console" aria-label="暂停背景动画">
+          <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="pause"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9"/><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9"/></svg>
+          <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="play" hidden><path d="M5.25 3.7v8.6c0 .62.68 1 1.2.66l6.5-4.3c.47-.31.47-1 0-1.32l-6.5-4.3c-.52-.34-1.2.04-1.2.66Z"/></svg>
+        </button>
     </div>
   </section>
 
@@ -1081,19 +1065,14 @@ html:not([data-motion="off"]) .btn:active { transform: scale(.97); }
   </section>
 </main>
 
-<footer class="footer closing footer--dark" id="contact" aria-labelledby="close-h">
-    <div class="kz-mesh" id="kz-mesh-footer" aria-hidden="true"></div>
-    <button class="loop-pause kz-mesh-pause" type="button" data-mesh-pause="#kz-mesh-footer" aria-label="暂停背景动画">
-      <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="pause"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9"/><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9"/></svg>
-      <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="play" hidden><path d="M5.25 3.7v8.6c0 .62.68 1 1.2.66l6.5-4.3c.47-.31.47-1 0-1.32l-6.5-4.3c-.52-.34-1.2.04-1.2.66Z"/></svg>
-    </button>
+<footer class="footer closing footer--dark bg-liquid" id="contact" data-no-pause aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h">让开张 AI 上线你的第一个服务</h2>
         <p>先拿一把测试 Key，把你手上一个服务试一次。不满意随时停。</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="mailto:onboarding@kaizhang.example">申请接入<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl btn--wide" href="mailto:longjianwei613@163.com">申请接入<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -1103,11 +1082,15 @@ html:not([data-motion="off"]) .btn:active { transform: scale(.97); }
         </div>
         <div class="span-2 footer__col"><h3>产品</h3><ul><li><a href="#console">控制台</a></li><li><a href="#deploy">部署剧本</a></li><li><a href="#guardrail">护栏</a></li></ul></div>
         <div class="span-3 footer__col"><h3>接入</h3><ul><li><a href="#api">API 文档</a></li><li><a href="#hosting">告警</a></li><li><a href="#faq">常见问题</a></li></ul></div>
-        <div class="span-3 footer__col"><h3>联系</h3><ul><li><a href="mailto:onboarding@kaizhang.example">申请接入</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>联系</h3><ul><li><a href="mailto:longjianwei613@163.com">申请接入</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 开张 &nbsp; <a href="privacy.html">隐私说明</a> &nbsp; <a href="terms.html">使用条款</a></span>
       </div>
+      <button class="loop-pause kz-pause" type="button" data-mesh-pause="#contact" aria-label="暂停背景动画">
+          <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="pause"><rect x="4.25" y="3.25" width="2.75" height="9.5" rx="0.9"/><rect x="9" y="3.25" width="2.75" height="9.5" rx="0.9"/></svg>
+          <svg viewBox="0 0 16 16" aria-hidden="true" data-icon="play" hidden><path d="M5.25 3.7v8.6c0 .62.68 1 1.2.66l6.5-4.3c.47-.31.47-1 0-1.32l-6.5-4.3c-.52-.34-1.2.04-1.2.66Z"/></svg>
+        </button>
     </div>
   </div>
 </footer>

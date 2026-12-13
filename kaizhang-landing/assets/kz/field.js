@@ -98,7 +98,7 @@ if (canvas) {
     // 「减少动效」在系统里被打开时：停掉动画，只留一帧静态的网
     still.addEventListener?.('change', () => { still.matches ? halt() : run(); });
     // 背景上的暂停键：按住那片背景时，网也跟着停
-    const mesh = document.querySelector(canvas.dataset.fieldMesh || '');
+    const mesh = document.querySelector(canvas.dataset.fieldMesh || '');   // 跟着那一段的暂停键走
     if (mesh && 'MutationObserver' in window) {
       const mo = new MutationObserver(() => mesh.classList.contains('is-held') ? halt() : run());
       mo.observe(mesh, { attributes: true, attributeFilter: ['class'] });
