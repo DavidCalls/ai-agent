@@ -20,7 +20,7 @@
 <small id="platform">macOS 与 Linux · Python 3.9+</small></div>
 <div class="terminal"><div><span>●　●　●</span>　 kaigong / 命令示例</div>
 <pre><em># 01　连接账号</em>
-<i>$</i> kaigong login
+<i>$</i> KAIGONG_API_KEY='kg_…' kaigong login --key
 <i>$</i> kaigong status
 
 <em># 02　检查构建目录</em>
@@ -33,13 +33,16 @@
 
 <section id="install"><b class="label">01　/　QUICKSTART</b><h2>第一次接入</h2>
 <div class="steps">
-<article><h3>下载安装包并校验</h3><p>进入保存安装包的目录，校验后解压。安装器会把开工云注册到 Codex、OpenCode 和 Cursor。只想注册其中一个时，把最后的参数换成 <code>--codex</code>、<code>--opencode</code> 或 <code>--cursor</code>。</p>
+<article><h3>安装</h3><p>整段复制，一次执行完。它会把文件放到你的家目录，并让 Cursor、Codex、OpenCode 里出现 <code>kaigong-cloud</code>。</p>
 <div class="snippet"><pre id="get">正在读取发行版本…</pre><button data-copy="get">复制</button></div>
 <details><summary>版本与完整性校验</summary><p id="checksum">加载中</p><a id="sig">下载签名</a></details></article>
-<article><h3>登录开工云</h3><p>浏览器打开终端返回的链接，输入自己的配对码并登录。也可以在下方创建开工云 API 密钥，运行 <code>kaigong login --key</code> 后粘贴。两种方式任选一种。</p>
+<article><h3>看到开工云</h3><p>关掉 Cursor 再打开。MCP 的 Connected 里要有 <code>kaigong-cloud</code>。没有的话，执行：</p>
+<div class="snippet"><pre id="agents-again">bash ~/kaigong-0.2.1/install.sh --agents</pre><button data-copy="agents-again">复制</button></div></article>
+<article><h3>登录开工云</h3><p>在下方创建密钥，整行复制，把单引号里换成网页上的整段密钥。</p>
 <div class="snippet"><pre id="login-code">export PATH="$HOME/.local/bin:$PATH"
-kaigong login
-kaigong status</pre><button data-copy="login-code">复制</button></div></article>
+KAIGONG_API_KEY='kg_这里粘贴网页上复制的整段密钥' kaigong login --key
+kaigong status</pre><button data-copy="login-code">复制</button></div>
+<p>管理员发放的配对密钥用 <code>kaigong login --secret '配对密钥'</code>。自己在浏览器注册时运行 <code>kaigong login</code>，打开终端给出的地址完成授权后再执行 <code>kaigong status</code>。</p></article>
 <article><h3>选择自己的云服务器</h3><p>首版使用已有的 Linux 云服务器。选择云厂商、地域和实例，域名需已指向目标，公网 TCP 443 需空闲且允许访问。只在自己的终端按提示输入云厂商凭据。</p>
 <div class="snippet"><pre id="register-code">kaigong register shop ./dist --domain shop.example.com --cloud aliyun --region cn-hangzhou --instance i-example
 kaigong inspect shop</pre><button data-copy="register-code">复制</button></div>
@@ -55,7 +58,7 @@ kaigong check shop</pre><button data-copy="deploy-code">复制</button></div>
 <button class="guest" data-open="register">注册并获取密钥</button>
 <div class="signed" hidden>
 <form id="makekey"><label>密钥名称<input id="label" maxlength="40" placeholder="例如：工作电脑" required></label><button>创建密钥</button></form>
-<div id="once" hidden><p>请立即保存。关闭后无法再次查看。</p><div class="snippet"><pre id="key"></pre><button data-copy="key">复制</button></div><button class="light" id="dismiss">已保存，隐藏密钥</button></div><div id="keylist"></div>
+<div id="once" hidden><p>请立即保存下面这一整行。关闭后无法再次查看密钥。</p><div class="snippet"><pre id="key"></pre><button data-copy="key">复制</button></div><button class="light" id="dismiss">已保存，隐藏密钥</button></div><div id="keylist"></div>
 <details><summary>查看 API 调用示例</summary><div class="snippet"><pre id="api-code">curl -fsS https://kaigong.mrtecn.com/v1/me -H "Authorization: Bearer $KAIGONG_API_KEY"</pre><button data-copy="api-code">复制</button></div><p>请通过本机密钥管理工具设置变量。密钥可查账号、创建发布计划和查询任务，不能管理其他密钥或发起支付。</p></details>
 </div></section>
 

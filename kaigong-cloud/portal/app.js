@@ -19,7 +19,9 @@ async function releases(){
   el("platform").textContent="v"+meta.version+" · macOS / Linux · Python 3.9+";
   el("download").href=base;el("download").download=meta.file;el("download").textContent="下载客户端 ↓";
   el("checksum").textContent="SHA-256  "+meta.sha256;el("sig").href=base+".sig";
-  el("get").textContent=["curl -fSLO "+url,"curl -fSLO "+url+".sha256","shasum -a 256 -c "+meta.file+".sha256 &&","mkdir -p kaigong-"+meta.version+" &&","tar -xzf "+meta.file+" -C kaigong-"+meta.version+" &&","bash kaigong-"+meta.version+"/install.sh --agents"].join("\n");
+  const dir="kaigong-"+meta.version;
+  el("get").textContent=["cd ~","curl -fSLO "+url,"curl -fSLO "+url+".sha256","shasum -a 256 -c "+meta.file+".sha256","rm -rf "+dir,"mkdir "+dir,"tar -xzf "+meta.file+" -C "+dir,"bash ~/"+dir+"/install.sh --agents"].join("\n");
+  el("agents-again").textContent="bash ~/"+dir+"/install.sh --agents";
 }
 function modal(next){
   mode=next;el("error").textContent="";
@@ -60,8 +62,9 @@ async function refresh(){
   el("buy").textContent=!user?"登录后开通":user.plan==="Pro"?"续订 30 天":"开通 Pro";
   for(const id of ["keylist","orders","jobs","codes"])el(id).replaceChildren();
   if(!user){hideKey();el("fresh").hidden=true;el("fresh-codes").textContent="";return}
-  el("profile").textContent=user.name+"　·　"+(user.role==="admin"?"管理员　·　":"")+user.plan+(user.plan==="Pro"?"　有效至 "+date(user.until):"　·　未开通 Pro");
-  el("plan").textContent=user.name+"　·　"+user.plan+(user.plan==="Pro"?"　有效至 "+date(user.until):"");
+  const entitled=user.plan==="Pro"?"　有效至 "+date(user.until):"　·　未开通 Pro";
+  el("profile").textContent=user.role==="admin"?user.name+"　·　管理员　·　超级权限":user.name+"　·　"+user.plan+entitled;
+  el("plan").textContent=user.role==="admin"?user.name+"　·　超级权限":user.name+"　·　"+user.plan+entitled;
   if(user.role==="admin"){
     for(const item of user.codes||[])row("codes",item.code+"　·　"+codeState(item),(item.user||"尚未使用")+(item.used?"　"+date(item.used):""));
     if(!(user.codes||[]).length)el("codes").textContent="还没有发放记录";
@@ -85,13 +88,13 @@ el("issue").onsubmit=async e=>{
   e.preventDefault();const b=e.submitter;b.disabled=true;
   try{
     const data=await api("/portal/codes",{count:Number(el("count").value)});
-    el("fresh-codes").textContent=data.codes.map(item=>item.code+"\nkaigong login --secret "+item.secret+"\n"+location.origin+"/activate").join("\n\n");
+    el("fresh-codes").textContent=data.codes.map(item=>item.code+"\nkaigong login --secret '"+item.secret+"'\n"+location.origin+"/activate").join("\n\n");
     el("fresh").hidden=false;await refresh();
   }catch(err){toast(err.message)}finally{b.disabled=false}
 };
 el("makekey").onsubmit=async e=>{
   e.preventDefault();const b=e.submitter;b.disabled=true;
-  try{const data=await api("/portal/keys",{label:el("label").value});el("key").textContent=data.key;el("once").hidden=false;el("label").value="";await refresh()}
+  try{const data=await api("/portal/keys",{label:el("label").value});el("key").textContent="KAIGONG_API_KEY='"+data.key+"' kaigong login --key";el("once").hidden=false;el("label").value="";await refresh()}
   catch(err){toast(err.message)}finally{b.disabled=false}
 };
 action(el("account"),async()=>{if(!user)return modal("login");await api("/portal/logout",{});await refresh()});

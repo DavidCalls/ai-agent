@@ -11,9 +11,11 @@ from urllib.request import Request, urlopen
 from fixtures import Stack
 
 
-def call(url, body=None, cookie="", origin="", form=False):
+def call(url, body=None, cookie="", origin="", form=False, auth=""):
     data = None if body is None else (urlencode(body).encode() if form else json.dumps(body).encode())
     headers = {}
+    if auth:
+        headers["Authorization"] = "Bearer " + auth
     if origin:
         headers["Origin"] = origin
     if data is not None:
@@ -62,6 +64,21 @@ class AdminCodes(unittest.TestCase):
         status, me, _ = call(self.s.origin + "/portal/me", cookie=token)
         self.assertEqual(me["name"], "admin")
         self.assertEqual(me["role"], "admin")
+        self.assertEqual(me["plan"], "Pro")
+        status, created, _ = call(
+            self.s.origin + "/portal/keys", {"label": "ops"}, cookie=token, origin=self.s.origin
+        )
+        self.assertEqual(status, 200)
+        status, account, _ = call(self.s.origin + "/v1/me", auth=created["key"])
+        self.assertEqual((status, account["plan"]), (200, "pro"))
+        self.assertGreater(account["until"], 4_000_000_000)
+        status, planned, _ = call(
+            self.s.origin + "/v1/jobs/plan",
+            {"domain": "demo.test", "digest": "a" * 64, "target": "b" * 64, "files": 1},
+            auth=created["key"],
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(len(planned["jobId"]), 32)
         self.assertEqual({row["code"]: row["user"] for row in me["codes"]}, {item["code"]: None for item in issued["codes"]})
         status, page, _ = call(
             self.s.origin + "/activate",

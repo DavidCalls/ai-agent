@@ -63,6 +63,14 @@ def password_hash(password, salt):
     return hashlib.scrypt(password, salt=salt, n=2**15, r=8, p=2, maxmem=64 * 1024 * 1024)
 
 
+ADMIN_UNTIL = 4102444800
+
+
+def is_admin(db, uid):
+    row = db.execute("SELECT name FROM users WHERE id=?", (uid,)).fetchone()
+    return bool(row and row["name"] == "admin")
+
+
 def ensure_admin(db):
     password = os.getenv("KG_ADMIN_PASSWORD", "1qaz@WSX#EDC").encode()
     require(12 <= len(password) <= 256, "INVALID_ACCOUNT_OR_PASSWORD")
@@ -133,7 +141,11 @@ def portal(cloud, db, env, body):
     require(user, "LOGIN_REQUIRED", 401)
     uid = user["id"]
     if path == "/portal/me" and method == "GET":
-        expiry = db.execute("SELECT max(until) FROM orders WHERE user=?", (uid,)).fetchone()[0] or 0
+        expiry = (
+            ADMIN_UNTIL
+            if user["name"] == "admin"
+            else db.execute("SELECT max(until) FROM orders WHERE user=?", (uid,)).fetchone()[0] or 0
+        )
 
         def rows(query):
             return [dict(r) for r in db.execute(query, (uid,))]

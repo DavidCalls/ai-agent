@@ -16,7 +16,7 @@ from wsgiref.simple_server import WSGIRequestHandler, make_server
 
 from payments import PRICE, ROOT, Error, Payments, now, require
 
-from portal import account, asset, ensure_admin, limit, portal
+from portal import ADMIN_UNTIL, account, asset, ensure_admin, is_admin, limit, portal
 
 DOMAIN = r"(?=.{3,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}"
 HTML = "text/html; charset=utf-8"
@@ -71,6 +71,8 @@ def until(db, uid):
 
 
 def authorize(db, uid):
+    if is_admin(db, uid):
+        return ADMIN_UNTIL
     expiry = until(db, uid)
     require(expiry > now(), "PLAN_REQUIRED", 403)
     return expiry
@@ -137,19 +139,20 @@ def jobs(db, path, method, uid, session, body):
                 "UPDATE jobs SET state='REVIEW' WHERE user=? AND state='RUNNING' AND lease<=?",
                 (uid, now()),
             )
-            require(
-                not db.execute("SELECT 1 FROM jobs WHERE user=? AND state='RUNNING'", (uid,)).fetchone(),
-                "BUSY",
-                409,
-            )
-            sites = {
-                x[0]
-                for x in db.execute(
-                    "SELECT DISTINCT domain FROM jobs WHERE user=? AND lease IS NOT NULL AND created>?",
-                    (uid, now() - 30 * 86400),
+            if not is_admin(db, uid):
+                require(
+                    not db.execute("SELECT 1 FROM jobs WHERE user=? AND state='RUNNING'", (uid,)).fetchone(),
+                    "BUSY",
+                    409,
                 )
-            }
-            require(len(sites) < 10 or row["domain"] in sites, "SITE_LIMIT", 403)
+                sites = {
+                    x[0]
+                    for x in db.execute(
+                        "SELECT DISTINCT domain FROM jobs WHERE user=? AND lease IS NOT NULL AND created>?",
+                        (uid, now() - 30 * 86400),
+                    )
+                }
+                require(len(sites) < 10 or row["domain"] in sites, "SITE_LIMIT", 403)
             instructions = rollout(body["changes"], row["files"])
             lease = min(now() + 900, expiry)
             db.execute("UPDATE jobs SET state='RUNNING',lease=? WHERE id=?", (lease, jid))
@@ -304,7 +307,7 @@ setTimeout(()=>location.reload(),5000);""",
         require(user, "LOGIN_REQUIRED", 401)
         uid = user["id"]
         if path == "/v1/me" and method == "GET":
-            expiry = until(db, uid)
+            expiry = ADMIN_UNTIL if user["name"] == "admin" else until(db, uid)
             return {"name": user["name"], "plan": "pro" if expiry > now() else "free", "until": expiry}
         if path == "/v1/logout" and method == "POST":
             with db:
