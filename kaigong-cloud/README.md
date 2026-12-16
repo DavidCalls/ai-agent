@@ -1,6 +1,6 @@
-# 开工云 · kaigong-cloud 0.1.0
+# 开工云 · kaigong-cloud
 
-本地 MCP 与 CLI 共用账号，商业 API 处理订单、订阅和增量发布顺序。用户在终端确认后，文件从本机直接发往用户已有的 1Panel v2 静态站。首版适用于本机演示和受控联调，尚未上线。
+本地 MCP 与 CLI 共用账号，商业 API 处理订单、订阅和发布任务。用户在终端确认后，客户端把静态网站发到用户自己的阿里云服务器。当前客户端是 0.2.1，使用步骤见 [CLIENT.md](CLIENT.md)。
 
 [客户端指南](CLIENT.md) · [服务端配置](api/env.sample) · [数据库结构](api/schema.sql) · [端到端测试](tests/e2e.py)
 
@@ -23,7 +23,7 @@ python3 tests/demo.py
 | 部分 | 实现 |
 |---|---|
 | 客户端 | client/kaigong.py 提供命令与 MCP STDIO，client/core.py 负责会话、项目白名单和摘要，client/panel.py 负责备份、上传、验收与恢复 |
-| 安装 | install.sh 只安装开工云自己的目录和入口。package.sh 以文件白名单生成 .build/kaigong-cloud-client-0.1.0.tar.gz 和校验和，不打包服务端和个人环境 |
+| 安装 | install.sh 只安装开工云自己的目录和入口，并用 --agents 注册 Codex、OpenCode、Cursor。package.sh 以文件白名单生成客户端压缩包和校验和，不打包服务端和个人环境 |
 | 商业 API | api/server.py 负责配对、会话和发布任务。api/payments.py 负责订单和会员权益。SQLite 存在独立的本地持久卷 |
 | 支付复用 | api/PaymentBridge.java 直接编译引用开张项目的 PaymentGateway、AlipayClient、AlipayGateway 和 XorpayPaymentGateway。构建同时取用开张落地页的二维码库。无需把老支付服务的公网下单接口开放给客户端 |
 | 测试 | tests/e2e.py 通过 HTTP、STDIO 和伪终端验证客户端、Java 支付适配器、交易签名、跨进程持久化和站点写入。外部渠道和 1Panel 由回环服务模拟 |
@@ -36,7 +36,7 @@ API 使用 Python WSGI 与 SQLite，Java 只运行在支付桥接层。每次请
 2. 将 [env.sample](api/env.sample) 的值通过独立的服务环境或密钥管理注入。配置文件不会自动加载。不要把商户密钥提交到仓库、带进客户端、粘贴到对话或写到前端。KG_DB 所在目录应由服务用户独占，数据库备份需包含未写回的 WAL 数据。测试和生产分库、分应用、分域名。
 3. KG_PROVIDER 必须明确指定。直连 alipay 使用现有当面付预创建，配置应用、卖家 ID、应用私钥文件与支付宝公钥文件，样例默认沙箱。使用 xorpay 时配置 AID、Secret 和通知地址。两者通知地址完全等于 KG_ORIGIN 加 /v1/pay/notify。切换渠道前先核清未完成订单，不要改变老开张服务的回调地址。不能仅凭二维码就假定已具备线上订阅收款资格，参阅[支付宝产品区别](https://aipay.alipay.com/article/684)。
 4. `bash api/run.sh` 启动开发服务，监听 127.0.0.1 的 KG_PORT，默认 8840。GET /healthz 返回 ok。对外联调时使用 api/ 目录下的 WSGI 入口 wsgi:application，配置 HTTPS 反向代理并保留 Origin，禁止记录配对码、密码、Authorization、收银链接和回调请求体。不要直接暴露开发服务器。外部收款前要为注册、登录、查单和通知做速率限制、超时保护和审计。
-5. 客户端安装和配置见 [CLIENT.md](CLIENT.md)。商户私钥只留在服务器，1Panel 密钥只在本地执行时输入。正式地址必须使用 HTTPS，只有隔离模拟场景使用 127.0.0.1 的 HTTP。
+5. 客户端安装、登录和发布见 [CLIENT.md](CLIENT.md)，线上使用步骤见 [部署与使用.md](部署与使用.md)。商户私钥只留在服务器。阿里云 AccessKey 只在用户自己的终端输入。正式地址必须使用 HTTPS，只有隔离模拟场景使用 127.0.0.1 的 HTTP。
 
 ## 接口与授权
 
