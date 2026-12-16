@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开工云 · 开发者中心</title>
+<meta name="description" content="使用本地 CLI 或 Codex MCP 将静态网站发布到自己的云服务器。下载、登录、授权和管理订阅。">
+<link rel="stylesheet" href="/app.css">
+<header><nav><a class="brand" href="/"><i aria-hidden="true"></i>开工云</a><a href="#start">快速接入</a><a href="#keys">API 密钥</a><a href="#billing">订阅</a><button id="account" class="light">登录 / 注册</button></nav></header>
+<main>
+<section class="hero" id="start"><div>
+<b class="label">KAIGONG CLOUD　 /　 CLI + MCP</b>
+<h1>把网站发布到<br>自己的云服务器。</h1>
+<p>在终端或 Codex 里检查静态网站，确认域名后再发布。云厂商密钥只在本机使用，项目文件直接传到你的云环境。</p>
+<div class="buttons"><a class="btn" id="download" href="#install">获取客户端 ↓</a><a class="btn light" href="#install">查看接入步骤</a></div>
+<small id="platform">macOS 与 Linux · Python 3.9+</small></div>
+<div class="terminal"><div><span>●　●　●</span>　 kaigong / 命令示例</div>
+<pre><em># 01　连接账号</em>
+<i>$</i> kaigong login
+<i>$</i> kaigong status
+
+<em># 02　检查构建目录</em>
+<i>$</i> kaigong inspect shop
+
+<em># 03　查看发布计划</em>
+<i>$</i> kaigong plan shop
+<span>→ 确认目标后在本机发布</span>
+<i>$</i> <strong></strong></pre></div></section>
+
+<section id="install"><b class="label">01　/　QUICKSTART</b><h2>第一次接入</h2>
+<div class="steps">
+<article><h3>下载安装包并校验</h3><p>进入保存安装包的目录，校验后解压。安装器只注册开工云工具。没有安装 Codex 时，去掉最后的 <code>--codex</code>。</p>
+<div class="snippet"><pre id="get">正在读取发行版本…</pre><button data-copy="get">复制</button></div>
+<details><summary>版本与完整性校验</summary><p id="checksum">加载中</p><a id="sig">下载签名</a></details></article>
+<article><h3>登录开工云</h3><p>浏览器打开终端返回的链接，输入自己的配对码并登录。也可以在下方创建开工云 API 密钥，运行 <code>kaigong login --key</code> 后粘贴。两种方式任选一种。</p>
+<div class="snippet"><pre id="login-code">export PATH="$HOME/.local/bin:$PATH"
+kaigong login
+kaigong status</pre><button data-copy="login-code">复制</button></div></article>
+<article><h3>选择自己的云服务器</h3><p>首版使用已有的 Linux 云服务器。选择云厂商、地域和实例，域名需已指向目标，公网 TCP 443 需空闲且允许访问。只在自己的终端按提示输入云厂商凭据。</p>
+<div class="snippet"><pre id="register-code">kaigong register shop ./dist --domain shop.example.com --cloud aliyun --region cn-hangzhou --instance i-example
+kaigong inspect shop</pre><button data-copy="register-code">复制</button></div>
+<p>使用已启用云助手的阿里云 ECS（Linux x86_64、Docker Compose v2）。首次使用空白专机时在登记命令末尾加 <code>--initialize</code>，确认后自动安装管理组件和 HTTPS 服务。每台主机一个域名，压缩包上限 2 MiB。云助手可能留存公开文件内容。无需开放 SSH。</p></article>
+<article><h3>预览并发布</h3><p>在 Codex 中说「帮我检查开工云项目 shop，生成发布计划」，或运行以下命令。发布需要 Pro。核对真实任务编号，在终端输入完整域名确认。</p>
+<div class="snippet"><pre id="deploy-code">kaigong plan shop
+kaigong apply 任务编号
+kaigong check shop</pre><button data-copy="deploy-code">复制</button></div>
+<p>后续执行 <code>kaigong update --check</code> 检查版本，执行 <code>kaigong update</code> 校验签名并更新。</p></article></div></section>
+
+<section id="keys"><b class="label">02　/　ACCESS</b><h2>开工云 API 密钥</h2>
+<p>用于客户端和 API 授权，有效期 90 天。不要把云厂商密钥填写在这里。</p>
+<button class="guest" data-open="register">注册并获取密钥</button>
+<div class="signed" hidden>
+<form id="makekey"><label>密钥名称<input id="label" maxlength="40" placeholder="例如：工作电脑" required></label><button>创建密钥</button></form>
+<div id="once" hidden><p>请立即保存。关闭后无法再次查看。</p><div class="snippet"><pre id="key"></pre><button data-copy="key">复制</button></div><button class="light" id="dismiss">已保存，隐藏密钥</button></div><div id="keylist"></div>
+<details><summary>查看 API 调用示例</summary><div class="snippet"><pre id="api-code">curl -fsS https://kaigong.mrtecn.com/v1/me -H "Authorization: Bearer $KAIGONG_API_KEY"</pre><button data-copy="api-code">复制</button></div><p>请通过本机密钥管理工具设置变量。密钥可查账号、创建发布计划和查询任务，不能管理其他密钥或发起支付。</p></details>
+</div></section>
+
+<section id="billing"><b class="label">03　/　BILLING</b><h2>订阅与发布记录</h2>
+<div class="price"><div><h3>Pro　¥49 <small>/ 30 天</small></h3><p>免费版可检查项目。Pro 包含自动发布、验收和历史记录，30 天内最多 10 个域名，单任务执行。云资源费用由云厂商另计。</p><small>支付宝扫码付款 · 到期手动续订</small></div><button id="buy">登录后开通</button></div>
+<div class="signed" hidden><p id="plan"></p><h3>最近订单</h3><div id="orders"></div><h3>最近发布</h3><div id="jobs"></div><button class="light" id="refresh">刷新状态</button></div></section>
+<footer><a href="https://deploy.mrtecn.com/">开张官网 ↗</a><a href="https://deploy.mrtecn.com/privacy.html">隐私说明</a><a href="https://deploy.mrtecn.com/terms.html">使用条款</a><span>开工云 · 开发者中心</span></footer>
+</main>
+<dialog id="auth"><form id="signin"><button id="close" type="button" class="light" aria-label="关闭">×</button><h2 id="title">登录开工云</h2><label>用户名<input id="name" autocomplete="username" placeholder="3–40 位字母、数字、点、横线或下划线" minlength="3" maxlength="40" required></label><label>密码<input id="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" placeholder="至少 12 个字符" required></label><p id="error" role="alert"></p><button id="submit">登录</button><button id="switch" type="button" class="light">注册新账号</button></form></dialog>
+<output id="notice" hidden></output>
+<script src="/app.js"></script></html>

@@ -1,0 +1,90 @@
+const el=id=>document.getElementById(id);
+let user=null,mode="login",timer;
+function toast(text){
+  clearTimeout(timer);el("notice").textContent=text;el("notice").hidden=false;
+  timer=setTimeout(()=>el("notice").hidden=true,4200);
+}
+async function api(path,data){
+  const res=await fetch(path,data?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)}:{});
+  const result=await res.json();
+  if (!res.ok) throw Error(({LOGIN_FAILED:"账号或密码不正确",NAME_TAKEN:"用户名已被注册",KEY_LIMIT:"最多同时保留 5 把密钥",RATE_LIMITED:"操作频繁，请稍后再试",INVALID_ACCOUNT_OR_PASSWORD:"请检查用户名格式和密码长度",LOGIN_REQUIRED:"请先登录",PAYMENT_GATEWAY_CREATE:"支付服务暂不可用，请稍后查看原订单"})[result.error]||result.error);
+  return result;
+}
+function action(button,fn){
+  button.onclick=async()=>{button.disabled=true;try{await fn()}catch(e){toast(e.message)}finally{button.disabled=false}};
+}
+async function releases(){
+  const meta=await api("/downloads/latest.json");
+  const base="/downloads/"+meta.file,url=location.origin+base;
+  el("platform").textContent="v"+meta.version+" · macOS / Linux · Python 3.9+";
+  el("download").href=base;el("download").download=meta.file;el("download").textContent="下载客户端 ↓";
+  el("checksum").textContent="SHA-256  "+meta.sha256;el("sig").href=base+".sig";
+  el("get").textContent=["curl -fSLO "+url,"curl -fSLO "+url+".sha256","shasum -a 256 -c "+meta.file+".sha256 &&","mkdir -p kaigong-"+meta.version+" &&","tar -xzf "+meta.file+" -C kaigong-"+meta.version+" &&","bash kaigong-"+meta.version+"/install.sh --codex"].join("\n");
+}
+function modal(next){
+  mode=next;el("error").textContent="";
+  el("title").textContent=mode==="login"?"登录开工云":"注册开工云";
+  el("password").autocomplete=mode==="login"?"current-password":"new-password";
+  el("switch").textContent=mode==="login"?"注册新账号":"已有账号，去登录";
+  el("submit").textContent=mode==="login"?"登录":"注册";
+  if (!el("auth").open) el("auth").showModal();
+}
+el("close").onclick=()=>el("auth").close();
+el("auth").onclose=()=>el("password").value="";
+el("switch").onclick=()=>modal(mode==="login"?"register":"login");
+el("signin").onsubmit=async e=>{
+  e.preventDefault();el("submit").disabled=true;
+  try{
+    await api("/portal/session",{name:el("name").value,password:el("password").value,action:mode});
+    el("auth").close();await refresh();location.hash="#keys";
+  }catch(err){el("error").textContent=err.message}finally{el("submit").disabled=false}
+};
+function row(parent,text,detail,label,fn){
+  const div=document.createElement("div");div.className="row";
+  for(const s of [text,detail]){const span=document.createElement("span");span.textContent=s;div.append(span)}
+  if(label){const b=document.createElement("button");b.textContent=label;b.className="light";action(b,fn);div.append(b)}
+  el(parent).append(div);
+}
+const date=t=>new Date(t*1000).toLocaleDateString("zh-CN");
+async function refresh(){
+  try{user=await api("/portal/me")}catch{user=null}
+  document.querySelectorAll(".guest").forEach(n=>n.hidden=!!user);
+  document.querySelectorAll(".signed").forEach(n=>n.hidden=!user);
+  el("account").textContent=user?"退出登录":"登录 / 注册";
+  el("buy").textContent=!user?"登录后开通":user.plan==="Pro"?"续订 30 天":"开通 Pro";
+  for(const id of ["keylist","orders","jobs"])el(id).replaceChildren();
+  if(!user){hideKey();return}
+  el("plan").textContent=user.name+"　·　"+user.plan+(user.plan==="Pro"?"　有效至 "+date(user.until):"");
+  for(const k of user.keys)row("keylist",k.label+"　kg_"+k.id+"…",date(k.expires)+" 到期","撤销",async()=>{
+    if(confirm("撤销后使用这把密钥的客户端将失去授权。继续吗？")){
+      await api("/portal/revoke",{id:k.id});hideKey();await refresh()
+    }
+  });
+  for(const o of user.orders)row("orders",o.id+" · ¥"+o.price/100,o.paid?"已开通":"未确认",o.paid?null:"查看订单",async()=>{
+    const data=await api("/portal/order",{id:o.id});if(data.checkout)location.assign(data.checkout);else await refresh();
+  });
+  for(const j of user.jobs)row("jobs",j.domain+" · "+date(j.created),j.state);
+  if(!user.keys.length)el("keylist").textContent="还没有密钥。使用浏览器配对时无需创建。";
+  if(!user.orders.length)el("orders").textContent="还没有付款记录";
+  if(!user.jobs.length)el("jobs").textContent="还没有发布记录";
+}
+function hideKey(){el("key").textContent="";el("once").hidden=true}
+el("dismiss").onclick=hideKey;
+el("makekey").onsubmit=async e=>{
+  e.preventDefault();const b=e.submitter;b.disabled=true;
+  try{const data=await api("/portal/keys",{label:el("label").value});el("key").textContent=data.key;el("once").hidden=false;el("label").value="";await refresh()}
+  catch(err){toast(err.message)}finally{b.disabled=false}
+};
+action(el("account"),async()=>{if(!user)return modal("login");await api("/portal/logout",{});await refresh()});
+action(el("refresh"),refresh);
+action(el("buy"),async()=>{
+  if(!user)return modal("login");
+  if(!confirm("创建 49 元的 Pro 待支付订单？需自行使用支付宝扫码，不自动续费。"))return;
+  const order=await api("/portal/checkout",{sku:"pro_30",key:crypto.randomUUID()});
+  if(order.checkout)location.assign(order.checkout);else{toast("请稍后查看原订单");await refresh()}
+});
+document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>modal(b.dataset.open));
+document.querySelectorAll("[data-copy]").forEach(b=>action(b,async()=>{await navigator.clipboard.writeText(el(b.dataset.copy).textContent);toast("已复制")}));
+window.addEventListener("pagehide",hideKey);
+window.addEventListener("pageshow",()=>refresh());
+releases().catch(()=>{el("get").textContent="暂时无法获取安装包，请稍后刷新。";el("download").hidden=true});

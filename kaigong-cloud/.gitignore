@@ -1,0 +1,11 @@
+__pycache__/
+.env*
+*.db*
+*.sqlite*
+*.pem
+*.key
+.build/
+.state/
+.local/
+.runtime/
+.ruff_cache/

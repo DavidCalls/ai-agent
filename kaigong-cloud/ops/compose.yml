@@ -1,0 +1,35 @@
+services:
+  api:
+    container_name: kaigong-cloud-api
+    build: /opt/kaigong-cloud/builds/RELEASE_ID
+    pull_policy: build
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18840:8840"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    volumes:
+      - kg_data:/var/lib/kg
+      - /opt/kaigong-cloud/releases:/releases:ro
+      - /opt/kaigong-cloud/private/payment.json:/run/secrets/payment.json:ro
+    environment:
+      KG_ORIGIN: https://kaigong.mrtecn.com
+      KG_PROVIDER: xorpay
+      XORPAY_NOTIFY_URL: https://kaigong.mrtecn.com/v1/pay/notify
+      KG_PAYMENT_FILE: /run/secrets/payment.json
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8840/healthz',timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "3"
+volumes:
+  kg_data:
+    name: kaigong_cloud_data
