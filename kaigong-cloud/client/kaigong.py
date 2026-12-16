@@ -28,7 +28,7 @@ from upgrade import update
 from getpass import getpass
 from core import request
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 TOOLS = {
     "cloud_status": ("查看账号与权益，完成已授权的设备登录", None),
     "account_login": ("获取浏览器配对地址和本机授权码，不接收密码", None),
@@ -41,8 +41,11 @@ TOOLS = {
 }
 
 
-def login():
-    pair = api("/v1/login", {}, False)
+def login(secret=None):
+    if secret:
+        pair = api("/v1/login/resume", {"secret": secret}, False)
+    else:
+        pair = api("/v1/login", {}, False)
     save("pending.json", pair["secret"])
     return {
         "url": pair["url"],
@@ -247,7 +250,9 @@ def cli():
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("logout", "status", "plans", "buy", "mcp", "doctor"):
         commands.add_parser(name)
-    commands.add_parser("login").add_argument("--key",action="store_true")
+    enter = commands.add_parser("login")
+    enter.add_argument("--key", action="store_true")
+    enter.add_argument("--secret")
     commands.add_parser("update").add_argument("--check",action="store_true")
     commands.add_parser("init").add_argument("url")
     commands.add_parser("order").add_argument("id", nargs="?")
@@ -276,6 +281,9 @@ def cli():
         return {"api": url}
     if cmd=="update":
         return update(VERSION,a.check)
+    if cmd == "login" and a.secret:
+        ensure(re.fullmatch(r"[A-Za-z0-9_-]{20,80}", a.secret), "INVALID_SECRET")
+        return login(a.secret)
     if cmd=="login" and a.key:
         key=os.getenv("KAIGONG_API_KEY") or getpass("开工云 API 密钥 > ")
         ensure(re.fullmatch(r"kg_[0-9a-f]{12}_[a-zA-Z0-9_-]{43}",key),"INVALID_API_KEY")

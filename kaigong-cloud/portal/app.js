@@ -7,7 +7,7 @@ function toast(text){
 async function api(path,data){
   const res=await fetch(path,data?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)}:{});
   const result=await res.json();
-  if (!res.ok) throw Error(({LOGIN_FAILED:"账号或密码不正确",NAME_TAKEN:"用户名已被注册",KEY_LIMIT:"最多同时保留 5 把密钥",RATE_LIMITED:"操作频繁，请稍后再试",INVALID_ACCOUNT_OR_PASSWORD:"请检查用户名格式和密码长度",LOGIN_REQUIRED:"请先登录",PAYMENT_GATEWAY_CREATE:"支付服务暂不可用，请稍后查看原订单"})[result.error]||result.error);
+  if (!res.ok) throw Error(({LOGIN_FAILED:"账号或密码不正确",NAME_TAKEN:"用户名已被注册",ADMIN_RESERVED:"admin 是系统账号，不能注册",KEY_LIMIT:"最多同时保留 5 把密钥",RATE_LIMITED:"操作频繁，请稍后再试",INVALID_ACCOUNT_OR_PASSWORD:"请检查用户名格式和密码长度",LOGIN_REQUIRED:"请先登录",FORBIDDEN:"需要管理员账号",BAD_COUNT:"数量要在 1 到 50 之间",PAYMENT_GATEWAY_CREATE:"支付服务暂不可用，请稍后查看原订单"})[result.error]||result.error);
   return result;
 }
 function action(button,fn){
@@ -19,7 +19,7 @@ async function releases(){
   el("platform").textContent="v"+meta.version+" · macOS / Linux · Python 3.9+";
   el("download").href=base;el("download").download=meta.file;el("download").textContent="下载客户端 ↓";
   el("checksum").textContent="SHA-256  "+meta.sha256;el("sig").href=base+".sig";
-  el("get").textContent=["curl -fSLO "+url,"curl -fSLO "+url+".sha256","shasum -a 256 -c "+meta.file+".sha256 &&","mkdir -p kaigong-"+meta.version+" &&","tar -xzf "+meta.file+" -C kaigong-"+meta.version+" &&","bash kaigong-"+meta.version+"/install.sh --codex"].join("\n");
+  el("get").textContent=["curl -fSLO "+url,"curl -fSLO "+url+".sha256","shasum -a 256 -c "+meta.file+".sha256 &&","mkdir -p kaigong-"+meta.version+" &&","tar -xzf "+meta.file+" -C kaigong-"+meta.version+" &&","bash kaigong-"+meta.version+"/install.sh --agents"].join("\n");
 }
 function modal(next){
   mode=next;el("error").textContent="";
@@ -36,7 +36,7 @@ el("signin").onsubmit=async e=>{
   e.preventDefault();el("submit").disabled=true;
   try{
     await api("/portal/session",{name:el("name").value,password:el("password").value,action:mode});
-    el("auth").close();await refresh();location.hash="#keys";
+    el("auth").close();await refresh();location.hash="#me";
   }catch(err){el("error").textContent=err.message}finally{el("submit").disabled=false}
 };
 function row(parent,text,detail,label,fn){
@@ -45,16 +45,27 @@ function row(parent,text,detail,label,fn){
   if(label){const b=document.createElement("button");b.textContent=label;b.className="light";action(b,fn);div.append(b)}
   el(parent).append(div);
 }
-const date=t=>new Date(t*1000).toLocaleDateString("zh-CN");
+const date=t=>new Date(t*1000).toLocaleString("zh-CN",{hour12:false});
+function codeState(item){
+  if(item.used||item.user)return "已使用";
+  if(item.expires*1000<=Date.now())return "已过期";
+  return "未使用";
+}
 async function refresh(){
   try{user=await api("/portal/me")}catch{user=null}
   document.querySelectorAll(".guest").forEach(n=>n.hidden=!!user);
   document.querySelectorAll(".signed").forEach(n=>n.hidden=!user);
+  el("admin").hidden=!(user&&user.role==="admin");
   el("account").textContent=user?"退出登录":"登录 / 注册";
   el("buy").textContent=!user?"登录后开通":user.plan==="Pro"?"续订 30 天":"开通 Pro";
-  for(const id of ["keylist","orders","jobs"])el(id).replaceChildren();
-  if(!user){hideKey();return}
+  for(const id of ["keylist","orders","jobs","codes"])el(id).replaceChildren();
+  if(!user){hideKey();el("fresh").hidden=true;el("fresh-codes").textContent="";return}
+  el("profile").textContent=user.name+"　·　"+(user.role==="admin"?"管理员　·　":"")+user.plan+(user.plan==="Pro"?"　有效至 "+date(user.until):"　·　未开通 Pro");
   el("plan").textContent=user.name+"　·　"+user.plan+(user.plan==="Pro"?"　有效至 "+date(user.until):"");
+  if(user.role==="admin"){
+    for(const item of user.codes||[])row("codes",item.code+"　·　"+codeState(item),(item.user||"尚未使用")+(item.used?"　"+date(item.used):""));
+    if(!(user.codes||[]).length)el("codes").textContent="还没有发放记录";
+  }
   for(const k of user.keys)row("keylist",k.label+"　kg_"+k.id+"…",date(k.expires)+" 到期","撤销",async()=>{
     if(confirm("撤销后使用这把密钥的客户端将失去授权。继续吗？")){
       await api("/portal/revoke",{id:k.id});hideKey();await refresh()
@@ -70,6 +81,14 @@ async function refresh(){
 }
 function hideKey(){el("key").textContent="";el("once").hidden=true}
 el("dismiss").onclick=hideKey;
+el("issue").onsubmit=async e=>{
+  e.preventDefault();const b=e.submitter;b.disabled=true;
+  try{
+    const data=await api("/portal/codes",{count:Number(el("count").value)});
+    el("fresh-codes").textContent=data.codes.map(item=>item.code+"\nkaigong login --secret "+item.secret+"\n"+location.origin+"/activate").join("\n\n");
+    el("fresh").hidden=false;await refresh();
+  }catch(err){toast(err.message)}finally{b.disabled=false}
+};
 el("makekey").onsubmit=async e=>{
   e.preventDefault();const b=e.submitter;b.disabled=true;
   try{const data=await api("/portal/keys",{label:el("label").value});el("key").textContent=data.key;el("once").hidden=false;el("label").value="";await refresh()}

@@ -1,6 +1,6 @@
 ---
 name: kaigong-cloud
-description: 用户要通过开工云检查已登记的静态网站、购买订阅或生成 1Panel 发布计划时使用。
+description: 用户要通过开工云检查已登记的静态网站、购买订阅或生成发布计划时使用。适用于 Codex、OpenCode 和 Cursor。
 ---
 
 使用 kaigong-cloud MCP。只接受已登记的项目别名，不索取密钥、令牌、密码或任意本地目录。

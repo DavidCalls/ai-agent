@@ -59,6 +59,23 @@ def limit(db, bucket, count, seconds):
     require(n <= count, "RATE_LIMITED", 429)
 
 
+def password_hash(password, salt):
+    return hashlib.scrypt(password, salt=salt, n=2**15, r=8, p=2, maxmem=64 * 1024 * 1024)
+
+
+def ensure_admin(db):
+    password = os.getenv("KG_ADMIN_PASSWORD", "1qaz@WSX#EDC").encode()
+    require(12 <= len(password) <= 256, "INVALID_ACCOUNT_OR_PASSWORD")
+    user = db.execute("SELECT * FROM users WHERE name='admin'").fetchone()
+    salt = user["salt"] if user else secrets.token_bytes(16)
+    hashed = password_hash(password, salt)
+    with db:
+        if not user:
+            db.execute("INSERT INTO users(name,salt,password) VALUES('admin',?,?)", (salt, hashed))
+        elif not hmac.compare_digest(user["password"], hashed):
+            db.execute("UPDATE users SET salt=?,password=? WHERE name='admin'", (salt, hashed))
+
+
 def account(db, body):
     name = body["name"].lower().strip()
     password = body["password"].encode()
@@ -66,10 +83,11 @@ def account(db, body):
         re.fullmatch(r"[a-z0-9_.-]{3,40}", name) and 12 <= len(password) <= 256,
         "INVALID_ACCOUNT_OR_PASSWORD",
     )
+    require(not (body["action"] == "register" and name == "admin"), "ADMIN_RESERVED", 403)
     limit(db, "auth/" + name, 12, 300)
     user = db.execute("SELECT * FROM users WHERE name=?", (name,)).fetchone()
     salt = user["salt"] if user else secrets.token_bytes(16)
-    hashed = hashlib.scrypt(password, salt=salt, n=2**15, r=8, p=2, maxmem=64 * 1024 * 1024)
+    hashed = password_hash(password, salt)
     if body["action"] == "register":
         require(not user, "NAME_TAKEN", 409)
         with db:
@@ -120,8 +138,9 @@ def portal(cloud, db, env, body):
         def rows(query):
             return [dict(r) for r in db.execute(query, (uid,))]
 
-        return {
+        result = {
             "name": user["name"],
+            "role": "admin" if user["name"] == "admin" else "user",
             "plan": "Pro" if expiry > now() else "Free",
             "until": expiry,
             "keys": rows(
@@ -134,7 +153,36 @@ def portal(cloud, db, env, body):
                 "SELECT id,domain,state,created FROM jobs WHERE user=? ORDER BY created DESC LIMIT 8"
             ),
         }
+        if user["name"] == "admin":
+            result["codes"] = [
+                dict(row)
+                for row in db.execute(
+                    """SELECT d.code,d.created,d.expires,d.used,u.name AS user
+                    FROM devices d LEFT JOIN users u ON u.id=d.user
+                    WHERE d.issuer=? ORDER BY d.created DESC LIMIT 200""",
+                    (uid,),
+                )
+            ]
+        return result
     require(method == "POST", "METHOD", 405)
+    if path == "/portal/codes":
+        require(user["name"] == "admin", "FORBIDDEN", 403)
+        count = body["count"]
+        require(type(count) == int and 1 <= count <= 50, "BAD_COUNT")
+        created = now()
+        expires = created + 30 * 86400
+        issued = []
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            for _ in range(count):
+                secret, code = secrets.token_urlsafe(32), secrets.token_hex(5).upper()
+                db.execute(
+                    """INSERT INTO devices(secret_hash,code,expires,user,created,used,issuer)
+                    VALUES(?,?,?,NULL,?,NULL,?)""",
+                    (digest(secret), code, expires, created, uid),
+                )
+                issued.append({"code": code, "secret": secret, "created": created, "expires": expires})
+        return {"codes": issued}
     if path == "/portal/logout":
         with db:
             db.execute("DELETE FROM portal_sessions WHERE hash=?", (session,))

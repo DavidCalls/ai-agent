@@ -16,7 +16,7 @@ from wsgiref.simple_server import WSGIRequestHandler, make_server
 
 from payments import PRICE, ROOT, Error, Payments, now, require
 
-from portal import account, asset, limit, portal
+from portal import account, asset, ensure_admin, limit, portal
 
 DOMAIN = r"(?=.{3,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}"
 HTML = "text/html; charset=utf-8"
@@ -49,6 +49,8 @@ cursor:pointer}}button+button{{background:transparent;color:#125743}}svg{{width:
 
 
 def login(db, body):
+    if body.get("action") == "register" and body.get("name", "").lower().strip() == "admin":
+        require(False, "ADMIN_RESERVED", 403)
     code = body["code"].strip().upper()
 
     def valid():
@@ -61,7 +63,7 @@ def login(db, body):
     with db:
         db.execute("BEGIN IMMEDIATE")
         require(valid(), "CODE_INVALID_OR_USED")
-        db.execute("UPDATE devices SET user=? WHERE code=?", (uid, code))
+        db.execute("UPDATE devices SET user=?,used=? WHERE code=? AND user IS NULL", (uid, now(), code))
 
 
 def until(db, uid):
@@ -174,7 +176,13 @@ class Cloud:
         self.file = Path(os.getenv("KG_DB", ROOT / ".state/cloud.db"))
         self.file.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         with closing(sqlite3.connect(self.file)) as db:
+            db.row_factory = sqlite3.Row
             db.executescript((ROOT / "api/schema.sql").read_text())
+            present = {row[1] for row in db.execute("PRAGMA table_info(devices)")}
+            for name, kind in (("created", "INTEGER"), ("used", "INTEGER"), ("issuer", "INTEGER")):
+                if name not in present:
+                    db.execute(f"ALTER TABLE devices ADD COLUMN {name} {kind}")
+            ensure_admin(db)
 
     def route(self, db, env):
         method, path = env["REQUEST_METHOD"], env["PATH_INFO"]
@@ -196,7 +204,7 @@ class Cloud:
         if method == "GET" and path == "/activate":
             return page(
                 "授权本机登录",
-                """<p>只输入你刚在本机获得的配对码。切勿授权他人发来的代码。</p>
+                """<p>输入管理员发放的配对码，或你刚在本机客户端看到的配对码。用户名 admin 不能注册。</p>
 <form method="post"><label>配对码<input name="code" maxlength="10" required></label>
 <label>用户名<input name="name" minlength="3" maxlength="40" autocomplete="username" required></label>
 <label>密码<input name="password" type="password" minlength="12" maxlength="128" autocomplete="current-password" required></label>
@@ -237,9 +245,21 @@ setTimeout(()=>location.reload(),5000);""",
         if method == "POST" and path == "/v1/login":
             secret, code = secrets.token_urlsafe(32), secrets.token_hex(5).upper()
             with db:
-                db.execute("DELETE FROM devices WHERE expires<=?", (now(),))
-                db.execute("INSERT INTO devices VALUES(?,?,?,NULL)", (digest(secret), code, now() + 600))
+                db.execute("DELETE FROM devices WHERE expires<=? AND issuer IS NULL", (now(),))
+                db.execute(
+                    """INSERT INTO devices(secret_hash,code,expires,user,created,used,issuer)
+                    VALUES(?,?,?,NULL,?,NULL,NULL)""",
+                    (digest(secret), code, now() + 600, now()),
+                )
             return {"url": self.origin + "/activate", "secret": secret, "code": code}
+        if method == "POST" and path == "/v1/login/resume":
+            key = digest(body["secret"])
+            pair = db.execute(
+                "SELECT * FROM devices WHERE secret_hash=? AND expires>? AND user IS NULL",
+                (key, now()),
+            ).fetchone()
+            require(pair, "LOGIN_EXPIRED", 401)
+            return {"url": self.origin + "/activate", "secret": body["secret"], "code": pair["code"]}
         if method == "POST" and path == "/v1/login/poll":
             key = digest(body["secret"])
             with db:

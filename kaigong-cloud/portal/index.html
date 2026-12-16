@@ -4,12 +4,18 @@
 <title>开工云 · 开发者中心</title>
 <meta name="description" content="使用本地 CLI 或 Codex MCP 将静态网站发布到自己的云服务器。下载、登录、授权和管理订阅。">
 <link rel="stylesheet" href="/app.css">
-<header><nav><a class="brand" href="/"><i aria-hidden="true"></i>开工云</a><a href="#start">快速接入</a><a href="#keys">API 密钥</a><a href="#billing">订阅</a><button id="account" class="light">登录 / 注册</button></nav></header>
+<header><nav><a class="brand" href="/"><i aria-hidden="true"></i>开工云</a><a href="#start">快速接入</a><a class="signed" href="#me" hidden>账号</a><a href="#keys">API 密钥</a><a href="#billing">订阅</a><button id="account" class="light">登录 / 注册</button></nav></header>
 <main>
+<section id="me" class="signed" hidden><b class="label">ACCOUNT</b><h2>我的账号</h2><p id="profile"></p></section>
+<section id="admin" hidden><b class="label">ADMIN　/　PAIRING</b><h2>发放配对码</h2>
+<p>一次最多 50 个，30 天内有效。密钥只在生成时显示一次。把命令交给对方，对方在浏览器里用这个配对码注册或登录。</p>
+<form id="issue"><label>数量<input id="count" type="number" min="1" max="50" value="10" required></label><button>生成配对码</button></form>
+<div id="fresh" hidden><p>请立即保存。刷新后只能看到使用情况，不能再查看密钥。</p><div class="snippet"><pre id="fresh-codes"></pre><button data-copy="fresh-codes">复制</button></div></div>
+<h3>发放记录</h3><div id="codes"></div></section>
 <section class="hero" id="start"><div>
 <b class="label">KAIGONG CLOUD　 /　 CLI + MCP</b>
 <h1>把网站发布到<br>自己的云服务器。</h1>
-<p>在终端或 Codex 里检查静态网站，确认域名后再发布。云厂商密钥只在本机使用，项目文件直接传到你的云环境。</p>
+<p>在 Codex、OpenCode 或 Cursor 里检查静态网站，确认域名后再发布。云厂商密钥只在本机使用，项目文件直接传到你的云环境。</p>
 <div class="buttons"><a class="btn" id="download" href="#install">获取客户端 ↓</a><a class="btn light" href="#install">查看接入步骤</a></div>
 <small id="platform">macOS 与 Linux · Python 3.9+</small></div>
 <div class="terminal"><div><span>●　●　●</span>　 kaigong / 命令示例</div>
@@ -27,7 +33,7 @@
 
 <section id="install"><b class="label">01　/　QUICKSTART</b><h2>第一次接入</h2>
 <div class="steps">
-<article><h3>下载安装包并校验</h3><p>进入保存安装包的目录，校验后解压。安装器只注册开工云工具。没有安装 Codex 时，去掉最后的 <code>--codex</code>。</p>
+<article><h3>下载安装包并校验</h3><p>进入保存安装包的目录，校验后解压。安装器会把开工云注册到 Codex、OpenCode 和 Cursor。只想注册其中一个时，把最后的参数换成 <code>--codex</code>、<code>--opencode</code> 或 <code>--cursor</code>。</p>
 <div class="snippet"><pre id="get">正在读取发行版本…</pre><button data-copy="get">复制</button></div>
 <details><summary>版本与完整性校验</summary><p id="checksum">加载中</p><a id="sig">下载签名</a></details></article>
 <article><h3>登录开工云</h3><p>浏览器打开终端返回的链接，输入自己的配对码并登录。也可以在下方创建开工云 API 密钥，运行 <code>kaigong login --key</code> 后粘贴。两种方式任选一种。</p>
