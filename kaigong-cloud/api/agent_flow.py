@@ -6,10 +6,11 @@ import re
 import secrets
 
 from agent_model import select
-from hosting_skill import action, classify
-from panel_dns import address, challenge, cleanup_address, cleanup_dns
+from hosting_skill import classify
+from panel_dns import address, cleanup_address, cleanup_dns
+from panel_ops import cleanup as panel_cleanup
+from panel_ops import create_site, inventory, issue_cert, obtain_cert, prepare
 from panel_publish import upload
-from panel_skill import Panel
 from payments import Error, now, require
 
 TARGET = {
@@ -22,13 +23,21 @@ FACTS = {
     "core",
     "agent",
     "docker",
-    "python",
-    "ingress",
     "runtime",
     "nodes",
+    "http_port",
+    "https_port",
+    "runtime_id",
+    "group_id",
+    "acme_account",
+    "node_ids",
 }
+FLAGS = {"installed", "core", "agent", "docker", "runtime"}
+IDS = {"runtime_id", "group_id", "acme_account"}
+SITE_PATH = r"/opt/1panel/[a-z0-9-]+/sites/{domain}"
 DOMAIN = r"(?=.{3,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}"
-PHASES = ("probe", "panel_upload", "panel_verify")
+PHASES = ("probe", "prepare", "create_site", "upload", "issue_cert", "obtain_cert", "verify", "cleanup")
+NAMESERVERS = ("223.5.5.5", "223.6.6.6")
 
 
 def fields(job):
@@ -39,6 +48,10 @@ def fields(job):
         "instance": job["instance"],
         "revision": job["revision"],
     }
+
+
+def positive(value):
+    return type(value) is int and value > 0
 
 
 def start(db, uid, session, user_name, body):
@@ -74,10 +87,7 @@ def start(db, uid, session, user_name, body):
     registered = {
         row[0] for row in db.execute("SELECT DISTINCT domain FROM jobs WHERE user=?", (uid,))
     }
-    require(
-        domain == test_domain or domain in registered,
-        "DOMAIN_NOT_REGISTERED",
-    )
+    require(domain == test_domain or domain in registered, "DOMAIN_NOT_REGISTERED")
     jid = secrets.token_hex(16)
     job = {
         "id": jid,
@@ -89,53 +99,108 @@ def start(db, uid, session, user_name, body):
         "revision": 0,
         "test": bool(test_domain),
     }
-    # The first step is fixed: the model only decides once the node facts exist.
-    try:
-        runtime_port = Panel().runtime()[1]
-    except Error:
-        runtime_port = 0
     with db:
         db.execute(
             """INSERT INTO agent_runs VALUES(?,?,?,?,?,?,?)""",
-            (jid, uid, session, now() + 600, 0, "probe", json.dumps(job)),
+            (jid, uid, session, now() + 1800, 0, "probe", json.dumps(job)),
         )
-    return {**fields(job), "action": action("probe", job, runtime_port)}
+    return {**fields(job), "action": {"kind": "remote", "script": inventory(job), "timeout": 180}}
 
 
-def cleanup(job):
-    """Remove everything this run created on the node, in the panel and in DNS."""
-    problems = []
-    try:
-        cleanup_dns(job)
-    except Error as err:
-        problems.append(err.code)
-    try:
-        Panel().remove_site(job)
-    except Error as err:
-        problems.append(err.code)
-    try:
-        if job.get("cert_id"):
-            Panel().remove_certificate(job["cert_id"])
-    except Error as err:
-        problems.append(err.code)
-    try:
-        cleanup_address(job)
-    except Error as err:
-        problems.append(err.code)
-    return problems
-
-
-def failed(facts, ok_key):
-    """A runner may explain why it could not finish its step."""
-    require(
-        facts == {ok_key: True}
-        or (
-            facts.get("failed") is True
-            and set(facts) <= {"failed", "reason"}
-            and isinstance(facts.get("reason", ""), str)
-        ),
-        "INVALID_RESULT",
-    )
+def advance(phase, job, facts):
+    """Move the run one step. The client reports what the machine returned."""
+    if phase == "probe":
+        require(set(facts) == FACTS, "INVALID_RESULT")
+        require(
+            all(type(facts[k]) is int and facts[k] in (0, 1) for k in FLAGS)
+            and type(facts["nodes"]) is int
+            and -1 <= facts["nodes"] <= 10000
+            and all(
+                type(facts[k]) is int and 0 <= facts[k] <= 65535
+                for k in ("http_port", "https_port")
+            )
+            and all(type(facts[k]) is int and facts[k] >= 0 for k in IDS)
+            and type(facts["node_ids"]) is list
+            and len(facts["node_ids"]) <= 20
+            and all(isinstance(item, str) and len(item) <= 64 for item in facts["node_ids"]),
+            "INVALID_RESULT",
+        )
+        evidence = {
+            **facts,
+            "topology": classify(facts),
+            "nodes": {
+                "registered": facts["nodes"],
+                "selectable": (
+                    [{"id": "local", "type": "bound_ecs", "status": "ready"}]
+                    if facts["runtime"]
+                    else []
+                )
+                + [{"id": item, "type": "remote", "status": "unknown"} for item in facts["node_ids"]],
+            },
+        }
+        job["evidence"] = evidence
+        options = ["stop"]
+        if facts["agent"] and facts["docker"] and facts["runtime"]:
+            options.insert(0, "publish_panel")
+        picked = select(job["provider"], job["intent"], [evidence], options, False)
+        return "prepare" if picked == "publish_panel" else "stop"
+    if phase == "prepare":
+        require(facts.get("prepared") is True, "INVALID_RESULT")
+        require(
+            positive(facts.get("runtime_id"))
+            and positive(facts.get("group_id"))
+            and positive(facts.get("acme_account"))
+            and positive(facts.get("http_port"))
+            and positive(facts.get("https_port")),
+            "INVALID_RESULT",
+        )
+        for key in ("runtime_id", "group_id", "acme_account", "http_port", "https_port"):
+            job[key] = facts[key]
+        if job["test"]:
+            job["address_id"], job["address_owned"] = address(
+                job, os.environ["KG_AGENT_PUBLIC_IP"]
+            )
+        return "create_site"
+    if phase == "create_site":
+        require(facts.get("code") == 200, "INVALID_RESULT")
+        site = facts.get("site") or {}
+        require(positive(site.get("id")), "INVALID_RESULT")
+        path = site.get("path") or ""
+        require(
+            re.fullmatch(SITE_PATH.format(domain=re.escape(job["domain"])), path),
+            "INVALID_SITE_PATH",
+        )
+        job["site_id"] = site["id"]
+        job["site_path"] = path + "/index"
+        return "upload"
+    if phase == "upload":
+        require(facts == {"uploaded": True}, "INVALID_RESULT")
+        return "issue_cert"
+    if phase == "issue_cert":
+        require(facts.get("code") == 200, "INVALID_RESULT")
+        cert = facts.get("cert") or {}
+        row = facts.get("challenge") or {}
+        require(positive(cert.get("id")), "INVALID_RESULT")
+        require(
+            row.get("name") == "_acme-challenge." + job["domain"]
+            and row.get("domain") == job["domain"]
+            and re.fullmatch(r"[A-Za-z0-9_-]{43}", row.get("value") or ""),
+            "INVALID_DNS_CHALLENGE",
+        )
+        job["cert_id"] = cert["id"]
+        job["challenge_id"] = write_challenge(job, row)
+        return "obtain_cert"
+    if phase == "obtain_cert":
+        require(facts.get("status") == "ready" and facts.get("enabled") is True, "INVALID_RESULT")
+        return "verify"
+    if phase == "verify":
+        require(facts == {"verified": True}, "INVALID_RESULT")
+        job["public_verified"] = True
+        return "cleanup"
+    if phase == "cleanup":
+        require(facts.get("removed") is True, "INVALID_RESULT")
+        return "cleanup_done"
+    raise Error("JOB_ALREADY_FINISHED", 409)
 
 
 def report(db, uid, session, jid, body):
@@ -150,70 +215,13 @@ def report(db, uid, session, jid, body):
     require(phase in PHASES, "JOB_ALREADY_FINISHED", 409)
     job = json.loads(row["context"])
     facts = body["result"]
+    job["last"] = facts
     require(type(facts) is dict, "INVALID_RESULT")
-    next_phase = "stop"
-    if phase == "probe":
-        require(set(facts) == FACTS, "INVALID_RESULT")
-        require(
-            all(type(facts[k]) is int and facts[k] in (0, 1) for k in FACTS - {"nodes"})
-            and type(facts["nodes"]) is int
-            and -1 <= facts["nodes"] <= 10000,
-            "INVALID_RESULT",
-        )
-        options = ["stop"]
-        evidence = {**facts, "topology": classify(facts)}
-        panel = None
-        try:
-            panel = Panel()
-            evidence["panel"] = panel.inventory()
-            _, _, https_port = panel.runtime()
-            ready = facts["agent"] and facts["docker"] and facts["runtime"]
-            free = not facts["ingress"] or https_port == 443
-            if ready and free:
-                options.insert(0, "publish_panel")
-        except Error as err:
-            job["panel_error"] = err.code
-        job["evidence"] = evidence
-        next_phase = select(job["provider"], job["intent"], [evidence], options, False)
-        if next_phase == "publish_panel":
-            site, root, https_port = panel.create(job)
-            job["site_id"] = site["id"]
-            job["site_path"] = root
-            job["https_port"] = https_port
-            try:
-                job["address_id"], job["address_owned"] = address(
-                    job, os.environ["KG_AGENT_PUBLIC_IP"]
-                )
-            except Error:
-                cleanup(job)
-                raise
-            next_phase = "panel_upload"
-    elif phase == "panel_upload":
-        failed(facts, "uploaded")
-        if facts.get("uploaded"):
-            panel = Panel()
-            try:
-                cert, account = panel.certificate(job, job["site_id"])
-                job["cert_id"] = cert["id"]
-                job["challenge_id"] = challenge(panel, job, cert, account)
-                panel.obtain(cert["id"])
-                panel.enable_tls(job["site_id"], cert["id"], job["https_port"])
-                next_phase = "panel_verify"
-            except Error as err:
-                job["failure"] = err.code
-                next_phase = "failed"
-        else:
-            job["failure"] = facts.get("reason")
-            next_phase = "failed"
-    elif phase == "panel_verify":
-        failed(facts, "verified")
-        job["public_verified"] = bool(facts.get("verified"))
-        job["failure"] = facts.get("reason")
-        next_phase = (
-            "published"
-            if job["public_verified"] and not job["test"]
-            else ("verified" if job["public_verified"] else "failed")
-        )
+    try:
+        next_phase = advance(phase, job, facts)
+    except Error as err:
+        job["failure"] = err.code
+        next_phase = "cleanup" if job.get("site_id") or job.get("cert_id") else "stop"
     job["revision"] += 1
     with db:
         update = db.execute(
@@ -221,16 +229,40 @@ def report(db, uid, session, jid, body):
             (job["revision"], next_phase, json.dumps(job), jid, row["revision"]),
         )
         require(update.rowcount == 1, "STALE_ACTION", 409)
-    if next_phase == "panel_upload":
-        return {**fields(job), "action": {"kind": "remote", "script": upload(job), "artifact": True}}
-    if next_phase == "panel_verify":
+    if next_phase == "prepare":
+        return {**fields(job), "action": {"kind": "remote", "script": prepare(job), "timeout": 900}}
+    if next_phase == "create_site":
+        script = create_site(
+            job, job["http_port"], job["runtime_id"], job["group_id"], job["test"]
+        )
+        return {**fields(job), "action": {"kind": "remote", "script": script, "timeout": 300}}
+    if next_phase == "upload":
         return {
             **fields(job),
-            "action": {"kind": "verify_https", "domain": job["domain"]},
+            "action": {"kind": "remote", "script": upload(job), "artifact": True, "timeout": 300},
         }
-    if next_phase in ("verified", "failed"):
-        problems = cleanup(job)
-        if next_phase == "verified" and not problems:
+    if next_phase == "issue_cert":
+        script = issue_cert(job, job["site_id"], job["acme_account"], NAMESERVERS)
+        return {**fields(job), "action": {"kind": "remote", "script": script, "timeout": 300}}
+    if next_phase == "obtain_cert":
+        script = obtain_cert(job, job["cert_id"], job["site_id"], job["https_port"])
+        return {**fields(job), "action": {"kind": "remote", "script": script, "timeout": 600}}
+    if next_phase == "verify":
+        return {**fields(job), "action": {"kind": "verify_https", "domain": job["domain"]}}
+    if next_phase == "cleanup":
+        script = panel_cleanup(job, job.get("site_id"), job.get("cert_id"))
+        return {**fields(job), "action": {"kind": "remote", "script": script, "timeout": 300}}
+    if next_phase == "cleanup_done":
+        problems = []
+        try:
+            cleanup_dns(job)
+        except Error as err:
+            problems.append(err.code)
+        try:
+            cleanup_address(job)
+        except Error as err:
+            problems.append(err.code)
+        if job.get("public_verified") and not problems:
             return {
                 "job": jid,
                 "state": "PUBLIC_VERIFIED",
@@ -244,15 +276,29 @@ def report(db, uid, session, jid, body):
             "problems": problems,
             "failure": job.get("failure"),
         }
-    if next_phase == "published":
-        return {
-            "job": jid,
-            "state": "PUBLISHED",
-            "url": "https://" + job["domain"],
-            "message": "站点已发布并启用 HTTPS。",
-        }
     return {
         "job": jid,
         "state": "STOPPED",
         "message": "部署验收未完成，请核对目标环境。",
+        "failure": job.get("failure"),
     }
+
+
+def write_challenge(job, challenge_row):
+    """Publish the panel's DNS challenge. The credential never reaches the node."""
+    from panel_dns import alidns, relative, zone
+
+    name = challenge_row["name"]
+    rr = name[: -len("." + zone())]
+    require(rr == "_acme-challenge." + relative(job["domain"]), "INVALID_DNS_CHALLENGE")
+    added = alidns(
+        "AddDomainRecord",
+        DomainName=zone(),
+        RR=rr,
+        Type="TXT",
+        Value=challenge_row["value"],
+        TTL="600",
+    )
+    record_id = str(added.get("RecordId") or "")
+    require(record_id.isdigit(), "INVALID_DNS_RECORD_ID", 502)
+    return record_id

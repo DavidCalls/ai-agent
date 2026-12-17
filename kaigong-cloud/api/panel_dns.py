@@ -14,8 +14,6 @@ from urllib.request import Request, build_opener
 from agent_model import NoRedirect
 from payments import Error, require
 
-TOKEN = r"[A-Za-z0-9_-]{43}"
-
 
 def alidns(action, **fields):
     key = os.environ.get("KG_DNS_ALI_KEY")
@@ -64,31 +62,6 @@ def relative(domain):
 def records(rr, kind):
     rows = alidns("DescribeSubDomainRecords", SubDomain=rr + "." + zone(), Type=kind)
     return (rows.get("DomainRecords") or {}).get("Record") or []
-
-
-def challenge(panel, job, cert, account):
-    """Publish the panel's manual DNS challenge, then let the panel issue the certificate."""
-    rows = panel.challenge(cert["id"], account)
-    entry = rows[0]
-    require(not entry.get("err"), "INVALID_DNS_CHALLENGE", 502)
-    token = entry.get("value", "")
-    require(re.fullmatch(TOKEN, token), "INVALID_DNS_CHALLENGE", 502)
-    name = entry.get("resolve", "").rstrip(".")
-    require(name == "_acme-challenge." + job["domain"], "INVALID_DNS_CHALLENGE", 502)
-    require(entry.get("domain", "").rstrip(".") == job["domain"], "INVALID_DNS_CHALLENGE", 502)
-    rr = "_acme-challenge." + relative(job["domain"])
-    require(not records(rr, "TXT"), "CERTIFICATE_DNS_RECORD_EXISTS", 409)
-    added = alidns(
-        "AddDomainRecord",
-        DomainName=zone(),
-        RR=rr,
-        Type="TXT",
-        Value=token,
-        TTL="600",
-    )
-    record_id = str(added.get("RecordId") or "")
-    require(record_id.isdigit(), "INVALID_DNS_RECORD_ID", 502)
-    return record_id
 
 
 def address(job, ip):

@@ -7,6 +7,7 @@ import re
 import socket
 import ssl
 import subprocess
+import sys
 import time
 
 from cloud import ECS, archive, b64
@@ -161,7 +162,8 @@ def run(args):
         return job
     jid = job["job"]
     ensure(re.fullmatch(r"[a-f0-9]{32}", jid), "INVALID_JOB")
-    for revision in range(4):
+    artifacts = 0
+    for revision in range(16):
         ensure(
             (
                 job["job"],
@@ -175,38 +177,35 @@ def run(args):
         )
         command = job["action"]
         if command["kind"] == "verify_https":
-            ensure(
-                revision == 2 and command["domain"] == domain,
-                "INVALID_HTTPS_PROBE",
-            )
+            ensure(command["domain"] == domain, "INVALID_HTTPS_PROBE")
             result = verify_public(domain, files, cloud.public_ip())
         else:
-            ensure(
-                command["kind"] == "remote"
-                and bool(command.get("artifact")) == (revision == 1),
-                "ACTION_TYPE_REJECTED",
-            )
+            ensure(command["kind"] == "remote", "ACTION_TYPE_REJECTED")
+            artifact = bool(command.get("artifact"))
+            ensure(not artifact or artifacts == 0, "ACTION_TYPE_REJECTED")
             script = command["script"]
-            if command.get("artifact"):
+            if artifact:
                 ensure(script.count("@@ARTIFACT@@") == 1, "INVALID_ARTIFACT_SLOT")
                 ensure(
                     script.startswith("domain=" + domain + "\n"),
                     "DOMAIN_SCOPE_MISMATCH",
                 )
                 script = script.replace("@@ARTIFACT@@", b64(payload))
+                artifacts += 1
             try:
-                if command.get("artifact"):
+                if artifact:
                     cloud.p["domain"] = domain
                     cloud.locate()
                 if provider == "aliyun":
                     output = cloud.execute(
-                        script, timeout=int(command.get("timeout", 90))
+                        script, timeout=int(command.get("timeout", 180))
                     )
                 else:
                     output = cloud.execute(script)
                 result = json.loads(output.splitlines()[-1])
             except (Fault, ValueError, KeyError, IndexError) as err:
                 result = {"failed": True, "reason": str(err)[:64]}
+                print("kaigong action failed:", result, file=sys.stderr)
         job = api(endpoint + "/" + jid, {"revision": revision, "result": result}, timeout=420)
         if "action" not in job:
             return job

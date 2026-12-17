@@ -29,7 +29,7 @@ from agent_runner import run as run_agent
 from getpass import getpass
 from core import request
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 TOOLS = {
     "deploy_app": ("在已绑定的目标机器发布应用并完成 HTTPS 验收，验收后清理临时资源", None),
     "cloud_status": ("查看账号与权益，完成已授权的设备登录", None),

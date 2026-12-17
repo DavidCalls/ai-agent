@@ -20,8 +20,6 @@ def main():
             KG_AGENT_PREVIEW_TARGET=f"aliyun/{region}/{instance}",
             KG_AGENT_PUBLIC_DOMAIN=public_domain,
             KG_AGENT_PUBLIC_IP=os.environ.get("KG_AGENT_PUBLIC_IP", ""),
-            KG_PANEL_URL=os.environ.get("KG_PANEL_URL", ""),
-            KG_PANEL_KEY=os.environ.get("KG_PANEL_KEY", ""),
             KG_DNS_ALI_KEY=os.environ.get("KG_DNS_ALI_KEY", ""),
             KG_DNS_ALI_SECRET=os.environ.get("KG_DNS_ALI_SECRET", ""),
             KG_DNS_ALI_ZONE=os.environ.get("KG_DNS_ALI_ZONE", ""),
@@ -60,7 +58,8 @@ def main():
         print(json.dumps(result, ensure_ascii=False), flush=True)
         with sqlite3.connect(test.tmp / "orders.db") as db:
             for phase, context in db.execute("SELECT phase,context FROM agent_runs"):
-                print(phase, json.loads(context).get("evidence"), flush=True)
+                job = json.loads(context)
+                print(phase, job.get("evidence"), flush=True)
         assert result.get("state") == "PUBLIC_VERIFIED", result
     finally:
         test.doCleanups()
