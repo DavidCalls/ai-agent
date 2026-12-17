@@ -6,11 +6,6 @@
 <link rel="stylesheet" href="/app.css">
 <header><nav><a class="brand" href="/"><i aria-hidden="true"></i>开工云</a><a href="#start">快速接入</a><a href="/ecosystem">生态</a><a href="#keys">API 密钥</a><a href="#billing">订阅</a><button type="button" class="who signed" id="who" hidden><span class="avatar" id="nav-avatar"></span><span id="nav-name">账号</span></button><button id="account">登录 / 注册</button></nav></header>
 <main>
-<section id="admin" hidden><b class="label">ADMIN　/　PAIRING</b><h2>发放配对码</h2>
-<p>一次最多 50 个，30 天内有效。密钥只在生成时显示一次。把命令交给对方，对方在浏览器里用这个配对码注册或登录。</p>
-<form id="issue"><label>数量<input id="count" type="number" min="1" max="50" value="10" required></label><button>生成配对码</button></form>
-<div id="fresh" hidden><p>请立即保存。刷新后只能看到使用情况，不能再查看密钥。</p><div class="snippet"><pre id="fresh-codes"></pre><button data-copy="fresh-codes">复制</button></div></div>
-<h3>发放记录</h3><div id="codes"></div></section>
 <section class="hero" id="start"><div>
 <div class="eyebrow"><b class="label">KAIGONG CLOUD　/　CLI + MCP</b></div>
 <h1>把网站发布到<br>自己的云服务器。</h1>
@@ -64,6 +59,11 @@ kaigong check shop</pre><button data-copy="deploy-code">复制</button></div>
 <section id="billing"><b class="label">03　/　BILLING</b><h2>订阅与发布记录</h2>
 <div class="price"><div><h3>Pro　¥49 <small>/ 30 天</small></h3><p>免费版可检查项目。Pro 包含自动发布、验收和历史记录，30 天内最多 10 个域名，单任务执行。云资源费用由云厂商另计。</p><small>支付宝扫码付款 · 到期手动续订</small></div><button id="buy">登录后开通</button></div>
 <div class="signed" hidden><p id="plan"></p><h3>最近订单</h3><div id="orders"></div><h3>最近发布</h3><div id="jobs"></div><button class="light" id="refresh">刷新状态</button></div></section>
+<section id="admin" hidden><b class="label">ADMIN　/　PAIRING</b><h2>发放配对码</h2>
+<p>一次最多 50 个，30 天内有效。密钥只在生成时显示一次。把命令交给对方，对方在浏览器里用这个配对码注册或登录。</p>
+<form id="issue"><label>数量<input id="count" type="number" min="1" max="50" value="10" required></label><button>生成配对码</button></form>
+<div id="fresh" hidden><p>请立即保存。刷新后只能看到使用情况，不能再查看密钥。</p><div class="snippet"><pre id="fresh-codes"></pre><button data-copy="fresh-codes">复制</button></div></div>
+<h3>发放记录</h3><div id="codes"></div></section>
 <footer><a href="https://deploy.mrtecn.com/">开张官网 ↗</a><a href="/ecosystem">生态</a><a href="https://deploy.mrtecn.com/privacy.html">隐私说明</a><a href="https://deploy.mrtecn.com/terms.html">使用条款</a><span>开工云 · 开发者中心</span></footer>
 </main>
 <dialog id="profile-dialog"><form id="profile-form"><button id="profile-close" type="button" class="x light" aria-label="关闭">×</button><h2>资料</h2>

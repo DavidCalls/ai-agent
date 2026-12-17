@@ -146,7 +146,7 @@ summary{cursor:pointer;font-size:14px;color:var(--accent)}
 .price p{margin:4px 0}
 #issue{display:flex;align-items:end;gap:16px;max-width:420px}
 #issue label{flex:1}
-#admin{padding-top:28px;padding-bottom:8px}
+#admin{padding-top:8px}
 #makekey{align-items:end;max-width:580px}
 #makekey label{flex:1}
 #profile,#profile-meta{margin:8px 0 0;font-size:13px;color:var(--ink-3);max-width:none}
@@ -288,42 +288,4 @@ footer span{margin-left:auto}
 @media(prefers-contrast:more){
  .eco-card,.post,.composer,.price,.shelf a{border-color:rgba(29,29,31,.45);box-shadow:none}
  .tag{border:1px solid rgba(29,29,31,.35)}
-}
-@media(prefers-color-scheme:dark){
- :root{
-  --ink:#f5f5f7;--ink-2:#d1d1d6;--ink-3:#aeaeb2;--ink-4:#8e8e93;
-  --surface:#3a3e46;--surface-2:#343841;--surface-3:#454a54;
-  --line:rgba(255,255,255,.16);--line-2:rgba(255,255,255,.1);
-  --accent:#4da3ff;--accent-2:#7ab8ff;--accent-3:rgba(77,163,255,.16);
-  --header:rgba(46,50,58,.86);
-  --shadow-1:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
-  --shadow-2:0 8px 28px rgba(0,0,0,.45);
-  --shadow-3:0 28px 60px -24px rgba(0,0,0,.7);
-  color-scheme:dark;
- }
- body{background:
-  radial-gradient(900px 520px at 8% -8%,rgba(77,163,255,.16),transparent 58%),
-  radial-gradient(720px 480px at 96% 0%,rgba(88,86,214,.12),transparent 60%),
-  #2e3238}
- header{background:var(--header)}
- header.scrolled{background:rgba(46,50,58,.94);border-bottom-color:var(--line)}
- .brand i{background:linear-gradient(160deg,#7ab8ff,#0071e3)}
- button:not(.light):not(.x),a.btn:not(.light){color:#06213f;background:linear-gradient(180deg,#8ec4ff,#3d94f0);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -10px rgba(0,0,0,.45)}
- button:not(.light):not(.x):hover,a.btn:not(.light):hover{background:linear-gradient(180deg,#b5d8ff,#5aa6f5)}
- .light{background:var(--surface-2);color:var(--ink);border-color:var(--line)}
- .light:hover{background:var(--surface-3);color:var(--ink)}
- code{background:rgba(255,255,255,.1)}
- .snippet button{background:var(--surface);color:var(--accent)}
- .terminal{background:#3a3e46;border-color:var(--line)}
- .shot{background:var(--surface-2);border-color:var(--line)}
- .shot:hover{background:var(--accent-3)}
- .avatar{background:linear-gradient(160deg,#7ab8ff,#0071e3);color:#06213f}
- .tag.issue{background:rgba(255,69,58,.16);color:#ff8a84}
- .tag.idea{background:rgba(77,163,255,.16);color:#7ab8ff}
- .tag.experience{background:rgba(255,255,255,.08);color:#c7c7cc}
- .tag.done{background:rgba(48,209,88,.16);color:#6ee78a}
- .reply input{background:var(--surface-3)}
- dialog{background:var(--surface);color:var(--ink)}
- #notice{background:rgba(245,245,247,.94);color:#1d1d1f}
- .lightbox button{background:rgba(29,29,32,.92);color:var(--ink)}
 }
