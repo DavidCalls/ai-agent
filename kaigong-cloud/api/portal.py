@@ -8,12 +8,15 @@ import secrets
 from http.cookies import SimpleCookie
 from pathlib import Path
 
+import community
 from payments import ROOT, Error, now, require
 
 PUBLIC = {
     "/": ("index.html", "text/html; charset=utf-8"),
-    "/app.css": ("app.css", "text/css"),
-    "/app.js": ("app.js", "application/javascript"),
+    "/ecosystem": ("ecosystem.html", "text/html; charset=utf-8"),
+    "/app.css": ("app.css", "text/css; charset=utf-8"),
+    "/app.js": ("app.js", "application/javascript; charset=utf-8"),
+    "/eco.js": ("eco.js", "application/javascript; charset=utf-8"),
 }
 DOWNLOADS = Path(os.getenv("KG_DOWNLOADS", ROOT / ".build/release"))
 COOKIE = "__Host-kg"
@@ -38,7 +41,7 @@ def asset(path, env):
         )
         file = DOWNLOADS / name
         require(file.is_file() and not file.is_symlink(), "RELEASE_NOT_FOUND", 404)
-        mime = "application/json" if name == "latest.json" else "application/octet-stream"
+        mime = "application/json; charset=utf-8" if name == "latest.json" else "application/octet-stream"
         if name.endswith(".tar.gz"):
             env["kg.headers"] = [("Content-Disposition", 'attachment; filename="' + name + '"')]
         return mime, file.read_bytes()
@@ -69,6 +72,54 @@ ADMIN_UNTIL = 4102444800
 def is_admin(db, uid):
     row = db.execute("SELECT name FROM users WHERE id=?", (uid,)).fetchone()
     return bool(row and row["name"] == "admin")
+
+
+def migrate(db):
+    """Add columns that older databases created before the current schema."""
+    present = {row[1] for row in db.execute("PRAGMA table_info(devices)")}
+    for name, kind in (("created", "INTEGER"), ("used", "INTEGER"), ("issuer", "INTEGER")):
+        if name not in present:
+            db.execute(f"ALTER TABLE devices ADD COLUMN {name} {kind}")
+    users = {row[1] for row in db.execute("PRAGMA table_info(users)")}
+    for name, kind in (("nickname", "TEXT"), ("avatar", "TEXT")):
+        if name not in users:
+            db.execute(f"ALTER TABLE users ADD COLUMN {name} {kind}")
+
+
+AVATAR_URL = re.compile(r"https://img\.mrtecn\.com/kaigong/[0-9]{8}/[0-9a-f]{16}\.(?:jpg|png)")
+
+
+def clean_nickname(value):
+    text = re.sub(r"[\u200b-\u200d\ufeff]", "", str(value or "")).strip()
+    if not text:
+        return None
+    require(len(text) <= 24, "NICKNAME_INVALID")
+    require(not re.search(r"[\x00-\x1f\x7f<>]", text), "NICKNAME_INVALID")
+    require(any(ch.isalnum() for ch in text), "NICKNAME_INVALID")
+    require(text.casefold() != "admin", "NICKNAME_INVALID")
+    return text
+
+
+def save_profile(db, uid, body):
+    """Update only the fields that were sent. Login name stays put."""
+    sets, values = [], []
+    if "nickname" in body:
+        sets.append("nickname=?")
+        values.append(clean_nickname(body.get("nickname")))
+    if "avatar" in body:
+        avatar = body.get("avatar")
+        if avatar in ("", None):
+            avatar = None
+        else:
+            require(isinstance(avatar, str) and AVATAR_URL.fullmatch(avatar), "IMAGE_HOST_NOT_ALLOWED")
+        sets.append("avatar=?")
+        values.append(avatar)
+    require(sets, "BAD_BODY")
+    limit(db, "profile/" + str(uid), 40, 3600)
+    values.append(uid)
+    with db:
+        db.execute("UPDATE users SET " + ",".join(sets) + " WHERE id=?", values)
+    return {"ok": True}
 
 
 def ensure_admin(db):
@@ -138,8 +189,31 @@ def portal(cloud, db, env, body):
                        WHERE p.hash=? AND p.expires>?""",
         (session, now()),
     ).fetchone()
+    if path == "/portal/community" and method == "GET":
+        posts = community.post_rows(db, user["id"] if user else 0)
+        for post in posts:
+            post["kind_label"] = community.KINDS.get(post["kind"], post["kind"])
+            post["status_label"] = community.STATUS.get(post["status"], post["status"])
+        return {"posts": posts}
+    comment_post = re.fullmatch(r"/portal/community/([a-f0-9]{16})/comments", path)
+    if comment_post and method == "GET":
+        return {"comments": community.comment_rows(db, comment_post.group(1))}
     require(user, "LOGIN_REQUIRED", 401)
     uid = user["id"]
+    if path == "/portal/community/post" and method == "POST":
+        return community.create_post(db, uid, body)
+    if path == "/portal/community/comment" and method == "POST":
+        return community.create_comment(db, uid, body["post"], body)
+    status_post = re.fullmatch(r"/portal/community/([a-f0-9]{16})/status", path)
+    if status_post and method == "POST":
+        return community.set_status(db, uid, status_post.group(1), body.get("status"))
+    remove_post = re.fullmatch(r"/portal/community/([a-f0-9]{16})/remove", path)
+    if remove_post and method == "POST":
+        return community.remove_post(db, uid, remove_post.group(1))
+    if path in ("/portal/community/upload", "/portal/profile/upload") and method == "POST":
+        return {"url": community.store_image(body.get("image"))}
+    if path == "/portal/profile" and method == "POST":
+        return save_profile(db, uid, body)
     if path == "/portal/me" and method == "GET":
         expiry = (
             ADMIN_UNTIL
@@ -150,8 +224,12 @@ def portal(cloud, db, env, body):
         def rows(query):
             return [dict(r) for r in db.execute(query, (uid,))]
 
+        nickname = (user["nickname"] or "").strip()
         result = {
             "name": user["name"],
+            "nickname": nickname,
+            "avatar": user["avatar"] or "",
+            "display": nickname or user["name"],
             "role": "admin" if user["name"] == "admin" else "user",
             "plan": "Pro" if expiry > now() else "Free",
             "until": expiry,

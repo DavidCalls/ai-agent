@@ -16,11 +16,13 @@ services:
       - kg_data:/var/lib/kg
       - /opt/kaigong-cloud/releases:/releases:ro
       - /opt/kaigong-cloud/private/payment.json:/run/secrets/payment.json:ro
+      - /opt/kaigong-cloud/private/qiniu.json:/run/secrets/qiniu.json:ro
     environment:
       KG_ORIGIN: https://kaigong.mrtecn.com
       KG_PROVIDER: xorpay
       XORPAY_NOTIFY_URL: https://kaigong.mrtecn.com/v1/pay/notify
       KG_PAYMENT_FILE: /run/secrets/payment.json
+      KG_QINIU_FILE: /run/secrets/qiniu.json
     healthcheck:
       test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8840/healthz',timeout=3)"]
       interval: 30s

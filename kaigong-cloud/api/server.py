@@ -18,7 +18,7 @@ from payments import PRICE, ROOT, Error, Payments, now, require
 
 from agent_flow import report as agent_report, start as agent_start
 
-from portal import ADMIN_UNTIL, account, asset, ensure_admin, is_admin, limit, portal
+from portal import ADMIN_UNTIL, account, asset, ensure_admin, is_admin, limit, migrate, portal
 
 DOMAIN = r"(?=.{3,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}"
 HTML = "text/html; charset=utf-8"
@@ -183,19 +183,18 @@ class Cloud:
         with closing(sqlite3.connect(self.file)) as db:
             db.row_factory = sqlite3.Row
             db.executescript((ROOT / "api/schema.sql").read_text())
-            present = {row[1] for row in db.execute("PRAGMA table_info(devices)")}
-            for name, kind in (("created", "INTEGER"), ("used", "INTEGER"), ("issuer", "INTEGER")):
-                if name not in present:
-                    db.execute(f"ALTER TABLE devices ADD COLUMN {name} {kind}")
+            migrate(db)
             ensure_admin(db)
 
     def route(self, db, env):
         method, path = env["REQUEST_METHOD"], env["PATH_INFO"]
         length = int(env.get("CONTENT_LENGTH") or 0)
-        require(0 <= length <= 65536, "BODY_TOO_LARGE", 413)
+        # Screenshots arrive as a data URL, so that one route carries more than a form.
+        ceiling = 5_600_000 if path in ("/portal/community/upload", "/portal/profile/upload") else 65536
+        require(0 <= length <= ceiling, "BODY_TOO_LARGE", 413)
         if method == "HEAD":
             method = "GET"
-        if method == "GET" and (path in ("/", "/app.css", "/app.js") or path.startswith("/downloads/")):
+        if method == "GET" and (path in ("/", "/ecosystem", "/app.css", "/app.js", "/eco.js") or path.startswith("/downloads/")):
             return asset(path, env)
         if path in ("/v1/login", "/activate", "/portal/session") and method == "POST":
             limit(db, "device/" + str(env.get("REMOTE_ADDR")), 100, 60)
@@ -344,7 +343,7 @@ setTimeout(()=>location.reload(),5000);""",
         except Exception as exc:  # noqa: BLE001 - protocol boundary must not disclose internals
             print("API error:", type(exc).__name__, file=sys.stderr)
             status, result = 503, {"error": "TEMPORARILY_UNAVAILABLE"}
-        mime, value = result if isinstance(result, tuple) else ("application/json", json.dumps(result))
+        mime, value = result if isinstance(result, tuple) else ("application/json; charset=utf-8", json.dumps(result))
         raw = value if isinstance(value, bytes) else value.encode()
         respond(
             f"{status} {HTTPStatus(status).phrase}",
@@ -358,7 +357,7 @@ setTimeout(()=>location.reload(),5000);""",
                 ("X-Content-Type-Options", "nosniff"),
                 (
                     "Content-Security-Policy",
-                    "default-src 'none'; connect-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'",
+                    "default-src 'none'; connect-src 'self'; img-src 'self' data: https://img.mrtecn.com; script-src 'self'; style-src 'self' 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'",
                 ),
             ],
         )

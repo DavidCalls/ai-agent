@@ -50,6 +50,34 @@ async function provision(){
     console.log('Payment config installed in private directory');
   }finally{fs.unlinkSync(f);fs.rmdirSync(tmp)}
 }
+
+async function qiniu(){
+  // The image space credentials stay on the operator machine and are mounted as a secret.
+  const env={};
+  for(const file of [path.join(os.homedir(),'.openclaw/.env'),path.join(os.homedir(),'.openclaw/secrets.env')]){
+    if(!fs.existsSync(file))continue;
+    for(const line of fs.readFileSync(file,'utf8').split('\n')){
+      const m=line.match(/^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/);
+      if(m)env[m[1]]=m[2].trim().replace(/^["']|["']$/g,'');
+    }
+  }
+  const cred={};
+  for(const k of ['QINIU_ACCESS_KEY','QINIU_SECRET_KEY','QINIU_BUCKET','QINIU_CDN_DOMAIN','QINIU_UPLOAD_URL']){
+    const val=env[k];
+    if(!val||val.length<3)throw Error('Missing '+k);
+    cred[k]=val;
+  }
+  const name=root+'/private/qiniu.json';
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'kgq-'));
+  const f=path.join(tmp,'qiniu.json');
+  try{
+    fs.writeFileSync(f,JSON.stringify(cred),{mode:0o600});
+    const res=await lib.uploadFile(c,f,root+'/private');
+    if(res.code!==200)throw Error('Cannot upload image space configuration');
+    await post('/files/mode',{path:name,mode:292});
+    console.log('Image space configuration installed in private directory');
+  }finally{fs.unlinkSync(f);fs.rmdirSync(tmp)}
+}
 async function release(){
   const d='.build/release',meta=JSON.parse(fs.readFileSync(d+'/latest.json'));
   if(!/^kaigong-cloud-client-\d+\.\d+\.\d+\.tar\.gz$/.test(meta.file))throw Error('bad name');
@@ -95,6 +123,6 @@ async function landing(){
  await upload(backup,root+'/backups');
  await upload(file,dir,true);
 }
-const actions={provision,release,deploy,status,landing};
+const actions={provision,release,deploy,status,landing,qiniu};
 if(!Object.hasOwn(actions,action))throw Error('Unknown operation');
 await actions[action]();

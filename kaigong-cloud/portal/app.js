@@ -1,5 +1,5 @@
 const el=id=>document.getElementById(id);
-let user=null,mode="login",timer;
+let user=null,mode="login",timer,pendingAvatar=null;
 function toast(text){
   clearTimeout(timer);el("notice").textContent=text;el("notice").hidden=false;
   timer=setTimeout(()=>el("notice").hidden=true,4200);
@@ -7,7 +7,7 @@ function toast(text){
 async function api(path,data){
   const res=await fetch(path,data?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)}:{});
   const result=await res.json();
-  if (!res.ok) throw Error(({LOGIN_FAILED:"账号或密码不正确",NAME_TAKEN:"用户名已被注册",ADMIN_RESERVED:"admin 是系统账号，不能注册",KEY_LIMIT:"最多同时保留 5 把密钥",RATE_LIMITED:"操作频繁，请稍后再试",INVALID_ACCOUNT_OR_PASSWORD:"请检查用户名格式和密码长度",LOGIN_REQUIRED:"请先登录",FORBIDDEN:"需要管理员账号",BAD_COUNT:"数量要在 1 到 50 之间",PAYMENT_GATEWAY_CREATE:"支付服务暂不可用，请稍后查看原订单"})[result.error]||result.error);
+  if (!res.ok) throw Error(({LOGIN_FAILED:"账号或密码不正确",NAME_TAKEN:"用户名已被注册",ADMIN_RESERVED:"admin 是系统账号，不能注册",KEY_LIMIT:"最多同时保留 5 把密钥",RATE_LIMITED:"操作频繁，请稍后再试",INVALID_ACCOUNT_OR_PASSWORD:"请检查用户名格式和密码长度",LOGIN_REQUIRED:"请先登录",FORBIDDEN:"需要管理员账号",BAD_COUNT:"数量要在 1 到 50 之间",NICKNAME_INVALID:"昵称用 1–24 个字，至少包含一个字母或数字",IMAGE_TOO_LARGE:"图片太大，请裁剪后再传",IMAGE_TYPE_NOT_ALLOWED:"只支持 PNG 或 JPEG",IMAGE_BROKEN:"图片读取失败，重新选一张",IMAGE_HOST_NOT_ALLOWED:"图片地址不在允许的范围内",IMAGE_UPLOAD_FAILED:"图片上传失败，请重试",IMAGE_SERVICE_NOT_CONFIGURED:"图片服务暂不可用",PAYMENT_GATEWAY_CREATE:"支付服务暂不可用，请稍后查看原订单"})[result.error]||result.error);
   return result;
 }
 function action(button,fn){
@@ -16,7 +16,7 @@ function action(button,fn){
 async function releases(){
   const meta=await api("/downloads/latest.json");
   const base="/downloads/"+meta.file,url=location.origin+base;
-  el("platform").textContent="v"+meta.version+" · macOS / Linux · Python 3.9+";
+  el("platform").textContent="v"+meta.version+" · macOS / Linux / Windows · Python 3.9+";
   el("download").href=base;el("download").download=meta.file;el("download").textContent="下载客户端 ↓";
   el("checksum").textContent="SHA-256  "+meta.sha256;el("sig").href=base+".sig";
   const dir="kaigong-"+meta.version;
@@ -29,7 +29,7 @@ function modal(next){
   el("password").autocomplete=mode==="login"?"current-password":"new-password";
   el("switch").textContent=mode==="login"?"注册新账号":"已有账号，去登录";
   el("submit").textContent=mode==="login"?"登录":"注册";
-  if (!el("auth").open) el("auth").showModal();
+  if(!el("auth").open) el("auth").showModal();
 }
 el("close").onclick=()=>el("auth").close();
 el("auth").onclose=()=>el("password").value="";
@@ -48,6 +48,47 @@ function row(parent,text,detail,label,fn){
   el(parent).append(div);
 }
 const date=t=>new Date(t*1000).toLocaleString("zh-CN",{hour12:false});
+const initial=name=>(name||"?").trim().charAt(0).toUpperCase();
+function paintAvatar(node, person){
+  if(!node||!person)return;
+  const label=person.display||person.nickname||person.name||"?";
+  node.replaceChildren();
+  const url=person.avatar||"";
+  if(!url){node.textContent=initial(label);return}
+  const img=document.createElement("img");
+  img.alt="";img.src=url;
+  img.onerror=()=>{node.textContent=initial(label)};
+  node.append(img);
+}
+function shrink(file,max){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=()=>reject(Error("读取图片失败"));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>reject(Error("图片无法解析"));
+      img.onload=()=>{
+        const limit=max||512,scale=Math.min(1,limit/Math.max(img.width,img.height));
+        const canvas=document.createElement("canvas");
+        canvas.width=Math.max(1,Math.round(img.width*scale));
+        canvas.height=Math.max(1,Math.round(img.height*scale));
+        canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL("image/jpeg",.86));
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+async function chosenAvatar(){
+  if(pendingAvatar==null)return user.avatar||"";
+  if(String(pendingAvatar).startsWith("data:")){
+    const data=await api("/portal/profile/upload",{image:pendingAvatar});
+    if(!data.url)throw Error("图片上传失败，请重试");
+    pendingAvatar=data.url;
+  }
+  return pendingAvatar;
+}
 function codeState(item){
   if(item.used||item.user)return "已使用";
   if(item.expires*1000<=Date.now())return "已过期";
@@ -58,13 +99,19 @@ async function refresh(){
   document.querySelectorAll(".guest").forEach(n=>n.hidden=!!user);
   document.querySelectorAll(".signed").forEach(n=>n.hidden=!user);
   el("admin").hidden=!(user&&user.role==="admin");
-  el("account").textContent=user?"退出登录":"登录 / 注册";
+  el("account").textContent=user?"退出":"登录 / 注册";
   el("buy").textContent=!user?"登录后开通":user.plan==="Pro"?"续订 30 天":"开通 Pro";
   for(const id of ["keylist","orders","jobs","codes"])el(id).replaceChildren();
-  if(!user){hideKey();el("fresh").hidden=true;el("fresh-codes").textContent="";return}
+  if(!user){hideKey();el("fresh").hidden=true;el("fresh-codes").textContent="";pendingAvatar=null;return}
+  const shown=user.display||user.name;
+  paintAvatar(el("nav-avatar"),user);
+  el("nav-name").textContent=shown;
+  el("who").setAttribute("aria-label",shown);
+  if(document.activeElement!==el("nickname"))el("nickname").value=user.nickname||"";
+  if(pendingAvatar==null)paintAvatar(el("avatar-preview"),user);
   const entitled=user.plan==="Pro"?"　有效至 "+date(user.until):"　·　未开通 Pro";
-  el("profile").textContent=user.role==="admin"?user.name+"　·　管理员　·　超级权限":user.name+"　·　"+user.plan+entitled;
-  el("plan").textContent=user.role==="admin"?user.name+"　·　超级权限":user.name+"　·　"+user.plan+entitled;
+  el("profile").textContent=user.role==="admin"?"登录名 "+user.name+"　·　管理员":"登录名 "+user.name+"　·　"+user.plan+entitled;
+  el("plan").textContent=shown+(user.role==="admin"?"　·　超级权限":"　·　"+user.plan+entitled);
   if(user.role==="admin"){
     for(const item of user.codes||[])row("codes",item.code+"　·　"+codeState(item),(item.user||"尚未使用")+(item.used?"　"+date(item.used):""));
     if(!(user.codes||[]).length)el("codes").textContent="还没有发放记录";
@@ -94,9 +141,35 @@ el("issue").onsubmit=async e=>{
 };
 el("makekey").onsubmit=async e=>{
   e.preventDefault();const b=e.submitter;b.disabled=true;
-  try{const data=await api("/portal/keys",{label:el("label").value});el("key").textContent="KAIGONG_API_KEY='"+data.key+"' kaigong login --key";el("once").hidden=false;el("label").value="";await refresh()}
+  try{
+    const data=await api("/portal/keys",{label:el("label").value});el("key").textContent="KAIGONG_API_KEY='"+data.key+"' kaigong login --key";el("once").hidden=false;el("label").value="";await refresh()}
   catch(err){toast(err.message)}finally{b.disabled=false}
 };
+document.querySelector(".avatar-edit").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el("avatar-file").click()}};
+el("avatar-file").onchange=async e=>{
+  const file=e.target.files&&e.target.files[0];
+  e.target.value="";
+  if(!file)return;
+  if(!/^image\/(png|jpeg)$/.test(file.type)){toast("只支持 PNG 或 JPEG");return}
+  if(file.size>12*1024*1024){toast("图片太大，请先裁剪");return}
+  try{
+    pendingAvatar=await shrink(file,512);
+    const img=document.createElement("img");img.alt="";img.src=pendingAvatar;
+    el("avatar-preview").replaceChildren(img);
+  }catch(err){toast(err.message)}
+};
+el("profile-form").onsubmit=async e=>{
+  e.preventDefault();const b=e.submitter;b.disabled=true;
+  try{
+    const avatar=await chosenAvatar();
+    await api("/portal/profile",{nickname:el("nickname").value,avatar});
+    pendingAvatar=null;await refresh();toast("资料已保存");
+  }catch(err){toast(err.message)}finally{b.disabled=false}
+};
+action(el("avatar-clear"),async()=>{
+  await api("/portal/profile",{avatar:""});
+  pendingAvatar=null;await refresh();toast("头像已移除");
+});
 action(el("account"),async()=>{if(!user)return modal("login");await api("/portal/logout",{});await refresh()});
 action(el("refresh"),refresh);
 action(el("buy"),async()=>{
@@ -109,4 +182,5 @@ document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>modal(b.datase
 document.querySelectorAll("[data-copy]").forEach(b=>action(b,async()=>{await navigator.clipboard.writeText(el(b.dataset.copy).textContent);toast("已复制")}));
 window.addEventListener("pagehide",hideKey);
 window.addEventListener("pageshow",()=>refresh());
+addEventListener("scroll",()=>{document.querySelector("header").classList.toggle("scrolled",scrollY>8)},{passive:true});
 releases().catch(()=>{el("get").textContent="暂时无法获取安装包，请稍后刷新。";el("download").hidden=true});

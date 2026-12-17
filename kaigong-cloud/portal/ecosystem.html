@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生态 · 开工云</title>
+<meta name="description" content="开工云生态：把使用中的问题、建议和体验贴在这里，附截图，团队和用户一起回。">
+<link rel="stylesheet" href="/app.css">
+<header><nav><a class="brand" href="/"><i aria-hidden="true"></i>开工云</a><a href="/">开发者中心</a><a class="on" href="/ecosystem">生态</a><a href="/#keys">API 密钥</a><a href="/#billing">订阅</a><button type="button" class="who signed" id="who" hidden><span class="avatar" id="nav-avatar"></span><span id="nav-name">账号</span></button><button id="account" class="light">登录 / 注册</button></nav></header>
+<main class="eco">
+<section class="eco-hero">
+<div>
+<b class="label">KAIGONG　ECOSYSTEM</b>
+<h1>把问题说清楚，<br>把答案留下来。</h1>
+<p>用起来遇到的问题、想要的功能、别扭的地方，都贴在这里。带上截图，回复会更快。</p>
+</div>
+<div class="eco-stats"><div><b id="stat-posts">0</b><span>条反馈</span></div><div><b id="stat-comments">0</b><span>条回复</span></div><div><b id="stat-people">0</b><span>位参与者</span></div></div>
+</section>
+<section class="eco-shelf">
+<b class="label">AROUND　THE　WORK</b>
+<h2>从这里接着做</h2>
+<div class="shelf">
+<a href="/#install"><small>01</small><b>装到本机</b><p>整段复制，一次执行完。Cursor、Codex、OpenCode 里会出现 kaigong-cloud。</p><span>去安装</span></a>
+<a href="/#install"><small>02</small><b>说一句话</b><p>让编辑器检查项目、生成发布计划。核对任务编号后，在自己的终端确认域名。</p><span>看步骤</span></a>
+<a href="/#keys"><small>03</small><b>密钥只给客户端</b><p>网页密钥 90 天有效。云厂商密钥留在本机，不要填到开工云。</p><span>创建密钥</span></a>
+<a href="https://deploy.mrtecn.com/"><small>04</small><b>开张</b><p>开工云把网站发到你自己的云上。开张是对外讲这件事的地方。</p><span>打开官网</span></a>
+</div>
+</section>
+<div class="eco-grid">
+<div>
+<div class="feed" id="feed"></div>
+<div class="empty" id="feed-empty" hidden>还没有反馈。成为第一个说出问题的人。</div>
+</div>
+<aside class="eco-side">
+<div class="eco-card">
+<h3>提一条反馈</h3>
+<div class="signed" hidden>
+<form id="composer" class="composer">
+<div class="segmented" role="tablist" aria-label="反馈类型"><span class="seg-dot" aria-hidden="true"></span><button type="button" class="is-on" data-kind="issue" role="tab" aria-selected="true">问题</button><button type="button" data-kind="idea" role="tab" aria-selected="false">建议</button><button type="button" data-kind="experience" role="tab" aria-selected="false">体验</button></div>
+<input class="title" id="post-title" maxlength="80" placeholder="一句话说清问题" required>
+<textarea class="body" id="post-body" maxlength="4000" rows="5" placeholder="发生了什么、你已经试过什么、期望的结果是什么" required></textarea>
+<div class="composer-foot">
+<label class="shot" for="shot" tabindex="0"><input type="file" id="shot" accept="image/png,image/jpeg" hidden><span>＋ 截图</span></label>
+<div class="shot-preview" id="shot-preview" hidden><img id="shot-img" alt="截图预览"><button type="button" id="shot-drop" class="light">移除</button></div>
+<span class="composer-hint" id="composer-hint">PNG 或 JPEG，压缩后上传</span>
+<button type="submit" id="post-submit">发布</button>
+</div>
+</form>
+</div>
+<p class="guest">登录后就可以贴问题、传截图。<button class="light" data-open="register">登录 / 注册</button></p>
+</div>
+<div class="eco-card">
+<h3>怎么写更容易被解决</h3>
+<ul class="guidelines">
+<li>标题写现象，不写结论</li>
+<li>贴出报错原文和截图</li>
+<li>说明你已经试过什么</li>
+<li>环境：系统、版本、节点地域</li>
+</ul>
+</div>
+<div class="eco-card">
+<h3>关于隐私</h3>
+<p>截图会在你的浏览器里压缩后上传到公开图床，只在帖子下方显示。请先遮住密钥、账号和内部地址。</p>
+</div>
+</aside>
+</div>
+</main>
+<footer style="width:min(1180px,90%);margin:auto"><a href="/">开发者中心</a><a href="https://deploy.mrtecn.com/privacy.html">隐私说明</a><a href="https://deploy.mrtecn.com/terms.html">使用条款</a><span>开工云 · 生态</span></footer>
+<dialog id="profile-dialog"><form id="profile-form"><button id="profile-close" type="button" class="x light" aria-label="关闭">×</button><h2>个人资料</h2>
+<div class="identity">
+<label class="avatar-edit" tabindex="0"><span class="avatar xl" id="avatar-preview"></span><input type="file" id="avatar-file" accept="image/png,image/jpeg" hidden><small>更换头像</small></label>
+<div>
+<label>昵称<input id="nickname" maxlength="24" placeholder="生态里显示的名字" autocomplete="nickname"></label>
+<p id="profile-meta"></p>
+<div class="identity-actions"><button type="submit">保存资料</button><button type="button" class="light" id="avatar-clear">移除头像</button></div>
+</div>
+</div>
+</form></dialog>
+<dialog id="auth"><form id="signin"><button id="close" type="button" class="x light" aria-label="关闭">×</button><h2 id="title">登录开工云</h2><label>用户名<input id="name" autocomplete="username" placeholder="3–40 位字母、数字、点、横线或下划线" minlength="3" maxlength="40" required></label><label>密码<input id="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" placeholder="至少 12 个字符" required></label><p id="error" role="alert"></p><button id="submit">登录</button><button id="switch" type="button" class="light">注册新账号</button></form></dialog>
+<dialog id="lightbox" class="lightbox"><button id="lightbox-close" type="button" aria-label="关闭">×</button><img id="lightbox-img" alt="反馈截图"></dialog>
+<output id="notice" hidden></output>
+<script src="/eco.js"></script></html>
