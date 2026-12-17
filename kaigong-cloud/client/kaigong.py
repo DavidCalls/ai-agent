@@ -17,6 +17,7 @@ from core import (
     api,
     bundle,
     ensure,
+    mcp_agents,
     origin,
     project,
     read,
@@ -29,7 +30,7 @@ from agent_runner import run as run_agent
 from getpass import getpass
 from core import request
 
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 TOOLS = {
     "deploy_app": ("在已绑定的目标机器发布应用并完成 HTTPS 验收，验收后清理临时资源", None),
     "cloud_status": ("查看账号与权益，完成已授权的设备登录", None),
@@ -259,6 +260,17 @@ def mcp():
             print(json.dumps(reply, ensure_ascii=False), flush=True)
 
 
+def login_key(key):
+    """Log in with an API key the account created in the portal."""
+    ensure(re.fullmatch(r"kg_[0-9a-f]{12}_[a-zA-Z0-9_-]{43}", key), "INVALID_API_KEY")
+    base = origin(read("api.json", "https://kaigong.mrtecn.com"))
+    account = request(base + "/v1/me", headers={"Authorization": "Bearer " + key})
+    for name in ("pending", "checkout", "order"):
+        (HOME / (name + ".json")).unlink(missing_ok=True)
+    save("token.json", key)
+    return account
+
+
 def cli():
     parser = argparse.ArgumentParser(prog="kaigong")
     parser.add_argument("--version", action="version", version=VERSION)
@@ -293,7 +305,13 @@ def cli():
             for f in ("token", "pending", "checkout", "order"):
                 (HOME / (f + ".json")).unlink(missing_ok=True)
             save("api.json", url)
-        return {"api": url}
+        result = {"api": url}
+        key = os.getenv("KAIGONG_API_KEY")
+        if key:
+            result["account"] = login_key(key)
+        else:
+            result["next"] = "kaigong login --key 登录，或 kaigong login 扫码"
+        return result
     if cmd=="update":
         return update(VERSION,a.check)
     if cmd == "login" and a.secret:
@@ -301,18 +319,16 @@ def cli():
         return login(a.secret)
     if cmd=="login" and a.key:
         key=os.getenv("KAIGONG_API_KEY") or getpass("开工云 API 密钥 > ")
-        ensure(re.fullmatch(r"kg_[0-9a-f]{12}_[a-zA-Z0-9_-]{43}",key),"INVALID_API_KEY")
-        base=origin(read("api.json","https://kaigong.mrtecn.com"))
-        account=request(base+"/v1/me",headers={"Authorization":"Bearer "+key})
-        for f in ("pending","checkout","order"):
-            (HOME/(f+".json")).unlink(missing_ok=True)
-        save("token.json",key)
-        return account
+        return login_key(key)
     if cmd == "doctor":
         return {
             "version": VERSION,
             "api": api("/healthz", auth=False),
             "cloud": ["aliyun"],
+            "platform": sys.platform,
+            "python": sys.version.split()[0],
+            "agents": mcp_agents(),
+            "signedIn": bool(read("token.json")),
         }
     if cmd == "register":
         ensure(
@@ -374,7 +390,8 @@ def cli():
 
 
 if __name__ == "__main__":
-    os.umask(0o077)
+    if hasattr(os, "umask"):
+        os.umask(0o077)
     try:
         result = cli()
         if result is not None:

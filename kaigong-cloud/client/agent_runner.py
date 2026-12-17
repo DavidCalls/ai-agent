@@ -6,74 +6,13 @@ import os
 import re
 import socket
 import ssl
-import subprocess
 import sys
 import time
 
-from cloud import ECS, archive, b64
+from cloud import ECS, Tencent, archive, b64
 from core import Fault, api, bundle, ensure, project_for_directory
 
 MAX_BODY = 16 * 1024 * 1024
-
-
-class Tencent:
-    def __init__(self, region, instance):
-        self.region = region
-        self.instance = instance
-
-    def query(self, action, **fields):
-        args = ["tccli", "tat", action, "--region", self.region, "--output", "json"]
-        for key, value in fields.items():
-            args.extend(
-                ["--" + key, value if isinstance(value, str) else json.dumps(value)]
-            )
-        try:
-            proc = subprocess.run(args, check=True, capture_output=True, timeout=25)
-            return json.loads(proc.stdout)
-        except (OSError, ValueError, subprocess.SubprocessError):
-            raise Fault("CLOUD_TRANSPORT_ERROR") from None
-
-    def execute(self, script):
-        command = b64(("#!/bin/bash\nset -euo pipefail\numask 077\n" + script).encode())
-        response = self.query(
-            "RunCommand",
-            CommandName="kaigong-preview",
-            CommandType="SHELL",
-            Content=command,
-            InstanceIds=[self.instance],
-            SaveCommand=False,
-            Timeout=90,
-        )
-        invoke = response["InvocationId"]
-        deadline = time.monotonic() + 120
-        while time.monotonic() < deadline:
-            time.sleep(2)
-            query = self.query(
-                "DescribeInvocationTasks",
-                Filters=[{"Name": "invocation-id", "Values": [invoke]}],
-            )
-            tasks = query["InvocationTaskSet"]
-            if not tasks:
-                continue
-            ensure(
-                len(tasks) == 1
-                and tasks[0]["InstanceId"] == self.instance
-                and tasks[0]["InvocationId"] == invoke,
-                "CLOUD_RESULT_MISMATCH",
-            )
-            result = tasks[0]
-            if result["TaskStatus"] in (
-                "PENDING",
-                "DELIVERING",
-                "DELIVERY_DELAYED",
-                "RUNNING",
-            ):
-                continue
-            ensure(result["TaskStatus"] == "SUCCESS", "HOST_TASK_FAILED")
-            import base64
-
-            return base64.b64decode(result["TaskResult"]["Output"]).decode().strip()
-        raise Fault("HOST_TASK_TIMEOUT")
 
 
 def fetch(host, ip, path):
@@ -193,15 +132,10 @@ def run(args):
                 script = script.replace("@@ARTIFACT@@", b64(payload))
                 artifacts += 1
             try:
-                if artifact:
+                if artifact and provider == "aliyun":
                     cloud.p["domain"] = domain
                     cloud.locate()
-                if provider == "aliyun":
-                    output = cloud.execute(
-                        script, timeout=int(command.get("timeout", 180))
-                    )
-                else:
-                    output = cloud.execute(script)
+                output = cloud.execute(script, timeout=int(command.get("timeout", 180)))
                 result = json.loads(output.splitlines()[-1])
             except (Fault, ValueError, KeyError, IndexError) as err:
                 result = {"failed": True, "reason": str(err)[:64]}

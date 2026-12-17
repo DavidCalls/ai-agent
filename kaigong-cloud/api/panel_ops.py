@@ -18,8 +18,10 @@ import json
 import os
 import re
 import secrets
+import shutil
 import sqlite3
 import subprocess
+import sys
 import time
 import urllib.request
 
@@ -171,6 +173,32 @@ def call(path, body=None, timeout=180):
 
 def emit(payload):
     print(json.dumps(payload, separators=(",", ":")))
+
+
+def os_info():
+    release = {}
+    try:
+        with open("/etc/os-release", encoding="utf-8") as handle:
+            for line in handle:
+                if "=" in line:
+                    key, _, value = line.strip().partition("=")
+                    release[key] = value.strip('"')
+    except Exception:
+        pass
+    return release.get("ID", ""), release.get("VERSION_ID", "")
+
+
+def missing_tools():
+    names = ("bash", "curl", "ss", "openssl", "tar", "python3")
+    return [name for name in names if not shutil.which(name)]
+
+
+def package_manager():
+    if shutil.which("apt-get"):
+        return "apt"
+    if shutil.which("yum") or shutil.which("dnf"):
+        return "yum"
+    return ""
 
 
 def busy_ports():
@@ -377,6 +405,8 @@ runtime_id = 0
 group = 0
 acme = 0
 ids = []
+os_id, os_version = os_info()
+python_version = "%d.%d.%d" % sys.version_info[:3]
 if os.path.isdir("/opt/1panel"):
     installed = 1
 if subprocess.run(["systemctl", "is-active", "--quiet", "1panel-core"]).returncode == 0:
@@ -416,6 +446,11 @@ emit({
     "group_id": group,
     "acme_account": acme,
     "node_ids": ids,
+    "os": os_id,
+    "os_version": os_version,
+    "python": python_version,
+    "manager": package_manager(),
+    "missing_tools": missing_tools(),
 })
 """,
         domain=job["domain"],

@@ -1,6 +1,6 @@
-# 开工云客户端 0.4.0
+# 开工云客户端 0.5.0
 
-需要 macOS 或 Linux，以及 Python 3.9 以上。客户端把已经构建好的静态网站发到你自己的阿里云服务器。云厂商密钥只在本机终端输入，不要写进网页。
+支持 macOS、Linux 和 Windows，需要 Python 3.9 以上。客户端把已经构建好的静态网站发到你自己的云服务器。云厂商密钥只在本机终端输入，不要写进网页。
 
 ## 全新用户
 
@@ -8,31 +8,48 @@
 
 ### 1. 安装
 
+#### macOS 和 Linux
+
 在保存安装包的目录执行。`--agents` 会写入 Codex、OpenCode 和 Cursor 的 MCP 配置。只注册其中一个时改用 `--codex`、`--opencode` 或 `--cursor`。
 
 ```sh
 cd ~
-curl -fSLO https://kaigong.mrtecn.com/downloads/kaigong-cloud-client-0.4.0.tar.gz
-curl -fSLO https://kaigong.mrtecn.com/downloads/kaigong-cloud-client-0.4.0.tar.gz.sha256
-shasum -a 256 -c kaigong-cloud-client-0.4.0.tar.gz.sha256
-rm -rf kaigong-0.4.0
-mkdir kaigong-0.4.0
-tar -xzf kaigong-cloud-client-0.4.0.tar.gz -C kaigong-0.4.0
-bash ~/kaigong-0.4.0/install.sh --agents
+curl -fSLO https://kaigong.mrtecn.com/downloads/kaigong-cloud-client-0.5.0.tar.gz
+curl -fSLO https://kaigong.mrtecn.com/downloads/kaigong-cloud-client-0.5.0.tar.gz.sha256
+shasum -a 256 -c kaigong-cloud-client-0.5.0.tar.gz.sha256
+rm -rf kaigong-0.5.0
+mkdir kaigong-0.5.0
+tar -xzf kaigong-cloud-client-0.5.0.tar.gz -C kaigong-0.5.0
+bash ~/kaigong-0.5.0/install.sh --agents
 ```
 
-`kaigong --version` 应显示 `0.4.0`。`doctor` 返回 `"ok": true` 表示已经连上 `https://kaigong.mrtecn.com`。入口在 `~/.local/bin/kaigong`，程序在 `~/.local/share/kaigong-cloud`，Skill 在 `~/.agents/skills/kaigong-cloud`。
+入口在 `~/.local/bin/kaigong`，程序在 `~/.local/share/kaigong-cloud`，Skill 在 `~/.agents/skills/kaigong-cloud`。
 
-不带 `--agents` 时，终端里会有 `kaigong` 命令，编辑器的 MCP 列表里不会出现开工云。
+#### Windows
+
+在 PowerShell 里执行。安装到 `%LOCALAPPDATA%\kaigong-cloud`，命令是 `%LOCALAPPDATA%\kaigong-cloud\bin\kaigong.cmd`。
+
+```powershell
+cd $HOME
+curl.exe -fSLO https://kaigong.mrtecn.com/downloads/kaigong-cloud-client-0.5.0.tar.gz
+curl.exe -fSLO https://kaigong.mrtecn.com/downloads/kaigong-cloud-client-0.5.0.tar.gz.sha256
+Get-FileHash -Algorithm SHA256 kaigong-cloud-client-0.5.0.tar.gz | ForEach-Object { $_.Hash.ToLower() }
+tar -xzf kaigong-cloud-client-0.5.0.tar.gz
+powershell -ExecutionPolicy Bypass -File .\kaigong-cloud-client-0.5.0\install.ps1 -Agents
+```
+
+校验和要与 `.sha256` 文件里的值一致。腾讯云发布在 Windows 上用签名接口调用，不再依赖 `tccli`。
 
 ### 2. 确认 MCP 已出现
 
-重新打开 Cursor、Codex 或 OpenCode 的 MCP 页面。列表里要有 **kaigong-cloud**。Cursor 里它在 Connected 下，带 8 个工具：`cloud_status`、`account_login`、`subscription_info`、`subscription_checkout`、`project_inspect`、`website_check`、`deploy_create`、`deploy_status`。
-
-列表里没有这一项时，再执行：
+重新打开 Cursor、Codex 或 OpenCode 的 MCP 页面。列表里要有 **kaigong-cloud**。列表里没有这一项时，再执行一次安装命令。
 
 ```sh
-bash ~/kaigong-0.4.0/install.sh --agents
+bash ~/kaigong-0.5.0/install.sh --agents
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\kaigong-cloud-client-0.5.0\install.ps1 -Agents
 ```
 
 然后关掉 MCP 页面再打开，或重新启动对应的编辑器。配置写在：
@@ -54,31 +71,27 @@ kaigong update
 
 ## 登录
 
-先指定服务地址。地址不变时，已有登录不会清掉。
+一条命令就能连上并登录。把网页上生成的 API 密钥放进环境变量：
+
+```sh
+KAIGONG_API_KEY='kg_这里粘贴网页上复制的整段密钥' kaigong init https://kaigong.mrtecn.com
+```
+
+`init` 会保存服务地址并完成登录，返回账号和套餐。也可以分两步：
 
 ```sh
 kaigong init https://kaigong.mrtecn.com
-```
-
-三种方式任选一种。下面的命令整行复制后，只替换单引号里的内容。
-
-已有 API 密钥时，在网页「开工云 API 密钥」里创建，点复制，然后执行：
-
-```sh
-KAIGONG_API_KEY='kg_这里粘贴网页上复制的整段密钥' kaigong login --key
+kaigong login --key
 kaigong status
 ```
 
-密钥放在单引号里面，从 `kg_` 开始一直到结尾。成功时终端打印用户名和套餐。`status` 能看到同一结果，才算登录完成。新注册的账号套餐是 `free`，可以检查项目。发布需要 `pro`。
+密钥放在单引号里面，从 `kg_` 开始一直到结尾。成功时终端打印用户名和套餐。新注册的账号套餐是 `free`，可以检查项目。发布需要 `pro`。
 
-收到管理员发放的配对密钥时：
+管理员发放的配对密钥：
 
 ```sh
 kaigong login --secret '这里粘贴配对密钥'
-kaigong status
 ```
-
-打开终端给出的地址，用这个配对码注册或登录，再执行上面的 `status`。
 
 自己在网页注册时：
 
@@ -86,19 +99,13 @@ kaigong status
 kaigong login
 ```
 
-浏览器打开终端给出的地址，输入配对码、用户名和密码。用户名是 3 到 40 位的小写字母、数字、点、横线或下划线，密码至少 12 位。用户名 `admin` 不能注册。本机自己申请的配对码大约 10 分钟内有效，用过即失效。
-
-授权完成后：
-
-```sh
-kaigong status
-```
-
-能看到用户名，以及 `free` 或 `pro`，才算登录完成。同一账号也可以在 [https://kaigong.mrtecn.com](https://kaigong.mrtecn.com) 登录后查看。退出：
+浏览器打开终端给出的地址，用配对码、用户名和密码完成授权。退出：
 
 ```sh
 kaigong logout
 ```
+
+`kaigong doctor` 会一次报全：本机版本、系统、Python 版本、服务连通性、已注册的编辑器、登录状态。
 
 ## 登记网站
 
@@ -112,17 +119,17 @@ kaigong register shop ./dist \
 kaigong inspect shop
 ```
 
-不用填写实例编号。客户端用本机的阿里云密钥，在这个地域里找到公网地址和域名一致的那台机器。对上多台或一台都没有时，命令会停下来。
+不用填写实例编号。客户端用本机的云密钥，在这个地域里找到公网地址和域名一致的那台机器。对上多台或一台都没有时，命令会停下来。
 
-机器需要满足这些条件：
+目标机器需要满足这些条件，服务端也会逐项检查并按需补齐：
 
-- Linux x86_64，云助手在线，已安装 Docker Compose v2
+- Linux x86_64，只支持 debian/ubuntu 系和 centos 系
+- 站点运行时用 docker，缺 docker 会先装上
+- 目标机上要能跑脚本：python3.6 以上、bash、curl、openssl、tar、ss
+- 云助手在线
 - 域名已经解析到这台实例
 - 公网 443 空闲，安全组放行 443
-- 空白专机第一次发布时，在 `register` 末尾加上 `--initialize`
 - 站点压缩后不超过 2MB，一台机器一个域名
-
-免费版可以检查项目，不能发布。
 
 ## 开通 Pro 并发布
 
@@ -156,8 +163,10 @@ kaigong restore 任务编号
 
 ## 在编辑器里用
 
-MCP 列表里已经有 `kaigong-cloud` 之后，在 Codex、OpenCode 或 Cursor 里可以说「帮我检查开工云项目 shop，生成发布计划」。编辑器调用的是上面那 8 个工具。实际发布仍然在自己的终端执行 `kaigong apply`，并输入域名确认。列表里看不到这项时，回到「确认 MCP 已出现」再执行一次 `install.sh --agents`。
+MCP 列表里已经有 `kaigong-cloud` 之后，在 Codex、OpenCode 或 Cursor 里直接说「把这个应用发布到阿里云那台机器」就行。编辑器调用的是 `deploy_app` 这一条自然语言入口，服务端负责编排，客户端只负责在机器内部执行和回传。
+
+面板、端口和密钥都不会出现在对话里，也不需要用户手工操作。
 
 ## 本机数据
 
-登录状态、项目登记和发布记录在 `~/.kaigong-cloud`，文件权限是 `0600`。这个目录不要提交到仓库，也不要同步到公开位置。更换 `kaigong init` 的地址会清掉当前登录。
+登录状态、项目登记和发布记录在 `~/.kaigong-cloud`（Windows 是 `%USERPROFILE%\.kaigong-cloud`），文件权限是 `0600`。这个目录不要提交到仓库，也不要同步到公开位置。更换 `kaigong init` 的地址会清掉当前登录。

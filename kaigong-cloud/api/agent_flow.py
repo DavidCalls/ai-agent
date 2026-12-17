@@ -7,6 +7,7 @@ import secrets
 
 from agent_model import select
 from hosting_skill import classify
+from node_env import MAX_PREPARE, install_script, missing
 from panel_dns import address, cleanup_address, cleanup_dns
 from panel_ops import cleanup as panel_cleanup
 from panel_ops import create_site, inventory, issue_cert, obtain_cert, prepare
@@ -31,12 +32,27 @@ FACTS = {
     "group_id",
     "acme_account",
     "node_ids",
+    "os",
+    "os_version",
+    "python",
+    "manager",
+    "missing_tools",
 }
 FLAGS = {"installed", "core", "agent", "docker", "runtime"}
 IDS = {"runtime_id", "group_id", "acme_account"}
 SITE_PATH = r"/opt/1panel/[a-z0-9-]+/sites/{domain}"
 DOMAIN = r"(?=.{3,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}"
-PHASES = ("probe", "prepare", "create_site", "upload", "issue_cert", "obtain_cert", "verify", "cleanup")
+PHASES = (
+    "probe",
+    "ensure",
+    "prepare",
+    "create_site",
+    "upload",
+    "issue_cert",
+    "obtain_cert",
+    "verify",
+    "cleanup",
+)
 NAMESERVERS = ("223.5.5.5", "223.6.6.6")
 
 
@@ -122,9 +138,35 @@ def advance(phase, job, facts):
             and all(type(facts[k]) is int and facts[k] >= 0 for k in IDS)
             and type(facts["node_ids"]) is list
             and len(facts["node_ids"]) <= 20
-            and all(isinstance(item, str) and len(item) <= 64 for item in facts["node_ids"]),
+            and all(isinstance(item, str) and len(item) <= 64 for item in facts["node_ids"])
+            and isinstance(facts.get("os"), str)
+            and len(facts.get("os") or "") <= 40
+            and isinstance(facts.get("python"), str)
+            and len(facts.get("python") or "") <= 20
+            and isinstance(facts.get("manager"), str)
+            and len(facts.get("manager") or "") <= 8
+            and type(facts["missing_tools"]) is list
+            and len(facts["missing_tools"]) <= 20
+            and all(isinstance(item, str) and len(item) <= 40 for item in facts["missing_tools"]),
             "INVALID_RESULT",
         )
+        gaps = missing(facts)
+        job["gaps"] = gaps
+        job["node"] = {
+            "os": facts["os"],
+            "os_version": facts["os_version"],
+            "python": facts["python"],
+            "manager": facts["manager"],
+        }
+        if "OS_UNSUPPORTED" in gaps:
+            job["failure"] = "OS_UNSUPPORTED"
+            return "stop"
+        if gaps and job.get("attempts", 0) < MAX_PREPARE:
+            job["attempts"] = job.get("attempts", 0) + 1
+            return "ensure"
+        if gaps:
+            job["failure"] = "NODE_ENV_INCOMPLETE"
+            return "stop"
         evidence = {
             **facts,
             "topology": classify(facts),
@@ -144,6 +186,10 @@ def advance(phase, job, facts):
             options.insert(0, "publish_panel")
         picked = select(job["provider"], job["intent"], [evidence], options, False)
         return "prepare" if picked == "publish_panel" else "stop"
+    if phase == "ensure":
+        require(type(facts.get("installed")) is list, "INVALID_RESULT")
+        job["installed"] = facts["installed"][:40]
+        return "probe"
     if phase == "prepare":
         require(facts.get("prepared") is True, "INVALID_RESULT")
         require(
@@ -222,6 +268,21 @@ def report(db, uid, session, jid, body):
     except Error as err:
         job["failure"] = err.code
         next_phase = "cleanup" if job.get("site_id") or job.get("cert_id") else "stop"
+        if not job.get("site_id") and job.get("diagnose", 0) < 1:
+            # Let the model read the runbook and pick a remediation before giving up.
+            try:
+                picked = select(
+                    job["provider"],
+                    job["intent"],
+                    [{"failure": err.code, "node": job.get("node", {}), "gaps": job.get("gaps", [])}],
+                    ["retry", "stop"],
+                    False,
+                )
+            except Error:
+                picked = "stop"
+            if picked == "retry":
+                job["diagnose"] = job.get("diagnose", 0) + 1
+                next_phase = "probe"
     job["revision"] += 1
     with db:
         update = db.execute(
@@ -231,6 +292,9 @@ def report(db, uid, session, jid, body):
         require(update.rowcount == 1, "STALE_ACTION", 409)
     if next_phase == "prepare":
         return {**fields(job), "action": {"kind": "remote", "script": prepare(job), "timeout": 900}}
+    if next_phase == "ensure":
+        script = install_script(job, job.get("node", {}))
+        return {**fields(job), "action": {"kind": "remote", "script": script, "timeout": 1800}}
     if next_phase == "create_site":
         script = create_site(
             job, job["http_port"], job["runtime_id"], job["group_id"], job["test"]

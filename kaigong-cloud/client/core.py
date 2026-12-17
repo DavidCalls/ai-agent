@@ -12,6 +12,7 @@ from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_ope
 
 HOME = Path(os.environ.get("KG_HOME", Path.home() / ".kaigong-cloud")).resolve()
 DOMAIN = r"(?=.{3,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}"
+WINDOWS = os.name == "nt"
 
 
 class Fault(Exception):
@@ -31,13 +32,16 @@ def save(name, obj):
         f.flush()
         os.fsync(f.fileno())
     os.replace(f.name, path)
+    if not WINDOWS:
+        os.chmod(path, 0o600)
 
 
 def read(name, default=None):
     path = HOME / name
     if not path.exists():
         return default
-    ensure(not path.is_symlink() and not path.stat().st_mode & 0o077, "PRIVATE_STATE_REQUIRED")
+    if not WINDOWS:
+        ensure(not path.is_symlink() and not path.stat().st_mode & 0o077, "PRIVATE_STATE_REQUIRED")
     return json.loads(path.read_text())
 
 
@@ -112,6 +116,23 @@ def project(name):
     p = read("projects/" + name + ".json")
     ensure(p, "REGISTER_PROJECT_FIRST")
     return p
+
+
+def mcp_agents():
+    """Which editors already know this MCP."""
+    found = {}
+    config = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
+    targets = {
+        "codex": Path.home() / ".codex" / "config.toml",
+        "cursor": Path.home() / ".cursor" / "mcp.json",
+        "opencode": config / "opencode" / "opencode.json",
+    }
+    for name, path in targets.items():
+        try:
+            found[name] = "kaigong-cloud" in path.read_text(encoding="utf-8")
+        except OSError:
+            found[name] = False
+    return found
 
 
 def projects():

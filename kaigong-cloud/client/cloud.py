@@ -1,7 +1,9 @@
-"""Only local credentials are used to contact the customer's ECS account."""
+"""Only local credentials are used to contact the customer's cloud account."""
 import base64
+import hashlib
 import ipaddress
 import io
+import json
 import os
 import hmac
 import re
@@ -12,6 +14,7 @@ import secrets
 import socket
 from getpass import getpass
 from urllib.parse import quote, urlencode
+from urllib.request import ProxyHandler, Request, build_opener
 
 from core import DOMAIN, Fault, ensure, request, save, sha
 
@@ -138,6 +141,117 @@ class ECS:
             if status in ("Pending","Running","Scheduled","Stopping","Sent","InProgress"):continue
             ensure(status=="Success" and str(row.get("ExitCode"))=="0","HOST_TASK_FAILED")
             return base64.b64decode(row.get("Output") or "").decode().strip()
+        raise Fault("CLOUD_TIMEOUT_CHECK_INSTANCE")
+
+class Tencent:
+    """Tencent Cloud TAT over signed API calls. No external CLI, so it works on Windows."""
+
+    HOST = "tat.tencentcloudapi.com"
+    SERVICE = "tat"
+    VERSION = "2020-10-28"
+
+    def __init__(self, region, instance, secret_id=None, secret_key=None):
+        self.region = region
+        self.instance = instance
+        self.secret_id = secret_id or os.environ.get("TENCENTCLOUD_SECRET_ID")
+        self.secret_key = secret_key or os.environ.get("TENCENTCLOUD_SECRET_KEY")
+        ensure(self.secret_id and self.secret_key, "LOCAL_CLOUD_CREDENTIALS_REQUIRED")
+
+    def sign(self, action, payload):
+        moment = time.gmtime()
+        date = time.strftime("%Y-%m-%d", moment)
+        stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", moment)
+        headers = "content-type:application/json; charset=utf-8\nhost:%s\nx-tc-action:%s\n" % (
+            self.HOST,
+            action.lower(),
+        )
+        signed = "content-type;host;x-tc-action"
+        canonical = "\n".join(
+            [
+                "POST",
+                "/",
+                "",
+                headers,
+                signed,
+                hashlib.sha256(payload.encode()).hexdigest(),
+            ]
+        )
+        scope = "%s/%s/tc3_request" % (date, self.SERVICE)
+        to_sign = "\n".join(
+            [
+                "TC3-HMAC-SHA256",
+                stamp,
+                scope,
+                hashlib.sha256(canonical.encode()).hexdigest(),
+            ]
+        )
+
+        def sign_bytes(key, message):
+            return hmac.new(key, message.encode(), hashlib.sha256).digest()
+
+        secret_date = sign_bytes(("TC3" + self.secret_key).encode(), date)
+        secret_service = sign_bytes(secret_date, self.SERVICE)
+        secret_signing = sign_bytes(secret_service, "tc3_request")
+        signature = hmac.new(secret_signing, to_sign.encode(), hashlib.sha256).hexdigest()
+        return {
+            "Authorization": "TC3-HMAC-SHA256 Credential=%s/%s, SignedHeaders=%s, Signature=%s"
+            % (self.secret_id, scope, signed, signature),
+            "Content-Type": "application/json; charset=utf-8",
+            "Host": self.HOST,
+            "X-TC-Action": action,
+            "X-TC-Version": self.VERSION,
+            "X-TC-Timestamp": stamp,
+            "X-TC-Region": self.region,
+        }
+
+    def rpc(self, action, **params):
+        payload = json.dumps(params, separators=(",", ":"))
+        req = Request(
+            "https://" + self.HOST + "/", data=payload.encode(), headers=self.sign(action, payload)
+        )
+        try:
+            with build_opener(ProxyHandler({})).open(req, timeout=30) as response:
+                reply = json.loads(response.read())
+        except (OSError, ValueError):
+            raise Fault("CLOUD_TRANSPORT_ERROR") from None
+        body = reply.get("Response") or {}
+        if body.get("Error"):
+            raise Fault("CLOUD_" + action.upper())
+        return body
+
+    def execute(self, script, timeout=180):
+        command = b64(
+            ("#!/bin/bash\nset -euo pipefail\numask 077\n" + script).encode()
+        )
+        task = self.rpc(
+            "RunCommand",
+            InstanceIds=[self.instance],
+            Content=command,
+            ContentEncoding="Base64",
+            CommandType="SHELL",
+            Timeout=str(timeout),
+            SaveCommand=False,
+        )["TaskId"]
+        stop = time.monotonic() + timeout + 40
+        while time.monotonic() < stop:
+            time.sleep(2)
+            tasks = self.rpc(
+                "DescribeInvocationTasks",
+                Filters=[{"Name": "invocation-id", "Values": [task]}],
+            )["InvocationTaskSet"]
+            if not tasks:
+                continue
+            result = tasks[0]
+            ensure(
+                len(tasks) == 1
+                and result["InstanceId"] == self.instance
+                and result["InvocationId"] == task,
+                "CLOUD_RESULT_MISMATCH",
+            )
+            if result["TaskStatus"] in ("Pending", "Running", "Delivering", "InProgress"):
+                continue
+            ensure(result["TaskStatus"] == "Success", "HOST_TASK_FAILED")
+            return base64.b64decode(result.get("Output") or "").decode().strip()
         raise Fault("CLOUD_TIMEOUT_CHECK_INSTANCE")
 
 def verify(p,files):

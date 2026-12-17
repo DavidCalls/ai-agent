@@ -9,6 +9,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 from payments import Error, require
 
 SKILL_DIR = Path(__file__).with_name("skills")
+KNOWLEDGE_DIR = Path(__file__).with_name("knowledge")
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -34,6 +35,8 @@ def select(provider, intent, events, allowed, isolated):
         + (SKILL_DIR / (provider + ".md")).read_text()
         + "\n"
         + (SKILL_DIR / "hosting.md").read_text()
+        + "\n"
+        + (KNOWLEDGE_DIR / "runbook.md").read_text()
     )
     body = {
         "model": model,
