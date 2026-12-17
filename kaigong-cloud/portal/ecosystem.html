@@ -64,15 +64,11 @@
 </div>
 </main>
 <footer style="width:min(1180px,90%);margin:auto"><a href="/">开发者中心</a><a href="https://deploy.mrtecn.com/privacy.html">隐私说明</a><a href="https://deploy.mrtecn.com/terms.html">使用条款</a><span>开工云 · 生态</span></footer>
-<dialog id="profile-dialog"><form id="profile-form"><button id="profile-close" type="button" class="x light" aria-label="关闭">×</button><h2>个人资料</h2>
-<div class="identity">
+<dialog id="profile-dialog"><form id="profile-form"><button id="profile-close" type="button" class="x light" aria-label="关闭">×</button><h2>资料</h2>
 <label class="avatar-edit" tabindex="0"><span class="avatar xl" id="avatar-preview"></span><input type="file" id="avatar-file" accept="image/png,image/jpeg" hidden><small>更换头像</small></label>
-<div>
-<label>昵称<input id="nickname" maxlength="24" placeholder="生态里显示的名字" autocomplete="nickname"></label>
+<label>昵称<input id="nickname" maxlength="24" placeholder="显示的名字" autocomplete="nickname"></label>
 <p id="profile-meta"></p>
-<div class="identity-actions"><button type="submit">保存资料</button><button type="button" class="light" id="avatar-clear">移除头像</button></div>
-</div>
-</div>
+<div class="identity-actions"><button type="submit">保存</button><button type="button" class="light" id="avatar-clear">移除头像</button></div>
 </form></dialog>
 <dialog id="auth"><form id="signin"><button id="close" type="button" class="x light" aria-label="关闭">×</button><h2 id="title">登录开工云</h2><label>用户名<input id="name" autocomplete="username" placeholder="3–40 位字母、数字、点、横线或下划线" minlength="3" maxlength="40" required></label><label>密码<input id="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" placeholder="至少 12 个字符" required></label><p id="error" role="alert"></p><button id="submit">登录</button><button id="switch" type="button" class="light">注册新账号</button></form></dialog>
 <dialog id="lightbox" class="lightbox"><button id="lightbox-close" type="button" aria-label="关闭">×</button><img id="lightbox-img" alt="反馈截图"></dialog>

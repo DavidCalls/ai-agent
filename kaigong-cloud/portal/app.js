@@ -38,7 +38,7 @@ el("signin").onsubmit=async e=>{
   e.preventDefault();el("submit").disabled=true;
   try{
     await api("/portal/session",{name:el("name").value,password:el("password").value,action:mode});
-    el("auth").close();await refresh();location.hash="#me";
+    el("auth").close();await refresh();
   }catch(err){el("error").textContent=err.message}finally{el("submit").disabled=false}
 };
 function row(parent,text,detail,label,fn){
@@ -145,6 +145,8 @@ el("makekey").onsubmit=async e=>{
     const data=await api("/portal/keys",{label:el("label").value});el("key").textContent="KAIGONG_API_KEY='"+data.key+"' kaigong login --key";el("once").hidden=false;el("label").value="";await refresh()}
   catch(err){toast(err.message)}finally{b.disabled=false}
 };
+el("who").onclick=()=>{if(!user)return;if(pendingAvatar==null)paintAvatar(el("avatar-preview"),user);el("nickname").value=user.nickname||"";el("profile-dialog").showModal()};
+el("profile-close").onclick=()=>el("profile-dialog").close();
 document.querySelector(".avatar-edit").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el("avatar-file").click()}};
 el("avatar-file").onchange=async e=>{
   const file=e.target.files&&e.target.files[0];
@@ -163,7 +165,7 @@ el("profile-form").onsubmit=async e=>{
   try{
     const avatar=await chosenAvatar();
     await api("/portal/profile",{nickname:el("nickname").value,avatar});
-    pendingAvatar=null;await refresh();toast("资料已保存");
+    pendingAvatar=null;el("profile-dialog").close();await refresh();toast("资料已保存");
   }catch(err){toast(err.message)}finally{b.disabled=false}
 };
 action(el("avatar-clear"),async()=>{

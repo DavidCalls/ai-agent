@@ -4,18 +4,8 @@
 <title>开工云 · 开发者中心</title>
 <meta name="description" content="使用本地 CLI 或 Codex MCP 将静态网站发布到自己的云服务器。下载、登录、授权和管理订阅。">
 <link rel="stylesheet" href="/app.css">
-<header><nav><a class="brand" href="/"><i aria-hidden="true"></i>开工云</a><a href="#start">快速接入</a><a href="/ecosystem">生态</a><a href="#keys">API 密钥</a><a href="#billing">订阅</a><a class="who signed" id="who" href="#me" hidden><span class="avatar" id="nav-avatar"></span><span id="nav-name">账号</span></a><button id="account" class="light">登录 / 注册</button></nav></header>
+<header><nav><a class="brand" href="/"><i aria-hidden="true"></i>开工云</a><a href="#start">快速接入</a><a href="/ecosystem">生态</a><a href="#keys">API 密钥</a><a href="#billing">订阅</a><button type="button" class="who signed" id="who" hidden><span class="avatar" id="nav-avatar"></span><span id="nav-name">账号</span></button><button id="account" class="light">登录 / 注册</button></nav></header>
 <main>
-<section id="me" class="signed" hidden><b class="label">ACCOUNT</b><h2>我的账号</h2>
-<div class="identity">
-<label class="avatar-edit" tabindex="0"><span class="avatar xl" id="avatar-preview"></span><input type="file" id="avatar-file" accept="image/png,image/jpeg" hidden><small>更换头像</small></label>
-<form id="profile-form">
-<label>昵称<input id="nickname" maxlength="24" placeholder="生态里显示的名字" autocomplete="nickname"></label>
-<p id="profile"></p>
-<div class="identity-actions"><button type="submit">保存资料</button><button type="button" class="light" id="avatar-clear">移除头像</button></div>
-</form>
-</div>
-</section>
 <section id="admin" hidden><b class="label">ADMIN　/　PAIRING</b><h2>发放配对码</h2>
 <p>一次最多 50 个，30 天内有效。密钥只在生成时显示一次。把命令交给对方，对方在浏览器里用这个配对码注册或登录。</p>
 <form id="issue"><label>数量<input id="count" type="number" min="1" max="50" value="10" required></label><button>生成配对码</button></form>
@@ -76,6 +66,12 @@ kaigong check shop</pre><button data-copy="deploy-code">复制</button></div>
 <div class="signed" hidden><p id="plan"></p><h3>最近订单</h3><div id="orders"></div><h3>最近发布</h3><div id="jobs"></div><button class="light" id="refresh">刷新状态</button></div></section>
 <footer><a href="https://deploy.mrtecn.com/">开张官网 ↗</a><a href="/ecosystem">生态</a><a href="https://deploy.mrtecn.com/privacy.html">隐私说明</a><a href="https://deploy.mrtecn.com/terms.html">使用条款</a><span>开工云 · 开发者中心</span></footer>
 </main>
+<dialog id="profile-dialog"><form id="profile-form"><button id="profile-close" type="button" class="x light" aria-label="关闭">×</button><h2>资料</h2>
+<label class="avatar-edit" tabindex="0"><span class="avatar xl" id="avatar-preview"></span><input type="file" id="avatar-file" accept="image/png,image/jpeg" hidden><small>更换头像</small></label>
+<label>昵称<input id="nickname" maxlength="24" placeholder="显示的名字" autocomplete="nickname"></label>
+<p id="profile"></p>
+<div class="identity-actions"><button type="submit">保存</button><button type="button" class="light" id="avatar-clear">移除头像</button></div>
+</form></dialog>
 <dialog id="auth"><form id="signin"><button id="close" type="button" class="x light" aria-label="关闭">×</button><h2 id="title">登录开工云</h2><label>用户名<input id="name" autocomplete="username" placeholder="3–40 位字母、数字、点、横线或下划线" minlength="3" maxlength="40" required></label><label>密码<input id="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" placeholder="至少 12 个字符" required></label><p id="error" role="alert"></p><button id="submit">登录</button><button id="switch" type="button" class="light">注册新账号</button></form></dialog>
 <dialog id="lightbox" class="lightbox"><button id="lightbox-close" type="button" aria-label="关闭">×</button><img id="lightbox-img" alt="反馈截图"></dialog>
 <output id="notice" hidden></output>
