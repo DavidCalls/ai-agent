@@ -35,7 +35,7 @@
 <article><h3>安装</h3><p>整段复制，一次执行完。它会把文件放到你的家目录，并让 Cursor、Codex、OpenCode 里出现 <code>kaigong-cloud</code>。</p>
 <div class="snippet"><pre id="get">正在读取发行版本…</pre><button data-copy="get">复制</button></div>
 <details><summary>版本与完整性校验</summary><p id="checksum">加载中</p><a id="sig">下载签名</a></details></article>
-<article><h3>看到开工云</h3><p>关掉 Cursor 再打开。MCP 的 Connected 里要有 <code>kaigong-cloud</code>。没有的话，执行：</p>
+<article><h3>看到开工云</h3><p>Cursor、Codex、OpenCode 都支持。<code>--agents</code> 会一次写进这三个。只注册其中一个时，把命令末尾换成 <code>--cursor</code>、<code>--codex</code> 或 <code>--opencode</code>。</p><p>重新打开对应的编辑器。Cursor 的 MCP Connected 里要有 <code>kaigong-cloud</code>。Codex 执行 <code>codex mcp get kaigong-cloud</code> 能查到。OpenCode 的 MCP 列表里要有同名一项。没有的话再执行：</p>
 <div class="snippet"><pre id="agents-again">bash ~/kaigong-0.2.1/install.sh --agents</pre><button data-copy="agents-again">复制</button></div></article>
 <article><h3>登录开工云</h3><p>在下方创建密钥，整行复制，把单引号里换成网页上的整段密钥。</p>
 <div class="snippet"><pre id="login-code">export PATH="$HOME/.local/bin:$PATH"
