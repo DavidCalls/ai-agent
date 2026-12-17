@@ -33,7 +33,7 @@ h2{font-size:clamp(28px,3vw,40px);font-weight:500}
 h3{font-size:20px;letter-spacing:-.02em;font-weight:500}
 p{color:var(--ink-2);max-width:70ch;margin:12px 0 18px}
 small{color:var(--ink-3);font-size:14px}
-code{background:rgba(60,60,67,.08);padding:2px 6px;border-radius:4px;font:13.5px/1.7 var(--mono)}
+code{background:rgba(0,113,227,.1);color:#0b5cab;padding:2px 6px;border-radius:4px;font:13.5px/1.7 var(--mono)}
 pre{font:13.5px/1.75 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
 label{display:block;margin-top:18px;font-size:14px;color:var(--ink-2)}
 input,textarea{font:inherit;color:inherit}
@@ -125,10 +125,20 @@ section{padding:72px 0}
 .terminal pre{padding:18px 28px 22px;font-size:13px}
 .terminal span,.terminal i{color:#4da3ff;font-style:normal}
 .terminal em{color:#9b9ba1;font-style:normal}
+.terminal .k{color:#9ecbff;font-weight:600}
+.terminal .f{color:#d7cbff}
+.terminal .s{color:#ffb4a2}
+.terminal .v{color:#ffd59a;font-weight:600}
 .terminal strong{display:inline-block;width:8px;height:14px;vertical-align:middle;background:#4da3ff;border-radius:1px;animation:blink 1.4s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
-.snippet{position:relative;background:transparent;border:1px solid var(--line);border-radius:var(--radius-2);margin:14px 0}
-.snippet pre{padding:17px 88px 17px 18px}
+.snippet{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius-2);margin:14px 0;box-shadow:var(--shadow-1)}
+.snippet pre{padding:17px 88px 17px 18px;color:var(--ink)}
+.snippet .k{color:#0071e3;font-weight:600}
+.snippet .f{color:#5e5ce6}
+.snippet .s{color:#c93400}
+.snippet .u{color:#0071e3}
+.snippet .v{color:#9a3412;font-weight:600}
+.snippet .c{color:var(--ink-3);font-style:italic}
 .snippet button{position:absolute;top:11px;right:11px;padding:5px 12px;min-height:34px;font-size:13px;background:var(--surface);color:var(--accent);border-color:var(--line);box-shadow:none;border-radius:8px}
 .snippet button:hover,.snippet button:active{transform:none;background:var(--surface-2);box-shadow:none}
 .snippet button::before,.segmented button::before,.lightbox button::before,nav button.who::before{content:none;animation:none}

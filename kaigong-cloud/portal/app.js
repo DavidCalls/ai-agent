@@ -20,9 +20,40 @@ async function releases(){
   el("download").href=base;el("download").download=meta.file;el("download").textContent="下载客户端 ↓";
   el("checksum").textContent="SHA-256  "+meta.sha256;el("sig").href=base+".sig";
   const dir="kaigong-"+meta.version;
-  el("get").textContent=["cd ~","curl -fSLO "+url,"curl -fSLO "+url+".sha256","shasum -a 256 -c "+meta.file+".sha256","rm -rf "+dir,"mkdir "+dir,"tar -xzf "+meta.file+" -C "+dir,"bash ~/"+dir+"/install.sh --agents"].join("\n");
-  el("agents-again").textContent="bash ~/"+dir+"/install.sh --agents";
+  showCode("get",["cd ~","curl -fSLO "+url,"curl -fSLO "+url+".sha256","shasum -a 256 -c "+meta.file+".sha256","rm -rf "+dir,"mkdir "+dir,"tar -xzf "+meta.file+" -C "+dir,"bash ~/"+dir+"/install.sh --agents"].join("\n"));
+  showCode("agents-again","bash ~/"+dir+"/install.sh --agents");
 }
+const SHELL_WORD=/^(cd|curl|shasum|rm|mkdir|tar|bash|export|echo|kaigong|login|status|register|inspect|plan|apply|check|update)$/;
+function shellParts(line){
+  const parts=[];let i=0;
+  while(i<line.length){
+    const ch=line[i];
+    if(ch===" "||ch==="\t"){let j=i;while(j<line.length&&(line[j]===" "||line[j]==="\t"))j++;parts.push(["",line.slice(i,j)]);i=j;continue}
+    if(ch==="#"){parts.push(["c",line.slice(i)]);break}
+    if(ch==="'"||ch==='"'){const q=ch;let j=i+1;while(j<line.length&&line[j]!==q){if(line[j]==="\\")j++;j++}if(j<line.length)j++;parts.push(["s",line.slice(i,j)]);i=j;continue}
+    let j=i;while(j<line.length&&line[j]!==" "&&line[j]!=="\t"&&line[j]!=="'"&&line[j]!=='"')j++;
+    const word=line.slice(i,j);let kind="";
+    if(/^https?:\/\//.test(word))kind="u";
+    else if(/^--?[A-Za-z0-9]/.test(word))kind="f";
+    else if(SHELL_WORD.test(word))kind="k";
+    else if(/^[A-Za-z_][A-Za-z0-9_]*=/.test(word))kind="v";
+    parts.push([kind,word]);i=j;
+  }
+  return parts;
+}
+function paint(node){
+  if(!node)return;
+  const lines=node.textContent.split("\n"),frag=document.createDocumentFragment();
+  lines.forEach((line,n)=>{
+    if(n)frag.append("\n");
+    for(const [kind,value] of shellParts(line)){
+      if(!kind){frag.append(value);continue}
+      const span=document.createElement("span");span.className=kind;span.textContent=value;frag.append(span);
+    }
+  });
+  node.replaceChildren(frag);
+}
+function showCode(id,text){const node=el(id);node.textContent=text;paint(node)}
 function modal(next){
   mode=next;el("error").textContent="";
   el("title").textContent=mode==="login"?"登录开工云":"注册开工云";
@@ -135,14 +166,14 @@ el("issue").onsubmit=async e=>{
   e.preventDefault();const b=e.submitter;b.disabled=true;
   try{
     const data=await api("/portal/codes",{count:Number(el("count").value)});
-    el("fresh-codes").textContent=data.codes.map(item=>item.code+"\nkaigong login --secret '"+item.secret+"'\n"+location.origin+"/activate").join("\n\n");
+    showCode("fresh-codes",data.codes.map(item=>item.code+"\nkaigong login --secret '"+item.secret+"'\n"+location.origin+"/activate").join("\n\n"));
     el("fresh").hidden=false;await refresh();
   }catch(err){toast(err.message)}finally{b.disabled=false}
 };
 el("makekey").onsubmit=async e=>{
   e.preventDefault();const b=e.submitter;b.disabled=true;
   try{
-    const data=await api("/portal/keys",{label:el("label").value});el("key").textContent="KAIGONG_API_KEY='"+data.key+"' kaigong login --key";el("once").hidden=false;el("label").value="";await refresh()}
+    const data=await api("/portal/keys",{label:el("label").value});showCode("key","KAIGONG_API_KEY='"+data.key+"' kaigong login --key");el("once").hidden=false;el("label").value="";await refresh()}
   catch(err){toast(err.message)}finally{b.disabled=false}
 };
 el("who").onclick=()=>{if(!user)return;if(pendingAvatar==null)paintAvatar(el("avatar-preview"),user);el("nickname").value=user.nickname||"";el("profile-dialog").showModal()};
@@ -185,4 +216,5 @@ document.querySelectorAll("[data-copy]").forEach(b=>action(b,async()=>{await nav
 window.addEventListener("pagehide",hideKey);
 window.addEventListener("pageshow",()=>refresh());
 addEventListener("scroll",()=>{document.querySelector("header").classList.toggle("scrolled",scrollY>8)},{passive:true});
-releases().catch(()=>{el("get").textContent="暂时无法获取安装包，请稍后刷新。";el("download").hidden=true});
+document.querySelectorAll(".snippet pre").forEach(paint);
+releases().catch(()=>{showCode("get","暂时无法获取安装包，请稍后刷新。");el("download").hidden=true});
