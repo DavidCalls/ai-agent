@@ -18,7 +18,7 @@ if [[ -L "$bin" || ( -e "$bin" && ! -f "$lib/.kaigong-install" ) ]]; then
 fi
 mkdir -p "$lib" "$skill" "$prefix/bin"
 touch "$lib/.kaigong-install" "$skill/.kaigong-install"
-for f in kaigong.py core.py cloud.py upgrade.py release.pub; do
+for f in kaigong.py core.py cloud.py agent_runner.py upgrade.py release.pub; do
   install -m 600 "client/$f" "$lib/$f"
 done
 install -m 600 skills/kaigong-cloud/SKILL.md "$skill/SKILL.md"

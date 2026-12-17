@@ -16,6 +16,8 @@ from wsgiref.simple_server import WSGIRequestHandler, make_server
 
 from payments import PRICE, ROOT, Error, Payments, now, require
 
+from agent_flow import report as agent_report, start as agent_start
+
 from portal import ADMIN_UNTIL, account, asset, ensure_admin, is_admin, limit, portal
 
 DOMAIN = r"(?=.{3,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}"
@@ -306,6 +308,13 @@ setTimeout(()=>location.reload(),5000);""",
             )
         require(user, "LOGIN_REQUIRED", 401)
         uid = user["id"]
+        if path == "/v1/agent/run" and method == "POST":
+            authorize(db, uid)
+            return agent_start(db, uid, session, user["name"], body)
+        agent_job = re.fullmatch(r"/v1/agent/run/([a-f0-9]{32})", path)
+        if agent_job and method == "POST":
+            authorize(db, uid)
+            return agent_report(db, uid, session, agent_job[1], body)
         if path == "/v1/me" and method == "GET":
             expiry = ADMIN_UNTIL if user["name"] == "admin" else until(db, uid)
             return {"name": user["name"], "plan": "pro" if expiry > now() else "free", "until": expiry}

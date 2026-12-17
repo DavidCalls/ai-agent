@@ -25,11 +25,13 @@ from core import (
 )
 from cloud import ECS, target, publish, restore, verify, archive
 from upgrade import update
+from agent_runner import run as run_agent
 from getpass import getpass
 from core import request
 
-VERSION = "0.2.1"
+VERSION = "0.3.0"
 TOOLS = {
+    "deploy_app": ("在已绑定的目标机器发布应用并完成 HTTPS 验收，验收后清理临时资源", None),
     "cloud_status": ("查看账号与权益，完成已授权的设备登录", None),
     "account_login": ("获取浏览器配对地址和本机授权码，不接收密码", None),
     "subscription_info": ("查看 Pro 价格和使用限制", None),
@@ -76,6 +78,8 @@ def check_id(jid):
 
 def invoke(name, args):
     ensure(name in TOOLS, "UNKNOWN_TOOL")
+    if name == "deploy_app":
+        return run_agent(args)
     key = TOOLS[name][1]
     ensure(
         isinstance(args, dict)
@@ -162,6 +166,17 @@ def apply(jid):
 
 
 def schema(name):
+    if name == "deploy_app":
+        props = {
+            "request": {"type":"string","description":"用户的自然语言部署请求"},
+            "provider": {"type":"string","enum":["aliyun","tencent"],"description":"云厂商，留空则用已登记项目的值"},
+            "region": {"type":"string","description":"云地域，留空则用已登记项目的值"},
+            "instance": {"type":"string","description":"已绑定实例，留空则用已登记项目的值"},
+            "directory": {"type":"string","description":"已构建静态应用的本机路径，需先登记为项目"},
+        }
+        return {"name":name,"description":TOOLS[name][0],"inputSchema":{
+            "type":"object","properties":props,"required":["request","directory"],"additionalProperties":False}}
+
     desc, key = TOOLS[name]
     props = (
         {
@@ -262,7 +277,7 @@ def cli():
     reg.add_argument("--domain", required=True)
     reg.add_argument("--cloud",choices=["aliyun"],required=True)
     reg.add_argument("--region",required=True)
-    reg.add_argument("--instance",required=True)
+    reg.add_argument("--instance")
     reg.add_argument("--initialize", action="store_true")
     for sub in ("inspect", "check", "plan"):
         commands.add_parser(sub).add_argument("project")
@@ -306,14 +321,18 @@ def cli():
         )
         p = {
             "domain": a.domain,
-            "cloud":a.cloud,"instance":a.instance,"region":a.region,
+            "cloud":a.cloud,"region":a.region,
             "root": str(a.directory.resolve()),
             "initialize": a.initialize,
         }
+        if a.instance:
+            p["instance"]=a.instance
         target(p)
+        if not p.get("instance"):
+            ECS(p).locate()
         files = bundle(p)
         save("projects/" + a.name + ".json", p)
-        return summary(p, files)
+        return {**summary(p, files), "instance": p["instance"], "region": p["region"]}
     if cmd == "logout":
         try:
             if read("token.json") and not read("token.json").startswith("kg_"):

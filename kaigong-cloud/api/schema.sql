@@ -26,3 +26,8 @@ CREATE TABLE IF NOT EXISTS attempts (
  bucket TEXT PRIMARY KEY, count INTEGER NOT NULL, until INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS orders_user ON orders(user,created);
 CREATE INDEX IF NOT EXISTS jobs_user ON jobs(user,created);
+
+CREATE TABLE IF NOT EXISTS agent_runs (
+ id TEXT PRIMARY KEY, user INTEGER NOT NULL REFERENCES users, session TEXT NOT NULL,
+ expiry INTEGER NOT NULL, revision INTEGER NOT NULL, phase TEXT NOT NULL, context TEXT NOT NULL
+);

@@ -1,4 +1,4 @@
-# 开工云客户端 0.2.1
+# 开工云客户端 0.3.0
 
 需要 macOS 或 Linux，以及 Python 3.9 以上。客户端把已经构建好的静态网站发到你自己的阿里云服务器。云厂商密钥只在本机终端输入，不要写进网页。
 
@@ -12,16 +12,16 @@
 
 ```sh
 cd ~
-curl -fSLO https://kaigong.mrtecn.com/downloads/kaigong-cloud-client-0.2.1.tar.gz
-curl -fSLO https://kaigong.mrtecn.com/downloads/kaigong-cloud-client-0.2.1.tar.gz.sha256
-shasum -a 256 -c kaigong-cloud-client-0.2.1.tar.gz.sha256
-rm -rf kaigong-0.2.1
-mkdir kaigong-0.2.1
-tar -xzf kaigong-cloud-client-0.2.1.tar.gz -C kaigong-0.2.1
-bash ~/kaigong-0.2.1/install.sh --agents
+curl -fSLO https://kaigong.mrtecn.com/downloads/kaigong-cloud-client-0.3.0.tar.gz
+curl -fSLO https://kaigong.mrtecn.com/downloads/kaigong-cloud-client-0.3.0.tar.gz.sha256
+shasum -a 256 -c kaigong-cloud-client-0.3.0.tar.gz.sha256
+rm -rf kaigong-0.3.0
+mkdir kaigong-0.3.0
+tar -xzf kaigong-cloud-client-0.3.0.tar.gz -C kaigong-0.3.0
+bash ~/kaigong-0.3.0/install.sh --agents
 ```
 
-`kaigong --version` 应显示 `0.2.1`。`doctor` 返回 `"ok": true` 表示已经连上 `https://kaigong.mrtecn.com`。入口在 `~/.local/bin/kaigong`，程序在 `~/.local/share/kaigong-cloud`，Skill 在 `~/.agents/skills/kaigong-cloud`。
+`kaigong --version` 应显示 `0.3.0`。`doctor` 返回 `"ok": true` 表示已经连上 `https://kaigong.mrtecn.com`。入口在 `~/.local/bin/kaigong`，程序在 `~/.local/share/kaigong-cloud`，Skill 在 `~/.agents/skills/kaigong-cloud`。
 
 不带 `--agents` 时，终端里会有 `kaigong` 命令，编辑器的 MCP 列表里不会出现开工云。
 
@@ -32,7 +32,7 @@ bash ~/kaigong-0.2.1/install.sh --agents
 列表里没有这一项时，再执行：
 
 ```sh
-bash ~/kaigong-0.2.1/install.sh --agents
+bash ~/kaigong-0.3.0/install.sh --agents
 ```
 
 然后关掉 MCP 页面再打开，或重新启动对应的编辑器。配置写在：
@@ -108,10 +108,11 @@ kaigong logout
 kaigong register shop ./dist \
   --domain shop.example.com \
   --cloud aliyun \
-  --region cn-beijing \
-  --instance i-你的实例
+  --region cn-beijing
 kaigong inspect shop
 ```
+
+不用填写实例编号。客户端用本机的阿里云密钥，在这个地域里找到公网地址和域名一致的那台机器。对上多台或一台都没有时，命令会停下来。
 
 机器需要满足这些条件：
 

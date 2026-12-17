@@ -69,14 +69,14 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def request(url, data=None, headers=None, binary=False, limit=16 * 1024 * 1024):
+def request(url, data=None, headers=None, binary=False, limit=16 * 1024 * 1024, timeout=35):
     headers = dict(headers or {})
     if data is not None and not isinstance(data, bytes):
         data = json.dumps(data).encode()
         headers["Content-Type"] = "application/json"
     try:
         with build_opener(ProxyHandler({}), NoRedirect).open(
-            Request(url, data, headers), timeout=35
+            Request(url, data, headers), timeout=timeout
         ) as res:
             content = res.read(limit + 1)
             ensure(len(content) <= limit, "RESPONSE_TOO_LARGE")
@@ -95,7 +95,7 @@ def request(url, data=None, headers=None, binary=False, limit=16 * 1024 * 1024):
         raise Fault("TRANSPORT_ERROR") from None
 
 
-def api(path, data=None, auth=True):
+def api(path, data=None, auth=True, timeout=35):
     host = read("api.json", "https://kaigong.mrtecn.com")
     ensure(host, "RUN_KAIGONG_INIT")
     headers = {}
@@ -104,7 +104,7 @@ def api(path, data=None, auth=True):
         token = read("token.json")
         ensure(token, "LOGIN_REQUIRED")
         headers["Authorization"] = "Bearer " + token
-    return request(origin(host) + path, data, headers)
+    return request(origin(host) + path, data, headers, timeout=timeout)
 
 
 def project(name):
@@ -112,6 +112,22 @@ def project(name):
     p = read("projects/" + name + ".json")
     ensure(p, "REGISTER_PROJECT_FIRST")
     return p
+
+
+def projects():
+    folder = HOME / "projects"
+    if not folder.is_dir():
+        return []
+    return [read("projects/" + p.name) for p in sorted(folder.glob("*.json"))]
+
+
+def project_for_directory(directory):
+    """The registered project that owns this build directory."""
+    root = str(Path(directory).resolve())
+    for item in projects():
+        if item.get("root") == root:
+            return item
+    return None
 
 
 STATIC = {

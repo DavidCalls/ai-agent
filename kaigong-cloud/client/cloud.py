@@ -20,9 +20,43 @@ def b64(buf):
 
 def target(p):
     ensure(p.get("cloud")=="aliyun" and re.fullmatch(DOMAIN,p["domain"])
-        and re.fullmatch(r"[a-z]{2}-[a-z0-9-]{2,35}",p["region"])
-        and re.fullmatch(r"i-[a-z0-9]{4,40}",p["instance"]), "INVALID_CLOUD_TARGET")
-    return f"阿里云 {p['region']} / {p['instance']}"
+        and re.fullmatch(r"[a-z]{2}-[a-z0-9-]{2,35}",p["region"]), "INVALID_CLOUD_TARGET")
+    if p.get("instance"):
+        ensure(re.fullmatch(r"i-[a-z0-9]{4,40}",p["instance"]), "INVALID_CLOUD_TARGET")
+    return f"阿里云 {p['region']} / {p.get('instance') or '按域名匹配'}"
+
+def domain_ips(domain):
+    try:
+        resolved={r[4][0] for r in socket.getaddrinfo(domain,443,type=socket.SOCK_STREAM)}
+    except OSError:
+        resolved=set()
+    if not resolved or all(ipaddress.ip_address(a) in ipaddress.ip_network("198.18.0.0/15") for a in resolved):
+        # Local resolvers may synthesize benchmarking addresses or hold nothing yet.
+        # The authoritative records decide.
+        resolved=set()
+        for kind in ("A","AAAA"):
+            response=request("https://dns.alidns.com/resolve?name="+domain+"&type="+kind)
+            ensure(response.get("Status")==0,"DNS_NOT_READY")
+            resolved.update(r["data"] for r in response.get("Answer",[]) if r.get("type") in (1,28))
+    ensure(resolved,"DNS_NOT_READY")
+    return resolved
+
+def instance_rows(payload):
+    raw=(payload.get("Instances") or {}).get("Instance") or []
+    return raw if isinstance(raw, list) else [raw]
+
+def host_addresses(item):
+    found=set((item.get("PublicIpAddress") or {}).get("IpAddress") or [])
+    eip=(item.get("EipAddress") or {}).get("IpAddress")
+    if eip:
+        found.add(eip)
+    return {ip for ip in found if ip}
+
+def pick_instance(instances, resolved):
+    hits=[item["InstanceId"] for item in instances
+        if item.get("Status")=="Running" and item.get("OSType")=="linux" and host_addresses(item)&resolved]
+    ensure(len(set(hits))==1, "INSTANCE_AMBIGUOUS" if len(hits)>1 else "INSTANCE_NOT_FOUND")
+    return hits[0]
 
 def credential(name):
     value=os.environ.get("ALIBABA_CLOUD_"+name)
@@ -38,6 +72,9 @@ class ECS:
         self.p=p
         self.access=credential("ACCESS_KEY_ID")
         self.secret=credential("ACCESS_KEY_SECRET")
+        if not self.p.get("instance"):
+            self.p["instance"]=self.find_instance()
+            target(self.p)
 
     def rpc(self,action,**params):
         region=self.p["region"]
@@ -56,24 +93,31 @@ class ECS:
         except Fault as e:
             raise Fault("ECS_"+action+"_"+str(e)) from None
 
+    def find_instance(self):
+        resolved=domain_ips(self.p["domain"])
+        collected=[]
+        page=1
+        while page<=20:
+            data=self.rpc("DescribeInstances", PageNumber=str(page), PageSize="50")
+            collected.extend(instance_rows(data))
+            total=int(data.get("TotalCount") or 0)
+            if page*50>=total:
+                break
+            page+=1
+        return pick_instance(collected, resolved)
+
     def locate(self):
-        ip=self.rpc("DescribeInstances",InstanceIds='["'+self.p["instance"]+'"]')["Instances"]["Instance"]
-        ensure(len(ip)==1 and ip[0]["InstanceId"]==self.p["instance"] and ip[0]["Status"]=="Running"
-            and ip[0].get("OSType")=="linux","INSTANCE_NOT_READY")
-        addresses=set(ip[0]["PublicIpAddress"]["IpAddress"] or [])
-        addresses.add((ip[0].get("EipAddress") or {}).get("IpAddress"))
-        try:
-            resolved={r[4][0] for r in socket.getaddrinfo(self.p["domain"],443,type=socket.SOCK_STREAM)}
-        except OSError:
-            raise Fault("DNS_NOT_READY") from None
-        if resolved and all(ipaddress.ip_address(a) in ipaddress.ip_network("198.18.0.0/15") for a in resolved):
-            # Local proxies may synthesize benchmarking addresses. Verify the actual public records.
-            resolved=set()
-            for kind in ("A","AAAA"):
-                response=request("https://dns.alidns.com/resolve?name="+self.p["domain"]+"&type="+kind)
-                ensure(response.get("Status")==0,"DNS_NOT_READY")
-                resolved.update(r["data"] for r in response.get("Answer",[]) if r.get("type") in (1,28))
-        ensure(resolved and resolved<=addresses,"DNS_TARGET_MISMATCH")
+        rows=instance_rows(self.rpc("DescribeInstances",InstanceIds='["'+self.p["instance"]+'"]'))
+        ensure(len(rows)==1 and rows[0]["InstanceId"]==self.p["instance"] and rows[0]["Status"]=="Running"
+            and rows[0].get("OSType")=="linux","INSTANCE_NOT_READY")
+        ensure(domain_ips(self.p["domain"])<=host_addresses(rows[0]),"DNS_TARGET_MISMATCH")
+
+    def public_ip(self):
+        rows=instance_rows(self.rpc("DescribeInstances",InstanceIds='["'+self.p["instance"]+'"]'))
+        ensure(len(rows)==1 and rows[0]["InstanceId"]==self.p["instance"],"INSTANCE_NOT_READY")
+        addresses=host_addresses(rows[0])
+        ensure(addresses,"INSTANCE_ADDRESS_MISSING")
+        return sorted(addresses)[0]
 
     def execute(self,script,timeout=90):
         raw=("#!/bin/bash\nset -euo pipefail\numask 077\n"+script+"\n").encode()

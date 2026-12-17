@@ -8,7 +8,7 @@ from pathlib import Path
 from core import request,ensure,sha
 
 SOURCE="https://kaigong.mrtecn.com/downloads/"
-FILES={"install.sh","CLIENT.md","client/kaigong.py","client/core.py","client/cloud.py","client/upgrade.py","client/release.pub","skills/kaigong-cloud/SKILL.md"}
+FILES={"install.sh","CLIENT.md","client/kaigong.py","client/core.py","client/cloud.py","client/agent_runner.py","client/upgrade.py","client/release.pub","skills/kaigong-cloud/SKILL.md"}
 
 def update(current,check):
     meta=json.loads(request(SOURCE+"latest.json",binary=True,limit=2048))

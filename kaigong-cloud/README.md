@@ -1,6 +1,6 @@
 # 开工云 · kaigong-cloud
 
-本地 MCP 与 CLI 共用账号，商业 API 处理订单、订阅和发布任务。用户在终端确认后，客户端把静态网站发到用户自己的阿里云服务器。当前客户端是 0.2.1，使用步骤见 [CLIENT.md](CLIENT.md)。
+本地 MCP 与 CLI 共用账号，商业 API 处理订单、订阅和发布任务。用户在终端确认后，客户端把静态网站发到用户自己的阿里云服务器。当前客户端是 0.3.0，使用步骤见 [CLIENT.md](CLIENT.md)。
 
 [客户端指南](CLIENT.md) · [服务端配置](api/env.sample) · [数据库结构](api/schema.sql) · [端到端测试](tests/e2e.py)
 

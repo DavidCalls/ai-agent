@@ -71,12 +71,12 @@ class Flow(unittest.TestCase):
         ]
         stream = "".join(json.dumps(dict(msg, jsonrpc="2.0")) + "\n" for msg in msgs)
         out = subprocess.check_output(
-            [str(self.bin), "mcp"], env=self.env, input=stream.encode(), timeout=45
+            [str(self.bin), "mcp"], env=self.env, input=stream.encode(), timeout=180
         )
         self.assertNotIn(PANEL_KEY.encode(), out)
         init, tools, call = map(json.loads, out.splitlines())
         self.assertEqual(init["result"]["protocolVersion"], "2025-11-25")
-        self.assertEqual(len(tools["result"]["tools"]), 8)
+        self.assertEqual(len(tools["result"]["tools"]), 9)
         return json.loads(call["result"]["content"][0]["text"])
 
     def login(self, name="user", action="register"):

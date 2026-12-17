@@ -43,8 +43,8 @@
 KAIGONG_API_KEY='kg_这里粘贴网页上复制的整段密钥' kaigong login --key
 kaigong status</pre><button data-copy="login-code">复制</button></div>
 <p>管理员发放的配对密钥用 <code>kaigong login --secret '配对密钥'</code>。自己在浏览器注册时运行 <code>kaigong login</code>，打开终端给出的地址完成授权后再执行 <code>kaigong status</code>。</p></article>
-<article><h3>选择自己的云服务器</h3><p>首版使用已有的 Linux 云服务器。选择云厂商、地域和实例，域名需已指向目标，公网 TCP 443 需空闲且允许访问。只在自己的终端按提示输入云厂商凭据。</p>
-<div class="snippet"><pre id="register-code">kaigong register shop ./dist --domain shop.example.com --cloud aliyun --region cn-hangzhou --instance i-example
+<article><h3>选择自己的云服务器</h3><p>写出域名和地域。客户端会用你本机的阿里云密钥，找到公网地址和这个域名一致的那台机器。域名要已经解析过去，公网 443 空闲。</p>
+<div class="snippet"><pre id="register-code">kaigong register shop ./dist --domain shop.example.com --cloud aliyun --region cn-hangzhou
 kaigong inspect shop</pre><button data-copy="register-code">复制</button></div>
 <p>使用已启用云助手的阿里云 ECS（Linux x86_64、Docker Compose v2）。首次使用空白专机时在登记命令末尾加 <code>--initialize</code>，确认后自动安装管理组件和 HTTPS 服务。每台主机一个域名，压缩包上限 2 MiB。云助手可能留存公开文件内容。无需开放 SSH。</p></article>
 <article><h3>预览并发布</h3><p>在 Codex 中说「帮我检查开工云项目 shop，生成发布计划」，或运行以下命令。发布需要 Pro。核对真实任务编号，在终端输入完整域名确认。</p>
