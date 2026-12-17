@@ -55,27 +55,42 @@ footer a{color:var(--ink-2)}
 .label{color:var(--ink-3);font:600 12px/1.5 var(--mono);letter-spacing:.14em}
 
 button,.btn{
+ position:relative;isolation:isolate;
  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 18px;
- font:500 15px/1 var(--font);color:#fff;background:var(--accent);
- border:1px solid transparent;border-radius:4px;cursor:pointer;white-space:nowrap;
- box-shadow:none;
- transition:background .16s var(--ease),opacity .16s,transform .12s var(--ease);
+ font:500 15px/1 var(--font);color:#fff;
+ background:linear-gradient(180deg,#2b95ff 0%,#0071e3 100%);
+ border:1px solid transparent;border-radius:10px;cursor:pointer;white-space:nowrap;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 8px 18px -10px rgba(0,113,227,.72);
+ transition:transform .22s var(--spring),background .2s var(--ease),box-shadow .2s var(--ease),opacity .16s;
 }
-button:hover,.btn:hover{background:#0066cc;text-decoration:none;box-shadow:none}
-button:active,.btn:active{transform:scale(.98)}
-button:disabled{opacity:.55;cursor:progress}
-.light{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:none}
-.light:hover{background:var(--surface-2);color:var(--ink);box-shadow:none}
+button:hover,.btn:hover{background:linear-gradient(180deg,#49a4ff,#0066d6);text-decoration:none;transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 24px -12px rgba(0,113,227,.7)}
+button:active,.btn:active{transform:scale(.96);transition-duration:.1s}
+button:disabled{opacity:.55;cursor:progress;transform:none}
+.light{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.light:hover{background:var(--surface-2);color:var(--ink);box-shadow:0 8px 18px -12px rgba(0,0,0,.28)}
 .link{border:0;background:transparent;color:var(--accent);box-shadow:none;font-size:14.5px;padding:6px 0;min-height:32px;border-radius:8px}
-.link:hover{background:transparent;opacity:.62;box-shadow:none;text-decoration:none}
+.link:hover{background:transparent;opacity:.62;box-shadow:none;text-decoration:none;transform:none}
 .link:active{transform:none}
+/* 边缘流光：一道光沿主按钮边框转一圈 */
+@property --beam{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes border-beam{to{--beam:1turn}}
+button::before,a.btn::before{
+ content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+ background:conic-gradient(from var(--beam),transparent 0 68%,rgba(255,255,255,.2) 78%,#fff 84%,#c5e4ff 90%,transparent 97%);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ mask-composite:exclude;
+ animation:border-beam 2.8s linear infinite;
+}
+.light::before,.link::before,button.x::before,nav button.who::before,.snippet button::before,.segmented button::before,.lightbox button::before{content:none;animation:none;background:none;padding:0}
 :focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:8px}
 
 nav button.who,nav a.who{
  display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:0;padding:3px 12px 3px 3px;
  border:0;border-radius:999px;background:transparent;color:var(--ink);box-shadow:none;font:600 14px/1 var(--font);
 }
-nav button.who:hover,nav a.who:hover{background:var(--surface-3);color:var(--ink);box-shadow:none;opacity:1;text-decoration:none}
+nav button.who:hover,nav a.who:hover{background:var(--surface-3);color:var(--ink);box-shadow:none;opacity:1;text-decoration:none;transform:none}
 nav button.who:active{transform:none}
 .who .avatar{width:30px;height:30px;flex:0 0 30px;font-size:13px;box-shadow:none}
 #nav-name{max-width:7.5em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -83,12 +98,29 @@ nav button.who:active{transform:none}
 main{padding-bottom:40px}
 section{padding:72px 0}
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;min-height:560px;padding-top:48px}
+/* 交错出现：首屏一块接一块升起，间隔 0.06 秒 */
+.hero>div>*{animation:stagger-in .62s var(--ease) both}
+.hero>div>*:nth-child(2){animation-delay:.06s}
+.hero>div>*:nth-child(3){animation-delay:.12s}
+.hero>div>*:nth-child(4){animation-delay:.18s}
+.hero>div>*:nth-child(5){animation-delay:.24s}
+.hero>.terminal{animation:stagger-in .72s var(--ease) .12s both}
+@keyframes stagger-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero p{font-size:18px;max-width:46ch;color:var(--ink-2)}
 .hero .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .hero .eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 .buttons{display:flex;gap:12px;margin:28px 0 14px;flex-wrap:wrap}
 .buttons .btn{min-height:48px;padding:12px 22px}
-.terminal{border-radius:var(--radius);background:#1d1d20;color:#f5f5f7;box-shadow:var(--shadow-3);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.terminal{position:relative;border-radius:var(--radius);background:#1d1d20;color:#f5f5f7;box-shadow:var(--shadow-3);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.terminal::before{
+ content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;
+ background:conic-gradient(from var(--beam),transparent 0 72%,rgba(77,163,255,.15) 80%,#d6ebff 86%,#4da3ff 91%,transparent 97%);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ mask-composite:exclude;
+ animation:border-beam 4.2s linear infinite;
+}
 .terminal>div{border-bottom:1px solid rgba(255,255,255,.08);padding:13px 22px;font-size:12.5px;color:#9b9ba1;display:flex;gap:8px;align-items:center}
 .terminal pre{padding:18px 28px 22px;font-size:13px}
 .terminal span,.terminal i{color:#4da3ff;font-style:normal}
@@ -97,7 +129,10 @@ section{padding:72px 0}
 @keyframes blink{50%{opacity:0}}
 .snippet{position:relative;background:transparent;border:1px solid var(--line);border-radius:var(--radius-2);margin:14px 0}
 .snippet pre{padding:17px 88px 17px 18px}
-.snippet button{position:absolute;top:11px;right:11px;padding:5px 12px;min-height:34px;font-size:13px;background:var(--surface);color:var(--accent);border-color:var(--line);box-shadow:var(--shadow-1)}
+.snippet button{position:absolute;top:11px;right:11px;padding:5px 12px;min-height:34px;font-size:13px;background:var(--surface);color:var(--accent);border-color:var(--line);box-shadow:none;border-radius:8px}
+.snippet button:hover,.snippet button:active{transform:none;background:var(--surface-2);box-shadow:none}
+.snippet button::before,.segmented button::before,.lightbox button::before,nav button.who::before{content:none;animation:none}
+.segmented button:hover,.segmented button:active,.lightbox button:active{transform:none}
 .steps{counter-reset:steps;max-width:920px}
 .steps article{position:relative;padding:12px 0 12px 66px}
 .steps article:before{counter-increment:steps;content:"0" counter(steps);position:absolute;top:30px;left:0;font:600 13px/1 var(--mono);color:var(--accent-2)}
@@ -120,6 +155,9 @@ summary{cursor:pointer;font-size:14px;color:var(--accent)}
 .avatar-edit{display:grid;justify-items:center;gap:6px;margin:0 auto 4px;width:max-content;cursor:pointer}
 .avatar-edit small{color:var(--accent);font-size:12px;font-weight:600}
 dialog{width:min(440px,92%);padding:32px;border:0;border-radius:18px;color:var(--ink);background:var(--surface);box-shadow:var(--shadow-3)}
+/* 弹簧：弹窗从 95% 弹开 */
+dialog[open] form{animation:spring-in .28s cubic-bezier(.32,1.28,.5,1) both}
+@keyframes spring-in{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
 #profile-dialog{width:min(320px,92%);padding:18px 18px 16px}
 #profile-dialog h2{font-size:16px;margin:0 28px 10px 0}
 #profile-dialog label{margin-top:8px;font-size:13px}
@@ -145,7 +183,8 @@ footer span{margin-left:auto}
 .eco-shelf h2{font-size:clamp(26px,3vw,36px);margin-top:8px}
 .shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .shelf a{display:flex;flex-direction:column;gap:8px;min-height:196px;padding:18px 18px 16px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius);box-shadow:var(--shadow-1);color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease)}
-.shelf a:hover{text-decoration:none;transform:translateY(-2px);box-shadow:var(--shadow-2);border-color:rgba(0,113,227,.28)}
+.eco-card,.price{transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease)}
+.shelf a:hover,.eco-card:hover,.price:hover{text-decoration:none;transform:translateY(-2px);box-shadow:var(--shadow-2);border-color:rgba(0,113,227,.28)}
 .shelf small{font:600 12px/1 var(--mono);letter-spacing:.14em;color:var(--accent)}
 .shelf b{font-size:17px;letter-spacing:-.02em}
 .shelf p{margin:0;font-size:14px;line-height:1.55;color:var(--ink-2)}
@@ -174,7 +213,7 @@ footer span{margin-left:auto}
 .shot-preview button{min-height:30px;padding:4px 10px;font-size:12px}
 .feed{display:grid;gap:14px}
 .post{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius);box-shadow:var(--shadow-1);padding:20px 22px;animation:post-in .5s var(--ease) both;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease)}
-.post:hover{transform:translateY(-2px);box-shadow:var(--shadow-2);border-color:rgba(0,113,227,.22)}
+.post:hover{transform:translateY(-2px);box-shadow:var(--shadow-2);border-color:rgba(0,113,227,.22)} /* 悬停上浮 */
 .post-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .avatar{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:linear-gradient(160deg,#4da3ff,#0071e3);color:#fff;font:500 13px/1 var(--font);box-shadow:none}
 .avatar.xl{width:64px;height:64px;flex-basis:64px;font-size:22px}
@@ -236,9 +275,10 @@ footer span{margin-left:auto}
 @media(max-width:420px){nav a[href="#start"],nav a[href="/#keys"]{display:none}#nav-name{display:none}}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- .post,.lightbox[open] img{animation:none}
- .post:hover,.post-shot:hover,.shelf a:hover{transform:none}
- .segmented .seg-dot,.comments,.terminal strong{transition:none;animation:none}
+ .post,.lightbox[open] img,.hero>div>*,.hero>.terminal,dialog[open] form,#notice{animation:none}
+ .post:hover,.post-shot:hover,.shelf a:hover,.eco-card:hover,.price:hover,button:hover,.btn:hover,button:active,.btn:active{transform:none}
+ .segmented .seg-dot,.comments,.terminal strong,button::before,.btn::before,.terminal::before{transition:none;animation:none}
+ .terminal::before,button::before,a.btn::before{opacity:0}
 }
 @media(prefers-reduced-transparency:reduce){
  header{background:#f2f2f7;backdrop-filter:none}
@@ -268,8 +308,8 @@ footer span{margin-left:auto}
  header{background:var(--header)}
  header.scrolled{background:rgba(46,50,58,.94);border-bottom-color:var(--line)}
  .brand i{background:linear-gradient(160deg,#7ab8ff,#0071e3)}
- button,.btn{color:#06213f;background:var(--accent)}
- button:hover,.btn:hover{background:#7ab8ff}
+ button:not(.light):not(.x),a.btn:not(.light){color:#06213f;background:linear-gradient(180deg,#8ec4ff,#3d94f0);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -10px rgba(0,0,0,.45)}
+ button:not(.light):not(.x):hover,a.btn:not(.light):hover{background:linear-gradient(180deg,#b5d8ff,#5aa6f5)}
  .light{background:var(--surface-2);color:var(--ink);border-color:var(--line)}
  .light:hover{background:var(--surface-3);color:var(--ink)}
  code{background:rgba(255,255,255,.1)}
