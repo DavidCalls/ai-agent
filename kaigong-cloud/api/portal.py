@@ -210,6 +210,9 @@ def portal(cloud, db, env, body):
     remove_post = re.fullmatch(r"/portal/community/([a-f0-9]{16})/remove", path)
     if remove_post and method == "POST":
         return community.remove_post(db, uid, remove_post.group(1))
+    remove_user = re.fullmatch(r"/portal/users/([a-z0-9_.-]{3,40})/remove", path)
+    if remove_user and method == "POST":
+        return community.remove_account(db, uid, remove_user.group(1))
     if path in ("/portal/community/upload", "/portal/profile/upload") and method == "POST":
         return {"url": community.store_image(body.get("image"))}
     if path == "/portal/profile" and method == "POST":

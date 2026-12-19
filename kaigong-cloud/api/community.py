@@ -194,3 +194,25 @@ def remove_post(db, uid, post):
         db.execute("DELETE FROM comments WHERE post=?", (post,))
         db.execute("DELETE FROM posts WHERE id=?", (post,))
     return {"ok": True}
+
+
+def remove_account(db, uid, name):
+    """Moderation: drop an account that has no payment history."""
+    require(
+        db.execute("SELECT count(*) FROM users WHERE id=? AND name='admin'", (uid,)).fetchone()[0],
+        "FORBIDDEN",
+        403,
+    )
+    row = db.execute("SELECT id FROM users WHERE name=?", (name,)).fetchone()
+    require(row, "USER_NOT_FOUND", 404)
+    target = row["id"]
+    require(
+        not db.execute("SELECT count(*) FROM orders WHERE user=?", (target,)).fetchone()[0],
+        "ACCOUNT_HAS_ORDERS",
+        409,
+    )
+    with db:
+        for table in ("comments", "posts", "api_keys", "portal_sessions", "sessions", "agent_runs", "jobs", "devices"):
+            db.execute("DELETE FROM %s WHERE %s=?" % (table, "user" if table != "comments" else "user"), (target,))
+        db.execute("DELETE FROM users WHERE id=?", (target,))
+    return {"ok": True}
