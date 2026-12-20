@@ -1,0 +1,57 @@
+services:
+  app:
+    image: ${TRACE_APP_IMAGE:?set TRACE_APP_IMAGE}
+    env_file:
+      - ${TRACE_APP_ENV_FILE:?set TRACE_APP_ENV_FILE}
+    environment:
+      JAVA_TOOL_OPTIONS: "-javaagent:/opt/otel/opentelemetry-javaagent.jar ${TRACE_EXTRA_JAVA_TOOL_OPTIONS:-}"
+      LOGGING_CONFIG: "file:/opt/otel/logback.xml"
+      TRACE_LOG_DIR: "/var/log/trace"
+      OTEL_SERVICE_NAME: ${TRACE_SERVICE_NAME:?set TRACE_SERVICE_NAME}
+      OTEL_PROPAGATORS: "tracecontext"
+      OTEL_TRACES_EXPORTER: "none"
+      OTEL_METRICS_EXPORTER: "none"
+      OTEL_LOGS_EXPORTER: "none"
+      OTEL_INSTRUMENTATION_LOGBACK_MDC_ENABLED: "true"
+    volumes:
+      - "${TRACE_DEPLOY_DIR:?set TRACE_DEPLOY_DIR}/probe:/opt/otel:ro"
+      - "${TRACE_DEPLOY_DIR}/logs:/var/log/trace"
+    networks:
+      business:
+        aliases:
+          - ${TRACE_APP_ALIAS:-app}
+    restart: unless-stopped
+  collector:
+    image: ${TRACE_COLLECTOR_IMAGE:?set TRACE_COLLECTOR_IMAGE}
+    environment:
+      TRACE_INGEST_URL: ${TRACE_INGEST_URL:?set TRACE_INGEST_URL}
+      TRACE_COLLECTOR_ID: ${TRACE_COLLECTOR_ID:?set TRACE_COLLECTOR_ID}
+      TRACE_SERVICE_NAME: ${TRACE_SERVICE_NAME}
+      TRACE_PROJECT_ID: ${TRACE_PROJECT_ID:?set TRACE_PROJECT_ID}
+      TRACE_ENVIRONMENT: ${TRACE_ENVIRONMENT:?set TRACE_ENVIRONMENT}
+      TRACE_RELEASE_ID: ${TRACE_RELEASE_ID:?set TRACE_RELEASE_ID}
+      TRACE_ALLOW_HTTP: ${TRACE_ALLOW_HTTP:-0}
+    volumes:
+      - "${TRACE_DEPLOY_DIR}/logs:/logs:ro"
+      - "collector-state:/state"
+    secrets:
+      - trace_access_key
+    networks:
+      business:
+      egress:
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+networks:
+  business:
+    external: true
+    name: ${TRACE_APP_NETWORK:?set TRACE_APP_NETWORK}
+  egress:
+    name: ${TRACE_EGRESS_NETWORK:-longjw-collector-egress}
+volumes:
+  collector-state:
+secrets:
+  trace_access_key:
+    file: ${TRACE_ACCESS_KEY_FILE:?set TRACE_ACCESS_KEY_FILE}
