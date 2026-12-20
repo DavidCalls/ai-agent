@@ -55,11 +55,11 @@ python3 -B docs/longjw-cloud/trace-pilot/verify_full_chain.py
 
 正式部署使用独立的托管 PostgreSQL，通过内网和 `sslmode=verify-full` 连接。用独立迁移账号执行 DDL，查询账号只读，采集账号只授予必要写入权限。建议首版保留 30 天并按入库时间分批清理，配合自动备份及时间点恢复。当前本机验证使用预注册演示租户；对公网开放前，需要由已认证的工作区身份决定查询租户和证据访问范围。
 
-## 采集端镜像接入客户业务
+## 采集端接入客户业务
 
-上面的链路由本机进程模拟，真实客户的应用要靠采集端镜像接进来：业务镜像不改，部署时挂探针、挂日志目录、另起一个采集容器把日志搬到 Trace Engine。镜像构建、部署变量和本机验收见 [采集端镜像说明](../trace-collector/README.md)。
+上面的链路由本机进程模拟，真实客户的应用靠 Java Agent 接进来：采集端不是外挂程序，就是 Trace Engine 仓库里的 `trace-platform/trace-agent` 和 `trace-platform/trace-sdk`，agent 打成镜像，平台部署时拉镜像、取 jar、挂进业务容器，业务镜像不改、业务自己的日志配置也不用改。构建、部署变量和本机验收见 `trace-agent` 仓库的 `trace-platform/trace-agent/README.md`。
 
-本机验收用现成的 `mrtecn-server:dev2-amd64` 业务镜像原样启动，业务容器加 `JAVA_TOOL_OPTIONS` 挂探针，采集容器读到 `trace_id` 后写进同一份 PostgreSQL，查询接口按 Trace ID 取回同一次请求的日志证据。
+本机验收用现成的 `mrtecn-server:dev2-amd64` 业务镜像原样启动，业务容器只多一个 `-javaagent`，agent 在进程内给每个请求开一个 trace id、把日志批量写进同一份 PostgreSQL，查询接口按 Trace ID 取回同一次请求的日志证据。
 
 ## 浏览器 → HTTP → Redis 的简化演示
 
