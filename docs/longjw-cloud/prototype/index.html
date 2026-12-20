@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Longjw Cloud · 部署与链路诊断原型</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b5492e'/%3E%3Ctext x='16' y='22' font-size='18' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EL%3C/text%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --panel: #ffffff;
+    --line: #e4e7ec;
+    --line-soft: #eef0f3;
+    --ink: #14181f;
+    --ink-2: #3d4552;
+    --muted: #6b7482;
+    --faint: #98a1ae;
+    --accent: #b5492e;
+    --accent-soft: #fbf1ee;
+    --accent-line: #efd3ca;
+    --ok: #157f3d;
+    --ok-soft: #eaf6ee;
+    --warn: #9a5b06;
+    --warn-soft: #fdf3e2;
+    --err: #b42318;
+    --err-soft: #fdeeec;
+    --info: #1b5e9e;
+    --info-soft: #eaf2fb;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--sans);
+    font-size: 14px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  button { font-family: inherit; font-size: inherit; cursor: pointer; }
+  input, select, textarea { font-family: inherit; font-size: inherit; }
+  a { color: inherit; }
+
+  /* layout */
+  .app { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
+  .side {
+    background: #15181d; color: #cfd5dd; display: flex; flex-direction: column;
+    padding: 18px 14px; position: sticky; top: 0; height: 100vh;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 18px; }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 9px; background: var(--accent);
+    display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 15px;
+  }
+  .brand-name { font-weight: 650; color: #fff; font-size: 15px; letter-spacing: .2px; }
+  .brand-sub { font-size: 11px; color: #7c8695; margin-top: 1px; }
+  .ws {
+    background: #1e232b; border: 1px solid #2a3039; border-radius: 10px;
+    padding: 9px 10px; margin-bottom: 14px;
+  }
+  .ws-name { color: #fff; font-weight: 600; font-size: 13px; }
+  .ws-meta { font-size: 11px; color: #7c8695; margin-top: 2px; display: flex; gap: 6px; align-items: center; }
+  .plan-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ac07a; display: inline-block; }
+  .nav { display: flex; flex-direction: column; gap: 2px; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px;
+    color: #b9c1cc; text-decoration: none; font-size: 13.5px; border: 0; background: none; text-align: left; width: 100%;
+  }
+  .nav-item:hover { background: #1f242c; color: #fff; }
+  .nav-item.on { background: #2b211d; color: #ffd9cb; }
+  .nav-item.on .ic { color: #f0a58d; }
+  .ic { width: 16px; height: 16px; display: inline-grid; place-items: center; flex: none; }
+  .nav-sep { font-size: 11px; color: #5f6876; padding: 16px 10px 6px; letter-spacing: .6px; }
+  .side-foot { margin-top: auto; font-size: 11px; color: #5f6876; padding: 10px; border-top: 1px solid #232830; }
+  .side-foot b { color: #8b95a3; font-weight: 600; }
+
+  .main { min-width: 0; }
+  .topbar {
+    height: 56px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 28px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.82);
+    backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 20;
+  }
+  .crumb { color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 8px; }
+  .crumb b { color: var(--ink); font-weight: 600; }
+  .top-right { display: flex; align-items: center; gap: 10px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+    font-size: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink-2);
+  }
+  .pill.warn { background: var(--warn-soft); border-color: #f0d9ae; color: var(--warn); }
+  .pill.ok { background: var(--ok-soft); border-color: #bfe3cb; color: var(--ok); }
+  .pill.err { background: var(--err-soft); border-color: #f3c4be; color: var(--err); }
+  .pill.info { background: var(--info-soft); border-color: #c3dbf3; color: var(--info); }
+  .pill.mono { font-family: var(--mono); }
+  .avatar { width: 28px; height: 28px; border-radius: 50%; background: #e7e2dc; color: #6b4a3a; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+
+  .page { padding: 24px 28px 56px; max-width: 1240px; }
+  .page-h { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+  h1 { font-size: 20px; margin: 0; letter-spacing: -.1px; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+  .grid { display: grid; gap: 14px; }
+  .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g21 { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  @media (max-width: 1080px) { .g4, .g5 { grid-template-columns: repeat(2, 1fr); } .g2, .g21 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .card.pad-0 { padding: 0; overflow: hidden; }
+  .card-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .card-t { font-weight: 650; font-size: 14px; }
+  .card-sub { color: var(--muted); font-size: 12px; }
+  .kpi-label { color: var(--muted); font-size: 12px; }
+  .kpi-value { font-size: 26px; font-weight: 700; letter-spacing: -.4px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .kpi-foot { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .kpi-foot .up { color: var(--ok); }
+  .kpi-foot .warn { color: var(--warn); }
+
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: #fafbfc; white-space: nowrap; }
+  td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  tr.click { cursor: pointer; }
+  tr.click:hover td { background: #fafbfc; }
+  .mono { font-family: var(--mono); font-size: 12px; }
+  .muted { color: var(--muted); }
+  .faint { color: var(--faint); }
+  .small { font-size: 12px; }
+  .nowrap { white-space: nowrap; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+  .dot.ok { background: #2f9e5b; }
+  .dot.warn { background: #d8952a; }
+  .dot.off { background: #b8bfca; }
+  .dot.err { background: #d64536; }
+  .svc-name { font-weight: 600; }
+  .svc-env { color: var(--muted); font-size: 12px; }
+
+  .btn {
+    border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 9px;
+    padding: 7px 13px; font-size: 13px; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+  }
+  .btn:hover { border-color: #cfd4dc; background: #fafbfc; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: #a23e26; }
+  .btn.ghost { border-color: transparent; background: transparent; color: var(--accent); padding-left: 6px; padding-right: 6px; }
+  .btn.sm { padding: 4px 10px; font-size: 12px; border-radius: 7px; }
+  .btn.danger { color: var(--err); border-color: #f0c5c0; }
+  .btn.danger:hover { background: var(--err-soft); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .link { color: var(--accent); cursor: pointer; text-decoration: none; }
+  .link:hover { text-decoration: underline; }
+  .link.mono { font-family: var(--mono); font-size: 12px; }
+
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .input, select.input {
+    border: 1px solid var(--line); border-radius: 9px; background: #fff; padding: 7px 10px;
+    font-size: 13px; color: var(--ink); outline: none; min-width: 0;
+  }
+  .input:focus { border-color: #c98b7a; box-shadow: 0 0 0 3px rgba(181,73,46,.10); }
+  .grow { flex: 1; }
+
+  /* release wizard */
+  .steps { display: grid; gap: 8px; }
+  .step {
+    display: flex; gap: 12px; align-items: flex-start; padding: 11px 12px; border: 1px solid var(--line);
+    border-radius: 10px; background: #fff;
+  }
+  .step .st-ic {
+    width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px;
+    background: #eef0f3; color: var(--muted); flex: none; margin-top: 1px; font-weight: 700;
+  }
+  .step.done .st-ic { background: var(--ok-soft); color: var(--ok); }
+  .step.run .st-ic { background: var(--accent-soft); color: var(--accent); }
+  .step.fail .st-ic { background: var(--err-soft); color: var(--err); }
+  .step-t { font-weight: 600; font-size: 13.5px; display: flex; align-items: center; gap: 8px; }
+  .step-d { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .step-tag { font-family: var(--mono); font-size: 11px; color: var(--muted); background: #f3f4f6; border-radius: 5px; padding: 1px 6px; }
+  .step.run { border-color: #e5c3b7; box-shadow: 0 0 0 2px rgba(181,73,46,.06); }
+  .spin { width: 12px; height: 12px; border: 2px solid rgba(181,73,46,.25); border-top-color: var(--accent); border-radius: 50%; animation: sp 0.8s linear infinite; display: inline-block; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+
+  .confirm-box {
+    border: 1px solid var(--accent-line); background: var(--accent-soft); border-radius: 12px;
+    padding: 14px 16px; display: flex; gap: 14px; align-items: center; justify-content: space-between;
+  }
+  .confirm-box .t { font-weight: 650; color: #7c2f1c; }
+  .confirm-box .d { font-size: 12.5px; color: #8a4a36; margin-top: 2px; }
+  .kbd { font-family: var(--mono); font-size: 12px; background: #fff; border: 1px solid #e5c3b7; border-radius: 6px; padding: 2px 7px; color: #7c2f1c; }
+
+  .progress { height: 6px; background: #eef0f3; border-radius: 99px; overflow: hidden; }
+  .progress > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .35s ease; }
+
+  /* trace */
+  .trace-layout { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 14px; align-items: start; }
+  @media (max-width: 1120px) { .trace-layout { grid-template-columns: 1fr; } }
+  .trace-item { padding: 12px 14px; border-bottom: 1px solid var(--line-soft); cursor: pointer; }
+  .trace-item:last-child { border-bottom: 0; }
+  .trace-item:hover { background: #fafbfc; }
+  .trace-item.on { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+  .ti-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ti-id { font-family: var(--mono); font-size: 12px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ti-msg { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ti-meta { font-size: 11.5px; color: var(--muted); margin-top: 3px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .lvl { display: inline-block; font-family: var(--mono); font-size: 10.5px; font-weight: 700; padding: 1px 5px; border-radius: 4px; letter-spacing: .2px; }
+  .lvl.INFO { background: var(--info-soft); color: var(--info); }
+  .lvl.ERROR { background: var(--err-soft); color: var(--err); }
+  .lvl.WARN { background: var(--warn-soft); color: var(--warn); }
+
+  .trace-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .trace-title { font-family: var(--mono); font-size: 13px; font-weight: 600; }
+  .meta-row { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+  .meta-row b { color: var(--ink-2); font-weight: 600; }
+
+  .topo { display: flex; align-items: stretch; gap: 0; overflow-x: auto; padding: 4px 2px 12px; }
+  .node {
+    min-width: 148px; border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; background: #fff;
+    cursor: pointer; flex: none; transition: border-color .15s, box-shadow .15s;
+  }
+  .node:hover { border-color: #cfd4dc; }
+  .node.on { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(181,73,46,.08); }
+  .node.err { border-color: #f0c5c0; background: #fffafa; }
+  .node-pt { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+  .node-nm { font-weight: 650; font-size: 12.5px; margin-top: 4px; }
+  .node-st { font-size: 11px; margin-top: 3px; color: var(--ok); }
+  .node.err .node-st { color: var(--err); }
+  .node-op { font-size: 11px; color: var(--muted); margin-top: 2px; font-family: var(--mono); }
+  .arrow { display: grid; place-items: center; padding: 0 4px; color: #c1c7d0; font-size: 14px; flex: none; }
+
+  .evidence { display: grid; gap: 6px; }
+  .ev {
+    border: 1px solid var(--line-soft); border-radius: 9px; padding: 8px 10px; cursor: pointer; background: #fff;
+  }
+  .ev:hover { border-color: #cfd4dc; }
+  .ev.on { border-color: var(--accent); background: #fffaf8; }
+  .ev.err { border-left: 3px solid var(--err); }
+  .ev-top { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+  .ev-msg { font-size: 12.5px; margin-top: 3px; word-break: break-word; }
+  .ev-json { background: #14181f; color: #cdd6e2; border-radius: 8px; padding: 10px 12px; font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-all; margin-top: 8px; line-height: 1.5; }
+
+  .ask { display: flex; gap: 8px; margin-top: 10px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .chip { border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 3px 10px; font-size: 12px; color: var(--ink-2); }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .answer { border: 1px solid var(--line); border-radius: 11px; padding: 12px 14px; margin-top: 10px; background: #fcfcfd; }
+  .answer .a-q { font-size: 12px; color: var(--muted); }
+  .answer .a-h { font-weight: 650; margin-top: 6px; font-size: 13.5px; }
+  .answer ul { margin: 6px 0 0; padding-left: 18px; }
+  .answer li { margin: 2px 0; }
+  .evidence-ref { font-family: var(--mono); font-size: 11.5px; background: var(--accent-soft); color: #7c2f1c; border-radius: 5px; padding: 1px 6px; cursor: pointer; border: 1px solid var(--accent-line); }
+  .evidence-ref:hover { background: #f6e3dc; }
+  .answer .note { font-size: 12px; color: var(--muted); margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 8px; }
+
+  /* modal */
+  .mask { position: fixed; inset: 0; background: rgba(15,18,24,.42); display: grid; place-items: center; z-index: 50; padding: 20px; }
+  .modal { background: #fff; border-radius: 14px; width: min(520px, 100%); padding: 20px 22px; box-shadow: 0 24px 60px rgba(0,0,0,.18); }
+  .modal h3 { margin: 0 0 4px; font-size: 16px; }
+  .modal .m-sub { color: var(--muted); font-size: 12.5px; margin-bottom: 14px; }
+  .form-row { margin-bottom: 12px; }
+  .form-row label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .form-row .input { width: 100%; }
+  .secret-box { background: #14181f; color: #d7e0ea; border-radius: 9px; padding: 10px 12px; font-family: var(--mono); font-size: 12px; word-break: break-all; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+  .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+  .toast { position: fixed; right: 24px; bottom: 24px; background: #14181f; color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 13px; z-index: 80; box-shadow: 0 10px 30px rgba(0,0,0,.2); opacity: 0; transform: translateY(6px); transition: all .2s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: none; }
+
+  .banner { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 11px; padding: 11px 13px; background: #fff; font-size: 13px; }
+  .banner.warn { background: var(--warn-soft); border-color: #f0d9ae; }
+  .banner.ok { background: var(--ok-soft); border-color: #bfe3cb; }
+  .banner .bt { font-weight: 650; }
+  .empty { text-align: center; padding: 28px 16px; color: var(--muted); font-size: 13px; }
+  .divider { height: 1px; background: var(--line-soft); margin: 14px 0; }
+  .kv { display: grid; grid-template-columns: 110px 1fr; gap: 6px 10px; font-size: 12.5px; }
+  .kv .k { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="brand-mark">L</div>
+      <div>
+        <div class="brand-name">Longjw Cloud</div>
+        <div class="brand-sub">部署 · 链路诊断</div>
+      </div>
+    </div>
+    <div class="ws">
+      <div class="ws-name">mrtecn 工作区</div>
+      <div class="ws-meta"><span class="plan-dot"></span> Pro · 30 天 <span class="faint">· 剩 12 天</span></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <b>原型</b> · 全部为模拟数据<br />接口以 integration.md 为准
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb" id="crumb"></div>
+      <div class="top-right">
+        <span class="pill mono" id="tenantPill">tenant_mrtecn</span>
+        <span class="pill">诊断额度 <b id="quotaNow">23</b>/200</span>
+        <span class="avatar">龙</span>
+      </div>
+    </header>
+    <main class="page" id="view"></main>
+  </div>
+</div>
+<div id="modalRoot"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ------------------------------------------------------------------ data */
+const state = {
+  view: 'overview',
+  wizard: null,
+  traceId: 'b2a5e0260d274ff1cf1ca986b2545b03',
+  traceFilter: { service: '', level: '', q: '' },
+  selectedLog: null,
+  diagnosis: null,
+  collectorModal: null,
+  newKey: null,
+  quotaUsed: 23,
+};
+
+const services = [
+  { name: 'mrtecn-server', project: 'mrtecn', env: 'prod', status: 'CONNECTED', release: 'rel_20261220_03', collector: 'agent-cloud-smoke-001', errors7d: 3, traces7d: 128 },
+  { name: 'kaigong-api', project: 'kaigong', env: 'prod', status: 'UNVERIFIED', release: 'rel_20261219_02', collector: 'kaigong-api-prod-7f3c', errors7d: 0, traces7d: 0, reason: '探测请求 5 秒内未在 Trace Engine 查到日志：agent 未被 JVM 加载（镜像 ENTRYPOINT 覆盖了 JAVA_TOOL_OPTIONS）' },
+  { name: 'kaizhang-pay', project: 'kaizhang', env: 'prod', status: 'DISABLED', release: 'rel_20261218_01', collector: null, errors7d: 0, traces7d: 0 },
+];
+
+const releases = [
+  { id: 'rel_20261220_03', service: 'mrtecn-server', env: 'prod', at: '2026-12-20 17:52', by: 'longjianwei', status: 'SUCCEEDED', trace: 'CONNECTED', traceId: 'ba402a04f62ca2436159e6a11f7dea2f', files: 12, size: '482 KB' },
+  { id: 'rel_20261219_02', service: 'kaigong-api', env: 'prod', at: '2026-12-19 22:10', by: 'longjianwei', status: 'SUCCEEDED', trace: 'UNVERIFIED', traceId: null, files: 8, size: '311 KB', reason: '未收到日志：agent 未被 JVM 加载' },
+  { id: 'rel_20261218_01', service: 'kaizhang-pay', env: 'prod', at: '2026-12-18 11:40', by: 'longjianwei', status: 'SUCCEEDED', trace: 'DISABLED', traceId: null, files: 3, size: '96 KB' },
+  { id: 'rel_20261217_02', service: 'mrtecn-server', env: 'prod', at: '2026-12-17 09:05', by: 'longjianwei', status: 'SUCCEEDED', trace: 'CONNECTED', traceId: '3f54845c24b8cd1f8bd7586f0facb5d4', files: 12, size: '478 KB' },
+];
+
+const traces = [
+  {
+    id: 'b2a5e0260d274ff1cf1ca986b2545b03',
+    service: 'mrtecn-server', env: 'prod', release: 'rel_20261220_03',
+    time: '2026-12-20 17:46:12', duration: '312 ms', status: 'ERROR',
+    title: '预约提交失败 · Redis HGET WRONGTYPE',
+    nodes: [
+      { id: 'n1', label: '浏览器', proto: 'HTTP', op: 'POST /api/booking', span: 'b2a5e0260d274ff1', ok: true, note: '生成 traceparent' },
+      { id: 'n2', label: '网关', proto: 'HTTP', op: 'POST /booking', span: 'b2a5e0260d274ff2', ok: true, note: 'HTTP 收到预约' },
+      { id: 'n3', label: 'booking-rpc', proto: 'DUBBO', op: 'BookingService.create', span: 'b2a5e0260d274ff3', ok: true, note: 'RPC attachment 提取上下文' },
+      { id: 'n4', label: 'kafka-producer', proto: 'KAFKA', op: 'longjw-trace-… / 预约事件', span: 'b2a5e0260d274ff4', ok: true, note: 'Broker 已确认写入' },
+      { id: 'n5', label: 'kafka-consumer', proto: 'KAFKA', op: 'consume 预约事件', span: 'b2a5e0260d274ff5', ok: true, note: '库存事件处理' },
+      { id: 'n6', label: 'redis', proto: 'REDIS', op: 'HGET inventory:127', span: 'b2a5e0260d274ff6', ok: false, note: 'WRONGTYPE' },
+    ],
+    logs: [
+      { id: 'a1f8c2d0-1111-4a01-9d20-000000000001', span: 'n1', level: 'INFO', logger: 'browser', thread: 'main', time: '17:46:12.100', message: '浏览器提交预约', mdc: { traceId: 'b2a5e0260d274ff1cf1ca986b2545b03', spanId: 'b2a5e0260d274ff1' }, tags: { service: 'mrtecn-server', env: 'prod', release_id: 'rel_20261220_03' } },
+      { id: 'a1f8c2d0-1111-4a01-9d20-000000000002', span: 'n2', level: 'INFO', logger: 'gateway', thread: 'http-nio-8080-exec-3', time: '17:46:12.118', message: 'HTTP 收到预约，Dubbo 已返回受理结果', mdc: { traceId: 'b2a5e0260d274ff1cf1ca986b2545b03', spanId: 'b2a5e0260d274ff2' }, tags: { service: 'mrtecn-server', env: 'prod', release_id: 'rel_20261220_03' } },
+      { id: 'a1f8c2d0-1111-4a01-9d20-000000000003', span: 'n3', level: 'INFO', logger: 'booking-rpc', thread: 'DubboServerHandler-20880-thread-1', time: '17:46:12.131', message: 'Dubbo Provider 从 RPC attachment 提取上下文', mdc: { traceId: 'b2a5e0260d274ff1cf1ca986b2545b03', spanId: 'b2a5e0260d274ff3' }, tags: { service: 'mrtecn-server', env: 'prod', release_id: 'rel_20261220_03' } },
+      { id: 'a1f8c2d0-1111-4a01-9d20-000000000004', span: 'n4', level: 'INFO', logger: 'kafka-producer', thread: 'http-nio-8080-exec-3', time: '17:46:12.190', message: 'Broker 已确认写入预约事件', mdc: { traceId: 'b2a5e0260d274ff1cf1ca986b2545b03', spanId: 'b2a5e0260d274ff4' }, tags: { service: 'mrtecn-server', env: 'prod', release_id: 'rel_20261220_03' } },
+      { id: 'a1f8c2d0-1111-4a01-9d20-000000000005', span: 'n5', level: 'INFO', logger: 'kafka-consumer', thread: 'kafka-consumer-2', time: '17:46:12.355', message: '库存事件处理失败，Redis 证据已记录', mdc: { traceId: 'b2a5e0260d274ff1cf1ca986b2545b03', spanId: 'b2a5e0260d274ff5' }, tags: { service: 'mrtecn-server', env: 'prod', release_id: 'rel_20261220_03' } },
+      { id: 'a1f8c2d0-1111-4a01-9d20-000000000006', span: 'n6', level: 'ERROR', logger: 'redis', thread: 'kafka-consumer-2', time: '17:46:12.360', message: 'Redis HGET 返回 WRONGTYPE: Operation against a key holding the wrong kind of value (key=inventory:127)', mdc: { traceId: 'b2a5e0260d274ff1cf1ca986b2545b03', spanId: 'b2a5e0260d274ff6' }, tags: { service: 'mrtecn-server', env: 'prod', release_id: 'rel_20261220_03' } },
+    ],
+    diagnose: {
+      '这次预约为什么失败？': {
+        root: 'Redis HGET 返回 WRONGTYPE：键 inventory:127 被 INCR 初始化成了 string 类型，后续 HGET 按 hash 读取直接失败。',
+        evidence: ['a1f8c2d0-1111-4a01-9d20-000000000006', 'a1f8c2d0-1111-4a01-9d20-000000000005'],
+        chain: '6 个节点共用同一个 traceId，HTTP → Dubbo → Kafka → Redis 上下文不断。',
+        missing: '无断点；6 个节点都有日志证据。',
+        suggest: '把库存键的初始化从 INCR 改成 HSET 初始化；或在 HGET 前做 TYPE 校验。',
+      },
+      '哪个节点最先出错？': {
+        root: '最早出现 ERROR 的节点是 redis（17:46:12.360），它的上游 kafka-consumer 在同一毫秒记录了失败处理日志。',
+        evidence: ['a1f8c2d0-1111-4a01-9d20-000000000006'],
+        chain: '上游 5 个节点均为 INFO，没有更早的错误。',
+        missing: '无断点。',
+        suggest: '优先检查库存键的类型与写入路径。',
+      },
+      '这条链路缺哪些采集？': {
+        root: '没有断点：浏览器、网关、Dubbo Provider、Kafka 生产者、Kafka 消费者、Redis 6 个节点的日志都进了同一条 trace。',
+        evidence: ['a1f8c2d0-1111-4a01-9d20-000000000001', 'a1f8c2d0-1111-4a01-9d20-000000000003', 'a1f8c2d0-1111-4a01-9d20-000000000006'],
+        chain: '每个节点都有独立的 spanId。',
+        missing: '无。',
+        suggest: '可以按 release_id 对比下一个版本的同一链路。',
+      },
+    },
+  },
+  {
+    id: 'ba402a04f62ca2436159e6a11f7dea2f',
+    service: 'mrtecn-server', env: 'prod', release: 'rel_20261220_03',
+    time: '2026-12-20 17:46:51', duration: '180 ms', status: 'ERROR',
+    title: 'GET /api/health · 访问日志写库失败',
+    nodes: [
+      { id: 'n1', label: 'HTTP 入口', proto: 'HTTP', op: 'GET /api/health', span: '58343c8a4a5f84d2', ok: true, note: 'DispatcherServlet 开链路' },
+      { id: 'n2', label: 'Controller', proto: 'SPRING', op: 'HealthController.health', span: '58343c8a4a5f84d2', ok: true, note: '返回 UP' },
+      { id: 'n3', label: 'MySQL', proto: 'JDBC', op: 'INSERT t_access_log', span: '58343c8a4a5f84d2', ok: false, note: 'BadSqlGrammar' },
+    ],
+    logs: [
+      { id: 'bd09d450-d53e-4368-b534-64996742f1c0', span: 'n1', level: 'INFO', logger: 'com.mrtecn.interceptor.AccessLogInterceptor', thread: 'http-nio-8080-exec-2', time: '17:46:51.337', message: '[访问日志] IP: 127.0.0.1 | 方法: GET | 路径: /api/health | User-Agent: Wget', mdc: { traceId: 'ba402a04f62ca2436159e6a11f7dea2f', spanId: '58343c8a4a5f84d2' }, tags: { service: 'mrtecn-server', env: 'prod', release_id: 'rel_20261220_03' } },
+      { id: '34ebf743-54a7-4728-964e-4bc05514f32e', span: 'n3', level: 'ERROR', logger: 'com.mrtecn.interceptor.AccessLogInterceptor', thread: 'http-nio-8080-exec-2', time: '17:46:51.340', message: '保存访问日志失败: Table \'portal.t_access_log\' doesn\'t exist', mdc: { traceId: 'ba402a04f62ca2436159e6a11f7dea2f', spanId: '58343c8a4a5f84d2' }, tags: { service: 'mrtecn-server', env: 'prod', release_id: 'rel_20261220_03' } },
+    ],
+    diagnose: {
+      '这次请求为什么报错？': {
+        root: '业务库 portal 缺少 t_access_log 表：访问日志拦截器 INSERT 时抛 BadSqlGrammarException（Table doesn\'t exist）。',
+        evidence: ['34ebf743-54a7-4728-964e-4bc05514f32e', 'bd09d450-d53e-4368-b534-64996742f1c0'],
+        chain: '两个节点共用同一个 traceId 与 spanId，请求本身已正常返回 UP。',
+        missing: '无断点；接口返回 200，报错发生在后置的写库动作。',
+        suggest: '在 portal 库执行初始化脚本建 t_access_log 表。',
+      },
+    },
+  },
+  {
+    id: '3f54845c24b8cd1f8bd7586f0facb5d4',
+    service: 'mrtecn-server', env: 'prod', release: 'rel_20261217_02',
+    time: '2026-12-20 17:44:55', duration: '96 ms', status: 'OK',
+    title: 'GET /api/health · 探测请求',
+    nodes: [
+      { id: 'n1', label: 'HTTP 入口', proto: 'HTTP', op: 'GET /api/health', span: 'a0b1c2d3e4f50617', ok: true, note: 'DispatcherServlet 开链路' },
+    ],
+    logs: [
+      { id: '940fad7d-e51f-4619-a58d-91fe1a7a94b5', span: 'n1', level: 'INFO', logger: 'com.mrtecn.interceptor.AccessLogInterceptor', thread: 'http-nio-8080-exec-1', time: '17:44:55.120', message: '[访问日志] IP: 127.0.0.1 | 方法: GET | 路径: /api/health | User-Agent: Wget', mdc: { traceId: '3f54845c24b8cd1f8bd7586f0facb5d4', spanId: 'a0b1c2d3e4f50617' }, tags: { service: 'mrtecn-server', env: 'prod', release_id: 'rel_20261217_02' } },
+    ],
+    diagnose: {},
+  },
+];
+
+const collectors = [
+  { id: 'agent-cloud-smoke-001', service: 'mrtecn-server', env: 'prod', key: 'tk_live_69c9…74ba', created: '2026-12-20 17:40', status: 'ACTIVE' },
+  { id: 'kaigong-api-prod-7f3c', service: 'kaigong-api', env: 'prod', key: 'tk_live_3d8e…21c9', created: '2026-12-19 22:05', status: 'ACTIVE' },
+];
+
+const STATUS = {
+  CONNECTED: { label: '采集已接通', cls: 'ok', dot: 'ok' },
+  UNVERIFIED: { label: '采集未接通', cls: 'warn', dot: 'warn' },
+  DISABLED: { label: '未开启链路日志', cls: '', dot: 'off' },
+};
+
+const NAV = [
+  { id: 'overview', label: '概览', icon: '◧' },
+  { id: 'releases', label: '发布', icon: '↥' },
+  { id: 'traces', label: '链路与诊断', icon: '≡' },
+  { id: 'settings', label: '设置', icon: '⚙' },
+];
+
+/* ------------------------------------------------------------------ helpers */
+const $ = sel => document.querySelector(sel);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1800);
+}
+function copy(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast('已复制')).catch(() => toast('复制失败'));
+  else toast('已复制: ' + text.slice(0, 24));
+}
+function go(view, extra = {}) { Object.assign(state, { view }, extra); render(); }
+
+/* ------------------------------------------------------------------ chrome */
+function renderChrome() {
+  $('#nav').innerHTML = NAV.map(n => (
+    '<button class="nav-item ' + (state.view === n.id ? 'on' : '') + '" data-nav="' + n.id + '">' +
+    '<span class="ic">' + n.icon + '</span>' + n.label + '</button>'
+  )).join('');
+  document.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => go(b.dataset.nav));
+  const titles = { overview: '概览', releases: '发布', traces: '链路与诊断', settings: '设置' };
+  $('#crumb').innerHTML = 'mrtecn 工作区 <span class="faint">/</span> <b>' + (titles[state.view] || '') + '</b>';
+  $('#quotaNow').textContent = state.quotaUsed;
+}
+
+/* ------------------------------------------------------------------ overview */
+function viewOverview() {
+  const connected = services.filter(s => s.status === 'CONNECTED').length;
+  const unverified = services.filter(s => s.status === 'UNVERIFIED').length;
+  return (
+    '<div class="page-h"><div><h1>概览</h1><div class="sub">发布即接入采集；上线后按 Trace ID 找回证据。</div></div>' +
+    '<div style="display:flex;gap:8px"><button class="btn" data-act="go-traces">查看链路</button><button class="btn primary" data-act="new-release">新建发布</button></div></div>' +
+    '<div class="grid g4" style="margin-bottom:14px">' +
+      kpi('服务', services.length, connected + ' 个采集已接通' + (unverified ? ' · ' + unverified + ' 个未接通' : '')) +
+      kpi('活跃站点', 4, '上限 10 · Pro') +
+      kpi('近 7 天错误日志', 3, '来自 2 条 Trace') +
+      kpi('本月诊断', state.quotaUsed, '额度 200 · 规则分析不计费') +
+    '</div>' +
+    (unverified ? '<div class="banner warn" style="margin-bottom:14px"><span>⚠</span><div><div class="bt">kaigong-api 采集未接通</div><div class="small">' + esc(services.find(s => s.status === 'UNVERIFIED').reason) + '</div></div></div>' : '') +
+    '<div class="card pad-0" style="margin-bottom:14px">' +
+      '<div class="card-h" style="padding:14px 16px 8px;margin:0"><div class="card-t">服务</div><div class="card-sub">采集状态以发布时的 VERIFY_TRACE 为准</div></div>' +
+      '<table><thead><tr><th>服务</th><th>环境</th><th>采集状态</th><th>当前版本</th><th>7 天 Trace</th><th>7 天错误</th><th></th></tr></thead><tbody>' +
+      services.map(s => {
+        const st = STATUS[s.status];
+        return '<tr class="click" data-svc="' + s.name + '">' +
+          '<td><span class="dot ' + st.dot + '"></span><span class="svc-name">' + esc(s.name) + '</span> <span class="svc-env">' + esc(s.project) + '</span></td>' +
+          '<td class="mono">' + esc(s.env) + '</td>' +
+          '<td><span class="pill ' + st.cls + '">' + st.label + '</span></td>' +
+          '<td class="mono small">' + esc(s.release) + '</td>' +
+          '<td>' + s.traces7d + '</td>' +
+          '<td>' + (s.errors7d ? '<span class="lvl ERROR">' + s.errors7d + ' ERROR</span>' : '<span class="muted">0</span>') + '</td>' +
+          '<td style="text-align:right"><span class="link">查看链路 →</span></td></tr>';
+      }).join('') +
+      '</tbody></table></div>' +
+    '<div class="grid g2">' +
+      '<div class="card"><div class="card-h"><div class="card-t">最近发布</div><span class="link small" data-act="go-releases">全部 →</span></div>' +
+      releases.slice(0, 3).map(r => {
+        const st = STATUS[r.trace];
+        return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-soft)">' +
+          '<div><div class="mono small">' + esc(r.id) + '</div><div class="small muted">' + esc(r.service) + ' · ' + esc(r.at) + '</div></div>' +
+          '<div><span class="pill ' + st.cls + '">' + st.label + '</span></div></div>';
+      }).join('') + '</div>' +
+      '<div class="card"><div class="card-h"><div class="card-t">诊断用量</div><div class="card-sub">Pro · 30 天</div></div>' +
+        '<div class="kpi-value">' + state.quotaUsed + ' <span class="muted" style="font-size:14px;font-weight:500">/ 200 次</span></div>' +
+        '<div class="progress" style="margin:10px 0 8px"><i style="width:' + Math.min(100, state.quotaUsed / 2) + '%"></i></div>' +
+        '<div class="small muted">留存期 7 天 · 活跃服务 1 / 3 · 到期 2027-01-01</div>' +
+        '<div class="divider"></div>' +
+        '<div class="small muted">一句话诊断只引用查到的日志证据；模型不可用时退回规则分析，不扣额度。</div>' +
+      '</div>' +
+    '</div>'
+  );
+  function kpi(label, value, foot) {
+    return '<div class="card"><div class="kpi-label">' + label + '</div><div class="kpi-value">' + value + '</div><div class="kpi-foot">' + foot + '</div></div>';
+  }
+}
+
+/* ------------------------------------------------------------------ releases */
+const PLAN_STEPS = [
+  { code: 'CHECK_TARGET', t: '只读预检', d: '核对目标站点、证书状态与已有发布', ms: 420 },
+  { code: 'STAGE_STATIC', t: '暂存新版本', d: '12 个文件 · 482 KB → 暂存目录（保留旧版本）', ms: 520 },
+  { code: 'ACTIVATE_RELEASE', t: '切换当前版本', d: '原子切换，保留恢复点', ms: 480 },
+  { code: 'VERIFY_PUBLIC', t: '验收公网', d: '解析、首页 200、HTTPS 跳转与证书链', ms: 520 },
+  { code: 'ATTACH_TRACE', t: '挂载采集探针', d: '导出 agent、只读挂载、注入环境变量；不改业务镜像和日志配置', ms: 560 },
+  { code: 'VERIFY_TRACE', t: '验证采集已接通', d: '发一笔探测请求（带随机 traceparent），在 Trace Engine 按 trace_id 查证据，等待 ≤ 5 秒', ms: 900 },
+];
+
+function viewReleases() {
+  return (
+    '<div class="page-h"><div><h1>发布</h1><div class="sub">每个版本都带采集状态；没有通过 VERIFY_TRACE 的发布不会显示「已接通」。</div></div>' +
+    '<button class="btn primary" data-act="new-release">新建发布</button></div>' +
+    '<div class="card pad-0"><table><thead><tr><th>版本</th><th>服务</th><th>环境</th><th>时间</th><th>发布</th><th>采集状态</th><th></th></tr></thead><tbody>' +
+    releases.map(r => {
+      const st = STATUS[r.trace];
+      const link = r.traceId ? '<span class="link small" data-trace="' + r.traceId + '">查看 Trace →</span>'
+        : (r.reason ? '<span class="small muted" title="' + esc(r.reason) + '">' + esc(r.reason) + '</span>' : '');
+      return '<tr><td class="mono">' + esc(r.id) + '</td><td>' + esc(r.service) + '</td><td class="mono small">' + esc(r.env) + '</td>' +
+        '<td class="small muted nowrap">' + esc(r.at) + '</td>' +
+        '<td><span class="pill ok">SUCCEEDED</span></td>' +
+        '<td><span class="pill ' + st.cls + '">' + st.label + '</span></td><td>' + link + '</td></tr>';
+    }).join('') + '</tbody></table></div>'
+  );
+}
+
+function startWizard() {
+  state.wizard = { step: 0, service: 'mrtecn-server', env: 'prod', enableTrace: true, running: false, results: {}, jobId: 'job_' + Math.random().toString(36).slice(2, 8) };
+  render();
+}
+
+function viewWizard() {
+  const w = state.wizard;
+  const head = '<div class="page-h"><div><h1>新建发布</h1><div class="sub">计划由服务端生成，执行在客户机上；确认界面与计划摘要绑定。</div></div>' +
+    (w.step === 0 ? '<button class="btn" data-act="cancel-wizard">取消</button>' : '') + '</div>';
+  if (w.step === 0) {
+    return head +
+      '<div class="card" style="max-width:720px">' +
+      '<div class="card-t" style="margin-bottom:12px">发布目标</div>' +
+      '<div class="form-row"><label>服务</label><select class="input" id="wService">' +
+        services.map(s => '<option ' + (s.name === w.service ? 'selected' : '') + '>' + esc(s.name) + '</option>').join('') + '</select></div>' +
+      '<div class="form-row"><label>环境</label><select class="input" id="wEnv"><option' + (w.env === 'prod' ? ' selected' : '') + '>prod</option><option' + (w.env === 'staging' ? ' selected' : '') + '>staging</option></select></div>' +
+      '<div class="form-row"><label>构建目录</label><input class="input" value="./dist" disabled></div>' +
+      '<div class="form-row"><label>版本说明</label><input class="input" id="wNote" placeholder="如：修复库存键初始化" value="修复库存键初始化"></div>' +
+      '<div class="divider"></div>' +
+      '<label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer"><input type="checkbox" id="wTrace" ' + (w.enableTrace ? 'checked' : '') + ' style="margin-top:3px" />' +
+      '<span><b>启用链路日志</b><span class="small muted" style="display:block">发布时自动挂载 trace-agent，注入采集配置；不改业务镜像和日志配置。只对 Java（Spring MVC）服务生效。</span></span></label>' +
+      '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px"><button class="btn" data-act="cancel-wizard">取消</button>' +
+      '<button class="btn primary" data-act="wizard-plan">生成计划</button></div></div>';
+  }
+  if (w.step === 1) {
+    return head +
+      '<div class="grid g21">' +
+      '<div class="card"><div class="card-h"><div class="card-t">执行计划</div><span class="pill mono">' + esc(w.jobId) + '</span></div>' +
+      '<div class="steps">' + PLAN_STEPS.map((s, i) => '<div class="step"><span class="st-ic">' + (i + 1) + '</span><div><div class="step-t">' + s.t + ' <span class="step-tag">' + s.code + '</span></div><div class="step-d">' + s.d + '</div></div></div>').join('') + '</div>' +
+      '<div class="small muted" style="margin-top:10px">计划 10 分钟内有效 · 摘要 <span class="mono">plan:' + esc(w.jobId) + ':7c1e</span> · 步骤不含密钥、脚本或任意命令</div>' +
+      '</div>' +
+      '<div><div class="card" style="margin-bottom:12px"><div class="card-t" style="margin-bottom:8px">变更范围</div>' +
+        '<div class="kv"><span class="k">服务</span><span>' + esc(w.service) + ' · ' + esc(w.env) + '</span>' +
+        '<span class="k">文件</span><span>12 个 · 482 KB</span>' +
+        '<span class="k">采集</span><span>' + (w.enableTrace ? '挂载 trace-agent · 注入环境变量' : '不启用') + '</span>' +
+        '<span class="k">恢复点</span><span>保留上一版本，可一键恢复</span></div></div>' +
+        '<div class="confirm-box"><div><div class="t">等待你在本机确认</div><div class="d">模型不能代你批准。在客户机执行 <span class="kbd">ljw apply ' + esc(w.jobId) + '</span> 并确认后开始。</div></div>' +
+        '<button class="btn primary" data-act="wizard-run">我在本机确认</button></div></div></div>';
+  }
+  if (w.step === 2) {
+    return head +
+      '<div class="card" style="max-width:780px"><div class="card-h"><div class="card-t">执行中</div><span class="pill mono">' + esc(w.jobId) + '</span></div>' +
+      '<div class="progress" style="margin-bottom:14px"><i style="width:' + (w.pct || 0) + '%"></i></div>' +
+      '<div class="steps">' + PLAN_STEPS.map((s, i) => {
+        const r = w.results[s.code];
+        const cls = r === 'done' ? 'done' : r === 'run' ? 'run' : '';
+        const ic = r === 'done' ? '✓' : r === 'run' ? '<span class="spin"></span>' : (i + 1);
+        let extra = '';
+        if (s.code === 'VERIFY_TRACE' && r === 'done') extra = ' <span class="link mono small" data-trace="ba402a04f62ca2436159e6a11f7dea2f">trace ba402a04… →</span>';
+        return '<div class="step ' + cls + '"><span class="st-ic">' + ic + '</span><div><div class="step-t">' + s.t + ' <span class="step-tag">' + s.code + '</span>' + extra + '</div><div class="step-d">' + s.d + '</div></div></div>';
+      }).join('') + '</div></div>';
+  }
+  const connected = w.enableTrace;
+  return head +
+    '<div class="card" style="max-width:780px">' +
+    '<div class="banner ok" style="margin-bottom:14px"><span>✓</span><div><div class="bt">发布完成 · ' + esc(w.jobId) + '</div>' +
+      '<div class="small">rel_20261220_04 已上线 ' + esc(w.service) + '（' + esc(w.env) + '）。' + (connected ? '采集已接通：探测请求 trace 已入库。' : '未启用链路日志。') + '</div></div></div>' +
+    '<div class="kv" style="margin-bottom:14px"><span class="k">版本</span><span class="mono">rel_20261220_04</span>' +
+      '<span class="k">验收</span><span>域名解析 ✓ · 首页 200 ✓ · HTTPS ✓</span>' +
+      '<span class="k">采集状态</span><span>' + (connected ? '<span class="pill ok">采集已接通</span> <span class="mono small muted">trace ba402a04f62ca2436159e6a11f7dea2f</span>' : '<span class="pill">未开启</span>') + '</span>' +
+      '<span class="k">恢复点</span><span>上一版本已保留</span></div>' +
+    '<div style="display:flex;gap:8px">' + (connected ? '<button class="btn primary" data-trace="ba402a04f62ca2436159e6a11f7dea2f">查看这条 Trace</button>' : '') +
+      '<button class="btn" data-act="finish-wizard">返回发布列表</button></div></div>';
+}
+
+function runWizard() {
+  const w = state.wizard;
+  if (!w) return;
+  w.step = 2; w.running = true; w.results = {}; w.pct = 0;
+  render();
+  let i = 0;
+  const next = () => {
+    if (!state.wizard || state.wizard !== w || !w.running) return;
+    if (i >= PLAN_STEPS.length) {
+      w.running = false; w.step = 3;
+      releases.unshift({ id: 'rel_20261220_04', service: w.service, env: w.env, at: '2026-12-20 18:05', by: 'longjianwei', status: 'SUCCEEDED', trace: w.enableTrace ? 'CONNECTED' : 'DISABLED', traceId: w.enableTrace ? 'ba402a04f62ca2436159e6a11f7dea2f' : null, files: 12, size: '482 KB' });
+      const svc = services.find(s => s.name === w.service);
+      if (svc) { svc.status = w.enableTrace ? 'CONNECTED' : 'DISABLED'; svc.release = 'rel_20261220_04'; svc.errors7d = 3; }
+      render(); return;
+    }
+    const s = PLAN_STEPS[i];
+    w.results[s.code] = 'run';
+    w.pct = Math.round((i / PLAN_STEPS.length) * 100);
+    render();
+    setTimeout(() => {
+      if (!state.wizard || state.wizard !== w || !w.running) return;
+      w.results[s.code] = 'done';
+      i += 1;
+      w.pct = Math.round((i / PLAN_STEPS.length) * 100);
+      render();
+      setTimeout(next, 120);
+    }, w.step === 2 && i === PLAN_STEPS.length - 1 ? s.ms + 500 : s.ms);
+  };
+  next();
+}
+
+/* ------------------------------------------------------------------ traces */
+function filteredTraces() {
+  const f = state.traceFilter;
+  return traces.filter(t => {
+    if (f.service && t.service !== f.service) return false;
+    if (f.level === 'ERROR' && t.status !== 'ERROR') return false;
+    if (f.level === 'OK' && t.status === 'ERROR') return false;
+    if (f.q) {
+      const hay = (t.title + ' ' + t.id + ' ' + t.logs.map(l => l.message).join(' ')).toLowerCase();
+      if (!hay.includes(f.q.toLowerCase())) return false;
+    }
+    return true;
+  });
+}
+
+function viewTraces() {
+  const list = filteredTraces();
+  const t = traces.find(x => x.id === state.traceId) || list[0];
+  if (t && state.traceId !== t.id) state.traceId = t.id;
+  return (
+    '<div class="page-h"><div><h1>链路与诊断</h1><div class="sub">按 Trace ID 看这次请求的证据；问一句会只引用查到的日志。</div></div>' +
+    '<div class="pill mono">tenant_mrtecn</div></div>' +
+    '<div class="trace-layout">' +
+    '<div class="card pad-0">' +
+      '<div style="padding:12px 12px 0"><input class="input" style="width:100%" id="tQ" placeholder="搜 Trace ID、路径、错误信息…" value="' + esc(state.traceFilter.q) + '" /></div>' +
+      '<div class="filters" style="padding:10px 12px 6px;margin:0">' +
+        '<select class="input" id="tSvc"><option value="">全部服务</option>' + services.map(s => '<option ' + (state.traceFilter.service === s.name ? 'selected' : '') + '>' + esc(s.name) + '</option>').join('') + '</select>' +
+        '<select class="input" id="tLvl"><option value="">全部状态</option><option value="ERROR" ' + (state.traceFilter.level === 'ERROR' ? 'selected' : '') + '>只有错误</option><option value="OK" ' + (state.traceFilter.level === 'OK' ? 'selected' : '') + '>只有成功</option></select>' +
+      '</div>' +
+      (list.length ? list.map(x => (
+        '<div class="trace-item ' + (x.id === state.traceId ? 'on' : '') + '" data-trace="' + x.id + '">' +
+          '<div class="ti-top"><span class="ti-id">' + esc(x.id.slice(0, 8)) + '…' + esc(x.id.slice(-6)) + '</span><span class="lvl ' + (x.status === 'ERROR' ? 'ERROR' : 'INFO') + '">' + (x.status === 'ERROR' ? 'ERROR' : 'OK') + '</span></div>' +
+          '<div class="ti-msg">' + esc(x.title) + '</div>' +
+          '<div class="ti-meta"><span>' + esc(x.time.slice(11)) + '</span><span>' + x.nodes.length + ' 个节点</span><span>' + x.logs.length + ' 条日志</span><span class="mono">' + esc(x.release) + '</span></div>' +
+        '</div>'
+      )).join('') : '<div class="empty">没有匹配的 Trace</div>') +
+    '</div>' +
+    '<div>' + traceDetail(t) + '</div>' +
+    '</div>'
+  );
+}
+
+function traceDetail(t) {
+  if (!t) return '';
+  const sel = t.logs.find(l => l.id === state.selectedLog);
+  const showJson = state.selectedLog && sel;
+  const nodes = t.nodes.map(n => (
+    '<div class="node ' + (state.selectedLog && sel && sel.span === n.id ? 'on ' : '') + (!n.ok ? 'err' : '') + '" data-node="' + n.id + '">' +
+      '<div class="node-pt">' + esc(n.proto) + '</div>' +
+      '<div class="node-nm">' + esc(n.label) + '</div>' +
+      '<div class="node-st">' + (n.ok ? '✓ ' : '✗ ') + esc(n.note) + '</div>' +
+      '<div class="node-op">' + esc(n.op) + '</div>' +
+    '</div>'
+  )).join('<div class="arrow">→</div>');
+  const dq = t.diagnose || {};
+  const questions = Object.keys(dq);
+  const ans = state.diagnosis && state.diagnosis.trace === t.id ? state.diagnosis : null;
+  return (
+    '<div class="card" style="margin-bottom:12px">' +
+      '<div class="trace-head"><div><div class="trace-title">' + esc(t.id) + '</div>' +
+        '<div class="small muted" style="margin-top:3px">' + esc(t.title) + '</div></div>' +
+        '<div style="display:flex;gap:6px;align-items:center"><span class="pill ' + (t.status === 'ERROR' ? 'err' : 'ok') + '">' + (t.status === 'ERROR' ? 'ERROR' : 'OK') + '</span>' +
+        '<button class="btn sm" data-copy="' + esc(t.id) + '">复制 Trace ID</button></div></div>' +
+      '<div class="meta-row"><span>服务 <b>' + esc(t.service) + '</b></span><span>环境 <b>' + esc(t.env) + '</b></span><span>版本 <b class="mono">' + esc(t.release) + '</b></span><span>时间 <b>' + esc(t.time) + '</b></span><span>耗时 <b>' + esc(t.duration) + '</b></span></div>' +
+      '<div class="topo">' + nodes + '</div>' +
+      '<div class="divider"></div>' +
+      '<div class="card-h" style="margin-bottom:6px"><div class="card-t">日志证据 <span class="card-sub">' + t.logs.length + ' 条 · 点一条看完整记录</span></div>' +
+        (state.selectedLog ? '<button class="btn ghost sm" data-act="clear-log">收起</button>' : '') + '</div>' +
+      '<div class="evidence">' + t.logs.map(l => (
+        '<div class="ev ' + (l.level === 'ERROR' ? 'err ' : '') + (state.selectedLog === l.id ? 'on' : '') + '" data-log="' + l.id + '">' +
+          '<div class="ev-top"><span class="lvl ' + l.level + '">' + l.level + '</span><span class="mono">' + esc(l.time) + '</span><span>' + esc(l.logger.split('.').pop()) + '</span><span class="faint mono" style="margin-left:auto">' + esc(l.id.slice(0, 8)) + '</span></div>' +
+          '<div class="ev-msg">' + esc(l.message) + '</div>' +
+          (state.selectedLog === l.id ? '<div class="ev-json">' + esc(JSON.stringify({ log_id: l.id, trace_id: l.mdc.traceId, span_id: l.mdc.spanId, logger: l.logger, thread: l.thread, message: l.message, mdc: l.mdc, tags: l.tags }, null, 2)) + '</div>' : '') +
+        '</div>'
+      )).join('') + '</div>' +
+    '</div>' +
+    '<div class="card">' +
+      '<div class="card-h"><div class="card-t">问一句</div><div class="card-sub">回答只引用查到的日志证据</div></div>' +
+      (questions.length ? '<div class="chips">' + questions.map(q => '<button class="chip" data-ask="' + esc(q) + '">' + esc(q) + '</button>').join('') + '</div>' : '<div class="small muted" style="margin-top:8px">这条 Trace 没有可问的诊断（成功请求）。</div>') +
+      '<div class="ask"><input class="input grow" id="askInput" placeholder="比如：这次预约为什么失败？" /><button class="btn primary" data-act="ask">问</button></div>' +
+      (ans ? '<div class="answer"><div class="a-q">问：' + esc(ans.q) + '</div>' +
+        '<div class="a-h">根因假设</div><div class="ev-msg">' + esc(ans.a.root) + '</div>' +
+        '<div class="a-h" style="margin-top:8px">证据</div><div>' + ans.a.evidence.map(id => '<span class="evidence-ref" data-log="' + id + '" style="margin-right:6px">' + id.slice(0, 8) + '</span>').join('') + '</div>' +
+        '<div class="a-h" style="margin-top:8px">传播链</div><div class="ev-msg">' + esc(ans.a.chain) + '</div>' +
+        '<div class="a-h" style="margin-top:8px">断点</div><div class="ev-msg">' + esc(ans.a.missing) + '</div>' +
+        '<div class="note">建议：' + esc(ans.a.suggest) + ' · 本次消耗 1 次诊断额度（规则分析不计费）</div></div>'
+        : (questions.length ? '<div class="empty" style="padding:14px 0 2px">点上面的问题，或者自己问一句</div>' : '')) +
+    '</div>'
+  );
+}
+
+function ask(question) {
+  const t = traces.find(x => x.id === state.traceId);
+  if (!t || !t.diagnose || !Object.keys(t.diagnose).length) { toast('这条 Trace 没有可问的诊断'); return; }
+  const q = (question || '').trim();
+  const dq = t.diagnose;
+  let key = q;
+  if (!q) { key = Object.keys(dq)[0]; }
+  else if (!dq[key]) {
+    const k = Object.keys(dq).find(k => k.includes(q) || q.includes(k.slice(0, 4)));
+    if (k) key = k;
+    else {
+      const any = dq[Object.keys(dq)[0]];
+      state.diagnosis = { trace: t.id, q, a: {
+        root: '证据不足：针对「' + q + '」没有直接相关的日志。这条 trace 里能确认的是：' + any.root,
+        evidence: any.evidence, chain: any.chain, missing: any.missing, suggest: any.suggest } };
+      render(); return;
+    }
+  }
+  state.diagnosis = { trace: t.id, q: key, a: dq[key] };
+  render();
+}
+
+/* ------------------------------------------------------------------ settings */
+function viewSettings() {
+  return (
+    '<div class="page-h"><div><h1>设置</h1><div class="sub">采集凭据、留存与数据归客户所有。</div></div></div>' +
+    '<div class="card pad-0" style="margin-bottom:14px">' +
+      '<div class="card-h" style="padding:14px 16px 8px;margin:0"><div><div class="card-t">采集凭据</div><div class="card-sub">每个「服务 × 环境」一个；明文只在创建时显示一次，服务端只存哈希</div></div>' +
+      '<button class="btn primary sm" data-act="new-collector">新建采集凭据</button></div>' +
+      '<table><thead><tr><th>Collector ID</th><th>服务</th><th>环境</th><th>Access Key</th><th>创建时间</th><th>状态</th><th></th></tr></thead><tbody>' +
+      (collectors.length ? collectors.map(c => (
+        '<tr><td class="mono">' + esc(c.id) + '</td><td>' + esc(c.service) + '</td><td class="mono small">' + esc(c.env) + '</td>' +
+        '<td class="mono small">' + esc(c.key) + '</td><td class="small muted">' + esc(c.created) + '</td>' +
+        '<td><span class="pill ' + (c.status === 'ACTIVE' ? 'ok' : 'err') + '">' + (c.status === 'ACTIVE' ? 'ACTIVE' : 'REVOKED') + '</span></td>' +
+        '<td style="text-align:right">' + (c.status === 'ACTIVE' ? '<button class="btn sm danger" data-revoke="' + esc(c.id) + '">吊销</button>' : '<span class="small muted">已吊销</span>') + '</td></tr>'
+      )).join('') : '<tr><td colspan="7"><div class="empty">还没有采集凭据</div></td></tr>') +
+      '</tbody></table></div>' +
+    '<div class="grid g2">' +
+      '<div class="card"><div class="card-t" style="margin-bottom:10px">留存与用量</div>' +
+        '<div class="kv"><span class="k">留存期</span><span>7 天（Pro 内）· 到期自动清理</span>' +
+        '<span class="k">活跃服务</span><span>1 / 3</span>' +
+        '<span class="k">本月诊断</span><span>' + state.quotaUsed + ' / 200</span>' +
+        '<span class="k">到期时间</span><span>2027-01-01（剩 12 天）</span></div>' +
+        '<div class="divider"></div>' +
+        '<div class="small muted">到期后：停止新任务与新诊断，已入库数据保留到留存期满；恢复续费即恢复。取消订阅不会动你的站点和已发布版本。</div></div>' +
+      '<div class="card"><div class="card-t" style="margin-bottom:10px">数据</div>' +
+        '<div class="small muted" style="margin-bottom:10px">日志与证据属于客户数据。域名、日志按工作区隔离；跨工作区查询一律 404。</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="todo" data-msg="导出任务已创建（原型）">导出全部日志</button>' +
+        '<button class="btn danger" data-act="todo" data-msg="删除需要二次确认（原型未执行）">删除工作区日志</button></div></div>' +
+    '</div>'
+  );
+}
+
+/* ------------------------------------------------------------------ modal */
+function renderModal() {
+  const root = $('#modalRoot');
+  if (!state.collectorModal) { root.innerHTML = ''; return; }
+  const m = state.collectorModal;
+  if (m.step === 'form') {
+    root.innerHTML = '<div class="mask" data-mask="1"><div class="modal"><h3>新建采集凭据</h3><div class="m-sub">按「服务 × 环境」发放，密钥只显示一次。</div>' +
+      '<div class="form-row"><label>服务</label><select class="input" id="cService">' + services.map(s => '<option>' + esc(s.name) + '</option>').join('') + '</select></div>' +
+      '<div class="form-row"><label>环境</label><select class="input" id="cEnv"><option>prod</option><option>staging</option><option>dev</option></select></div>' +
+      '<div class="modal-foot"><button class="btn" data-act="close-modal">取消</button><button class="btn primary" data-act="create-collector">创建</button></div></div></div>';
+  } else {
+    const c = m.created;
+    root.innerHTML = '<div class="mask" data-mask="1"><div class="modal"><h3>采集凭据已创建</h3><div class="m-sub">Secret 只显示这一次，关闭后不可再查看；请写入客户机的 <span class="mono">access_key</span> 文件（0600）。</div>' +
+      '<div class="form-row"><label>Collector ID</label><div class="mono" style="font-size:13px">' + esc(c.id) + '</div></div>' +
+      '<div class="form-row"><label>Access Key（仅此一次可见）</label><div class="secret-box"><span>' + esc(c.secret) + '</span><button class="btn sm" data-copy="' + esc(c.secret) + '">复制</button></div></div>' +
+      '<div class="small muted">对应租户映射：<span class="mono">' + esc(c.secret.slice(0, 12)) + '… : tenant_mrtecn</span></div>' +
+      '<div class="modal-foot"><button class="btn primary" data-act="close-modal">我已保存</button></div></div></div>';
+  }
+}
+
+/* ------------------------------------------------------------------ render */
+function render() {
+  renderChrome();
+  let html = '';
+  if (state.view === 'overview') html = viewOverview();
+  else if (state.view === 'releases') html = state.wizard ? viewWizard() : viewReleases();
+  else if (state.view === 'traces') html = viewTraces();
+  else if (state.view === 'settings') html = viewSettings();
+  $('#view').innerHTML = html;
+  bind();
+  renderModal();
+}
+
+function bind() {
+  const view = $('#view');
+  view.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => go(b.dataset.nav));
+  view.querySelectorAll('[data-svc]').forEach(tr => tr.onclick = () => {
+    state.traceFilter = { service: tr.dataset.svc, level: '', q: '' };
+    go('traces');
+  });
+  view.querySelectorAll('[data-trace]').forEach(el => el.onclick = e => {
+    e.stopPropagation();
+    state.traceId = el.dataset.trace; state.selectedLog = null; state.diagnosis = null;
+    state.traceFilter = { service: '', level: '', q: '' };
+    state.view = 'traces'; state.wizard = null; render();
+  });
+  view.querySelectorAll('[data-copy]').forEach(el => el.onclick = e => { e.stopPropagation(); copy(el.dataset.copy); });
+  view.querySelectorAll('[data-log]').forEach(el => el.onclick = e => {
+    e.stopPropagation();
+    state.selectedLog = state.selectedLog === el.dataset.log ? null : el.dataset.log;
+    render();
+  });
+  view.querySelectorAll('[data-node]').forEach(el => el.onclick = () => {
+    const t = traces.find(x => x.id === state.traceId);
+    const log = t && t.logs.find(l => l.span === el.dataset.node);
+    if (log) { state.selectedLog = log.id; render(); }
+  });
+  view.querySelectorAll('[data-ask]').forEach(el => el.onclick = () => ask(el.dataset.ask));
+  view.querySelectorAll('[data-revoke]').forEach(el => el.onclick = () => {
+    const c = collectors.find(x => x.id === el.dataset.revoke);
+    if (c && c.status === 'ACTIVE') { c.status = 'REVOKED'; toast('已吊销 ' + c.id); render(); }
+  });
+  view.querySelectorAll('[data-act]').forEach(el => el.onclick = () => act(el.dataset.act, el));
+  const tQ = $('#tQ'); if (tQ) tQ.oninput = e => { state.traceFilter.q = e.target.value; const pos = e.target.selectionStart; render(); const n = $('#tQ'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (_) {} } };
+  const tSvc = $('#tSvc'); if (tSvc) tSvc.onchange = e => { state.traceFilter.service = e.target.value; render(); };
+  const tLvl = $('#tLvl'); if (tLvl) tLvl.onchange = e => { state.traceFilter.level = e.target.value; render(); };
+  const askIn = $('#askInput'); if (askIn) askIn.onkeydown = e => { if (e.key === 'Enter') ask(askIn.value); };
+  const wSvc = $('#wService'); if (wSvc) wSvc.onchange = e => { state.wizard.service = e.target.value; };
+  const wEnv = $('#wEnv'); if (wEnv) wEnv.onchange = e => { state.wizard.env = e.target.value; };
+  const wTrace = $('#wTrace'); if (wTrace) wTrace.onchange = e => { state.wizard.enableTrace = e.target.checked; };
+}
+
+function act(name, el) {
+  if (name === 'new-release') { state.view = 'releases'; startWizard(); }
+  else if (name === 'go-traces') go('traces');
+  else if (name === 'go-releases') go('releases');
+  else if (name === 'cancel-wizard') { state.wizard = null; render(); }
+  else if (name === 'wizard-plan') {
+    const w = state.wizard;
+    w.service = ($('#wService') || {}).value || w.service;
+    w.env = ($('#wEnv') || {}).value || w.env;
+    w.step = 1; render();
+  }
+  else if (name === 'wizard-run') runWizard();
+  else if (name === 'finish-wizard') { state.wizard = null; render(); }
+  else if (name === 'ask') ask(($('#askInput') || {}).value || '');
+  else if (name === 'clear-log') { state.selectedLog = null; render(); }
+  else if (name === 'new-collector') { state.collectorModal = { step: 'form' }; renderModal(); }
+  else if (name === 'create-collector') {
+    const svc = ($('#cService') || {}).value || 'mrtecn-server';
+    const env = ($('#cEnv') || {}).value || 'prod';
+    const hex = Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b => b.toString(16).padStart(2, '0')).join('');
+    const secret = 'tk_live_' + hex;
+    const id = svc + '-' + env + '-' + hex.slice(0, 4);
+    collectors.unshift({ id, service: svc, env, key: 'tk_live_' + hex.slice(0, 4) + '…' + hex.slice(-4), created: '2026-12-20 18:10', status: 'ACTIVE' });
+    state.collectorModal = { step: 'done', created: { id, secret } };
+    renderModal(); render();
+  }
+  else if (name === 'close-modal') { state.collectorModal = null; renderModal(); render(); }
+  else if (name === 'todo') toast(el.dataset.msg || '原型未实现');
+}
+
+document.addEventListener('click', e => {
+  if (e.target && e.target.dataset && e.target.dataset.mask) { state.collectorModal = null; renderModal(); }
+});
+render();
+</script>
+</body>
+</html>
