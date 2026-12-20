@@ -3,893 +3,1078 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Longjw Cloud · 部署与链路诊断原型</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b5492e'/%3E%3Ctext x='16' y='22' font-size='18' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EL%3C/text%3E%3C/svg%3E" />
-<style>
-  :root {
-    --bg: #f5f6f8;
-    --panel: #ffffff;
-    --line: #e4e7ec;
-    --line-soft: #eef0f3;
-    --ink: #14181f;
-    --ink-2: #3d4552;
-    --muted: #6b7482;
-    --faint: #98a1ae;
-    --accent: #b5492e;
-    --accent-soft: #fbf1ee;
-    --accent-line: #efd3ca;
-    --ok: #157f3d;
-    --ok-soft: #eaf6ee;
-    --warn: #9a5b06;
-    --warn-soft: #fdf3e2;
-    --err: #b42318;
-    --err-soft: #fdeeec;
-    --info: #1b5e9e;
-    --info-soft: #eaf2fb;
-    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
-    --radius: 12px;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: var(--bg); color: var(--ink); font-family: var(--sans);
-    font-size: 14px; line-height: 1.55; -webkit-font-smoothing: antialiased;
-  }
-  button { font-family: inherit; font-size: inherit; cursor: pointer; }
-  input, select, textarea { font-family: inherit; font-size: inherit; }
-  a { color: inherit; }
-
-  /* layout */
-  .app { display: grid; grid-template-columns: 232px 1fr; min-height: 100vh; }
-  .side {
-    background: #15181d; color: #cfd5dd; display: flex; flex-direction: column;
-    padding: 18px 14px; position: sticky; top: 0; height: 100vh;
-  }
-  .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 18px; }
-  .brand-mark {
-    width: 30px; height: 30px; border-radius: 9px; background: var(--accent);
-    display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 15px;
-  }
-  .brand-name { font-weight: 650; color: #fff; font-size: 15px; letter-spacing: .2px; }
-  .brand-sub { font-size: 11px; color: #7c8695; margin-top: 1px; }
-  .ws {
-    background: #1e232b; border: 1px solid #2a3039; border-radius: 10px;
-    padding: 9px 10px; margin-bottom: 14px;
-  }
-  .ws-name { color: #fff; font-weight: 600; font-size: 13px; }
-  .ws-meta { font-size: 11px; color: #7c8695; margin-top: 2px; display: flex; gap: 6px; align-items: center; }
-  .plan-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ac07a; display: inline-block; }
-  .nav { display: flex; flex-direction: column; gap: 2px; }
-  .nav-item {
-    display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px;
-    color: #b9c1cc; text-decoration: none; font-size: 13.5px; border: 0; background: none; text-align: left; width: 100%;
-  }
-  .nav-item:hover { background: #1f242c; color: #fff; }
-  .nav-item.on { background: #2b211d; color: #ffd9cb; }
-  .nav-item.on .ic { color: #f0a58d; }
-  .ic { width: 16px; height: 16px; display: inline-grid; place-items: center; flex: none; }
-  .nav-sep { font-size: 11px; color: #5f6876; padding: 16px 10px 6px; letter-spacing: .6px; }
-  .side-foot { margin-top: auto; font-size: 11px; color: #5f6876; padding: 10px; border-top: 1px solid #232830; }
-  .side-foot b { color: #8b95a3; font-weight: 600; }
-
-  .main { min-width: 0; }
-  .topbar {
-    height: 56px; display: flex; align-items: center; justify-content: space-between;
-    padding: 0 28px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.82);
-    backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 20;
-  }
-  .crumb { color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 8px; }
-  .crumb b { color: var(--ink); font-weight: 600; }
-  .top-right { display: flex; align-items: center; gap: 10px; }
-  .pill {
-    display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
-    font-size: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink-2);
-  }
-  .pill.warn { background: var(--warn-soft); border-color: #f0d9ae; color: var(--warn); }
-  .pill.ok { background: var(--ok-soft); border-color: #bfe3cb; color: var(--ok); }
-  .pill.err { background: var(--err-soft); border-color: #f3c4be; color: var(--err); }
-  .pill.info { background: var(--info-soft); border-color: #c3dbf3; color: var(--info); }
-  .pill.mono { font-family: var(--mono); }
-  .avatar { width: 28px; height: 28px; border-radius: 50%; background: #e7e2dc; color: #6b4a3a; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
-
-  .page { padding: 24px 28px 56px; max-width: 1240px; }
-  .page-h { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
-  h1 { font-size: 20px; margin: 0; letter-spacing: -.1px; }
-  .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
-
-  .grid { display: grid; gap: 14px; }
-  .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .g21 { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
-  @media (max-width: 1080px) { .g4, .g5 { grid-template-columns: repeat(2, 1fr); } .g2, .g21 { grid-template-columns: 1fr; } }
-
-  .card {
-    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 16px 18px;
-  }
-  .card.pad-0 { padding: 0; overflow: hidden; }
-  .card-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-  .card-t { font-weight: 650; font-size: 14px; }
-  .card-sub { color: var(--muted); font-size: 12px; }
-  .kpi-label { color: var(--muted); font-size: 12px; }
-  .kpi-value { font-size: 26px; font-weight: 700; letter-spacing: -.4px; margin-top: 4px; font-variant-numeric: tabular-nums; }
-  .kpi-foot { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .kpi-foot .up { color: var(--ok); }
-  .kpi-foot .warn { color: var(--warn); }
-
-  table { width: 100%; border-collapse: collapse; }
-  th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: #fafbfc; white-space: nowrap; }
-  td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
-  tr:last-child td { border-bottom: 0; }
-  tr.click { cursor: pointer; }
-  tr.click:hover td { background: #fafbfc; }
-  .mono { font-family: var(--mono); font-size: 12px; }
-  .muted { color: var(--muted); }
-  .faint { color: var(--faint); }
-  .small { font-size: 12px; }
-  .nowrap { white-space: nowrap; }
-  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
-  .dot.ok { background: #2f9e5b; }
-  .dot.warn { background: #d8952a; }
-  .dot.off { background: #b8bfca; }
-  .dot.err { background: #d64536; }
-  .svc-name { font-weight: 600; }
-  .svc-env { color: var(--muted); font-size: 12px; }
-
-  .btn {
-    border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 9px;
-    padding: 7px 13px; font-size: 13px; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
-  }
-  .btn:hover { border-color: #cfd4dc; background: #fafbfc; }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn.primary:hover { background: #a23e26; }
-  .btn.ghost { border-color: transparent; background: transparent; color: var(--accent); padding-left: 6px; padding-right: 6px; }
-  .btn.sm { padding: 4px 10px; font-size: 12px; border-radius: 7px; }
-  .btn.danger { color: var(--err); border-color: #f0c5c0; }
-  .btn.danger:hover { background: var(--err-soft); }
-  .btn:disabled { opacity: .45; cursor: not-allowed; }
-  .link { color: var(--accent); cursor: pointer; text-decoration: none; }
-  .link:hover { text-decoration: underline; }
-  .link.mono { font-family: var(--mono); font-size: 12px; }
-
-  .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
-  .input, select.input {
-    border: 1px solid var(--line); border-radius: 9px; background: #fff; padding: 7px 10px;
-    font-size: 13px; color: var(--ink); outline: none; min-width: 0;
-  }
-  .input:focus { border-color: #c98b7a; box-shadow: 0 0 0 3px rgba(181,73,46,.10); }
-  .grow { flex: 1; }
-
-  /* release wizard */
-  .steps { display: grid; gap: 8px; }
-  .step {
-    display: flex; gap: 12px; align-items: flex-start; padding: 11px 12px; border: 1px solid var(--line);
-    border-radius: 10px; background: #fff;
-  }
-  .step .st-ic {
-    width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px;
-    background: #eef0f3; color: var(--muted); flex: none; margin-top: 1px; font-weight: 700;
-  }
-  .step.done .st-ic { background: var(--ok-soft); color: var(--ok); }
-  .step.run .st-ic { background: var(--accent-soft); color: var(--accent); }
-  .step.fail .st-ic { background: var(--err-soft); color: var(--err); }
-  .step-t { font-weight: 600; font-size: 13.5px; display: flex; align-items: center; gap: 8px; }
-  .step-d { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
-  .step-tag { font-family: var(--mono); font-size: 11px; color: var(--muted); background: #f3f4f6; border-radius: 5px; padding: 1px 6px; }
-  .step.run { border-color: #e5c3b7; box-shadow: 0 0 0 2px rgba(181,73,46,.06); }
-  .spin { width: 12px; height: 12px; border: 2px solid rgba(181,73,46,.25); border-top-color: var(--accent); border-radius: 50%; animation: sp 0.8s linear infinite; display: inline-block; }
-  @keyframes sp { to { transform: rotate(360deg); } }
-
-  .confirm-box {
-    border: 1px solid var(--accent-line); background: var(--accent-soft); border-radius: 12px;
-    padding: 14px 16px; display: flex; gap: 14px; align-items: center; justify-content: space-between;
-  }
-  .confirm-box .t { font-weight: 650; color: #7c2f1c; }
-  .confirm-box .d { font-size: 12.5px; color: #8a4a36; margin-top: 2px; }
-  .kbd { font-family: var(--mono); font-size: 12px; background: #fff; border: 1px solid #e5c3b7; border-radius: 6px; padding: 2px 7px; color: #7c2f1c; }
-
-  .progress { height: 6px; background: #eef0f3; border-radius: 99px; overflow: hidden; }
-  .progress > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .35s ease; }
-
-  /* trace */
-  .trace-layout { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 14px; align-items: start; }
-  @media (max-width: 1120px) { .trace-layout { grid-template-columns: 1fr; } }
-  .trace-item { padding: 12px 14px; border-bottom: 1px solid var(--line-soft); cursor: pointer; }
-  .trace-item:last-child { border-bottom: 0; }
-  .trace-item:hover { background: #fafbfc; }
-  .trace-item.on { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
-  .ti-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .ti-id { font-family: var(--mono); font-size: 12px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ti-msg { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ti-meta { font-size: 11.5px; color: var(--muted); margin-top: 3px; display: flex; gap: 8px; flex-wrap: wrap; }
-  .lvl { display: inline-block; font-family: var(--mono); font-size: 10.5px; font-weight: 700; padding: 1px 5px; border-radius: 4px; letter-spacing: .2px; }
-  .lvl.INFO { background: var(--info-soft); color: var(--info); }
-  .lvl.ERROR { background: var(--err-soft); color: var(--err); }
-  .lvl.WARN { background: var(--warn-soft); color: var(--warn); }
-
-  .trace-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-  .trace-title { font-family: var(--mono); font-size: 13px; font-weight: 600; }
-  .meta-row { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
-  .meta-row b { color: var(--ink-2); font-weight: 600; }
-
-  .topo { display: flex; align-items: stretch; gap: 0; overflow-x: auto; padding: 4px 2px 12px; }
-  .node {
-    min-width: 148px; border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; background: #fff;
-    cursor: pointer; flex: none; transition: border-color .15s, box-shadow .15s;
-  }
-  .node:hover { border-color: #cfd4dc; }
-  .node.on { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(181,73,46,.08); }
-  .node.err { border-color: #f0c5c0; background: #fffafa; }
-  .node-pt { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
-  .node-nm { font-weight: 650; font-size: 12.5px; margin-top: 4px; }
-  .node-st { font-size: 11px; margin-top: 3px; color: var(--ok); }
-  .node.err .node-st { color: var(--err); }
-  .node-op { font-size: 11px; color: var(--muted); margin-top: 2px; font-family: var(--mono); }
-  .arrow { display: grid; place-items: center; padding: 0 4px; color: #c1c7d0; font-size: 14px; flex: none; }
-
-  .evidence { display: grid; gap: 6px; }
-  .ev {
-    border: 1px solid var(--line-soft); border-radius: 9px; padding: 8px 10px; cursor: pointer; background: #fff;
-  }
-  .ev:hover { border-color: #cfd4dc; }
-  .ev.on { border-color: var(--accent); background: #fffaf8; }
-  .ev.err { border-left: 3px solid var(--err); }
-  .ev-top { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
-  .ev-msg { font-size: 12.5px; margin-top: 3px; word-break: break-word; }
-  .ev-json { background: #14181f; color: #cdd6e2; border-radius: 8px; padding: 10px 12px; font-family: var(--mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-all; margin-top: 8px; line-height: 1.5; }
-
-  .ask { display: flex; gap: 8px; margin-top: 10px; }
-  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-  .chip { border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 3px 10px; font-size: 12px; color: var(--ink-2); }
-  .chip:hover { border-color: var(--accent); color: var(--accent); }
-  .answer { border: 1px solid var(--line); border-radius: 11px; padding: 12px 14px; margin-top: 10px; background: #fcfcfd; }
-  .answer .a-q { font-size: 12px; color: var(--muted); }
-  .answer .a-h { font-weight: 650; margin-top: 6px; font-size: 13.5px; }
-  .answer ul { margin: 6px 0 0; padding-left: 18px; }
-  .answer li { margin: 2px 0; }
-  .evidence-ref { font-family: var(--mono); font-size: 11.5px; background: var(--accent-soft); color: #7c2f1c; border-radius: 5px; padding: 1px 6px; cursor: pointer; border: 1px solid var(--accent-line); }
-  .evidence-ref:hover { background: #f6e3dc; }
-  .answer .note { font-size: 12px; color: var(--muted); margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 8px; }
-
-  /* modal */
-  .mask { position: fixed; inset: 0; background: rgba(15,18,24,.42); display: grid; place-items: center; z-index: 50; padding: 20px; }
-  .modal { background: #fff; border-radius: 14px; width: min(520px, 100%); padding: 20px 22px; box-shadow: 0 24px 60px rgba(0,0,0,.18); }
-  .modal h3 { margin: 0 0 4px; font-size: 16px; }
-  .modal .m-sub { color: var(--muted); font-size: 12.5px; margin-bottom: 14px; }
-  .form-row { margin-bottom: 12px; }
-  .form-row label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-  .form-row .input { width: 100%; }
-  .secret-box { background: #14181f; color: #d7e0ea; border-radius: 9px; padding: 10px 12px; font-family: var(--mono); font-size: 12px; word-break: break-all; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
-  .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-
-  .toast { position: fixed; right: 24px; bottom: 24px; background: #14181f; color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 13px; z-index: 80; box-shadow: 0 10px 30px rgba(0,0,0,.2); opacity: 0; transform: translateY(6px); transition: all .2s; pointer-events: none; }
-  .toast.show { opacity: 1; transform: none; }
-
-  .banner { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 11px; padding: 11px 13px; background: #fff; font-size: 13px; }
-  .banner.warn { background: var(--warn-soft); border-color: #f0d9ae; }
-  .banner.ok { background: var(--ok-soft); border-color: #bfe3cb; }
-  .banner .bt { font-weight: 650; }
-  .empty { text-align: center; padding: 28px 16px; color: var(--muted); font-size: 13px; }
-  .divider { height: 1px; background: var(--line-soft); margin: 14px 0; }
-  .kv { display: grid; grid-template-columns: 110px 1fr; gap: 6px 10px; font-size: 12.5px; }
-  .kv .k { color: var(--muted); }
-</style>
+<title>部署控制台 · 产品草图（含链路与诊断）</title>
+<link rel="icon" href="data:," />
 </head>
-<body>
-<div class="app">
-  <aside class="side">
-    <div class="brand">
-      <div class="brand-mark">L</div>
-      <div>
-        <div class="brand-name">Longjw Cloud</div>
-        <div class="brand-sub">部署 · 链路诊断</div>
+<body style="margin:0;padding:16px;background:light-dark(#e9edf3,#0b0f16);color-scheme:light dark">
+<div id="release-product">
+  <header class="rp-header">
+    <div class="rp-brand">
+      <span class="rp-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 8 4.5L12 12 4 7.5 12 3Z"/><path d="m4 12 8 4.5 8-4.5M4 16.5l8 4.5 8-4.5"/></svg></span>
+      <strong>部署控制台</strong>
+      <span class="rp-divider"></span><span class="rp-muted">产品草图</span>
+    </div>
+    <nav class="rp-nav" aria-label="查看产品草图">
+      <button type="button" data-view="map" aria-pressed="true">功能地图</button>
+      <button type="button" data-view="wizard" aria-pressed="false">首次上线</button>
+      <button type="button" data-view="project" aria-pressed="false">项目详情</button>
+      <button type="button" data-view="certs" aria-pressed="false">域名与证书</button>
+      <button type="button" data-view="ops" aria-pressed="false">运行与运维</button>
+      <button type="button" data-view="redis-binding" aria-pressed="false">依赖绑定</button>
+      <button type="button" data-view="trace" aria-pressed="false">链路与诊断</button>
+    </nav>
+  </header>
+
+  <main class="rp-content">
+    <section data-screen="map">
+      <div class="rp-intro">
+        <h2>从代码到可访问的应用</h2>
+        <p>选项目发布，跨项目管理证书、运行服务和部署目标。</p>
       </div>
-    </div>
-    <div class="ws">
-      <div class="ws-name">mrtecn 工作区</div>
-      <div class="ws-meta"><span class="plan-dot"></span> Pro · 30 天 <span class="faint">· 剩 12 天</span></div>
-    </div>
-    <nav class="nav" id="nav"></nav>
-    <div class="side-foot">
-      <b>原型</b> · 全部为模拟数据<br />接口以 integration.md 为准
-    </div>
-  </aside>
-  <div class="main">
-    <header class="topbar">
-      <div class="crumb" id="crumb"></div>
-      <div class="top-right">
-        <span class="pill mono" id="tenantPill">tenant_mrtecn</span>
-        <span class="pill">诊断额度 <b id="quotaNow">23</b>/200</span>
-        <span class="avatar">龙</span>
+      <div class="rp-flow" aria-label="首次发布路径">
+        <div><span class="rp-icon" aria-hidden="true">⌘</span><strong>导入代码</strong><small>Git 仓库 · 分支</small></div>
+        <div><span class="rp-icon" aria-hidden="true">▤</span><strong>选择部署目标</strong><small>云服务器 · K8s 集群</small></div>
+        <div><span class="rp-icon" aria-hidden="true">◫</span><strong>补齐配置</strong><small>数据库 · 域名 · 自动 HTTPS</small></div>
+        <div><span class="rp-icon" aria-hidden="true">↗</span><strong>发布与验收</strong><small>健康检查 · HTTPS 网址</small></div>
       </div>
-    </header>
-    <main class="page" id="view"></main>
-  </div>
+      <div class="rp-panel rp-subsection">
+        <div class="rp-module-heading"><h3>首版支持的依赖</h3><button type="button" class="rp-link" data-open="ops" data-open-ops="dependencies">查看依赖服务页 ↗</button></div>
+        <div class="rp-dependency-grid">
+          <div><strong>MySQL</strong><small>一键安装 / 接入已有</small><button type="button" class="rp-link" data-open="redis-binding" data-rtype="mysql">绑定演示 ↗</button></div>
+          <div><strong>PostgreSQL</strong><small>一键安装 / 接入已有</small><button type="button" class="rp-link" data-open="redis-binding" data-rtype="postgres">绑定演示 ↗</button></div>
+          <div><strong>Redis</strong><small>一键安装缓存 / 接入已有</small><button type="button" class="rp-link" data-open="redis-binding" data-rtype="redis">绑定演示 ↗</button></div>
+          <div><strong>Kafka</strong><small>接入已有集群</small><button type="button" class="rp-link" data-open="redis-binding" data-rtype="kafka">绑定演示 ↗</button></div>
+        </div>
+        <p class="rp-note">一键安装限云服务器。K8s 试点接已有实例。</p>
+      </div>
+      <h3 class="rp-section-title">控制台页面</h3>
+      <div class="rp-map">
+        <section class="rp-module rp-module-primary">
+          <div class="rp-module-heading"><h3>项目</h3><span class="rp-tag rp-brand-tag">默认入口</span></div>
+          <p>项目列表展示网址、部署目标和当前状态。</p>
+          <ul><li><strong>概览</strong>在线版本、域名、发布新版</li><li><strong>发布记录</strong>提交、进度、日志、回滚</li><li><strong>服务与数据库</strong>Web、API、项目依赖、备份或连接状态</li><li><strong>项目配置</strong>分支、环境变量、域名、HTTPS</li></ul>
+          <button type="button" data-open="project" class="rp-link">查看项目详情 <span aria-hidden="true">↗</span></button>
+        </section>
+        <section class="rp-module">
+          <div class="rp-module-heading"><h3>部署目标</h3><span class="rp-tag">工作区</span></div>
+          <p>同一个目标可以供多个项目选择。</p>
+          <ul><li><strong>云服务器</strong>阿里云 ECS、腾讯云 CVM</li><li><strong>K8s 集群</strong>ACK、TKE，选择 namespace</li><li><strong>接入与诊断</strong>Agent、资源用量、磁盘、端口和连通性</li></ul>
+          <button type="button" data-open="ops" data-open-ops="targets" class="rp-link">查看目标诊断 <span aria-hidden="true">↗</span></button>
+        </section>
+        <section class="rp-module">
+          <div class="rp-module-heading"><h3>域名与证书</h3><span class="rp-tag">工作区</span></div>
+          <p>首次发布可代申请，后续统一查看绑定和到期状态。</p>
+          <ul><li><strong>域名与验证</strong>解析检查、HTTP 验证、集群入口</li><li><strong>证书生命周期</strong>自动申请、已有证书、续签、到期提醒</li></ul>
+          <button type="button" data-open="certs" class="rp-link">查看证书中心 <span aria-hidden="true">↗</span></button>
+        </section>
+        <section class="rp-module">
+          <div class="rp-module-heading"><h3>运行与运维</h3><span class="rp-tag">工作区</span></div>
+          <p>看哪些服务异常，定位到项目、主机或集群。</p>
+          <ul><li><strong>服务</strong>状态、日志、重启、资源用量</li><li><strong>依赖服务</strong>MySQL、PostgreSQL、Redis、Kafka</li><li><strong>数据与备份</strong>备份计划、失败提醒、恢复记录</li></ul>
+          <button type="button" data-open="ops" data-open-ops="services" class="rp-link">查看运行服务 <span aria-hidden="true">↗</span></button>
+        </section>
+        <section class="rp-module">
+          <div class="rp-module-heading"><h3>链路与诊断</h3><span class="rp-tag">项目内入口</span></div>
+          <p>从失败的请求或发布记录跳到对应链路。</p>
+          <ul><li><strong>链路查询</strong>版本、Trace ID、慢点与错误节点</li><li><strong>自然语言排查</strong>跨服务时间线、证据日志、缺失节点</li></ul>
+          <button type="button" data-open="trace" class="rp-link">查看链路与诊断 <span aria-hidden="true">↗</span></button>
+        </section>
+        <section class="rp-module">
+          <div class="rp-module-heading"><h3>工作区设置</h3><span class="rp-tag">按需展开</span></div>
+          <p>管理多个项目共用的设置。</p>
+          <ul><li><strong>代码连接</strong>Git 仓库授权</li><li><strong>套餐与账单</strong>套餐、项目额度、订单</li><li><strong>团队能力</strong>成员、角色与审计可随团队版开放</li></ul>
+        </section>
+      </div>
+    </section>
+
+    <section data-screen="wizard" hidden>
+      <div class="rp-intro"><h2>发布新项目</h2><p>填写一次项目配置，后续在项目页直接发布新版。</p></div>
+      <div class="rp-steps" aria-label="发布向导">
+        <button type="button" data-step="0" aria-pressed="true">导入代码</button>
+        <button type="button" data-step="1" aria-pressed="false">选择目标</button>
+        <button type="button" data-step="2" aria-pressed="false">上线配置</button>
+        <button type="button" data-step="3" aria-pressed="false">发布验收</button>
+      </div>
+      <div class="rp-panel rp-wizard">
+        <div data-stage="0">
+          <h3>从 Git 仓库导入</h3>
+          <dl class="rp-details"><div><dt>仓库</dt><dd class="rp-mono">demo/booking-app</dd></div><div><dt>发布分支</dt><dd class="rp-mono">main</dd></div></dl>
+          <p class="rp-label" id="rp-type-label">项目类型</p>
+          <div class="rp-choices" role="group" aria-labelledby="rp-type-label">
+            <button type="button" data-project-type="full" aria-pressed="true"><strong>全栈应用</strong><small>前端、API、数据库与中间件</small></button>
+            <button type="button" data-project-type="static" aria-pressed="false"><strong>静态站点</strong><small>构建目录、域名、HTTPS</small></button>
+          </div>
+        </div>
+        <div data-stage="1" hidden>
+          <h3>应用要运行在哪里？</h3>
+          <div class="rp-choices" role="group" aria-label="部署目标类型">
+            <button type="button" data-target="server" aria-pressed="true"><strong>云服务器</strong><small>阿里云 ECS · 腾讯云 CVM</small></button>
+            <button type="button" data-target="cluster" aria-pressed="false"><strong>Kubernetes</strong><small>阿里云 ACK · 腾讯云 TKE</small></button>
+          </div>
+          <dl class="rp-details"><div><dt>已接入目标</dt><dd data-bind="target-name">阿里云 ECS / prod-web-01</dd></div><div><dt>Agent</dt><dd><span class="rp-status rp-ok">在线</span></dd></div><div data-cluster-only hidden><dt>Namespace</dt><dd class="rp-mono">booking-prod</dd></div></dl>
+          <p class="rp-note">新目标需要先安装 Agent，再返回这里选择。</p>
+        </div>
+        <div data-stage="2" hidden>
+          <h3>确认上线配置</h3>
+          <div class="rp-deps-form" data-full-only>
+            <p class="rp-label" id="rp-sql-label">主数据库</p>
+            <div class="rp-inline-options" role="group" aria-labelledby="rp-sql-label">
+              <button type="button" data-sql="MySQL" aria-pressed="false">MySQL</button>
+              <button type="button" data-sql="PostgreSQL" aria-pressed="true">PostgreSQL</button>
+            </div>
+            <div class="rp-inline-options" role="group" aria-label="主数据库来源">
+              <button type="button" data-sql-mode="local" data-server-only aria-pressed="true">一键安装</button>
+              <button type="button" data-sql-mode="external" aria-pressed="false">接入已有</button>
+            </div>
+            <p class="rp-note" data-bind="database">安装同机 PostgreSQL · 持久化与备份</p>
+            <button type="button" class="rp-link" data-open="redis-binding" data-sql-bind-entry>查看主数据库绑定 ↗</button>
+            <div class="rp-inline-options" role="group" aria-label="可选依赖">
+              <label><input type="checkbox" data-addon="redis"> Redis</label>
+              <label><input type="checkbox" data-addon="kafka"> Kafka</label>
+            </div>
+            <div data-addon-panel="redis" hidden>
+              <div class="rp-inline-options" role="group" aria-label="Redis 来源">
+                <button type="button" data-redis-mode="local" data-server-only aria-pressed="true">安装 Redis 缓存</button>
+                <button type="button" data-redis-mode="external" aria-pressed="false">连接已有 Redis</button>
+              </div>
+              <p class="rp-note" data-bind="redis-plan">同机缓存 · 限制内存 · 数据可重建</p>
+              <button type="button" class="rp-link" data-open="redis-binding" data-rtype="redis">查看 Redis 怎么绑定到代码 ↗</button>
+            </div>
+            <div data-addon-panel="kafka" hidden><p class="rp-note">接入已有 Kafka，填写 Broker 地址、引用凭据、选择已有 Topic。</p><button type="button" class="rp-link" data-open="redis-binding" data-rtype="kafka">查看 Kafka 绑定 ↗</button></div>
+          </div>
+          <dl class="rp-details"><div><dt>网站域名</dt><dd class="rp-mono">booking.example.com</dd></div><div><dt>HTTPS</dt><dd><span data-bind="tls">自动申请 · 验证域名后签发</span> <button type="button" class="rp-link" data-open="certs">证书管理</button></dd></div><div data-full-only><dt>应用密钥</dt><dd>接入目标已配置 <code>SESSION_SECRET</code></dd></div><div data-static-only hidden><dt>构建输出目录</dt><dd class="rp-mono">dist/</dd></div><div data-full-only><dt>链路日志</dt><dd><label style="display:inline-flex;align-items:center;gap:5px"><input type="checkbox" id="rpTraceLog" checked> 启用 · 自动挂 trace-agent（不改业务镜像）</label> <button type="button" class="rp-link" data-open="trace">采集说明</button></dd></div></dl>
+        </div>
+        <div data-stage="3" hidden>
+          <h3>发布与验收</h3>
+          <dl class="rp-details"><div><dt data-bind="build-label">构建镜像</dt><dd><span class="rp-status rp-ok">通过</span></dd></div><div data-full-only><dt data-bind="sql-check">PostgreSQL 连通与初始化</dt><dd><span class="rp-status rp-ok">通过</span></dd></div><div data-stage-addon="redis" hidden><dt>Redis 连通与鉴权</dt><dd><span class="rp-status rp-ok">通过</span></dd></div><div data-stage-addon="kafka" hidden><dt>Kafka Broker 与 Topic 检查</dt><dd><span class="rp-status rp-ok">通过</span></dd></div><div><dt>公网访问检查</dt><dd><span class="rp-status rp-ok">HTTPS 正常</span></dd></div><div data-full-only><dt>链路日志采集</dt><dd><span class="rp-status rp-ok">采集已接通</span> <button type="button" class="rp-link" data-open="trace" data-trace-pick="ba402a04f62ca2436159e6a11f7dea2f">查看探测 Trace →</button></dd></div></dl>
+          <p class="rp-endpoint"><span aria-hidden="true">↗</span> <code>https://booking.example.com</code></p>
+        </div>
+        <div class="rp-footer"><button class="rp-action rp-secondary" type="button" data-back hidden>上一步</button><button class="rp-action rp-main" type="button" data-next>下一步</button></div>
+      </div>
+    </section>
+
+    <section data-screen="project" hidden>
+      <div class="rp-intro rp-project-heading">
+        <div><p class="rp-crumb">项目 <span aria-hidden="true">/</span> <span data-bind="project-name">预约系统</span></p><h2 data-bind="project-name">预约系统</h2><p><span class="rp-status rp-ok">生产正常</span><span class="rp-site">booking.example.com</span></p></div>
+        <button class="rp-action rp-main" type="button" data-open="project" data-open-tab="releases" data-release-preview>发布新版</button>
+      </div>
+      <nav class="rp-pnav" aria-label="项目详情页">
+        <button type="button" data-project-tab="overview" aria-pressed="true">概览</button>
+        <button type="button" data-project-tab="releases" aria-pressed="false">发布记录</button>
+        <button type="button" data-project-tab="services" aria-pressed="false">服务与数据库</button>
+        <button type="button" data-project-tab="settings" aria-pressed="false">项目配置</button>
+      </nav>
+      <div data-project-panel="overview" class="rp-panel">
+        <h3>生产环境</h3>
+        <dl class="rp-details"><div><dt>运行版本</dt><dd class="rp-mono">main · 7ad3e91</dd></div><div><dt>部署目标</dt><dd data-bind="target-name">阿里云 ECS / prod-web-01</dd></div><div><dt>公网验收</dt><dd><span class="rp-status rp-ok">HTTPS 正常</span></dd></div><div data-full-only><dt>数据库连接</dt><dd data-bind="sql-connected">PostgreSQL 已连接</dd></div></dl>
+      </div>
+      <div data-project-panel="releases" class="rp-panel" hidden>
+        <h3>发布记录</h3>
+        <div class="rp-log" data-release-confirm hidden><strong>发布新版 · 生产环境</strong><br><span class="rp-mono">main · 951bca0</span> 将部署到 <span data-bind="target-name">阿里云 ECS / prod-web-01</span>。</div>
+        <div class="rp-release"><div><strong>修改预约时段校验</strong><small class="rp-mono">main · 951bca0</small></div><span class="rp-status rp-bad">启动失败</span><button type="button" class="rp-link" data-log-toggle aria-expanded="false" aria-controls="rp-failure">查看日志</button><button type="button" class="rp-link" data-open="trace" data-trace-pick="b2a5e0260d274ff1cf1ca986b2545b03">失败链路</button></div>
+        <div class="rp-log" id="rp-failure" hidden><strong>健康检查未通过，线上仍运行 7ad3e91。</strong><br><span data-full-only>检查 API 是否启动，以及数据库连接配置是否正确。</span><span data-static-only hidden>检查构建目录是否包含首页文件。</span></div>
+        <div class="rp-release"><div><strong>上线预约系统</strong><small class="rp-mono">main · 7ad3e91</small></div><span class="rp-status rp-ok">当前在线</span><button type="button" class="rp-link" data-open="trace" data-trace-pick="ba402a04f62ca2436159e6a11f7dea2f">链路 · 采集已接通</button></div>
+        <div class="rp-release"><div><strong>上一稳定版本</strong><small class="rp-mono">main · 12c8de2</small></div><span class="rp-muted">已归档</span><button type="button" class="rp-link" data-rollback-toggle aria-expanded="false" aria-controls="rp-rollback">回滚预览</button></div>
+        <div class="rp-log" id="rp-rollback" hidden><strong>应用版本将从 7ad3e91 切换至 12c8de2。</strong><br><span data-full-only>数据库继续使用当前数据，需核对旧版的 schema 兼容性。</span><span data-static-only hidden>通过访问检查后启用上一版静态文件。</span></div>
+      </div>
+      <div data-project-panel="services" class="rp-panel" hidden>
+        <h3>服务与数据库</h3>
+        <dl class="rp-details"><div><dt>Web</dt><dd><span class="rp-status rp-ok">运行中</span></dd></div><div data-full-only><dt>API</dt><dd><span class="rp-status rp-ok">就绪</span></dd></div><div data-full-only><dt data-bind="sql-engine">PostgreSQL</dt><dd data-bind="database-mode">同机持久化 · 备份与恢复</dd></div><div data-stage-addon="redis" hidden><dt>Redis</dt><dd data-bind="redis-plan">同机缓存</dd></div><div data-stage-addon="kafka" hidden><dt>Kafka</dt><dd>已有集群 · 已绑定 Topic</dd></div></dl>
+        <button type="button" class="rp-link" data-open="ops" data-open-ops="dependencies">查看依赖绑定与连接 <span aria-hidden="true">↗</span></button>
+      </div>
+      <div data-project-panel="settings" class="rp-panel" hidden>
+        <h3>项目配置</h3>
+        <dl class="rp-details"><div><dt>代码来源</dt><dd class="rp-mono">demo/booking-app · main</dd></div><div><dt>发布方式</dt><dd>手动发布</dd></div><div><dt>域名与证书</dt><dd><code>booking.example.com</code> <button type="button" class="rp-link" data-open="certs">查看证书</button></dd></div><div data-full-only><dt>环境变量</dt><dd>引用目标侧密钥</dd></div></dl>
+      </div>
+    </section>
+    <section data-screen="certs" hidden>
+      <div class="rp-intro"><h2>域名与证书</h2><p>按域名查看 HTTPS 状态、证书来源和绑定项目。</p></div>
+      <div class="rp-panel">
+        <h3>已绑定域名</h3>
+        <div class="rp-release">
+          <div><strong class="rp-mono">booking.example.com</strong><small data-bind="cert-source">自动签发 · 已绑定预约系统</small></div>
+          <span class="rp-status rp-ok">HTTPS 正常</span>
+          <button type="button" class="rp-link" data-expand aria-expanded="false" aria-controls="rp-cert-current">详情</button>
+        </div>
+        <div id="rp-cert-current" class="rp-log" hidden><strong>到期时间与续签</strong><br><span data-bind="cert-renewal">剩余 59 天 · 自动续签已开启。续签后复查公网证书。</span></div>
+        <div class="rp-release">
+          <div><strong class="rp-mono">api.example.com</strong><small>新域名 · 等待证书</small></div>
+          <span class="rp-status rp-warn">待验证</span>
+          <button type="button" class="rp-link" data-expand aria-expanded="false" aria-controls="rp-cert-pending">验证进度</button>
+        </div>
+        <div id="rp-cert-pending" class="rp-log" hidden><strong>还没有检测到正确的 DNS 解析。</strong><br>把域名指向部署目标的入口，再重新检查。</div>
+      </div>
+      <div class="rp-panel rp-subsection">
+        <h3>给域名启用 HTTPS</h3>
+        <div class="rp-choices" role="group" aria-label="证书来源">
+          <button type="button" data-cert-mode="auto" aria-pressed="true"><strong>自动申请</strong><small>适合没有证书的用户</small></button>
+          <button type="button" data-cert-mode="import" aria-pressed="false"><strong>使用已有证书</strong><small>在部署目标上导入或引用</small></button>
+        </div>
+        <div data-cert-panel="auto">
+          <dl class="rp-details">
+            <div><dt>域名</dt><dd class="rp-mono">api.example.com</dd></div>
+            <div><dt>验证方式</dt><dd>普通域名先检查 HTTP 验证条件。泛域名走 DNS 验证。</dd></div>
+            <div><dt>验证通过后</dt><dd>签发、绑定、验证 HTTPS，并显示续签状态。</dd></div>
+          </dl>
+        </div>
+        <div data-cert-panel="import" hidden>
+          <dl class="rp-details">
+            <div><dt>云服务器</dt><dd>在目标机器导入证书链和私钥，验证后绑定域名。</dd></div>
+            <div><dt>Kubernetes</dt><dd>引用集群入口已有的 TLS 证书，显示绑定和有效期。</dd></div>
+            <div><dt>到期处理</dt><dd>检查实际对外证书，到期前提醒；外部续签由原管理方负责。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section data-screen="ops" hidden>
+      <div class="rp-intro"><h2>运行与运维</h2><p>从异常服务定位到部署目标，跟踪备份和恢复。</p></div>
+      <nav class="rp-pnav" aria-label="运维页面">
+        <button type="button" data-ops-tab="services" aria-pressed="true">应用服务</button>
+        <button type="button" data-ops-tab="dependencies" aria-pressed="false">依赖服务</button>
+        <button type="button" data-ops-tab="targets" aria-pressed="false">目标诊断</button>
+        <button type="button" data-ops-tab="backups" aria-pressed="false">备份与任务</button>
+      </nav>
+      <div class="rp-panel" data-ops-panel="services">
+        <h3>运行服务</h3>
+        <div class="rp-release"><div><strong>预约系统 / Web</strong><small data-bind="target-name">阿里云 ECS / prod-web-01</small></div><span class="rp-status rp-ok">运行中</span><button type="button" class="rp-link" data-expand aria-expanded="false" aria-controls="rp-web-service">操作预览</button></div>
+        <div id="rp-web-service" class="rp-log" hidden><strong>查看日志 · 查看资源用量 · 重启服务</strong><br>重启前显示影响范围。单实例重启期间可能短暂不可用。</div>
+        <div class="rp-release"><div><strong>预约系统 / API</strong><small>生产环境 · 最近一次更新失败</small></div><span class="rp-status rp-warn">旧版运行中</span><button type="button" class="rp-link" data-open="project" data-open-tab="releases">发布日志</button><button type="button" class="rp-link" data-open="trace" data-trace-pick="b2a5e0260d274ff1cf1ca986b2545b03">失败链路</button></div>
+        <div class="rp-release"><div><strong>预约系统 / <span data-bind="sql-engine">PostgreSQL</span></strong><small data-bind="database-mode">同机持久化 · 备份与恢复</small></div><span class="rp-status rp-ok">连接正常</span><button type="button" class="rp-link" data-open="ops" data-open-ops="backups">备份</button></div>
+      </div>
+      <div data-ops-panel="dependencies" hidden>
+        <div class="rp-panel">
+          <div class="rp-module-heading"><h3>依赖服务</h3><span class="rp-tag">生产环境 · 示例实例</span></div>
+          <p class="rp-note">选择实例，查看连接检查和按管理责任开放的操作。</p>
+          <div class="rp-instance-list" role="group" aria-label="选择依赖实例">
+            <button type="button" data-instance="mysql" aria-pressed="false"><span><strong>MySQL</strong><small>order-db · 订单后台</small></span><span class="rp-instance-source">已有实例</span><span class="rp-status rp-ok">可连接</span></button>
+            <button type="button" data-instance="postgres" aria-pressed="true"><span><strong>PostgreSQL</strong><small>booking-db · 预约系统</small></span><span class="rp-instance-source">本机安装</span><span class="rp-status rp-ok">运行中</span></button>
+            <button type="button" data-instance="redis" aria-pressed="false"><span><strong>Redis</strong><small>booking-cache · 预约系统</small></span><span class="rp-instance-source">本机缓存</span><span class="rp-status rp-ok">运行中</span></button>
+            <button type="button" data-instance="kafka" aria-pressed="false"><span><strong>Kafka</strong><small>event-stream · 预约系统</small></span><span class="rp-instance-source">已有集群</span><span class="rp-status rp-warn">Topic 待授权</span></button>
+          </div>
+        </div>
+        <div class="rp-panel rp-subsection" aria-live="polite">
+          <h3 data-bind="instance-title">PostgreSQL · booking-db</h3>
+          <dl class="rp-details">
+            <div><dt>状态</dt><dd data-bind="instance-health">本机运行 · 应用连接通过</dd></div>
+            <div><dt>绑定</dt><dd data-bind="instance-binding">预约系统 / 生产 · 目标侧凭据</dd></div>
+            <div><dt>管理入口</dt><dd data-bind="instance-actions">日志 · 重启 · 备份与恢复</dd></div>
+          </dl>
+          <button type="button" class="rp-link" data-expand aria-expanded="false" aria-controls="rp-dependency-probe">查看连接检查项</button>
+          <div id="rp-dependency-probe" class="rp-log" hidden data-bind="instance-probe">从应用运行网络检查数据库认证和目标数据库访问。</div>
+          <button type="button" class="rp-link" data-bind-entry data-open="redis-binding">绑定到项目 ↗</button>
+        </div>
+      </div>
+      <div class="rp-panel" data-ops-panel="targets" hidden>
+        <h3>部署目标诊断</h3>
+        <div class="rp-choices" role="group" aria-label="诊断目标">
+          <button type="button" data-target="server" aria-pressed="true"><strong>云服务器</strong><small>主机 · 端口 · 磁盘</small></button>
+          <button type="button" data-target="cluster" aria-pressed="false"><strong>Kubernetes</strong><small>权限 · 配额 · 集群入口</small></button>
+        </div>
+        <dl class="rp-details">
+          <div><dt>部署目标</dt><dd data-bind="target-name">阿里云 ECS / prod-web-01</dd></div>
+          <div><dt>Agent</dt><dd><span class="rp-status rp-ok">在线</span> · 上次心跳 12 秒前</dd></div>
+          <div><dt data-bind="capacity-label">主机资源</dt><dd data-bind="capacity-value">CPU 18% · 内存 1.8 / 4 GB · 磁盘剩余 24 GB</dd></div>
+          <div><dt data-bind="runtime-label">运行环境</dt><dd data-bind="runtime-value">容器运行环境正常 · Web 端口探测通过</dd></div>
+          <div><dt>待处理</dt><dd><button type="button" data-open="certs" class="rp-link">api.example.com · DNS 待验证</button></dd></div>
+        </dl>
+        <button type="button" data-open="wizard" data-open-step="1" class="rp-link">查看 Agent 接入 <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="rp-panel" data-ops-panel="backups" hidden>
+        <h3>备份与任务</h3>
+        <dl class="rp-details">
+          <div><dt data-bind="sql-engine">PostgreSQL</dt><dd data-bind="backup-owner">每日备份到配置的独立存储</dd></div>
+          <div><dt>最近成功</dt><dd data-bind="backup-status">今天 03:00 · 可查看备份与恢复记录</dd></div>
+          <div><dt>证书续签</dt><dd>由证书中心跟踪，失败时提示受影响域名。</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section data-screen="trace" hidden>
+      <div class="rp-intro">
+        <p class="rp-crumb">预约系统 <span aria-hidden="true">/</span> 链路与诊断</p>
+        <h2>链路与诊断</h2>
+        <p>从失败的请求或发布记录跳到对应链路；按 Trace ID 看证据，问一句定位原因。</p>
+      </div>
+      <div class="rp-trace-layout">
+        <div class="rp-panel rp-trace-side">
+          <input class="rp-input" id="rpTraceQuery" placeholder="搜 Trace ID、路径、错误信息…" aria-label="搜 Trace" />
+          <div class="rp-trace-filters">
+            <select class="rp-input" id="rpTraceLevel" aria-label="状态筛选">
+              <option value="">全部状态</option>
+              <option value="ERROR">只有错误</option>
+              <option value="OK">只有成功</option>
+            </select>
+          </div>
+          <div id="rpTraceList" class="rp-trace-list"></div>
+        </div>
+        <div id="rpTraceDetail" class="rp-trace-detail"></div>
+      </div>
+    </section>
+
+    <section data-screen="redis-binding" hidden>
+      <div class="rp-intro">
+        <p class="rp-crumb">预约系统 / 生产环境</p>
+        <h2 data-bind="binding-title">绑定 Redis 到应用</h2>
+        <p>实例安装、配置注入和应用可用性分别验证。</p>
+      </div>
+      <div class="rp-steps" aria-label="依赖类型">
+        <button type="button" data-rtype="mysql" aria-pressed="false">MySQL</button>
+        <button type="button" data-rtype="postgres" aria-pressed="false">PostgreSQL</button>
+        <button type="button" data-rtype="redis" aria-pressed="true">Redis</button>
+        <button type="button" data-rtype="kafka" aria-pressed="false">Kafka</button>
+      </div>
+      <div class="rp-steps" aria-label="代码场景">
+        <button type="button" data-bind-scenario="declared" aria-pressed="true">代码读取环境变量</button>
+        <button type="button" data-bind-scenario="hardcoded" aria-pressed="false">代码写死地址</button>
+      </div>
+      <div class="rp-steps rp-binding-steps" aria-label="依赖绑定进度">
+        <button type="button" data-rstep="0" aria-current="step">选实例</button>
+        <button type="button" data-rstep="1" disabled>识别配置</button>
+        <button type="button" data-rstep="2" disabled>确认绑定</button>
+        <button type="button" data-rstep="3" disabled>验证连接</button>
+      </div>
+      <div class="rp-panel rp-wizard">
+        <section data-rstage="0">
+          <h3>选择依赖实例</h3>
+          <div class="rp-choices" role="group" aria-label="选择依赖实例">
+            <button type="button" data-rinstance="local" aria-pressed="true"><strong data-bind="binding-local">booking-cache</strong><small>本机安装 · Agent 管理</small></button>
+            <button type="button" data-rinstance="external" aria-pressed="false"><strong data-bind="binding-external">shared-cache</strong><small>已有实例 · 客户管理</small></button>
+          </div>
+          <dl class="rp-details"><div><dt>项目</dt><dd>预约系统 · 生产环境</dd></div><div><dt>实例状态</dt><dd><span class="rp-status rp-ok">实例已登记</span></dd></div></dl>
+        </section>
+
+        <section data-rstage="1" hidden>
+          <h3>检查应用从哪里读取连接配置</h3>
+          <div data-rscan="found">
+            <dl class="rp-details"><div><dt>识别到的变量</dt><dd><code data-bind="binding-variable">REDIS_URL</code> <span class="rp-status rp-ok">代码引用已找到</span></dd></div><div><dt>识别依据</dt><dd data-bind="redis-scan-source">.env.example 声明该变量；src/redis.ts 读取它。</dd></div></dl>
+          </div>
+          <div data-rscan="blocked" hidden>
+            <div class="rp-binding-alert" role="status">
+              <strong>发布暂缓：应用直接使用固定地址</strong>
+              <p>在 <code data-bind="binding-source">src/redis.ts:12</code> 发现固定地址。当前代码需要先改成读取配置。</p>
+            </div>
+            <div class="rp-diff" aria-label="建议的代码修改">
+              <div><strong>当前代码</strong><code data-bind="binding-before">const redisUrl = 'redis://localhost:6379';</code></div>
+              <div><strong>改为读取环境变量</strong><code data-bind="binding-after">const redisUrl = process.env.REDIS_URL;</code><code data-bind="binding-required">if (!redisUrl) throw new Error('REDIS_URL is required');</code></div>
+            </div>
+            <p class="rp-note">在项目里修改并提交，控制台再检查新提交是否读取该变量。</p>
+            <button type="button" class="rp-action rp-secondary rp-subsection" data-rfix>模拟提交修改并重新识别</button>
+          </div>
+        </section>
+
+        <section data-rstage="2" hidden>
+          <h3>确认注入配置</h3>
+          <dl class="rp-details">
+            <div><dt>应用配置项</dt><dd><code data-bind="binding-variable">REDIS_URL</code></dd></div>
+            <div><dt>需要填写</dt><dd data-bind="binding-fields">主机、端口、用户名、凭据引用、TLS 设置</dd></div>
+            <div><dt>绑定实例</dt><dd data-bind="redis-bound-instance">booking-cache · 本机缓存</dd></div>
+            <div><dt>配置来源</dt><dd data-bind="redis-credential-ref">目标侧密钥引用 · booking-cache</dd></div>
+            <div><dt>生效时机</dt><dd>Agent 启动候选版本时注入，发布通过后切换流量。</dd></div>
+          </dl>
+        </section>
+
+        <section data-rstage="3" hidden>
+          <h3>验证连接</h3>
+          <div class="rp-inline-options" role="group" aria-label="应用验证能力">
+            <button type="button" data-rprobe="available" aria-pressed="true">应用有依赖自检</button>
+            <button type="button" data-rprobe="missing" aria-pressed="false">应用没有依赖自检</button>
+          </div>
+          <dl class="rp-details" aria-live="polite">
+            <div><dt>实例检查</dt><dd><span class="rp-status rp-ok" data-bind="binding-checks">运行网络可达、认证通过、PING 成功</span></dd></div>
+            <div><dt>配置</dt><dd><span class="rp-status rp-ok">候选版本已注入目标侧配置</span></dd></div>
+            <div><dt>应用</dt><dd><span data-rprobe-result="available" class="rp-status rp-ok" data-bind="binding-app-check">应用自检执行 PING 成功</span><span data-rprobe-result="missing" class="rp-status rp-warn" hidden>应用是否使用该实例待确认</span></dd></div>
+          </dl>
+          <p class="rp-note" data-rprobe-result="missing" hidden>补上使用应用实际客户端的就绪检查，即可区分实例可达和应用真正连上。</p>
+        </section>
+        <div class="rp-footer">
+          <button class="rp-action rp-secondary" type="button" data-rback hidden>上一步</button>
+          <button class="rp-action rp-main" type="button" data-rnext>检查代码</button>
+        </div>
+      </div>
+    </section>
+  </main>
 </div>
-<div id="modalRoot"></div>
-<div class="toast" id="toast"></div>
+<style>
+#release-product {
+  color-scheme: light dark;
+  --rp-canvas: light-dark(#f4f6fa,#10141b);
+  --rp-surface: light-dark(#ffffff,#181e28);
+  --rp-text: light-dark(#182437,#edf2fb);
+  --rp-muted: light-dark(#4f6077,#adbad0);
+  --rp-line: light-dark(#dbe2ed,#313e53);
+  --rp-accent: light-dark(#2454c7,#98b7ff);
+  --rp-accent-bg: light-dark(#edf3ff,#203151);
+  --rp-main: light-dark(#2758d6,#99b8ff);
+  --rp-main-text: light-dark(#fff,#12264d);
+  --rp-good: light-dark(#186744,#80d7ad);
+  --rp-good-bg: light-dark(#e6f5ec,#1b342a);
+  --rp-bad: light-dark(#9d392e,#ffb1a5);
+  --rp-bad-bg: light-dark(#fceeea,#412920);
+  --rp-warn: light-dark(#815509,#ffd385);
+  --rp-warn-bg: light-dark(#fff0cf,#3f311b);
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--rp-line);
+  border-radius: 15px;
+  background: var(--rp-canvas);
+  color: var(--rp-text);
+  font: 14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+#release-product *, #release-product *::before, #release-product *::after { box-sizing: border-box; }
+#release-product [hidden] { display: none !important; }
+#release-product h2,#release-product h3,#release-product p,#release-product dl,#release-product dd { margin: 0; }
+#release-product button { color: inherit; font: inherit; background: none; border: 0; }
+#release-product button:focus-visible { outline: 2px solid var(--rp-accent); outline-offset: 3px; }
+#release-product .rp-header { display: flex; gap: 12px 22px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 13px 23px; background: var(--rp-surface); border-bottom: 1px solid var(--rp-line); }
+#release-product .rp-brand,#release-product .rp-nav,#release-product .rp-module-heading { display: flex; align-items: center; gap: 10px; }
+#release-product .rp-nav { gap: 3px; flex-wrap: wrap; }
+#release-product .rp-nav button,#release-product .rp-steps button,#release-product .rp-pnav button { padding: 7px 11px; border-radius: 7px; font-weight: 600; }
+#release-product button[aria-pressed="true"] { color: var(--rp-accent); background: var(--rp-accent-bg); }
+#release-product .rp-divider { height: 16px; border-left: 1px solid var(--rp-line); }
+#release-product .rp-logo { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 8px; background: var(--rp-accent-bg); color: var(--rp-accent); }
+#release-product .rp-logo svg { width: 19px; height: 19px; }
+#release-product .rp-muted,#release-product small,#release-product .rp-intro p,#release-product .rp-module p,#release-product dt,#release-product .rp-note { color: var(--rp-muted); }
+#release-product .rp-content { padding: 24px; }
+#release-product .rp-intro { margin-bottom: 17px; }
+#release-product .rp-intro h2 { margin: 0 0 4px; font-size: clamp(22px,3vw,28px); line-height: 1.28; letter-spacing: -.025em; }
+#release-product .rp-flow { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 15px; }
+#release-product .rp-flow > div { min-width: 0; display: grid; gap: 4px; position: relative; padding: 13px 12px; border-radius: 10px; border: 1px solid var(--rp-line); background: var(--rp-surface); }
+#release-product .rp-flow > div:not(:last-child)::after { position: absolute; content: "›"; color: var(--rp-accent); font-size: 20px; line-height: 15px; top: calc(50% - 8px); left: calc(100% + 4px); }
+#release-product .rp-flow > div:last-child { background: var(--rp-accent-bg); border-color: color-mix(in srgb,var(--rp-accent) 45%,var(--rp-line)); }
+#release-product .rp-icon { display: grid; place-items: center; width: 24px; height: 24px; margin-bottom: 2px; color: var(--rp-accent); border-radius: 5px; background: var(--rp-accent-bg); font-size: 16px; }
+#release-product .rp-flow small { display: block; font-size: 12px; }
+#release-product .rp-section-title { margin: 22px 0 9px; font-size: 14px; }
+#release-product .rp-map { display: grid; grid-template-columns: 1.18fr 1fr .92fr; gap: 12px; }
+#release-product .rp-module,#release-product .rp-panel { min-width: 0; padding: 15px; border-radius: 10px; border: 1px solid var(--rp-line); background: var(--rp-surface); }
+#release-product .rp-module-primary { border-top: 2px solid var(--rp-accent); }
+#release-product .rp-module-heading { flex-wrap: wrap; justify-content: space-between; margin-bottom: 5px; gap: 5px; }
+#release-product .rp-module h3,#release-product .rp-panel h3 { font-size: 15px; }
+#release-product .rp-module p { font-size: 12px; }
+#release-product .rp-tag,#release-product .rp-status { display: inline-block; padding: 2px 7px; font-size: 11px; line-height: 1.6; border-radius: 5px; vertical-align: middle; white-space: nowrap; }
+#release-product .rp-tag { color: var(--rp-muted); background: var(--rp-canvas); }
+#release-product .rp-brand-tag { color: var(--rp-accent); background: var(--rp-accent-bg); }
+#release-product .rp-module ul { list-style: none; margin: 10px 0 3px; padding: 0; }
+#release-product .rp-module li { padding: 6px 0; border-top: 1px solid var(--rp-line); color: var(--rp-muted); font-size: 12px; }
+#release-product .rp-module li strong { display: block; color: var(--rp-text); font-size: 13px; }
+#release-product .rp-link { padding: 6px 0; color: var(--rp-accent); text-align: left; font-size: 13px; font-weight: 650; }
+#release-product .rp-steps,#release-product .rp-pnav { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+#release-product .rp-wizard { max-width: 670px; }
+#release-product .rp-wizard h3 { margin-bottom: 10px; }
+#release-product .rp-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 7px 0 13px; }
+#release-product .rp-choices button { text-align: left; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--rp-line); }
+#release-product .rp-choices button[aria-pressed="true"] { border-color: var(--rp-accent); }
+#release-product .rp-choices small,#release-product .rp-release small { display: block; font-size: 12px; }
+#release-product .rp-details > div { display: grid; grid-template-columns: minmax(85px,32%) minmax(0,1fr); gap: 9px; padding: 8px 0; border-bottom: 1px solid var(--rp-line); }
+#release-product dt,#release-product dd,#release-product .rp-site,#release-product .rp-endpoint { min-width: 0; overflow-wrap: anywhere; }
+#release-product .rp-wizard .rp-label,#release-product .rp-wizard .rp-note { margin-top: 10px; }
+#release-product .rp-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 17px; }
+#release-product .rp-action { white-space: nowrap; padding: 8px 13px; border-radius: 7px; font-size: 13px; font-weight: 650; }
+#release-product .rp-main { background: var(--rp-main); color: var(--rp-main-text); }
+#release-product .rp-secondary { border: 1px solid var(--rp-line); }
+#release-product .rp-ok { color: var(--rp-good); background: var(--rp-good-bg); }
+#release-product .rp-bad { color: var(--rp-bad); background: var(--rp-bad-bg); }
+#release-product .rp-warn { color: var(--rp-warn); background: var(--rp-warn-bg); }
+#release-product .rp-subsection { margin-top: 12px; }
+#release-product .rp-binding-steps { padding: 6px; background: var(--rp-surface); border: 1px solid var(--rp-line); border-radius: 8px; max-width: 670px; }
+#release-product .rp-binding-steps button[aria-current="step"] { background: var(--rp-accent-bg); color: var(--rp-accent); }
+#release-product .rp-binding-steps button:disabled { color: var(--rp-muted); opacity: .75; }
+#release-product .rp-binding-alert { border-left: 3px solid var(--rp-warn); border-radius: 5px; background: var(--rp-warn-bg); color: var(--rp-warn); padding: 9px 11px; }
+#release-product .rp-binding-alert p { margin-top: 4px; }
+#release-product .rp-diff { display: grid; gap: 7px; margin-top: 10px; }
+#release-product .rp-diff > div { display: grid; gap: 3px; border-radius: 5px; padding: 7px 11px; background: var(--rp-canvas); }
+#release-product .rp-diff strong { font-size: 12px; }
+#release-product .rp-diff code { display: block; }
+#release-product .rp-wizard .rp-details .rp-status { white-space: normal; }
+#release-product .rp-dependency-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; }
+#release-product .rp-dependency-grid > div { padding: 7px 9px; background: var(--rp-canvas); border-radius: 6px; }
+#release-product .rp-dependency-grid small { display: block; font-size: 12px; }
+#release-product .rp-deps-form { padding-bottom: 10px; border-bottom: 1px solid var(--rp-line); }
+#release-product .rp-inline-options { display: flex; flex-wrap: wrap; gap: 6px 9px; margin-top: 7px; }
+#release-product .rp-inline-options button { padding: 4px 8px; border: 1px solid var(--rp-line); border-radius: 6px; font-size: 13px; }
+#release-product .rp-inline-options button[aria-pressed="true"] { border-color: var(--rp-accent); }
+#release-product .rp-inline-options label { display: flex; align-items: center; gap: 4px; min-height: 32px; padding-inline-end: 10px; }
+#release-product .rp-inline-options input { accent-color: var(--rp-main); }
+#release-product .rp-instance-list { display: grid; margin-top: 8px; }
+#release-product .rp-instance-list button { min-width: 0; border-top: 1px solid var(--rp-line); display: grid; grid-template-columns: minmax(0,1fr) auto auto; text-align: left; align-items: center; gap: 5px 14px; padding: 8px; }
+#release-product .rp-instance-list small { display: block; font-size: 12px; }
+#release-product .rp-instance-source { color: var(--rp-muted); font-size: 12px; }
+#release-product .rp-project-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+#release-product .rp-intro .rp-crumb { margin-bottom: 7px; font-size: 12px; }
+#release-product .rp-crumb span { margin-inline-start: 3px; }
+#release-product .rp-site { margin-inline-start: 9px; font-size: 13px; }
+#release-product .rp-release { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px 10px; padding: 10px 0; border-bottom: 1px solid var(--rp-line); }
+#release-product .rp-release > div { flex: 1 1 130px; }
+#release-product .rp-log { padding: 8px 10px; background: var(--rp-canvas); border-radius: 6px; margin: 5px 0; font-size: 12px; }
+#release-product .rp-mono,#release-product code { font-family: ui-monospace,monospace; font-size: .95em; overflow-wrap: anywhere; }
+#release-product .rp-endpoint { margin: 13px 0 0; color: var(--rp-accent); }
+@media (max-width: 640px) {
+  #release-product .rp-content,#release-product .rp-header { padding: 14px; }
+  #release-product .rp-map,#release-product .rp-dependency-grid { grid-template-columns: 1fr 1fr; }
+  #release-product .rp-map > :last-child { grid-column: 1 / -1; }
+  #release-product .rp-flow { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  #release-product .rp-flow > div:nth-child(2)::after { content: "↓"; top: 100%; left: auto; right: 9px; font-size: 12px; }
+  #release-product .rp-flow > div:nth-child(3) { grid-row: 2; grid-column: 2; }
+  #release-product .rp-flow > div:nth-child(3)::after { content: "‹"; left: auto; right: calc(100% + 3px); }
+}
+@media (max-width: 400px) {
+  #release-product .rp-map,#release-product .rp-choices { grid-template-columns: 1fr; }
+  #release-product .rp-instance-list button { grid-template-columns: minmax(0,1fr) auto; }
+  #release-product .rp-instance-list button .rp-instance-source { grid-row: 2; }
+  #release-product .rp-nav button,#release-product .rp-pnav button,#release-product .rp-steps button { padding-inline: 7px; font-size: 13px; }
+}
+@media (pointer: coarse) {
+  #release-product button { min-height: 44px; }
+}
+</style>
+<style>
+#release-product .rp-trace-layout { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 12px; align-items: start; }
+@media (max-width: 980px) { #release-product .rp-trace-layout { grid-template-columns: 1fr; } }
+#release-product .rp-input { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--rp-line); background: var(--rp-canvas); color: var(--rp-text); font: inherit; font-size: 13px; }
+#release-product .rp-input:focus { outline: 2px solid var(--rp-accent); outline-offset: 1px; }
+#release-product .rp-trace-side { padding: 12px; }
+#release-product .rp-trace-filters { margin: 6px 0 8px; display: grid; grid-template-columns: 1fr; gap: 6px; }
+#release-product .rp-trace-item { display: block; width: 100%; text-align: left; padding: 10px 11px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; }
+#release-product .rp-trace-item + .rp-trace-item { margin-top: 4px; }
+#release-product .rp-trace-item:hover { background: var(--rp-canvas); }
+#release-product .rp-trace-item[aria-pressed="true"] { background: var(--rp-accent-bg); border-color: color-mix(in srgb, var(--rp-accent) 40%, var(--rp-line)); }
+#release-product .rp-ti-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#release-product .rp-ti-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--rp-muted); }
+#release-product .rp-ti-msg { display: block; font-size: 13px; margin-top: 2px; }
+#release-product .rp-ti-meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--rp-muted); margin-top: 3px; }
+#release-product .rp-lvl { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; letter-spacing: .2px; }
+#release-product .rp-lvl-INFO { color: var(--rp-accent); background: var(--rp-accent-bg); }
+#release-product .rp-lvl-ERROR { color: var(--rp-bad); background: var(--rp-bad-bg); }
+#release-product .rp-lvl-WARN { color: var(--rp-warn); background: var(--rp-warn-bg); }
+#release-product .rp-thead { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+#release-product .rp-tid { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
+#release-product .rp-tmeta { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--rp-muted); margin: 10px 0 12px; }
+#release-product .rp-tmeta b { color: var(--rp-text); font-weight: 600; }
+#release-product .rp-topo { display: flex; align-items: stretch; gap: 0; overflow-x: auto; padding: 2px 2px 12px; }
+#release-product .rp-tnode { min-width: 140px; flex: none; border: 1px solid var(--rp-line); border-radius: 9px; padding: 8px 9px; background: var(--rp-surface); cursor: pointer; }
+#release-product .rp-tnode:hover { border-color: var(--rp-accent); }
+#release-product .rp-tnode-on { border-color: var(--rp-accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--rp-accent) 22%, transparent); }
+#release-product .rp-tnode-bad { border-color: color-mix(in srgb, var(--rp-bad) 55%, var(--rp-line)); background: var(--rp-bad-bg); }
+#release-product .rp-tnode-pt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; color: var(--rp-muted); }
+#release-product .rp-tnode-nm { font-weight: 650; font-size: 12.5px; margin-top: 3px; }
+#release-product .rp-tnode-st { font-size: 11px; margin-top: 3px; color: var(--rp-good); }
+#release-product .rp-tnode-bad .rp-tnode-st { color: var(--rp-bad); }
+#release-product .rp-tnode-op { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: var(--rp-muted); margin-top: 2px; }
+#release-product .rp-tarrow { display: grid; place-items: center; padding: 0 5px; color: var(--rp-muted); flex: none; }
+#release-product .rp-tev { display: block; width: 100%; text-align: left; border: 1px solid var(--rp-line); border-radius: 8px; padding: 8px 10px; background: var(--rp-surface); cursor: pointer; }
+#release-product .rp-tev + .rp-tev { margin-top: 5px; }
+#release-product .rp-tev:hover { border-color: var(--rp-accent); }
+#release-product .rp-tev[aria-pressed="true"] { border-color: var(--rp-accent); }
+#release-product .rp-tev-bad { border-left: 3px solid var(--rp-bad); }
+#release-product .rp-tev-top { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--rp-muted); }
+#release-product .rp-tev-msg { display: block; font-size: 12.5px; margin-top: 3px; }
+#release-product .rp-tev-json { background: var(--rp-canvas); border: 1px solid var(--rp-line); border-radius: 7px; padding: 9px 11px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; white-space: pre-wrap; word-break: break-all; margin-top: 7px; color: var(--rp-text); }
+#release-product .rp-tchips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+#release-product .rp-tchip { border: 1px solid var(--rp-line); border-radius: 99px; padding: 3px 10px; font-size: 12px; cursor: pointer; }
+#release-product .rp-tchip:hover { border-color: var(--rp-accent); color: var(--rp-accent); }
+#release-product .rp-tform { display: flex; gap: 6px; margin-top: 8px; }
+#release-product .rp-tform .rp-input { flex: 1; }
+#release-product .rp-tanswer { border: 1px solid var(--rp-line); border-radius: 9px; padding: 11px 12px; margin-top: 9px; background: var(--rp-canvas); }
+#release-product .rp-tanswer-h { font-weight: 650; margin-top: 7px; font-size: 13px; }
+#release-product .rp-tref { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; border-radius: 5px; padding: 1px 6px; cursor: pointer; border: 1px solid var(--rp-line); background: var(--rp-surface); color: var(--rp-accent); }
+#release-product .rp-tref:hover { border-color: var(--rp-accent); }
 
+</style>
 <script>
-/* ------------------------------------------------------------------ data */
-const state = {
-  view: 'overview',
-  wizard: null,
-  traceId: 'b2a5e0260d274ff1cf1ca986b2545b03',
-  traceFilter: { service: '', level: '', q: '' },
-  selectedLog: null,
-  diagnosis: null,
-  collectorModal: null,
-  newKey: null,
-  quotaUsed: 23,
-};
-
-const services = [
-  { name: 'mrtecn-server', project: 'mrtecn', env: 'prod', status: 'CONNECTED', release: 'rel_20261220_03', collector: 'agent-cloud-smoke-001', errors7d: 3, traces7d: 128 },
-  { name: 'kaigong-api', project: 'kaigong', env: 'prod', status: 'UNVERIFIED', release: 'rel_20261219_02', collector: 'kaigong-api-prod-7f3c', errors7d: 0, traces7d: 0, reason: '探测请求 5 秒内未在 Trace Engine 查到日志：agent 未被 JVM 加载（镜像 ENTRYPOINT 覆盖了 JAVA_TOOL_OPTIONS）' },
-  { name: 'kaizhang-pay', project: 'kaizhang', env: 'prod', status: 'DISABLED', release: 'rel_20261218_01', collector: null, errors7d: 0, traces7d: 0 },
-];
-
-const releases = [
-  { id: 'rel_20261220_03', service: 'mrtecn-server', env: 'prod', at: '2026-12-20 17:52', by: 'longjianwei', status: 'SUCCEEDED', trace: 'CONNECTED', traceId: 'ba402a04f62ca2436159e6a11f7dea2f', files: 12, size: '482 KB' },
-  { id: 'rel_20261219_02', service: 'kaigong-api', env: 'prod', at: '2026-12-19 22:10', by: 'longjianwei', status: 'SUCCEEDED', trace: 'UNVERIFIED', traceId: null, files: 8, size: '311 KB', reason: '未收到日志：agent 未被 JVM 加载' },
-  { id: 'rel_20261218_01', service: 'kaizhang-pay', env: 'prod', at: '2026-12-18 11:40', by: 'longjianwei', status: 'SUCCEEDED', trace: 'DISABLED', traceId: null, files: 3, size: '96 KB' },
-  { id: 'rel_20261217_02', service: 'mrtecn-server', env: 'prod', at: '2026-12-17 09:05', by: 'longjianwei', status: 'SUCCEEDED', trace: 'CONNECTED', traceId: '3f54845c24b8cd1f8bd7586f0facb5d4', files: 12, size: '478 KB' },
-];
-
-const traces = [
-  {
-    id: 'b2a5e0260d274ff1cf1ca986b2545b03',
-    service: 'mrtecn-server', env: 'prod', release: 'rel_20261220_03',
-    time: '2026-12-20 17:46:12', duration: '312 ms', status: 'ERROR',
-    title: '预约提交失败 · Redis HGET WRONGTYPE',
-    nodes: [
-      { id: 'n1', label: '浏览器', proto: 'HTTP', op: 'POST /api/booking', span: 'b2a5e0260d274ff1', ok: true, note: '生成 traceparent' },
-      { id: 'n2', label: '网关', proto: 'HTTP', op: 'POST /booking', span: 'b2a5e0260d274ff2', ok: true, note: 'HTTP 收到预约' },
-      { id: 'n3', label: 'booking-rpc', proto: 'DUBBO', op: 'BookingService.create', span: 'b2a5e0260d274ff3', ok: true, note: 'RPC attachment 提取上下文' },
-      { id: 'n4', label: 'kafka-producer', proto: 'KAFKA', op: 'longjw-trace-… / 预约事件', span: 'b2a5e0260d274ff4', ok: true, note: 'Broker 已确认写入' },
-      { id: 'n5', label: 'kafka-consumer', proto: 'KAFKA', op: 'consume 预约事件', span: 'b2a5e0260d274ff5', ok: true, note: '库存事件处理' },
-      { id: 'n6', label: 'redis', proto: 'REDIS', op: 'HGET inventory:127', span: 'b2a5e0260d274ff6', ok: false, note: 'WRONGTYPE' },
-    ],
-    logs: [
-      { id: 'a1f8c2d0-1111-4a01-9d20-000000000001', span: 'n1', level: 'INFO', logger: 'browser', thread: 'main', time: '17:46:12.100', message: '浏览器提交预约', mdc: { traceId: 'b2a5e0260d274ff1cf1ca986b2545b03', spanId: 'b2a5e0260d274ff1' }, tags: { service: 'mrtecn-server', env: 'prod', release_id: 'rel_20261220_03' } },
-      { id: 'a1f8c2d0-1111-4a01-9d20-000000000002', span: 'n2', level: 'INFO', logger: 'gateway', thread: 'http-nio-8080-exec-3', time: '17:46:12.118', message: 'HTTP 收到预约，Dubbo 已返回受理结果', mdc: { traceId: 'b2a5e0260d274ff1cf1ca986b2545b03', spanId: 'b2a5e0260d274ff2' }, tags: { service: 'mrtecn-server', env: 'prod', release_id: 'rel_20261220_03' } },
-      { id: 'a1f8c2d0-1111-4a01-9d20-000000000003', span: 'n3', level: 'INFO', logger: 'booking-rpc', thread: 'DubboServerHandler-20880-thread-1', time: '17:46:12.131', message: 'Dubbo Provider 从 RPC attachment 提取上下文', mdc: { traceId: 'b2a5e0260d274ff1cf1ca986b2545b03', spanId: 'b2a5e0260d274ff3' }, tags: { service: 'mrtecn-server', env: 'prod', release_id: 'rel_20261220_03' } },
-      { id: 'a1f8c2d0-1111-4a01-9d20-000000000004', span: 'n4', level: 'INFO', logger: 'kafka-producer', thread: 'http-nio-8080-exec-3', time: '17:46:12.190', message: 'Broker 已确认写入预约事件', mdc: { traceId: 'b2a5e0260d274ff1cf1ca986b2545b03', spanId: 'b2a5e0260d274ff4' }, tags: { service: 'mrtecn-server', env: 'prod', release_id: 'rel_20261220_03' } },
-      { id: 'a1f8c2d0-1111-4a01-9d20-000000000005', span: 'n5', level: 'INFO', logger: 'kafka-consumer', thread: 'kafka-consumer-2', time: '17:46:12.355', message: '库存事件处理失败，Redis 证据已记录', mdc: { traceId: 'b2a5e0260d274ff1cf1ca986b2545b03', spanId: 'b2a5e0260d274ff5' }, tags: { service: 'mrtecn-server', env: 'prod', release_id: 'rel_20261220_03' } },
-      { id: 'a1f8c2d0-1111-4a01-9d20-000000000006', span: 'n6', level: 'ERROR', logger: 'redis', thread: 'kafka-consumer-2', time: '17:46:12.360', message: 'Redis HGET 返回 WRONGTYPE: Operation against a key holding the wrong kind of value (key=inventory:127)', mdc: { traceId: 'b2a5e0260d274ff1cf1ca986b2545b03', spanId: 'b2a5e0260d274ff6' }, tags: { service: 'mrtecn-server', env: 'prod', release_id: 'rel_20261220_03' } },
-    ],
-    diagnose: {
-      '这次预约为什么失败？': {
-        root: 'Redis HGET 返回 WRONGTYPE：键 inventory:127 被 INCR 初始化成了 string 类型，后续 HGET 按 hash 读取直接失败。',
-        evidence: ['a1f8c2d0-1111-4a01-9d20-000000000006', 'a1f8c2d0-1111-4a01-9d20-000000000005'],
-        chain: '6 个节点共用同一个 traceId，HTTP → Dubbo → Kafka → Redis 上下文不断。',
-        missing: '无断点；6 个节点都有日志证据。',
-        suggest: '把库存键的初始化从 INCR 改成 HSET 初始化；或在 HGET 前做 TYPE 校验。',
-      },
-      '哪个节点最先出错？': {
-        root: '最早出现 ERROR 的节点是 redis（17:46:12.360），它的上游 kafka-consumer 在同一毫秒记录了失败处理日志。',
-        evidence: ['a1f8c2d0-1111-4a01-9d20-000000000006'],
-        chain: '上游 5 个节点均为 INFO，没有更早的错误。',
-        missing: '无断点。',
-        suggest: '优先检查库存键的类型与写入路径。',
-      },
-      '这条链路缺哪些采集？': {
-        root: '没有断点：浏览器、网关、Dubbo Provider、Kafka 生产者、Kafka 消费者、Redis 6 个节点的日志都进了同一条 trace。',
-        evidence: ['a1f8c2d0-1111-4a01-9d20-000000000001', 'a1f8c2d0-1111-4a01-9d20-000000000003', 'a1f8c2d0-1111-4a01-9d20-000000000006'],
-        chain: '每个节点都有独立的 spanId。',
-        missing: '无。',
-        suggest: '可以按 release_id 对比下一个版本的同一链路。',
-      },
-    },
-  },
-  {
-    id: 'ba402a04f62ca2436159e6a11f7dea2f',
-    service: 'mrtecn-server', env: 'prod', release: 'rel_20261220_03',
-    time: '2026-12-20 17:46:51', duration: '180 ms', status: 'ERROR',
-    title: 'GET /api/health · 访问日志写库失败',
-    nodes: [
-      { id: 'n1', label: 'HTTP 入口', proto: 'HTTP', op: 'GET /api/health', span: '58343c8a4a5f84d2', ok: true, note: 'DispatcherServlet 开链路' },
-      { id: 'n2', label: 'Controller', proto: 'SPRING', op: 'HealthController.health', span: '58343c8a4a5f84d2', ok: true, note: '返回 UP' },
-      { id: 'n3', label: 'MySQL', proto: 'JDBC', op: 'INSERT t_access_log', span: '58343c8a4a5f84d2', ok: false, note: 'BadSqlGrammar' },
-    ],
-    logs: [
-      { id: 'bd09d450-d53e-4368-b534-64996742f1c0', span: 'n1', level: 'INFO', logger: 'com.mrtecn.interceptor.AccessLogInterceptor', thread: 'http-nio-8080-exec-2', time: '17:46:51.337', message: '[访问日志] IP: 127.0.0.1 | 方法: GET | 路径: /api/health | User-Agent: Wget', mdc: { traceId: 'ba402a04f62ca2436159e6a11f7dea2f', spanId: '58343c8a4a5f84d2' }, tags: { service: 'mrtecn-server', env: 'prod', release_id: 'rel_20261220_03' } },
-      { id: '34ebf743-54a7-4728-964e-4bc05514f32e', span: 'n3', level: 'ERROR', logger: 'com.mrtecn.interceptor.AccessLogInterceptor', thread: 'http-nio-8080-exec-2', time: '17:46:51.340', message: '保存访问日志失败: Table \'portal.t_access_log\' doesn\'t exist', mdc: { traceId: 'ba402a04f62ca2436159e6a11f7dea2f', spanId: '58343c8a4a5f84d2' }, tags: { service: 'mrtecn-server', env: 'prod', release_id: 'rel_20261220_03' } },
-    ],
-    diagnose: {
-      '这次请求为什么报错？': {
-        root: '业务库 portal 缺少 t_access_log 表：访问日志拦截器 INSERT 时抛 BadSqlGrammarException（Table doesn\'t exist）。',
-        evidence: ['34ebf743-54a7-4728-964e-4bc05514f32e', 'bd09d450-d53e-4368-b534-64996742f1c0'],
-        chain: '两个节点共用同一个 traceId 与 spanId，请求本身已正常返回 UP。',
-        missing: '无断点；接口返回 200，报错发生在后置的写库动作。',
-        suggest: '在 portal 库执行初始化脚本建 t_access_log 表。',
-      },
-    },
-  },
-  {
-    id: '3f54845c24b8cd1f8bd7586f0facb5d4',
-    service: 'mrtecn-server', env: 'prod', release: 'rel_20261217_02',
-    time: '2026-12-20 17:44:55', duration: '96 ms', status: 'OK',
-    title: 'GET /api/health · 探测请求',
-    nodes: [
-      { id: 'n1', label: 'HTTP 入口', proto: 'HTTP', op: 'GET /api/health', span: 'a0b1c2d3e4f50617', ok: true, note: 'DispatcherServlet 开链路' },
-    ],
-    logs: [
-      { id: '940fad7d-e51f-4619-a58d-91fe1a7a94b5', span: 'n1', level: 'INFO', logger: 'com.mrtecn.interceptor.AccessLogInterceptor', thread: 'http-nio-8080-exec-1', time: '17:44:55.120', message: '[访问日志] IP: 127.0.0.1 | 方法: GET | 路径: /api/health | User-Agent: Wget', mdc: { traceId: '3f54845c24b8cd1f8bd7586f0facb5d4', spanId: 'a0b1c2d3e4f50617' }, tags: { service: 'mrtecn-server', env: 'prod', release_id: 'rel_20261217_02' } },
-    ],
-    diagnose: {},
-  },
-];
-
-const collectors = [
-  { id: 'agent-cloud-smoke-001', service: 'mrtecn-server', env: 'prod', key: 'tk_live_69c9…74ba', created: '2026-12-20 17:40', status: 'ACTIVE' },
-  { id: 'kaigong-api-prod-7f3c', service: 'kaigong-api', env: 'prod', key: 'tk_live_3d8e…21c9', created: '2026-12-19 22:05', status: 'ACTIVE' },
-];
-
-const STATUS = {
-  CONNECTED: { label: '采集已接通', cls: 'ok', dot: 'ok' },
-  UNVERIFIED: { label: '采集未接通', cls: 'warn', dot: 'warn' },
-  DISABLED: { label: '未开启链路日志', cls: '', dot: 'off' },
-};
-
-const NAV = [
-  { id: 'overview', label: '概览', icon: '◧' },
-  { id: 'releases', label: '发布', icon: '↥' },
-  { id: 'traces', label: '链路与诊断', icon: '≡' },
-  { id: 'settings', label: '设置', icon: '⚙' },
-];
-
-/* ------------------------------------------------------------------ helpers */
-const $ = sel => document.querySelector(sel);
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-function toast(msg) {
-  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 1800);
-}
-function copy(text) {
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast('已复制')).catch(() => toast('复制失败'));
-  else toast('已复制: ' + text.slice(0, 24));
-}
-function go(view, extra = {}) { Object.assign(state, { view }, extra); render(); }
-
-/* ------------------------------------------------------------------ chrome */
-function renderChrome() {
-  $('#nav').innerHTML = NAV.map(n => (
-    '<button class="nav-item ' + (state.view === n.id ? 'on' : '') + '" data-nav="' + n.id + '">' +
-    '<span class="ic">' + n.icon + '</span>' + n.label + '</button>'
-  )).join('');
-  document.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => go(b.dataset.nav));
-  const titles = { overview: '概览', releases: '发布', traces: '链路与诊断', settings: '设置' };
-  $('#crumb').innerHTML = 'mrtecn 工作区 <span class="faint">/</span> <b>' + (titles[state.view] || '') + '</b>';
-  $('#quotaNow').textContent = state.quotaUsed;
-}
-
-/* ------------------------------------------------------------------ overview */
-function viewOverview() {
-  const connected = services.filter(s => s.status === 'CONNECTED').length;
-  const unverified = services.filter(s => s.status === 'UNVERIFIED').length;
-  return (
-    '<div class="page-h"><div><h1>概览</h1><div class="sub">发布即接入采集；上线后按 Trace ID 找回证据。</div></div>' +
-    '<div style="display:flex;gap:8px"><button class="btn" data-act="go-traces">查看链路</button><button class="btn primary" data-act="new-release">新建发布</button></div></div>' +
-    '<div class="grid g4" style="margin-bottom:14px">' +
-      kpi('服务', services.length, connected + ' 个采集已接通' + (unverified ? ' · ' + unverified + ' 个未接通' : '')) +
-      kpi('活跃站点', 4, '上限 10 · Pro') +
-      kpi('近 7 天错误日志', 3, '来自 2 条 Trace') +
-      kpi('本月诊断', state.quotaUsed, '额度 200 · 规则分析不计费') +
-    '</div>' +
-    (unverified ? '<div class="banner warn" style="margin-bottom:14px"><span>⚠</span><div><div class="bt">kaigong-api 采集未接通</div><div class="small">' + esc(services.find(s => s.status === 'UNVERIFIED').reason) + '</div></div></div>' : '') +
-    '<div class="card pad-0" style="margin-bottom:14px">' +
-      '<div class="card-h" style="padding:14px 16px 8px;margin:0"><div class="card-t">服务</div><div class="card-sub">采集状态以发布时的 VERIFY_TRACE 为准</div></div>' +
-      '<table><thead><tr><th>服务</th><th>环境</th><th>采集状态</th><th>当前版本</th><th>7 天 Trace</th><th>7 天错误</th><th></th></tr></thead><tbody>' +
-      services.map(s => {
-        const st = STATUS[s.status];
-        return '<tr class="click" data-svc="' + s.name + '">' +
-          '<td><span class="dot ' + st.dot + '"></span><span class="svc-name">' + esc(s.name) + '</span> <span class="svc-env">' + esc(s.project) + '</span></td>' +
-          '<td class="mono">' + esc(s.env) + '</td>' +
-          '<td><span class="pill ' + st.cls + '">' + st.label + '</span></td>' +
-          '<td class="mono small">' + esc(s.release) + '</td>' +
-          '<td>' + s.traces7d + '</td>' +
-          '<td>' + (s.errors7d ? '<span class="lvl ERROR">' + s.errors7d + ' ERROR</span>' : '<span class="muted">0</span>') + '</td>' +
-          '<td style="text-align:right"><span class="link">查看链路 →</span></td></tr>';
-      }).join('') +
-      '</tbody></table></div>' +
-    '<div class="grid g2">' +
-      '<div class="card"><div class="card-h"><div class="card-t">最近发布</div><span class="link small" data-act="go-releases">全部 →</span></div>' +
-      releases.slice(0, 3).map(r => {
-        const st = STATUS[r.trace];
-        return '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-soft)">' +
-          '<div><div class="mono small">' + esc(r.id) + '</div><div class="small muted">' + esc(r.service) + ' · ' + esc(r.at) + '</div></div>' +
-          '<div><span class="pill ' + st.cls + '">' + st.label + '</span></div></div>';
-      }).join('') + '</div>' +
-      '<div class="card"><div class="card-h"><div class="card-t">诊断用量</div><div class="card-sub">Pro · 30 天</div></div>' +
-        '<div class="kpi-value">' + state.quotaUsed + ' <span class="muted" style="font-size:14px;font-weight:500">/ 200 次</span></div>' +
-        '<div class="progress" style="margin:10px 0 8px"><i style="width:' + Math.min(100, state.quotaUsed / 2) + '%"></i></div>' +
-        '<div class="small muted">留存期 7 天 · 活跃服务 1 / 3 · 到期 2027-01-01</div>' +
-        '<div class="divider"></div>' +
-        '<div class="small muted">一句话诊断只引用查到的日志证据；模型不可用时退回规则分析，不扣额度。</div>' +
-      '</div>' +
-    '</div>'
-  );
-  function kpi(label, value, foot) {
-    return '<div class="card"><div class="kpi-label">' + label + '</div><div class="kpi-value">' + value + '</div><div class="kpi-foot">' + foot + '</div></div>';
-  }
-}
-
-/* ------------------------------------------------------------------ releases */
-const PLAN_STEPS = [
-  { code: 'CHECK_TARGET', t: '只读预检', d: '核对目标站点、证书状态与已有发布', ms: 420 },
-  { code: 'STAGE_STATIC', t: '暂存新版本', d: '12 个文件 · 482 KB → 暂存目录（保留旧版本）', ms: 520 },
-  { code: 'ACTIVATE_RELEASE', t: '切换当前版本', d: '原子切换，保留恢复点', ms: 480 },
-  { code: 'VERIFY_PUBLIC', t: '验收公网', d: '解析、首页 200、HTTPS 跳转与证书链', ms: 520 },
-  { code: 'ATTACH_TRACE', t: '挂载采集探针', d: '导出 agent、只读挂载、注入环境变量；不改业务镜像和日志配置', ms: 560 },
-  { code: 'VERIFY_TRACE', t: '验证采集已接通', d: '发一笔探测请求（带随机 traceparent），在 Trace Engine 按 trace_id 查证据，等待 ≤ 5 秒', ms: 900 },
-];
-
-function viewReleases() {
-  return (
-    '<div class="page-h"><div><h1>发布</h1><div class="sub">每个版本都带采集状态；没有通过 VERIFY_TRACE 的发布不会显示「已接通」。</div></div>' +
-    '<button class="btn primary" data-act="new-release">新建发布</button></div>' +
-    '<div class="card pad-0"><table><thead><tr><th>版本</th><th>服务</th><th>环境</th><th>时间</th><th>发布</th><th>采集状态</th><th></th></tr></thead><tbody>' +
-    releases.map(r => {
-      const st = STATUS[r.trace];
-      const link = r.traceId ? '<span class="link small" data-trace="' + r.traceId + '">查看 Trace →</span>'
-        : (r.reason ? '<span class="small muted" title="' + esc(r.reason) + '">' + esc(r.reason) + '</span>' : '');
-      return '<tr><td class="mono">' + esc(r.id) + '</td><td>' + esc(r.service) + '</td><td class="mono small">' + esc(r.env) + '</td>' +
-        '<td class="small muted nowrap">' + esc(r.at) + '</td>' +
-        '<td><span class="pill ok">SUCCEEDED</span></td>' +
-        '<td><span class="pill ' + st.cls + '">' + st.label + '</span></td><td>' + link + '</td></tr>';
-    }).join('') + '</tbody></table></div>'
-  );
-}
-
-function startWizard() {
-  state.wizard = { step: 0, service: 'mrtecn-server', env: 'prod', enableTrace: true, running: false, results: {}, jobId: 'job_' + Math.random().toString(36).slice(2, 8) };
-  render();
-}
-
-function viewWizard() {
-  const w = state.wizard;
-  const head = '<div class="page-h"><div><h1>新建发布</h1><div class="sub">计划由服务端生成，执行在客户机上；确认界面与计划摘要绑定。</div></div>' +
-    (w.step === 0 ? '<button class="btn" data-act="cancel-wizard">取消</button>' : '') + '</div>';
-  if (w.step === 0) {
-    return head +
-      '<div class="card" style="max-width:720px">' +
-      '<div class="card-t" style="margin-bottom:12px">发布目标</div>' +
-      '<div class="form-row"><label>服务</label><select class="input" id="wService">' +
-        services.map(s => '<option ' + (s.name === w.service ? 'selected' : '') + '>' + esc(s.name) + '</option>').join('') + '</select></div>' +
-      '<div class="form-row"><label>环境</label><select class="input" id="wEnv"><option' + (w.env === 'prod' ? ' selected' : '') + '>prod</option><option' + (w.env === 'staging' ? ' selected' : '') + '>staging</option></select></div>' +
-      '<div class="form-row"><label>构建目录</label><input class="input" value="./dist" disabled></div>' +
-      '<div class="form-row"><label>版本说明</label><input class="input" id="wNote" placeholder="如：修复库存键初始化" value="修复库存键初始化"></div>' +
-      '<div class="divider"></div>' +
-      '<label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer"><input type="checkbox" id="wTrace" ' + (w.enableTrace ? 'checked' : '') + ' style="margin-top:3px" />' +
-      '<span><b>启用链路日志</b><span class="small muted" style="display:block">发布时自动挂载 trace-agent，注入采集配置；不改业务镜像和日志配置。只对 Java（Spring MVC）服务生效。</span></span></label>' +
-      '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px"><button class="btn" data-act="cancel-wizard">取消</button>' +
-      '<button class="btn primary" data-act="wizard-plan">生成计划</button></div></div>';
-  }
-  if (w.step === 1) {
-    return head +
-      '<div class="grid g21">' +
-      '<div class="card"><div class="card-h"><div class="card-t">执行计划</div><span class="pill mono">' + esc(w.jobId) + '</span></div>' +
-      '<div class="steps">' + PLAN_STEPS.map((s, i) => '<div class="step"><span class="st-ic">' + (i + 1) + '</span><div><div class="step-t">' + s.t + ' <span class="step-tag">' + s.code + '</span></div><div class="step-d">' + s.d + '</div></div></div>').join('') + '</div>' +
-      '<div class="small muted" style="margin-top:10px">计划 10 分钟内有效 · 摘要 <span class="mono">plan:' + esc(w.jobId) + ':7c1e</span> · 步骤不含密钥、脚本或任意命令</div>' +
-      '</div>' +
-      '<div><div class="card" style="margin-bottom:12px"><div class="card-t" style="margin-bottom:8px">变更范围</div>' +
-        '<div class="kv"><span class="k">服务</span><span>' + esc(w.service) + ' · ' + esc(w.env) + '</span>' +
-        '<span class="k">文件</span><span>12 个 · 482 KB</span>' +
-        '<span class="k">采集</span><span>' + (w.enableTrace ? '挂载 trace-agent · 注入环境变量' : '不启用') + '</span>' +
-        '<span class="k">恢复点</span><span>保留上一版本，可一键恢复</span></div></div>' +
-        '<div class="confirm-box"><div><div class="t">等待你在本机确认</div><div class="d">模型不能代你批准。在客户机执行 <span class="kbd">ljw apply ' + esc(w.jobId) + '</span> 并确认后开始。</div></div>' +
-        '<button class="btn primary" data-act="wizard-run">我在本机确认</button></div></div></div>';
-  }
-  if (w.step === 2) {
-    return head +
-      '<div class="card" style="max-width:780px"><div class="card-h"><div class="card-t">执行中</div><span class="pill mono">' + esc(w.jobId) + '</span></div>' +
-      '<div class="progress" style="margin-bottom:14px"><i style="width:' + (w.pct || 0) + '%"></i></div>' +
-      '<div class="steps">' + PLAN_STEPS.map((s, i) => {
-        const r = w.results[s.code];
-        const cls = r === 'done' ? 'done' : r === 'run' ? 'run' : '';
-        const ic = r === 'done' ? '✓' : r === 'run' ? '<span class="spin"></span>' : (i + 1);
-        let extra = '';
-        if (s.code === 'VERIFY_TRACE' && r === 'done') extra = ' <span class="link mono small" data-trace="ba402a04f62ca2436159e6a11f7dea2f">trace ba402a04… →</span>';
-        return '<div class="step ' + cls + '"><span class="st-ic">' + ic + '</span><div><div class="step-t">' + s.t + ' <span class="step-tag">' + s.code + '</span>' + extra + '</div><div class="step-d">' + s.d + '</div></div></div>';
-      }).join('') + '</div></div>';
-  }
-  const connected = w.enableTrace;
-  return head +
-    '<div class="card" style="max-width:780px">' +
-    '<div class="banner ok" style="margin-bottom:14px"><span>✓</span><div><div class="bt">发布完成 · ' + esc(w.jobId) + '</div>' +
-      '<div class="small">rel_20261220_04 已上线 ' + esc(w.service) + '（' + esc(w.env) + '）。' + (connected ? '采集已接通：探测请求 trace 已入库。' : '未启用链路日志。') + '</div></div></div>' +
-    '<div class="kv" style="margin-bottom:14px"><span class="k">版本</span><span class="mono">rel_20261220_04</span>' +
-      '<span class="k">验收</span><span>域名解析 ✓ · 首页 200 ✓ · HTTPS ✓</span>' +
-      '<span class="k">采集状态</span><span>' + (connected ? '<span class="pill ok">采集已接通</span> <span class="mono small muted">trace ba402a04f62ca2436159e6a11f7dea2f</span>' : '<span class="pill">未开启</span>') + '</span>' +
-      '<span class="k">恢复点</span><span>上一版本已保留</span></div>' +
-    '<div style="display:flex;gap:8px">' + (connected ? '<button class="btn primary" data-trace="ba402a04f62ca2436159e6a11f7dea2f">查看这条 Trace</button>' : '') +
-      '<button class="btn" data-act="finish-wizard">返回发布列表</button></div></div>';
-}
-
-function runWizard() {
-  const w = state.wizard;
-  if (!w) return;
-  w.step = 2; w.running = true; w.results = {}; w.pct = 0;
-  render();
-  let i = 0;
-  const next = () => {
-    if (!state.wizard || state.wizard !== w || !w.running) return;
-    if (i >= PLAN_STEPS.length) {
-      w.running = false; w.step = 3;
-      releases.unshift({ id: 'rel_20261220_04', service: w.service, env: w.env, at: '2026-12-20 18:05', by: 'longjianwei', status: 'SUCCEEDED', trace: w.enableTrace ? 'CONNECTED' : 'DISABLED', traceId: w.enableTrace ? 'ba402a04f62ca2436159e6a11f7dea2f' : null, files: 12, size: '482 KB' });
-      const svc = services.find(s => s.name === w.service);
-      if (svc) { svc.status = w.enableTrace ? 'CONNECTED' : 'DISABLED'; svc.release = 'rel_20261220_04'; svc.errors7d = 3; }
-      render(); return;
-    }
-    const s = PLAN_STEPS[i];
-    w.results[s.code] = 'run';
-    w.pct = Math.round((i / PLAN_STEPS.length) * 100);
-    render();
-    setTimeout(() => {
-      if (!state.wizard || state.wizard !== w || !w.running) return;
-      w.results[s.code] = 'done';
-      i += 1;
-      w.pct = Math.round((i / PLAN_STEPS.length) * 100);
-      render();
-      setTimeout(next, 120);
-    }, w.step === 2 && i === PLAN_STEPS.length - 1 ? s.ms + 500 : s.ms);
+(() => {
+  const root = document.getElementById('release-product');
+  const state = {
+    view: 'map', step: 0, target: 'server', type: 'full', tab: 'overview', certMode: 'auto', opsTab: 'services',
+    sql: 'PostgreSQL', sqlMode: 'local', redisMode: 'local', addons: { redis: false, kafka: false }, instance: 'postgres'
   };
-  next();
-}
-
-/* ------------------------------------------------------------------ traces */
-function filteredTraces() {
-  const f = state.traceFilter;
-  return traces.filter(t => {
-    if (f.service && t.service !== f.service) return false;
-    if (f.level === 'ERROR' && t.status !== 'ERROR') return false;
-    if (f.level === 'OK' && t.status === 'ERROR') return false;
-    if (f.q) {
-      const hay = (t.title + ' ' + t.id + ' ' + t.logs.map(l => l.message).join(' ')).toLowerCase();
-      if (!hay.includes(f.q.toLowerCase())) return false;
+  const redisBinding = { kind: 'redis', scenario: 'declared', instance: 'local', step: 0, reached: 0, fixed: false, probe: 'available' };
+  const dependencyProfiles = {
+    mysql: {
+      label: 'MySQL', local: 'booking-mysql', external: 'orders-mysql', env: 'DATABASE_URL', localName: 'databaseUrl',
+      source: 'src/db.ts:12', address: 'mysql://localhost:3306/booking',
+      fields: '主机、端口、目标库名、用户名、凭据引用、TLS 模式与 CA 配置',
+      checks: '从应用网络验证 TLS、认证、选定数据库，以及轻量查询',
+      appCheck: '应用使用业务驱动连接到指定 MySQL 数据库'
+    },
+    postgres: {
+      label: 'PostgreSQL', local: 'booking-pg', external: 'orders-pg', env: 'DATABASE_URL', localName: 'databaseUrl',
+      source: 'src/db.ts:12', address: 'postgresql://localhost:5432/booking',
+      fields: '主机、端口、目标库名、用户名、凭据引用、TLS 模式与 CA 配置',
+      checks: '从应用网络验证 TLS、认证、目标库和应用声明的 schema',
+      appCheck: '应用使用业务驱动连接到指定 PostgreSQL 数据库'
+    },
+    redis: {
+      label: 'Redis', local: 'booking-cache', external: 'shared-cache', env: 'REDIS_URL', localName: 'redisUrl',
+      source: 'src/redis.ts:12', address: 'redis://localhost:6379',
+      fields: '主机、端口、可选用户名、凭据引用、TLS 设置；按应用需要选择库号',
+      checks: '从应用网络验证认证与 PING；按应用需要检查命令权限',
+      appCheck: '应用自检使用已绑定 Redis 执行 PING 成功'
+    },
+    kafka: {
+      label: 'Kafka', external: 'event-stream', env: 'KAFKA_BOOTSTRAP_SERVERS', localName: 'bootstrapServers',
+      source: 'src/events.ts:12', address: 'localhost:9092',
+      fields: 'Bootstrap 地址、协议、SASL 或证书引用、Topic；消费应用填 Group ID',
+      checks: '验证认证、发现后的 Broker 可达性、Topic 元数据；按生产和消费角色核对授权',
+      appCheck: '应用客户端完成元数据读取；生产和消费可另用测试 Topic 验收'
     }
-    return true;
-  });
-}
+  };
 
-function viewTraces() {
-  const list = filteredTraces();
-  const t = traces.find(x => x.id === state.traceId) || list[0];
-  if (t && state.traceId !== t.id) state.traceId = t.id;
-  return (
-    '<div class="page-h"><div><h1>链路与诊断</h1><div class="sub">按 Trace ID 看这次请求的证据；问一句会只引用查到的日志。</div></div>' +
-    '<div class="pill mono">tenant_mrtecn</div></div>' +
-    '<div class="trace-layout">' +
-    '<div class="card pad-0">' +
-      '<div style="padding:12px 12px 0"><input class="input" style="width:100%" id="tQ" placeholder="搜 Trace ID、路径、错误信息…" value="' + esc(state.traceFilter.q) + '" /></div>' +
-      '<div class="filters" style="padding:10px 12px 6px;margin:0">' +
-        '<select class="input" id="tSvc"><option value="">全部服务</option>' + services.map(s => '<option ' + (state.traceFilter.service === s.name ? 'selected' : '') + '>' + esc(s.name) + '</option>').join('') + '</select>' +
-        '<select class="input" id="tLvl"><option value="">全部状态</option><option value="ERROR" ' + (state.traceFilter.level === 'ERROR' ? 'selected' : '') + '>只有错误</option><option value="OK" ' + (state.traceFilter.level === 'OK' ? 'selected' : '') + '>只有成功</option></select>' +
-      '</div>' +
-      (list.length ? list.map(x => (
-        '<div class="trace-item ' + (x.id === state.traceId ? 'on' : '') + '" data-trace="' + x.id + '">' +
-          '<div class="ti-top"><span class="ti-id">' + esc(x.id.slice(0, 8)) + '…' + esc(x.id.slice(-6)) + '</span><span class="lvl ' + (x.status === 'ERROR' ? 'ERROR' : 'INFO') + '">' + (x.status === 'ERROR' ? 'ERROR' : 'OK') + '</span></div>' +
-          '<div class="ti-msg">' + esc(x.title) + '</div>' +
-          '<div class="ti-meta"><span>' + esc(x.time.slice(11)) + '</span><span>' + x.nodes.length + ' 个节点</span><span>' + x.logs.length + ' 条日志</span><span class="mono">' + esc(x.release) + '</span></div>' +
-        '</div>'
-      )).join('') : '<div class="empty">没有匹配的 Trace</div>') +
-    '</div>' +
-    '<div>' + traceDetail(t) + '</div>' +
-    '</div>'
-  );
-}
-
-function traceDetail(t) {
-  if (!t) return '';
-  const sel = t.logs.find(l => l.id === state.selectedLog);
-  const showJson = state.selectedLog && sel;
-  const nodes = t.nodes.map(n => (
-    '<div class="node ' + (state.selectedLog && sel && sel.span === n.id ? 'on ' : '') + (!n.ok ? 'err' : '') + '" data-node="' + n.id + '">' +
-      '<div class="node-pt">' + esc(n.proto) + '</div>' +
-      '<div class="node-nm">' + esc(n.label) + '</div>' +
-      '<div class="node-st">' + (n.ok ? '✓ ' : '✗ ') + esc(n.note) + '</div>' +
-      '<div class="node-op">' + esc(n.op) + '</div>' +
-    '</div>'
-  )).join('<div class="arrow">→</div>');
-  const dq = t.diagnose || {};
-  const questions = Object.keys(dq);
-  const ans = state.diagnosis && state.diagnosis.trace === t.id ? state.diagnosis : null;
-  return (
-    '<div class="card" style="margin-bottom:12px">' +
-      '<div class="trace-head"><div><div class="trace-title">' + esc(t.id) + '</div>' +
-        '<div class="small muted" style="margin-top:3px">' + esc(t.title) + '</div></div>' +
-        '<div style="display:flex;gap:6px;align-items:center"><span class="pill ' + (t.status === 'ERROR' ? 'err' : 'ok') + '">' + (t.status === 'ERROR' ? 'ERROR' : 'OK') + '</span>' +
-        '<button class="btn sm" data-copy="' + esc(t.id) + '">复制 Trace ID</button></div></div>' +
-      '<div class="meta-row"><span>服务 <b>' + esc(t.service) + '</b></span><span>环境 <b>' + esc(t.env) + '</b></span><span>版本 <b class="mono">' + esc(t.release) + '</b></span><span>时间 <b>' + esc(t.time) + '</b></span><span>耗时 <b>' + esc(t.duration) + '</b></span></div>' +
-      '<div class="topo">' + nodes + '</div>' +
-      '<div class="divider"></div>' +
-      '<div class="card-h" style="margin-bottom:6px"><div class="card-t">日志证据 <span class="card-sub">' + t.logs.length + ' 条 · 点一条看完整记录</span></div>' +
-        (state.selectedLog ? '<button class="btn ghost sm" data-act="clear-log">收起</button>' : '') + '</div>' +
-      '<div class="evidence">' + t.logs.map(l => (
-        '<div class="ev ' + (l.level === 'ERROR' ? 'err ' : '') + (state.selectedLog === l.id ? 'on' : '') + '" data-log="' + l.id + '">' +
-          '<div class="ev-top"><span class="lvl ' + l.level + '">' + l.level + '</span><span class="mono">' + esc(l.time) + '</span><span>' + esc(l.logger.split('.').pop()) + '</span><span class="faint mono" style="margin-left:auto">' + esc(l.id.slice(0, 8)) + '</span></div>' +
-          '<div class="ev-msg">' + esc(l.message) + '</div>' +
-          (state.selectedLog === l.id ? '<div class="ev-json">' + esc(JSON.stringify({ log_id: l.id, trace_id: l.mdc.traceId, span_id: l.mdc.spanId, logger: l.logger, thread: l.thread, message: l.message, mdc: l.mdc, tags: l.tags }, null, 2)) + '</div>' : '') +
-        '</div>'
-      )).join('') + '</div>' +
-    '</div>' +
-    '<div class="card">' +
-      '<div class="card-h"><div class="card-t">问一句</div><div class="card-sub">回答只引用查到的日志证据</div></div>' +
-      (questions.length ? '<div class="chips">' + questions.map(q => '<button class="chip" data-ask="' + esc(q) + '">' + esc(q) + '</button>').join('') + '</div>' : '<div class="small muted" style="margin-top:8px">这条 Trace 没有可问的诊断（成功请求）。</div>') +
-      '<div class="ask"><input class="input grow" id="askInput" placeholder="比如：这次预约为什么失败？" /><button class="btn primary" data-act="ask">问</button></div>' +
-      (ans ? '<div class="answer"><div class="a-q">问：' + esc(ans.q) + '</div>' +
-        '<div class="a-h">根因假设</div><div class="ev-msg">' + esc(ans.a.root) + '</div>' +
-        '<div class="a-h" style="margin-top:8px">证据</div><div>' + ans.a.evidence.map(id => '<span class="evidence-ref" data-log="' + id + '" style="margin-right:6px">' + id.slice(0, 8) + '</span>').join('') + '</div>' +
-        '<div class="a-h" style="margin-top:8px">传播链</div><div class="ev-msg">' + esc(ans.a.chain) + '</div>' +
-        '<div class="a-h" style="margin-top:8px">断点</div><div class="ev-msg">' + esc(ans.a.missing) + '</div>' +
-        '<div class="note">建议：' + esc(ans.a.suggest) + ' · 本次消耗 1 次诊断额度（规则分析不计费）</div></div>'
-        : (questions.length ? '<div class="empty" style="padding:14px 0 2px">点上面的问题，或者自己问一句</div>' : '')) +
-    '</div>'
-  );
-}
-
-function ask(question) {
-  const t = traces.find(x => x.id === state.traceId);
-  if (!t || !t.diagnose || !Object.keys(t.diagnose).length) { toast('这条 Trace 没有可问的诊断'); return; }
-  const q = (question || '').trim();
-  const dq = t.diagnose;
-  let key = q;
-  if (!q) { key = Object.keys(dq)[0]; }
-  else if (!dq[key]) {
-    const k = Object.keys(dq).find(k => k.includes(q) || q.includes(k.slice(0, 4)));
-    if (k) key = k;
-    else {
-      const any = dq[Object.keys(dq)[0]];
-      state.diagnosis = { trace: t.id, q, a: {
-        root: '证据不足：针对「' + q + '」没有直接相关的日志。这条 trace 里能确认的是：' + any.root,
-        evidence: any.evidence, chain: any.chain, missing: any.missing, suggest: any.suggest } };
-      render(); return;
+  const instances = {
+    mysql: {
+      title: 'MySQL · order-db', health: '认证与目标数据库访问通过', binding: '订单后台 / 生产 · 目标侧凭据',
+      actions: '检查连接、更新项目引用的连接配置、查看管理方',
+      probe: '从应用运行网络验证认证和目标数据库访问。'
+    },
+    postgres: {
+      title: 'PostgreSQL · booking-db', health: '本机运行 · 应用连接通过', binding: '预约系统 / 生产 · 目标侧凭据',
+      actions: '查看日志、重启前确认影响、创建备份、恢复到新实例',
+      probe: '从应用运行网络验证认证和目标数据库访问。'
+    },
+    redis: {
+      title: 'Redis · booking-cache', health: '本机运行 · 缓存模式 · 已设置内存上限', binding: '预约系统 / 生产 · 目标侧凭据',
+      actions: '查看内存、连接数和日志；重启前提示缓存重建影响',
+      probe: '从应用运行网络验证认证和 Redis PING。'
+    },
+    kafka: {
+      title: 'Kafka · event-stream', health: '认证通过 · booking-events Topic 尚不可访问', binding: '预约系统 / 生产 · 目标侧凭据 · 客户管理',
+      actions: '查看连接诊断、更新应用绑定、查看声明的 Topic',
+      probe: '检查认证、发现后的 Broker 地址是否从应用侧可达，以及所选 Topic 的元数据访问权限。'
     }
+  };
+  const all = selector => root.querySelectorAll(selector);
+  const one = selector => root.querySelector(selector);
+  const show = (selector, key, value) => {
+    all(selector).forEach(element => { element.hidden = element.dataset[key] !== String(value); });
+  };
+  const press = (selector, key, value) => {
+    all(selector).forEach(element => element.setAttribute('aria-pressed', String(element.dataset[key] === String(value))));
+  };
+
+  function redisBlocked() {
+    return redisBinding.scenario === 'hardcoded' && !redisBinding.fixed;
   }
-  state.diagnosis = { trace: t.id, q: key, a: dq[key] };
-  render();
-}
 
-/* ------------------------------------------------------------------ settings */
-function viewSettings() {
-  return (
-    '<div class="page-h"><div><h1>设置</h1><div class="sub">采集凭据、留存与数据归客户所有。</div></div></div>' +
-    '<div class="card pad-0" style="margin-bottom:14px">' +
-      '<div class="card-h" style="padding:14px 16px 8px;margin:0"><div><div class="card-t">采集凭据</div><div class="card-sub">每个「服务 × 环境」一个；明文只在创建时显示一次，服务端只存哈希</div></div>' +
-      '<button class="btn primary sm" data-act="new-collector">新建采集凭据</button></div>' +
-      '<table><thead><tr><th>Collector ID</th><th>服务</th><th>环境</th><th>Access Key</th><th>创建时间</th><th>状态</th><th></th></tr></thead><tbody>' +
-      (collectors.length ? collectors.map(c => (
-        '<tr><td class="mono">' + esc(c.id) + '</td><td>' + esc(c.service) + '</td><td class="mono small">' + esc(c.env) + '</td>' +
-        '<td class="mono small">' + esc(c.key) + '</td><td class="small muted">' + esc(c.created) + '</td>' +
-        '<td><span class="pill ' + (c.status === 'ACTIVE' ? 'ok' : 'err') + '">' + (c.status === 'ACTIVE' ? 'ACTIVE' : 'REVOKED') + '</span></td>' +
-        '<td style="text-align:right">' + (c.status === 'ACTIVE' ? '<button class="btn sm danger" data-revoke="' + esc(c.id) + '">吊销</button>' : '<span class="small muted">已吊销</span>') + '</td></tr>'
-      )).join('') : '<tr><td colspan="7"><div class="empty">还没有采集凭据</div></td></tr>') +
-      '</tbody></table></div>' +
-    '<div class="grid g2">' +
-      '<div class="card"><div class="card-t" style="margin-bottom:10px">留存与用量</div>' +
-        '<div class="kv"><span class="k">留存期</span><span>7 天（Pro 内）· 到期自动清理</span>' +
-        '<span class="k">活跃服务</span><span>1 / 3</span>' +
-        '<span class="k">本月诊断</span><span>' + state.quotaUsed + ' / 200</span>' +
-        '<span class="k">到期时间</span><span>2027-01-01（剩 12 天）</span></div>' +
-        '<div class="divider"></div>' +
-        '<div class="small muted">到期后：停止新任务与新诊断，已入库数据保留到留存期满；恢复续费即恢复。取消订阅不会动你的站点和已发布版本。</div></div>' +
-      '<div class="card"><div class="card-t" style="margin-bottom:10px">数据</div>' +
-        '<div class="small muted" style="margin-bottom:10px">日志与证据属于客户数据。域名、日志按工作区隔离；跨工作区查询一律 404。</div>' +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="todo" data-msg="导出任务已创建（原型）">导出全部日志</button>' +
-        '<button class="btn danger" data-act="todo" data-msg="删除需要二次确认（原型未执行）">删除工作区日志</button></div></div>' +
-    '</div>'
-  );
-}
-
-/* ------------------------------------------------------------------ modal */
-function renderModal() {
-  const root = $('#modalRoot');
-  if (!state.collectorModal) { root.innerHTML = ''; return; }
-  const m = state.collectorModal;
-  if (m.step === 'form') {
-    root.innerHTML = '<div class="mask" data-mask="1"><div class="modal"><h3>新建采集凭据</h3><div class="m-sub">按「服务 × 环境」发放，密钥只显示一次。</div>' +
-      '<div class="form-row"><label>服务</label><select class="input" id="cService">' + services.map(s => '<option>' + esc(s.name) + '</option>').join('') + '</select></div>' +
-      '<div class="form-row"><label>环境</label><select class="input" id="cEnv"><option>prod</option><option>staging</option><option>dev</option></select></div>' +
-      '<div class="modal-foot"><button class="btn" data-act="close-modal">取消</button><button class="btn primary" data-act="create-collector">创建</button></div></div></div>';
-  } else {
-    const c = m.created;
-    root.innerHTML = '<div class="mask" data-mask="1"><div class="modal"><h3>采集凭据已创建</h3><div class="m-sub">Secret 只显示这一次，关闭后不可再查看；请写入客户机的 <span class="mono">access_key</span> 文件（0600）。</div>' +
-      '<div class="form-row"><label>Collector ID</label><div class="mono" style="font-size:13px">' + esc(c.id) + '</div></div>' +
-      '<div class="form-row"><label>Access Key（仅此一次可见）</label><div class="secret-box"><span>' + esc(c.secret) + '</span><button class="btn sm" data-copy="' + esc(c.secret) + '">复制</button></div></div>' +
-      '<div class="small muted">对应租户映射：<span class="mono">' + esc(c.secret.slice(0, 12)) + '… : tenant_mrtecn</span></div>' +
-      '<div class="modal-foot"><button class="btn primary" data-act="close-modal">我已保存</button></div></div></div>';
+  function renderRedisBinding() {
+    const blocked = redisBlocked();
+    const profile = dependencyProfiles[redisBinding.kind];
+    const canInstall = state.target !== 'cluster' && Boolean(profile.local);
+    const local = canInstall && redisBinding.instance === 'local';
+    show('[data-rstage]', 'rstage', redisBinding.step);
+    show('[data-rscan]', 'rscan', blocked ? 'blocked' : 'found');
+    show('[data-rprobe-result]', 'rprobeResult', redisBinding.probe);
+    press('[data-bind-scenario]', 'bindScenario', redisBinding.scenario);
+    press('[data-rtype][aria-pressed]', 'rtype', redisBinding.kind);
+    press('[data-rinstance]', 'rinstance', local ? 'local' : 'external');
+    one('[data-rinstance="local"]').hidden = !canInstall;
+    press('[data-rprobe]', 'rprobe', redisBinding.probe);
+    all('[data-rstep]').forEach(button => {
+      const step = Number(button.dataset.rstep);
+      button.disabled = step > redisBinding.reached || (blocked && step >= 2);
+      if (step === redisBinding.step) {
+        button.setAttribute('aria-current', 'step');
+      } else {
+        button.removeAttribute('aria-current');
+      }
+    });
+    one('[data-bind-entry]').dataset.rtype = state.instance;
+    one('[data-sql-bind-entry]').dataset.rtype = state.sql === 'MySQL' ? 'mysql' : 'postgres';
+    one('[data-rback]').hidden = redisBinding.step === 0;
+    const next = one('[data-rnext]');
+    next.hidden = redisBinding.step === 1 && blocked;
+    next.textContent = ['检查代码', '确认配置', '预览验证结果', '返回项目服务'][redisBinding.step];
+    const sourceFile = profile.source.split(':')[0];
+    const instanceName = local ? profile.local : profile.external;
+    const bindingValues = {
+      'binding-title': '绑定 ' + profile.label + ' 到应用',
+      'binding-local': profile.local || '',
+      'binding-external': profile.external,
+      'binding-variable': profile.env,
+      'binding-fields': profile.fields,
+      'binding-source': profile.source,
+      'binding-before': "const " + profile.localName + " = '" + profile.address + "';",
+      'binding-after': 'const ' + profile.localName + ' = process.env.' + profile.env + ';',
+      'binding-required': "if (!" + profile.localName + ") throw new Error('" + profile.env + " is required');",
+      'binding-checks': profile.checks,
+      'binding-app-check': profile.appCheck,
+      'redis-scan-source': redisBinding.fixed
+        ? '新提交已改为从 ' + sourceFile + ' 读取 ' + profile.env + '。'
+        : '.env.example 声明该变量；' + sourceFile + ' 读取它。',
+      'redis-bound-instance': instanceName + (local ? ' · 本机安装' : ' · 已有实例'),
+      'redis-credential-ref': '目标侧密钥引用 · ' + instanceName
+    };
+    Object.entries(bindingValues).forEach(([key, value]) => {
+      all('[data-bind="' + key + '"]').forEach(element => { element.textContent = value; });
+    });
   }
-}
 
-/* ------------------------------------------------------------------ render */
-function render() {
-  renderChrome();
-  let html = '';
-  if (state.view === 'overview') html = viewOverview();
-  else if (state.view === 'releases') html = state.wizard ? viewWizard() : viewReleases();
-  else if (state.view === 'traces') html = viewTraces();
-  else if (state.view === 'settings') html = viewSettings();
-  $('#view').innerHTML = html;
-  bind();
-  renderModal();
-}
+  function render() {
+    const cluster = state.target === 'cluster';
+    const full = state.type === 'full';
+    const externalSql = cluster || state.sqlMode === 'external';
+    const externalRedis = cluster || state.redisMode === 'external';
+    const instance = instances[state.instance];
+    show('[data-screen]', 'screen', state.view);
+    show('[data-stage]', 'stage', state.step);
+    show('[data-project-panel]', 'projectPanel', state.tab);
+    show('[data-cert-panel]', 'certPanel', state.certMode);
+    show('[data-ops-panel]', 'opsPanel', state.opsTab);
+    press('[data-view]', 'view', state.view);
+    press('[data-step]', 'step', state.step);
+    press('[data-target]', 'target', state.target);
+    press('[data-project-type]', 'projectType', state.type);
+    press('[data-project-tab]', 'projectTab', state.tab);
+    press('[data-cert-mode]', 'certMode', state.certMode);
+    press('[data-ops-tab]', 'opsTab', state.opsTab);
+    press('[data-sql]', 'sql', state.sql);
+    press('[data-sql-mode]', 'sqlMode', externalSql ? 'external' : 'local');
+    press('[data-redis-mode]', 'redisMode', externalRedis ? 'external' : 'local');
+    press('[data-instance]', 'instance', state.instance);
+    all('[data-server-only]').forEach(element => { element.hidden = cluster; });
+    all('[data-addon]').forEach(element => { element.checked = state.addons[element.dataset.addon]; });
+    all('[data-addon-panel]').forEach(element => { element.hidden = !state.addons[element.dataset.addonPanel]; });
+    all('[data-stage-addon]').forEach(element => { element.hidden = !full || !state.addons[element.dataset.stageAddon]; });
+    all('[data-cluster-only]').forEach(element => { element.hidden = !cluster; });
+    all('[data-full-only]').forEach(element => { element.hidden = !full; });
+    all('[data-static-only]').forEach(element => { element.hidden = full; });
+    const values = {
+      'target-name': cluster ? '腾讯云 TKE / team-prod' : '阿里云 ECS / prod-web-01',
+      'project-name': full ? '预约系统' : '预约产品官网',
+      'tls': cluster ? '复用集群入口与证书' : '自动申请 · 验证域名后签发',
+      'cert-source': cluster ? '集群入口证书 · 已绑定项目' : '自动签发 · 已绑定项目',
+      'cert-renewal': cluster ? '剩余 59 天 · 续签由集群入口负责，控制台跟踪到期状态。' : '剩余 59 天 · 自动续签已开启。续签后复查公网证书。',
+      'capacity-label': cluster ? '命名空间' : '主机资源',
+      'capacity-value': cluster ? 'booking-prod · 配额检查通过' : 'CPU 18% · 内存 1.8 / 4 GB · 磁盘剩余 24 GB',
+      'runtime-label': cluster ? '集群入口' : '运行环境',
+      'runtime-value': cluster ? '发布权限和入口检查通过' : '容器运行环境正常 · Web 端口探测通过',
+      'backup-owner': externalSql ? '外部数据库 · 由数据库管理方维护' : '每日备份到配置的独立存储',
+      'backup-status': externalSql ? '查看外部数据库的备份记录' : '今天 03:00 · 可查看备份与恢复记录',
+      'database': externalSql ? '连接已有 ' + state.sql + ' · 从目标网络验证连接' : '安装同机 ' + state.sql + ' · 持久化与备份',
+      'sql-engine': state.sql,
+      'sql-connected': state.sql + ' 已连接',
+      'sql-check': state.sql + (externalSql ? ' 连接与访问检查' : ' 连通与初始化'),
+      'redis-plan': externalRedis ? '已有 Redis · 验证认证和连通性' : '同机缓存 · 限制内存 · 数据可重建',
+      'instance-title': instance.title,
+      'instance-health': instance.health,
+      'instance-binding': instance.binding,
+      'instance-actions': instance.actions,
+      'instance-probe': instance.probe,
+      'database-mode': externalSql ? '外部实例 · 连接正常' : '同机持久化 · 备份与恢复',
+      'build-label': full ? '构建镜像' : '构建静态文件'
+    };
+    Object.entries(values).forEach(([key, value]) => {
+      all('[data-bind="' + key + '"]').forEach(element => { element.textContent = value; });
+    });
+    one('[data-back]').hidden = state.step === 0;
+    one('[data-next]').textContent = ['下一步', '下一步', '预览发布结果', '查看项目'][state.step];
+    renderRedisBinding();
+    renderTrace();
+  }
 
-function bind() {
-  const view = $('#view');
-  view.querySelectorAll('[data-nav]').forEach(b => b.onclick = () => go(b.dataset.nav));
-  view.querySelectorAll('[data-svc]').forEach(tr => tr.onclick = () => {
-    state.traceFilter = { service: tr.dataset.svc, level: '', q: '' };
-    go('traces');
-  });
-  view.querySelectorAll('[data-trace]').forEach(el => el.onclick = e => {
-    e.stopPropagation();
-    state.traceId = el.dataset.trace; state.selectedLog = null; state.diagnosis = null;
-    state.traceFilter = { service: '', level: '', q: '' };
-    state.view = 'traces'; state.wizard = null; render();
-  });
-  view.querySelectorAll('[data-copy]').forEach(el => el.onclick = e => { e.stopPropagation(); copy(el.dataset.copy); });
-  view.querySelectorAll('[data-log]').forEach(el => el.onclick = e => {
-    e.stopPropagation();
-    state.selectedLog = state.selectedLog === el.dataset.log ? null : el.dataset.log;
+  function toggle(control) {
+    const target = document.getElementById(control.getAttribute('aria-controls'));
+    target.hidden = !target.hidden;
+    control.setAttribute('aria-expanded', String(!target.hidden));
+  }
+
+  root.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || button.disabled || !root.contains(button)) return;
+    const {
+      view, open, openStep, openTab, openOps, step, target, projectType, projectTab, certMode, opsTab,
+      sql, sqlMode, redisMode, instance, bindScenario, rtype, rinstance, rstep, rprobe
+    } = button.dataset;
+    if (view) state.view = view;
+    if (open) {
+      state.view = open;
+      if (openStep !== undefined) state.step = Number(openStep);
+      if (openTab) state.tab = openTab;
+      if (openOps) state.opsTab = openOps;
+      if (button.hasAttribute('data-release-preview')) one('[data-release-confirm]').hidden = false;
+    }
+    if (step !== undefined) state.step = Number(step);
+    if (target) state.target = target;
+    if (projectType) state.type = projectType;
+    if (projectTab) state.tab = projectTab;
+    if (certMode) state.certMode = certMode;
+    if (opsTab) state.opsTab = opsTab;
+    if (sql) state.sql = sql;
+    if (sqlMode) state.sqlMode = sqlMode;
+    if (redisMode) state.redisMode = redisMode;
+    if (instance) state.instance = instance;
+    if (rtype && dependencyProfiles[rtype] && rtype !== redisBinding.kind) {
+      redisBinding.kind = rtype;
+      redisBinding.instance = 'local';
+      redisBinding.fixed = false;
+      redisBinding.step = 0;
+      redisBinding.reached = 0;
+    }
+    if (bindScenario && bindScenario !== redisBinding.scenario) {
+      redisBinding.scenario = bindScenario;
+      redisBinding.fixed = false;
+      redisBinding.step = Math.min(redisBinding.step, 1);
+      redisBinding.reached = redisBinding.step;
+    }
+    if (rinstance && rinstance !== redisBinding.instance) {
+      redisBinding.instance = rinstance;
+      redisBinding.reached = 0;
+    }
+    if (rstep !== undefined) redisBinding.step = Number(rstep);
+    if (rprobe) redisBinding.probe = rprobe;
+    if (button.hasAttribute('data-rfix')) redisBinding.fixed = true;
+    if (button.hasAttribute('data-rback')) redisBinding.step = Math.max(0, redisBinding.step - 1);
+    if (button.hasAttribute('data-rnext')) {
+      if (redisBinding.step === 3) {
+        state.view = 'project';
+        state.tab = 'services';
+      } else if (redisBinding.step !== 1 || !redisBlocked()) {
+        redisBinding.step += 1;
+        redisBinding.reached = Math.max(redisBinding.reached, redisBinding.step);
+      }
+    }
+    if (button.hasAttribute('data-next')) {
+      if (state.step < 3) {
+        state.step += 1;
+      } else {
+        state.view = 'project';
+        state.tab = 'overview';
+      }
+    }
+    if (button.hasAttribute('data-back')) state.step = Math.max(0, state.step - 1);
+    if (button.hasAttribute('data-expand') || button.hasAttribute('data-log-toggle') || button.hasAttribute('data-rollback-toggle')) toggle(button);
     render();
+    if (open || ((button.hasAttribute('data-next') || button.hasAttribute('data-rnext')) && state.view === 'project')) {
+      one('[data-view="' + state.view + '"]').focus();
+    } else if (state.view === 'redis-binding' && (button.hasAttribute('data-rnext') || button.hasAttribute('data-rback'))) {
+      one('[data-rstep="' + redisBinding.step + '"]').focus();
+    } else if (button.hasAttribute('data-rfix')) {
+      one('[data-rnext]').focus();
+    }
   });
-  view.querySelectorAll('[data-node]').forEach(el => el.onclick = () => {
-    const t = traces.find(x => x.id === state.traceId);
-    const log = t && t.logs.find(l => l.span === el.dataset.node);
-    if (log) { state.selectedLog = log.id; render(); }
+  root.addEventListener('change', event => {
+    const { addon } = event.target.dataset;
+    if (addon === 'redis' || addon === 'kafka') {
+      state.addons[addon] = event.target.checked;
+      render();
+    }
   });
-  view.querySelectorAll('[data-ask]').forEach(el => el.onclick = () => ask(el.dataset.ask));
-  view.querySelectorAll('[data-revoke]').forEach(el => el.onclick = () => {
-    const c = collectors.find(x => x.id === el.dataset.revoke);
-    if (c && c.status === 'ACTIVE') { c.status = 'REVOKED'; toast('已吊销 ' + c.id); render(); }
-  });
-  view.querySelectorAll('[data-act]').forEach(el => el.onclick = () => act(el.dataset.act, el));
-  const tQ = $('#tQ'); if (tQ) tQ.oninput = e => { state.traceFilter.q = e.target.value; const pos = e.target.selectionStart; render(); const n = $('#tQ'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (_) {} } };
-  const tSvc = $('#tSvc'); if (tSvc) tSvc.onchange = e => { state.traceFilter.service = e.target.value; render(); };
-  const tLvl = $('#tLvl'); if (tLvl) tLvl.onchange = e => { state.traceFilter.level = e.target.value; render(); };
-  const askIn = $('#askInput'); if (askIn) askIn.onkeydown = e => { if (e.key === 'Enter') ask(askIn.value); };
-  const wSvc = $('#wService'); if (wSvc) wSvc.onchange = e => { state.wizard.service = e.target.value; };
-  const wEnv = $('#wEnv'); if (wEnv) wEnv.onchange = e => { state.wizard.env = e.target.value; };
-  const wTrace = $('#wTrace'); if (wTrace) wTrace.onchange = e => { state.wizard.enableTrace = e.target.checked; };
-}
 
-function act(name, el) {
-  if (name === 'new-release') { state.view = 'releases'; startWizard(); }
-  else if (name === 'go-traces') go('traces');
-  else if (name === 'go-releases') go('releases');
-  else if (name === 'cancel-wizard') { state.wizard = null; render(); }
-  else if (name === 'wizard-plan') {
-    const w = state.wizard;
-    w.service = ($('#wService') || {}).value || w.service;
-    w.env = ($('#wEnv') || {}).value || w.env;
-    w.step = 1; render();
-  }
-  else if (name === 'wizard-run') runWizard();
-  else if (name === 'finish-wizard') { state.wizard = null; render(); }
-  else if (name === 'ask') ask(($('#askInput') || {}).value || '');
-  else if (name === 'clear-log') { state.selectedLog = null; render(); }
-  else if (name === 'new-collector') { state.collectorModal = { step: 'form' }; renderModal(); }
-  else if (name === 'create-collector') {
-    const svc = ($('#cService') || {}).value || 'mrtecn-server';
-    const env = ($('#cEnv') || {}).value || 'prod';
-    const hex = Array.from(crypto.getRandomValues(new Uint8Array(12))).map(b => b.toString(16).padStart(2, '0')).join('');
-    const secret = 'tk_live_' + hex;
-    const id = svc + '-' + env + '-' + hex.slice(0, 4);
-    collectors.unshift({ id, service: svc, env, key: 'tk_live_' + hex.slice(0, 4) + '…' + hex.slice(-4), created: '2026-12-20 18:10', status: 'ACTIVE' });
-    state.collectorModal = { step: 'done', created: { id, secret } };
-    renderModal(); render();
-  }
-  else if (name === 'close-modal') { state.collectorModal = null; renderModal(); render(); }
-  else if (name === 'todo') toast(el.dataset.msg || '原型未实现');
-}
+  /* ---------------- 链路与诊断 ---------------- */
+  const traceData = [
+    {
+      id: 'b2a5e0260d274ff1cf1ca986b2545b03',
+      service: '预约系统 / API', env: '生产环境', version: 'main · 7ad3e91',
+      time: '2026-12-20 17:46:12', duration: '312 ms', status: 'ERROR',
+      title: '预约提交失败 · Redis HGET WRONGTYPE',
+      nodes: [
+        { id: 'n1', label: '浏览器', proto: 'HTTP', op: 'POST /api/booking', ok: true, note: '生成 traceparent' },
+        { id: 'n2', label: '网关', proto: 'HTTP', op: 'POST /booking', ok: true, note: 'HTTP 收到预约' },
+        { id: 'n3', label: 'booking-rpc', proto: 'DUBBO', op: 'BookingService.create', ok: true, note: 'attachment 提取上下文' },
+        { id: 'n4', label: 'kafka-producer', proto: 'KAFKA', op: 'booking-events / 预约事件', ok: true, note: 'Broker 已确认写入' },
+        { id: 'n5', label: 'kafka-consumer', proto: 'KAFKA', op: 'consume 预约事件', ok: true, note: '库存事件处理' },
+        { id: 'n6', label: 'redis', proto: 'REDIS', op: 'HGET inventory:127', ok: false, note: 'WRONGTYPE' }
+      ],
+      logs: [
+        { id: 'a1f8c2d0-1111-4a01-9d20-000000000001', span: 'n1', level: 'INFO', logger: 'browser', thread: 'main', time: '17:46:12.100', message: '浏览器提交预约', mdc: { traceId: 'b2a5e0260d274ff1cf1ca986b2545b03', spanId: 'b2a5e0260d274ff1' }, tags: { service: 'booking-api', env: 'prod', release: '7ad3e91' } },
+        { id: 'a1f8c2d0-1111-4a01-9d20-000000000002', span: 'n2', level: 'INFO', logger: 'gateway', thread: 'http-nio-8080-exec-3', time: '17:46:12.118', message: 'HTTP 收到预约，Dubbo 已返回受理结果', mdc: { traceId: 'b2a5e0260d274ff1cf1ca986b2545b03', spanId: 'b2a5e0260d274ff2' }, tags: { service: 'booking-api', env: 'prod', release: '7ad3e91' } },
+        { id: 'a1f8c2d0-1111-4a01-9d20-000000000003', span: 'n3', level: 'INFO', logger: 'booking-rpc', thread: 'DubboServerHandler-20880-thread-1', time: '17:46:12.131', message: 'Dubbo Provider 从 RPC attachment 提取上下文', mdc: { traceId: 'b2a5e0260d274ff1cf1ca986b2545b03', spanId: 'b2a5e0260d274ff3' }, tags: { service: 'booking-rpc', env: 'prod', release: '7ad3e91' } },
+        { id: 'a1f8c2d0-1111-4a01-9d20-000000000004', span: 'n4', level: 'INFO', logger: 'kafka-producer', thread: 'http-nio-8080-exec-3', time: '17:46:12.190', message: 'Broker 已确认写入预约事件', mdc: { traceId: 'b2a5e0260d274ff1cf1ca986b2545b03', spanId: 'b2a5e0260d274ff4' }, tags: { service: 'booking-rpc', env: 'prod', release: '7ad3e91' } },
+        { id: 'a1f8c2d0-1111-4a01-9d20-000000000005', span: 'n5', level: 'INFO', logger: 'kafka-consumer', thread: 'kafka-consumer-2', time: '17:46:12.355', message: '库存事件处理失败，Redis 证据已记录', mdc: { traceId: 'b2a5e0260d274ff1cf1ca986b2545b03', spanId: 'b2a5e0260d274ff5' }, tags: { service: 'booking-rpc', env: 'prod', release: '7ad3e91' } },
+        { id: 'a1f8c2d0-1111-4a01-9d20-000000000006', span: 'n6', level: 'ERROR', logger: 'redis', thread: 'kafka-consumer-2', time: '17:46:12.360', message: 'Redis HGET 返回 WRONGTYPE: Operation against a key holding the wrong kind of value (key=inventory:127)', mdc: { traceId: 'b2a5e0260d274ff1cf1ca986b2545b03', spanId: 'b2a5e0260d274ff6' }, tags: { service: 'booking-rpc', env: 'prod', release: '7ad3e91' } }
+      ],
+      diagnoses: {
+        '这次预约为什么失败？': {
+          root: 'Redis HGET 返回 WRONGTYPE：键 inventory:127 被 INCR 初始化成了 string，后续 HGET 按 hash 读取直接失败。',
+          evidence: ['a1f8c2d0-1111-4a01-9d20-000000000006', 'a1f8c2d0-1111-4a01-9d20-000000000005'],
+          chain: '6 个节点共用同一个 traceId，HTTP → Dubbo → Kafka → Redis 上下文不断。',
+          missing: '无断点；6 个节点都有日志证据。',
+          suggest: '把库存键初始化从 INCR 改成 HSET；或在 HGET 前做 TYPE 校验。'
+        },
+        '哪个节点最先出错？': {
+          root: '最早出现 ERROR 的节点是 redis（17:46:12.360），上游 kafka-consumer 在同一毫秒记录了失败处理。',
+          evidence: ['a1f8c2d0-1111-4a01-9d20-000000000006'],
+          chain: '上游 5 个节点均为 INFO，没有更早的错误。',
+          missing: '无断点。',
+          suggest: '优先检查库存键的类型与写入路径。'
+        },
+        '这条链路缺哪些采集？': {
+          root: '没有断点：浏览器、网关、Dubbo Provider、Kafka 生产者、Kafka 消费者、Redis 6 个节点都进了同一条 trace。',
+          evidence: ['a1f8c2d0-1111-4a01-9d20-000000000001', 'a1f8c2d0-1111-4a01-9d20-000000000003', 'a1f8c2d0-1111-4a01-9d20-000000000006'],
+          chain: '每个节点都有独立的 spanId。',
+          missing: '无。',
+          suggest: '可按版本对比下一个版本的同一链路。'
+        }
+      }
+    },
+    {
+      id: 'ba402a04f62ca2436159e6a11f7dea2f',
+      service: '预约系统 / API', env: '生产环境', version: 'main · 7ad3e91',
+      time: '2026-12-20 17:52:08', duration: '180 ms', status: 'ERROR',
+      title: '发布验收探测 · 访问日志写库失败',
+      nodes: [
+        { id: 'n1', label: 'HTTP 入口', proto: 'HTTP', op: 'GET /api/health', ok: true, note: '开链路' },
+        { id: 'n2', label: 'Controller', proto: 'SPRING', op: 'HealthController.health', ok: true, note: '返回 UP' },
+        { id: 'n3', label: 'PostgreSQL', proto: 'JDBC', op: 'INSERT t_access_log', ok: false, note: 'BadSqlGrammar' }
+      ],
+      logs: [
+        { id: 'bd09d450-d53e-4368-b534-64996742f1c0', span: 'n1', level: 'INFO', logger: 'com.mrtecn.interceptor.AccessLogInterceptor', thread: 'http-nio-8080-exec-2', time: '17:52:08.337', message: '[访问日志] IP: 127.0.0.1 | 方法: GET | 路径: /api/health', mdc: { traceId: 'ba402a04f62ca2436159e6a11f7dea2f', spanId: '58343c8a4a5f84d2' }, tags: { service: 'booking-api', env: 'prod', release: '7ad3e91' } },
+        { id: '34ebf743-54a7-4728-964e-4bc05514f32e', span: 'n3', level: 'ERROR', logger: 'com.mrtecn.interceptor.AccessLogInterceptor', thread: 'http-nio-8080-exec-2', time: '17:52:08.340', message: "保存访问日志失败: Table 'portal.t_access_log' doesn't exist", mdc: { traceId: 'ba402a04f62ca2436159e6a11f7dea2f', spanId: '58343c8a4a5f84d2' }, tags: { service: 'booking-api', env: 'prod', release: '7ad3e91' } }
+      ],
+      diagnoses: {
+        '这次请求为什么报错？': {
+          root: "业务库缺少 t_access_log 表：访问日志拦截器 INSERT 时报 BadSqlGrammarException（Table doesn't exist），请求本身已返回 UP。",
+          evidence: ['34ebf743-54a7-4728-964e-4bc05514f32e', 'bd09d450-d53e-4368-b534-64996742f1c0'],
+          chain: '两个节点共用同一个 traceId 与 spanId。',
+          missing: '无断点；报错发生在后置的写库动作。',
+          suggest: '在项目数据库执行初始化脚本建 t_access_log 表。'
+        }
+      }
+    },
+    {
+      id: '3f54845c24b8cd1f8bd7586f0facb5d4',
+      service: '预约系统 / Web', env: '生产环境', version: 'main · 12c8de2',
+      time: '2026-12-19 09:05:20', duration: '96 ms', status: 'OK',
+      title: '探测请求 · GET /api/health',
+      nodes: [
+        { id: 'n1', label: 'HTTP 入口', proto: 'HTTP', op: 'GET /api/health', ok: true, note: '开链路' }
+      ],
+      logs: [
+        { id: '940fad7d-e51f-4619-a58d-91fe1a7a94b5', span: 'n1', level: 'INFO', logger: 'com.mrtecn.interceptor.AccessLogInterceptor', thread: 'http-nio-8080-exec-1', time: '09:05:20.120', message: '[访问日志] IP: 127.0.0.1 | 方法: GET | 路径: /api/health', mdc: { traceId: '3f54845c24b8cd1f8bd7586f0facb5d4', spanId: 'a0b1c2d3e4f50617' }, tags: { service: 'booking-api', env: 'prod', release: '12c8de2' } }
+      ],
+      diagnoses: {}
+    }
+  ];
+  const traceState = { id: 'b2a5e0260d274ff1cf1ca986b2545b03', log: null, q: '', level: '', answer: null };
+  const traceEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-document.addEventListener('click', e => {
-  if (e.target && e.target.dataset && e.target.dataset.mask) { state.collectorModal = null; renderModal(); }
-});
-render();
+  function traceFiltered() {
+    return traceData.filter(t => {
+      if (traceState.level === 'ERROR' && t.status !== 'ERROR') return false;
+      if (traceState.level === 'OK' && t.status === 'ERROR') return false;
+      if (traceState.q) {
+        const hay = (t.id + ' ' + t.title + ' ' + t.logs.map(l => l.message).join(' ')).toLowerCase();
+        if (!hay.includes(traceState.q.toLowerCase())) return false;
+      }
+      return true;
+    });
+  }
+
+  function traceAnswer(t, question) {
+    const dq = t.diagnoses || {};
+    const keys = Object.keys(dq);
+    if (!keys.length) return null;
+    const q = (question || '').trim() || keys[0];
+    if (dq[q]) return { q, a: dq[q] };
+    const k = keys.find(k => k.includes(q) || q.includes(k.slice(0, 4)));
+    if (k) return { q: k, a: dq[k] };
+    const any = dq[keys[0]];
+    return { q, a: { root: '证据不足：针对「' + q + '」没有直接相关的日志。这条 trace 里能确认的是：' + any.root, evidence: any.evidence, chain: any.chain, missing: any.missing, suggest: any.suggest } };
+  }
+
+  function renderTrace() {
+    const listEl = one('#rpTraceList');
+    const detailEl = one('#rpTraceDetail');
+    if (!listEl || !detailEl) return;
+    const list = traceFiltered();
+    if (!list.some(t => t.id === traceState.id) && list.length) traceState.id = list[0].id;
+    const t = traceData.find(x => x.id === traceState.id) || list[0];
+    listEl.innerHTML = list.length ? list.map(x => (
+      '<button type="button" class="rp-trace-item" data-trace-pick="' + traceEsc(x.id) + '" aria-pressed="' + (t && x.id === t.id) + '">' +
+        '<span class="rp-ti-top"><span class="rp-ti-id">' + traceEsc(x.id.slice(0, 8)) + '…' + traceEsc(x.id.slice(-6)) + '</span>' +
+        '<span class="rp-lvl rp-lvl-' + (x.status === 'ERROR' ? 'ERROR' : 'INFO') + '">' + (x.status === 'ERROR' ? 'ERROR' : 'OK') + '</span></span>' +
+        '<span class="rp-ti-msg">' + traceEsc(x.title) + '</span>' +
+        '<span class="rp-ti-meta"><span>' + x.nodes.length + ' 个节点</span><span>' + x.logs.length + ' 条日志</span><span class="rp-mono">' + traceEsc(x.version) + '</span><span>' + traceEsc(x.time.slice(11)) + '</span></span>' +
+      '</button>'
+    )).join('') : '<p class="rp-note">没有匹配的 Trace</p>';
+    if (!t) { detailEl.innerHTML = '<div class="rp-panel"><p class="rp-note">没有可显示的 Trace</p></div>'; return; }
+    if (traceState.id !== t.id) traceState.id = t.id;
+    if (!traceState._for || traceState._for !== t.id) { traceState._for = t.id; traceState.log = null; traceState.answer = null; }
+    const sel = t.logs.find(l => l.id === traceState.log);
+    const nodes = t.nodes.map(n => (
+      '<div class="rp-tnode' + (n.ok ? '' : ' rp-tnode-bad') + (sel && sel.span === n.id ? ' rp-tnode-on' : '') + '" data-trace-node="' + traceEsc(n.id) + '">' +
+        '<div class="rp-tnode-pt">' + traceEsc(n.proto) + '</div>' +
+        '<div class="rp-tnode-nm">' + traceEsc(n.label) + '</div>' +
+        '<div class="rp-tnode-st">' + (n.ok ? '✓ ' : '✗ ') + traceEsc(n.note) + '</div>' +
+        '<div class="rp-tnode-op">' + traceEsc(n.op) + '</div>' +
+      '</div>'
+    )).join('<div class="rp-tarrow">→</div>');
+    const qkeys = Object.keys(t.diagnoses || {});
+    const ans = traceState.answer;
+    detailEl.innerHTML =
+      '<div class="rp-panel">' +
+        '<div class="rp-thead"><div><p class="rp-tid">' + traceEsc(t.id) + '</p><p class="rp-note">' + traceEsc(t.title) + '</p></div>' +
+        '<span class="rp-status ' + (t.status === 'ERROR' ? 'rp-bad' : 'rp-ok') + '">' + (t.status === 'ERROR' ? 'ERROR' : 'OK') + '</span></div>' +
+        '<div class="rp-tmeta"><span>服务 <b>' + traceEsc(t.service) + '</b></span><span>环境 <b>' + traceEsc(t.env) + '</b></span><span>版本 <b class="rp-mono">' + traceEsc(t.version) + '</b></span><span>时间 <b>' + traceEsc(t.time) + '</b></span><span>耗时 <b>' + traceEsc(t.duration) + '</b></span></div>' +
+        '<div class="rp-topo">' + nodes + '</div>' +
+        '<p class="rp-label">日志证据 <span class="rp-muted">' + t.logs.length + ' 条 · 点一条看完整记录</span></p>' +
+        '<div>' + t.logs.map(l => (
+          '<button type="button" class="rp-tev' + (l.level === 'ERROR' ? ' rp-tev-bad' : '') + '" data-trace-log="' + traceEsc(l.id) + '" aria-pressed="' + (traceState.log === l.id) + '">' +
+            '<span class="rp-tev-top"><span class="rp-lvl rp-lvl-' + traceEsc(l.level) + '">' + traceEsc(l.level) + '</span><span class="rp-mono">' + traceEsc(l.time) + '</span><span>' + traceEsc(l.logger.split('.').pop()) + '</span><span class="rp-tid" style="margin-left:auto">' + traceEsc(l.id.slice(0, 8)) + '</span></span>' +
+            '<span class="rp-tev-msg">' + traceEsc(l.message) + '</span>' +
+            (traceState.log === l.id ? '<div class="rp-tev-json">' + traceEsc(JSON.stringify({ log_id: l.id, trace_id: l.mdc.traceId, span_id: l.mdc.spanId, logger: l.logger, thread: l.thread, message: l.message, mdc: l.mdc, tags: l.tags }, null, 2)) + '</div>' : '') +
+          '</button>'
+        )).join('') + '</div>' +
+      '</div>' +
+      '<div class="rp-panel rp-subsection">' +
+        '<div class="rp-module-heading"><h3>问一句</h3><span class="rp-tag">只引用查到的日志证据</span></div>' +
+        (qkeys.length ? '<div class="rp-tchips">' + qkeys.map(q => '<button type="button" class="rp-tchip" data-trace-ask="' + traceEsc(q) + '">' + traceEsc(q) + '</button>').join('') + '</div>' +
+          '<div class="rp-tform"><input class="rp-input" id="rpTraceAsk" placeholder="比如：这次预约为什么失败？" /><button type="button" class="rp-action rp-main" data-trace-ask-input>问</button></div>' +
+          (ans ? '<div class="rp-tanswer"><p class="rp-muted">问：' + traceEsc(ans.q) + '</p>' +
+            '<p class="rp-tanswer-h">根因假设</p><p>' + traceEsc(ans.a.root) + '</p>' +
+            '<p class="rp-tanswer-h">证据</p><div>' + ans.a.evidence.map(id => '<button type="button" class="rp-tref" data-trace-ref="' + traceEsc(id) + '">' + traceEsc(id.slice(0, 8)) + '</button>').join(' ') + '</div>' +
+            '<p class="rp-tanswer-h">传播链</p><p>' + traceEsc(ans.a.chain) + '</p>' +
+            '<p class="rp-tanswer-h">断点</p><p>' + traceEsc(ans.a.missing) + '</p>' +
+            '<p class="rp-note">建议：' + traceEsc(ans.a.suggest) + ' · 本次消耗 1 次诊断额度（规则分析不计费）</p></div>'
+            : '<p class="rp-note">点上面的问题，或者自己问一句</p>')
+          : '<p class="rp-note">这条 Trace 没有可问的诊断（成功请求）。</p>') +
+      '</div>';
+  }
+
+  function traceAsk(question) {
+    const t = traceData.find(x => x.id === traceState.id);
+    if (!t) return;
+    const res = traceAnswer(t, question || '');
+    if (!res) return;
+    traceState.answer = res;
+    renderTrace();
+  }
+
+  root.addEventListener('click', event => {
+    const pick = event.target.closest('[data-trace-pick]');
+    if (pick) { traceState.id = pick.dataset.tracePick; traceState.log = null; traceState.answer = null; render(); return; }
+    const node = event.target.closest('[data-trace-node]');
+    if (node) {
+      const t = traceData.find(x => x.id === traceState.id);
+      const log = t && t.logs.find(l => l.span === node.dataset.traceNode);
+      if (log) { traceState.log = traceState.log === log.id ? null : log.id; renderTrace(); }
+      return;
+    }
+    const log = event.target.closest('[data-trace-log]');
+    if (log) { traceState.log = traceState.log === log.dataset.traceLog ? null : log.dataset.traceLog; renderTrace(); return; }
+    const ask = event.target.closest('[data-trace-ask]');
+    if (ask) { traceAsk(ask.dataset.traceAsk); return; }
+    if (event.target.closest('[data-trace-ask-input]')) {
+      const input = one('#rpTraceAsk');
+      traceAsk(input ? input.value : '');
+      return;
+    }
+    const ref = event.target.closest('[data-trace-ref]');
+    if (ref) { traceState.log = ref.dataset.traceRef; renderTrace(); return; }
+  });
+
+  root.addEventListener('input', event => {
+    if (event.target.id === 'rpTraceQuery') { traceState.q = event.target.value; renderTrace(); }
+  });
+  root.addEventListener('change', event => {
+    if (event.target.id === 'rpTraceLevel') { traceState.level = event.target.value; renderTrace(); }
+  });
+  root.addEventListener('keydown', event => {
+    if (event.target.id === 'rpTraceAsk' && event.key === 'Enter') { traceAsk(event.target.value); }
+  });
+
+
+  render();
+})();
 </script>
+
 </body>
 </html>
