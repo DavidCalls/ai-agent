@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>发布后的链路诊断</title>
+<style>
+  :root { color-scheme: light dark; font: 15px/1.6 system-ui, sans-serif; color: light-dark(#142137,#e9eef7); background: light-dark(#f3f6fb,#121722); }
+  body { margin: 0 auto; padding: 32px 20px; max-width: 760px; }
+  main { padding: clamp(16px,4vw,28px); border: 1px solid light-dark(#d9e1ed,#354257); border-radius: 14px; background: light-dark(#fff,#1b2331); }
+  h1,h2,p { margin: 0 0 12px; } h1 { font-size: 25px; } h2 { font-size: 17px; }
+  form, .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  input { flex: 1 1 16em; min-width: 0; }
+  input,button { font: inherit; padding: 7px 11px; border-radius: 7px; border: 1px solid light-dark(#b5c4d9,#596882); }
+  button { background: light-dark(#2255cb,#a0bcff); color: light-dark(white,#142137); }
+  code { overflow-wrap: anywhere; }
+  ol { padding-left: 22px; } li { padding: 5px 0; } [hidden] { display: none; }
+  details { margin: 4px 0; } summary { cursor: pointer; }
+  .fields { display: grid; gap: 3px; margin: 7px 0; }
+  a { color: light-dark(#2255cb,#a0bcff); }
+</style>
+<main>
+  <h1>发布后的链路诊断</h1>
+  <p id="route">浏览器 → 网关 → 库存 HTTP 服务 → Redis</p>
+  <div class="actions">
+    <button id="success" type="button">发送正常预约</button>
+    <button id="fault" type="button">发送 Redis 故障预约</button>
+  </div>
+  <p id="run" role="status"></p>
+  <p><a id="engineLink" hidden>在原 Trace Engine 中打开这次请求</a></p>
+  <form id="search">
+    <input id="question" aria-label="用自然语言排查" required value="最近一笔预约为什么在 Redis 失败？">
+    <button>分析这条链路</button>
+  </form>
+  <section id="result" hidden aria-live="polite">
+    <h2>诊断</h2>
+    <p id="summary"></p>
+    <code id="traceId"></code>
+    <ol id="timeline"></ol>
+  </section>
+</main>
+<script>
+  const get = id => document.getElementById(id);
+  let selectedTrace = '';
+  let fullChain = false;
+  fetch('/status').then(response => response.json()).then(status => {
+    fullChain = status.full_chain;
+    if (fullChain) {
+      get('route').textContent = '浏览器 → HTTP 网关 → Dubbo → Kafka 生产者 → Kafka 消费者 → Redis · 日志存入 PostgreSQL';
+    }
+  }).catch(() => {});
+  const random = length => Array.from(crypto.getRandomValues(new Uint8Array(length)), x => x.toString(16).padStart(2, '0')).join('');
+  async function post(path, data, traceparent) {
+    const headers = { 'Content-Type': 'application/json' };
+    if (traceparent) headers.traceparent = traceparent;
+    const response = await fetch(path, { method: 'POST', headers, body: JSON.stringify(data) });
+    if (!response.ok) throw Error('请求失败，HTTP ' + response.status);
+    return response.json();
+  }
+  async function run(fault) {
+    const traceparent = '00-' + random(16) + '-' + random(8) + '-01';
+    const start = performance.now();
+    try {
+      const result = await post('/run', { fault }, traceparent);
+      await post('/browser', { duration_ms: Math.round(performance.now() - start) }, traceparent);
+      selectedTrace = result.trace_id;
+      get('result').hidden = true;
+      const status = result.error === 'consumer_evidence_missing' ? '等待 Kafka 消费与 Redis 证据' : result.ok ? '预约请求成功' : '预约请求失败';
+      get('run').textContent = status + ' · ' + selectedTrace;
+      get('question').value = fault ? '这次为什么失败？' : '这次请求经过了哪些服务？';
+      if (fullChain) {
+        const link = get('engineLink');
+        link.href = 'http://127.0.0.1:5173/#/pages/ai-diagnose/index?trace_id=' + encodeURIComponent(selectedTrace);
+        link.hidden = false;
+      }
+    } catch (error) {
+      get('run').textContent = error.message;
+    }
+  }
+  get('success').addEventListener('click', () => run(false));
+  get('fault').addEventListener('click', () => run(true));
+  function rowFor(log) {
+    const details = document.createElement('details');
+    const title = document.createElement('summary');
+    title.textContent = [log.service, log.operation, log.level, log.message, '查看日志证据'].filter(Boolean).join(' · ');
+    const fields = document.createElement('div');
+    fields.className = 'fields';
+    for (const [label, value] of Object.entries(log.fields)) {
+      if (value === undefined || value === null || value === '') continue;
+      const field = document.createElement('code');
+      field.textContent = label + ' ' + value;
+      fields.append(field);
+    }
+    details.append(title, fields);
+    const row = document.createElement('li');
+    row.append(details);
+    return row;
+  }
+
+  function engineRows(result) {
+    const logs = result.search_results || [];
+    const byId = new Map(logs.map(log => [log.log_id, log.record]));
+    return (result.evidence_logs || []).map(evidence => {
+      const record = byId.get(evidence.log_id);
+      const mdc = record?.mdc || {};
+      const tags = record?.tags || {};
+      return rowFor({
+        service: tags.service || record?.logger, operation: tags.operation, level: record?.level,
+        message: record?.message || evidence.snippet,
+        fields: { '日志 ID': evidence.log_id, 'Trace ID': mdc.trace_id || mdc.traceId,
+          'Span ID': mdc.span_id, 'Parent Span ID': mdc.parent_span_id, Topic: tags.topic,
+          Partition: tags.partition, Offset: tags.offset, '异常': record?.exception?.clazz },
+      });
+    });
+  }
+
+  get('search').addEventListener('submit', async event => {
+    event.preventDefault();
+    try {
+      let question = get('question').value;
+      if (selectedTrace && !/\b[0-9a-f]{32}\b/i.test(question)) question += ' ' + selectedTrace;
+      const result = await post('/diagnose', { question });
+      get('result').hidden = false;
+      get('summary').textContent = (fullChain ? 'Trace Engine · ' : result.mode === 'ollama' ? '本地模型 · ' : '规则分析 · ') + result.summary;
+      get('traceId').textContent = selectedTrace || result.trace_id || '';
+      if (fullChain) {
+        get('timeline').replaceChildren(...engineRows(result));
+      } else {
+        get('timeline').replaceChildren(...result.timeline.map(span => rowFor({
+          service: span.service, operation: span.operation, level: span.status, message: span.message,
+          fields: { 'Trace ID': span.trace_id, 'Span ID': span.span_id, 'Parent Span ID': span.parent_span_id, '耗时 ms': span.duration_ms },
+        })));
+      }
+    } catch (error) {
+      get('run').textContent = error.message;
+    }
+  });
+</script>
+</html>

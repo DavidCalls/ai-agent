@@ -1,0 +1,55 @@
+{
+  "revision": "pilot-1",
+  "currency": "CNY",
+  "plans": [
+    {
+      "sku": "free",
+      "priceFen": 0,
+      "periodDays": null,
+      "features": [
+        "doctor.local",
+        "site.inspect"
+      ],
+      "seats": 1,
+      "devicesPerSeat": 0,
+      "siteSlots": 0,
+      "concurrency": 0,
+      "sale": true
+    },
+    {
+      "sku": "pro_30",
+      "priceFen": 4900,
+      "periodDays": 30,
+      "features": [
+        "doctor.local",
+        "site.inspect",
+        "site.publish",
+        "site.verify",
+        "site.history"
+      ],
+      "seats": 1,
+      "devicesPerSeat": 2,
+      "siteSlots": 10,
+      "concurrency": 1,
+      "sale": true
+    },
+    {
+      "sku": "team_30",
+      "priceFen": 19900,
+      "periodDays": 30,
+      "features": [
+        "doctor.local",
+        "site.inspect",
+        "site.publish",
+        "site.verify",
+        "site.history",
+        "team.audit"
+      ],
+      "seats": 5,
+      "devicesPerSeat": 2,
+      "siteSlots": 50,
+      "concurrency": 3,
+      "sale": false
+    }
+  ]
+}
